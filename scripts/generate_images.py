@@ -75,7 +75,15 @@ HD_CATEGORIES = {
 def select_editorial_image(item):
     category = str(item.get("kategorija") or "").strip().casefold()
     title = str(item.get("naslov") or "").casefold()
-    if category in {"društvo", "servis", "servisne informacije"} and re.search(
+    region = str(item.get("region") or "").strip().casefold()
+    if region == "svet" or category == "svet":
+        if re.search(r"diplomat|pregovor|samit|bilateral", title):
+            choice = "diplomatija"
+        elif category == "politika":
+            choice = "svetska-politika"
+        else:
+            choice = "svet"
+    elif category in {"društvo", "servis", "servisne informacije"} and re.search(
         r"tramvaj|gradski prevoz", title
     ):
         choice = "servis"

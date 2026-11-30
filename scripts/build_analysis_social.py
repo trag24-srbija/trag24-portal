@@ -3,6 +3,7 @@
 #!/usr/bin/env python3
 import datetime as dt
 import email.utils
+import hashlib
 import html
 import json
 import re
@@ -44,7 +45,7 @@ def valid_image(item):
         if file.is_file():
             return (
                 relative,
-                BASE + quote(relative, safe="/"),
+                BASE + quote(relative, safe="/") + "?v=" + hashlib.sha256(file.read_bytes()).hexdigest()[:12],
                 file.stat().st_size,
             )
 

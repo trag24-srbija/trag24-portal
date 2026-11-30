@@ -56,30 +56,26 @@ if ('serviceWorker' in navigator) {
   font-weight: 700 !important;
 }
 #featured[hidden] { display:none; }
-#feed .story { padding:0; display:grid; align-items:stretch; overflow:hidden; }
-#feed .story.has-news-photo { grid-template-columns:minmax(0,1fr) clamp(78px,27%,132px); }
-#feed .news-copy { min-width:0; padding:13px; overflow-wrap:anywhere; }
-#feed .news-copy .meta { flex-wrap:wrap; gap:4px 8px; }
-#feed .story h3 { font-size:18px !important; line-height:1.26 !important; margin:7px 0; }
-#feed .news-copy .source { flex-wrap:wrap; gap:4px 6px; }
-#feed .news-copy .source a { margin-left:auto; }
-.news-visual { position:relative; margin:0; min-width:0; background:#172236; }
+#feed .story {
+  padding:0; display:flex; flex-direction:column; overflow:hidden;
+  background:#0c1a2c; color:#fff; border:1px solid #20334d; border-radius:12px;
+}
+#feed .news-copy { display:flex; flex:1; flex-direction:column; min-width:0; padding:16px; overflow-wrap:anywhere; }
+#feed .news-copy .meta { flex-wrap:wrap; gap:4px 8px; border-bottom:1px solid #e44c64; padding-bottom:8px; }
+#feed .news-copy .label { color:#ff758a; }
+#feed .news-copy .date { color:#c2cede; }
+#feed .story h3 {
+  color:#fff; font-family:system-ui,sans-serif; font-size:clamp(17px,4.8vw,20px) !important;
+  line-height:1.24 !important; margin:10px 0 12px;
+}
+#feed .news-copy .summary { color:#d3dce9; }
+#feed .news-copy .source { flex-wrap:wrap; gap:5px 8px; border-color:#33435a; color:#d3dce9; }
+#feed .news-copy .source a { margin-left:auto; color:#ff9aab; }
+.news-visual { position:relative; margin:0; aspect-ratio:1; background:#172236; }
 .news-visual img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
-/* Extend the studio backdrop while keeping the full presenter image visible. */
-.news-visual-studio { overflow:hidden; }
-.news-visual-studio::before {
-  content:""; position:absolute; inset:-14px;
-  background:linear-gradient(#0b17263d,#0b17265c), url("./scripts/card_assets/hd-studio.jpg") center / cover;
-  filter:blur(13px);
-}
-.news-visual-studio img {
-  inset:50% 0 auto; height:auto; max-height:100%;
-  transform:translateY(-50%); object-fit:contain;
-  mask-image:linear-gradient(transparent,#000 7%,#000 93%,transparent);
-}
-.news-visual figcaption { position:absolute; right:3px; bottom:3px; padding:2px 4px; border-radius:3px; background:#101a2bed; color:#fff; font:600 9px/1.2 system-ui,sans-serif; }
-@media(min-width:601px) {
-  #feed .story h3 { font-size:19px !important; }
+.news-visual figcaption {
+  position:absolute; right:8px; bottom:8px; padding:3px 5px; border-radius:4px;
+  background:#101a2bed; color:#fff; font:600 10px/1.2 system-ui,sans-serif;
 }
 
 </style></head><body>
@@ -666,7 +662,7 @@ function appendNewsContent(el, x, featured, meta, headline, summary) {
   label.textContent = 'AI ilustracija';
   figure.append(img, label);
   el.classList.add('has-news-photo');
-  el.append(figure);
+  el.prepend(figure);
   img.addEventListener('error', () => {
     if (!figure.classList.contains('news-visual-studio')) {
       figure.classList.add('news-visual-studio');

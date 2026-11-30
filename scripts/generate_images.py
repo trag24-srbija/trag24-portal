@@ -106,14 +106,20 @@ def select_editorial_image(item):
     ):
         choice = "servis"
     else:
-        choice = HD_CATEGORIES.get(category, "drustvo")
-    path = ROOT / "scripts" / "card_assets" / f"hd-{choice}.jpg"
-    try:
-        with Image.open(path) as photo:
-            if min(photo.size) >= 1080:
-                return photo.convert("RGB")
-    except OSError:
-        pass
+        choice = HD_CATEGORIES.get(category)
+    assets = ROOT / "scripts" / "card_assets"
+    candidates = (choice, "studio") if choice else ("studio",)
+    for candidate in candidates:
+        try:
+            with Image.open(assets / f"hd-{candidate}.jpg") as photo:
+                if min(photo.size) >= 1080:
+                    photo = photo.convert("RGB")
+                    if candidate == "studio":
+                        # The card draws its own wordmark, address and AI label.
+                        photo = photo.crop((0, 174, photo.width, 1115))
+                    return photo
+        except OSError:
+            continue
     return None
 
 

@@ -60,9 +60,10 @@ if ('serviceWorker' in navigator) {
   padding:0; display:flex; flex-direction:column; overflow:hidden;
   background:#08172b; color:#fff; border:1px solid #203b5b; border-radius:12px;
 }
-.news-face { position:relative; isolation:isolate; aspect-ratio:4/5; container-type:inline-size; background:#102440; }
+.news-face { position:relative; isolation:isolate; aspect-ratio:1/1; container-type:inline-size; background:#102440; }
 .news-visual { position:absolute; inset:0; z-index:-1; margin:0; }
 .news-visual img { width:100%; height:100%; object-fit:cover; display:block; }
+.news-visual-studio img { object-position:center top; }
 .news-visual figcaption {
   position:absolute; right:10px; top:12px; padding:3px 5px; border-radius:4px;
   background:#08162cde; color:#fff; font:600 10px/1.2 system-ui,sans-serif;

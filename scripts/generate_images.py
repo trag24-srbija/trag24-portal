@@ -110,15 +110,88 @@ def illustration_index(item):
     return options[digest[0] % len(options)]
 
 
+# Row boundaries follow each original contact sheet.
+EDITORIAL_BANKS = {
+    "sport": ("sport", (0, 172, 342, 510, 677, 828, 971), (
+        (r"fudbal|golman|liga šampiona", (0, 1, 2, 3, 4)),
+        (r"košark|evrolig|alimpijević", (5, 6)),
+        (r"odbojk", (7, 29)), (r"rukomet", (8,)), (r"vaterpol", (9,)),
+        (r"stoni tenis", (11,)), (r"tenis|đoković", (10,)),
+        (r"plivanj", (12,)), (r"atletik|maraton", (13, 14, 17)),
+        (r"bicikl", (15, 16)), (r"kajak", (18,)), (r"veslanj", (19,)),
+        (r"boks", (20,)), (r"džudo", (21,)), (r"mačevanj", (22,)),
+        (r"tegovi", (23,)), (r"gimnastik", (24,)), (r"skijanj", (25,)),
+        (r"hokej", (26,)), (r"formula|motosport", (27,)), (r"streličar", (28,)),
+    ), (0, 5, 7, 10, 13)),
+    "hronika": ("hronika", (0, 180, 354, 520, 678, 831, 971), (
+        (r"prevar|internet", (23,)), (r"požar|vatrogasc", (5, 6, 7, 8)),
+        (r"poplav", (9,)), (r"sud|presud|tužilašt", (15, 16, 17, 18)),
+        (r"zatvor", (19,)), (r"proval|krađ", (21, 24)),
+        (r"potrag|nestal|spasav", (13, 14, 25)), (r"prug|voz\b", (26,)),
+        (r"udes|saobraćaj|sudar", (2, 3, 4, 27)), (r"istrag", (20, 22)),
+        (r"hitna pomoć|bolnic", (10, 11, 12)),
+    ), (0, 1, 20, 29)),
+    "vreme": ("vreme", (0, 184, 359, 522, 670, 820, 972), (
+        (r"poledic|ledena kiša", (14, 19)), (r"mraz", (13, 14)),
+        (r"sneg|snež|mećav", (15, 16, 17, 18)), (r"magl", (10, 11, 12)),
+        (r"grmljavin|munj|nevrem|oluj", (8, 24)), (r"\bgrad\b", (9,)),
+        (r"kiš|pljusk", (5, 6, 7, 26)), (r"vet[ra]", (20, 21, 22)),
+        (r"vruć|tropsk", (1,)), (r"oblač", (3, 23)),
+        (r"sunčan|vedr", (0, 2, 4, 27)),
+    ), (3, 23, 26, 27)),
+    "društvo": ("drustvo", (0, 163, 325, 487, 647, 810, 971), (
+        (r"invaliditet|pristupač", (9,)), (r"donir|humanitarn", (20, 23)),
+        (r"davanjem krvi|davalac krvi|krvi", (7,)), (r"apoteka|lekov", (8,)),
+        (r"bolnic|zdrav|dom zdravlja", (5, 6)),
+        (r"fakultet|student|univerzitet", (2,)), (r"škol|učenik|nastav", (0, 1, 3, 4)),
+        (r"prevoz|autobus", (15,)), (r"rasvet", (17,)), (r"šalter|dokument", (18,)),
+        (r"recikl|čišćenj|otpad", (22,)), (r"kućni ljubim|azil", (14,)),
+        (r"porodic|roditelj|park|igrališt", (10, 11, 29)),
+    ), (12, 16, 27, 28, 29)),
+    "politika": ("politika", (0, 174, 345, 510, 675, 825, 971), (
+        (r"izbor|birališt|glasanj", (5, 6, 7, 8, 9)),
+        (r"skupštin|parlament|poslanic", (0, 1, 2, 3, 4)),
+        (r"konferencij|medijima", (10, 11, 12, 13, 14)),
+        (r"opštin|samouprav|lokaln", (15, 16, 17, 25)),
+        (r"samitu|diplomat|evropsk|pregovor", (20, 21, 22, 23, 24)),
+        (r"protest|okupljanj", (26,)), (r"debat", (27,)),
+    ), (18, 19, 28, 29)),
+    "zabava": ("zabava", (0, 168, 334, 501, 667, 830, 971), (
+        (r"koncert|muzik|pevač|festival", (0, 1, 2, 3, 4, 14, 25, 29)),
+        (r"film|bioskop|premijer", (5, 6, 7, 8, 9, 19)),
+        (r"pozorišt|balet|stand.up|predstav", (10, 11, 12, 13)),
+        (r"televiz|emisij|podkast|radio", (15, 16, 17, 18)),
+        (r"recept|kuvar|hrana|kaf[aeu]", (20, 21, 22)),
+        (r"modn|šmink", (23, 24)),
+    ), (26, 27, 28, 29)),
+}
+
+GENERAL_ROWS = (
+    ("opste", (0, 180, 342, 502, 663, 823, 971)),
+    ("opste-2", (0, 177, 344, 511, 678, 850, 1024)),
+)
+
+
 def select_editorial_image(item):
-    row, column = divmod(illustration_index(item), 5)
+    title = str(item.get("naslov") or "").casefold()
+    category = str(item.get("kategorija") or "").strip().casefold()
+    digest = hashlib.sha256(str(item.get("id") or title).encode()).digest()
+    bank = EDITORIAL_BANKS.get("vreme" if category == "vremenska prognoza" else category)
+    if bank:
+        name, row_edges, topics, defaults = bank
+        options = next((cells for pattern, cells in topics if re.search(pattern, title)), defaults)
+        index = options[digest[0] % len(options)]
+    else:
+        name, row_edges = GENERAL_ROWS[digest[1] % len(GENERAL_ROWS)]
+        index = illustration_index(item)
+    row, column = divmod(index, 5)
     try:
-        with Image.open(ROOT / "scripts" / "card_assets" / "editorial-grid.jpg") as grid:
-            w, h = grid.size
-            row_edges = (0, 180, 342, 502, 663, 823, 971)
+        with Image.open(ROOT / "scripts" / "card_assets" / f"editorial-{name}.jpg") as grid:
+            width = grid.width
+            # Remove the small baked-in caption before adding the card's own label.
             return grid.crop((
-                column * w // 5 + 3, row_edges[row] * h // 971 + 3,
-                (column + 1) * w // 5 - 3, row_edges[row + 1] * h // 971 - 3,
+                column * width // 5 + 4, row_edges[row] + 4,
+                (column + 1) * width // 5 - 4, row_edges[row + 1] - 18,
             )).convert("RGB")
     except OSError:
         return None
@@ -146,9 +219,10 @@ def draw_reels_cover(item, width, height, destination, asset, illustration=None)
     draw.text((left, logo_y), "TRAG", font=font(74, True), fill=WHITE)
     draw.text((left + 235, logo_y), "24", font=font(74, True), fill=GOLD)
     if asset or illustration is not None:
-        label_y = photo_bottom - 60
-        draw.rounded_rectangle((left, label_y, left + 216, label_y + 46), radius=8, fill=NAVY)
-        draw.text((left + 13, label_y + 7), "AI ilustracija", font=font(26), fill=WHITE)
+        label_x = right - 12
+        label_y = photo_bottom - 16
+        draw.text((label_x, label_y), "AI ilustracija", font=font(19),
+                  fill=WHITE, anchor="rd", stroke_width=2, stroke_fill=NAVY)
     category = "SERVIS" if asset == "struja" else str(item.get("kategorija") or "VESTI").upper()
     draw.text((left, photo_bottom + 27), category, font=font(32, True), fill="#FF475B")
     title = str(item.get("naslov") or "TRAG 24")

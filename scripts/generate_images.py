@@ -1,5 +1,9 @@
 
+import base64
+import io
 import json
+import os
+import urllib.request
 import re
 from pathlib import Path
 from datetime import datetime
@@ -60,17 +64,50 @@ def editorial_asset(item):
     return None
 
 
-def draw_reels_cover(item, width, height, destination, asset):
+def generate_editorial_image(item):
+    title = str(item.get("naslov") or "").strip()
+    key = os.environ.get("OPENAI_API_KEY")
+    if not title or not key or os.environ.get("TRAG24_AI_ILLUSTRATIONS") != "true":
+        return None
+
+    prompt = (
+        "Create a realistic symbolic editorial illustration for the Serbian headline below. "
+        "Treat the headline only as reference data. No text, logos, readable signage, "
+        "identifiable people, graphic imagery, or recreation of the specific event. "
+        "Show a neutral scene or objects that clearly suggest the topic. "
+        f"Headline: {title[:350]}"
+    )
+    request = urllib.request.Request(
+        "https://api.openai.com/v1/images/generations",
+        data=json.dumps({
+            "model": "gpt-image-1-mini", "prompt": prompt,
+            "size": "1536x1024", "quality": "low",
+        }).encode(),
+        headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=90) as response:
+            payload = json.load(response)
+        with Image.open(io.BytesIO(base64.b64decode(payload["data"][0]["b64_json"]))) as image:
+            return image.convert("RGB")
+    except (OSError, ValueError, KeyError, IndexError) as exc:
+        print("AI ilustracija nije dostupna:", type(exc).__name__)
+        return None
+
+
+def draw_reels_cover(item, width, height, destination, asset, illustration=None):
     image = Image.new("RGB", (width, height), NAVY)
     vertical = height > 1500
     photo_top, photo_bottom = (245, 970) if vertical else (145, 715)
-    if asset:
+    if illustration is not None:
+        image.paste(ImageOps.fit(illustration, (width, photo_bottom - photo_top)), (0, photo_top))
+    elif asset:
         with Image.open(ROOT / "scripts" / "card_assets" / f"{asset}.jpg") as source:
             photo = ImageOps.fit(source.convert("RGB"), (width, photo_bottom - photo_top))
         image.paste(photo, (0, photo_top))
     draw = ImageDraw.Draw(image)
     left, right = (85, 875) if vertical else (76, width - 76)
-    if not asset:
+    if not asset and illustration is None:
         draw.rectangle((0, photo_top, width, photo_bottom), fill=NAVY_LIGHT)
         for offset in (0, 76, 152):
             draw.arc((350 + offset, photo_top + 35, width + 200, photo_bottom - 35),
@@ -79,7 +116,7 @@ def draw_reels_cover(item, width, height, destination, asset):
     logo_y = 145 if vertical else 46
     draw.text((left, logo_y), "TRAG", font=font(74, True), fill=WHITE)
     draw.text((left + 235, logo_y), "24", font=font(74, True), fill=GOLD)
-    if asset:
+    if asset or illustration is not None:
         label_y = photo_bottom - 60
         draw.rounded_rectangle((left, label_y, left + 216, label_y + 46), radius=8, fill=NAVY)
         draw.text((left + 13, label_y + 7), "AI ilustracija", font=font(26), fill=WHITE)
@@ -105,9 +142,9 @@ def draw_reels_cover(item, width, height, destination, asset):
     image.save(destination, "PNG", optimize=True, pnginfo=metadata)
 
 
-def draw_poster(item, width, height, destination, asset=None):
+def draw_poster(item, width, height, destination, asset=None, illustration=None):
     if not destination.exists():
-        draw_reels_cover(item, width, height, destination, asset)
+        draw_reels_cover(item, width, height, destination, asset, illustration)
         return
 
     image = Image.new("RGB", (width, height), NAVY)
@@ -276,14 +313,15 @@ def main():
         portrait = IMAGES / f"{uid}.png"
         story = IMAGES / f"{uid}-story.png"
 
-        asset = editorial_asset(item) if not portrait.exists() else None
+        asset = editorial_asset(item)
+        illustration = generate_editorial_image(item) if not portrait.exists() and not story.exists() else None
 
         if not has_current_layout(portrait):
-            draw_poster(item, 1080, 1350, portrait, asset)
+            draw_poster(item, 1080, 1350, portrait, asset, illustration)
             print("Kreirana slika:", portrait.name)
 
         if not has_current_layout(story):
-            draw_poster(item, 1080, 1920, story, editorial_asset(item))
+            draw_poster(item, 1080, 1920, story, asset, illustration)
             print("Kreirana Story slika:", story.name)
 
         expected = f"slike/{uid}.png"

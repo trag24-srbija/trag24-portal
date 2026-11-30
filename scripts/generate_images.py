@@ -62,18 +62,29 @@ def editorial_asset(item):
 
 def draw_reels_cover(item, width, height, destination, asset):
     image = Image.new("RGB", (width, height), NAVY)
-    photo_top, photo_bottom = 245, 970
-    with Image.open(ROOT / "scripts" / "card_assets" / f"{asset}.jpg") as source:
-        photo = ImageOps.fit(source.convert("RGB"), (width, photo_bottom - photo_top))
-    image.paste(photo, (0, photo_top))
+    vertical = height > 1500
+    photo_top, photo_bottom = (245, 970) if vertical else (145, 715)
+    if asset:
+        with Image.open(ROOT / "scripts" / "card_assets" / f"{asset}.jpg") as source:
+            photo = ImageOps.fit(source.convert("RGB"), (width, photo_bottom - photo_top))
+        image.paste(photo, (0, photo_top))
     draw = ImageDraw.Draw(image)
-    left, right = 85, 875
-    draw.text((left, 145), "TRAG", font=font(74, True), fill=WHITE)
-    draw.text((left + 235, 145), "24", font=font(74, True), fill=GOLD)
-    draw.rounded_rectangle((left, 900, left + 216, 946), radius=8, fill=NAVY)
-    draw.text((left + 13, 907), "AI ilustracija", font=font(26), fill=WHITE)
+    left, right = (85, 875) if vertical else (76, width - 76)
+    if not asset:
+        draw.rectangle((0, photo_top, width, photo_bottom), fill=NAVY_LIGHT)
+        for offset in (0, 76, 152):
+            draw.arc((350 + offset, photo_top + 35, width + 200, photo_bottom - 35),
+                     120, 288, fill="#294666", width=4)
+        draw.line((left, photo_bottom - 25, right, photo_bottom - 25), fill=GOLD, width=3)
+    logo_y = 145 if vertical else 46
+    draw.text((left, logo_y), "TRAG", font=font(74, True), fill=WHITE)
+    draw.text((left + 235, logo_y), "24", font=font(74, True), fill=GOLD)
+    if asset:
+        label_y = photo_bottom - 60
+        draw.rounded_rectangle((left, label_y, left + 216, label_y + 46), radius=8, fill=NAVY)
+        draw.text((left + 13, label_y + 7), "AI ilustracija", font=font(26), fill=WHITE)
     category = "SERVIS" if asset == "struja" else str(item.get("kategorija") or "VESTI").upper()
-    draw.text((left, 997), category, font=font(32, True), fill="#FF475B")
+    draw.text((left, photo_bottom + 27), category, font=font(32, True), fill="#FF475B")
     title = str(item.get("naslov") or "TRAG 24")
     for size in range(78, 31, -2):
         face = font(size, True)
@@ -81,21 +92,21 @@ def draw_reels_cover(item, width, height, destination, asset):
         line_height = int(size * 1.14)
         if len(lines) * line_height <= 306:
             break
-    draw.multiline_text((left, 1060), "\n".join(lines), font=face, fill=WHITE, spacing=max(4, size // 12))
+    draw.multiline_text((left, photo_bottom + 90), "\n".join(lines), font=face, fill=WHITE, spacing=max(4, size // 12))
     date = str(item.get("datum") or "")
     try:
         date = datetime.strptime(date, "%Y-%m-%d").strftime("%d.%m.%Y.")
     except ValueError:
         pass
-    draw.text((left, 1400), date, font=font(32), fill=MUTED)
-    draw.text((left, 1460), "Posetite www.trag24.rs", font=font(35, True), fill=WHITE)
+    draw.text((left, height - (520 if vertical else 192)), date, font=font(32), fill=MUTED)
+    draw.text((left, height - (460 if vertical else 132)), "Posetite www.trag24.rs", font=font(35, True), fill=WHITE)
     metadata = PngImagePlugin.PngInfo()
     metadata.add_text("trag24_layout", CARD_LAYOUT)
     image.save(destination, "PNG", optimize=True, pnginfo=metadata)
 
 
 def draw_poster(item, width, height, destination, asset=None):
-    if asset and height * 9 == width * 16:
+    if not destination.exists():
         draw_reels_cover(item, width, height, destination, asset)
         return
 

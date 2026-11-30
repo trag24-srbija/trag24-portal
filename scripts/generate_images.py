@@ -3,7 +3,6 @@ import json
 import re
 import hashlib
 from pathlib import Path
-from datetime import datetime
 from PIL import Image, ImageDraw, ImageFont, ImageOps, PngImagePlugin
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -13,11 +12,10 @@ IMAGES.mkdir(exist_ok=True)
 
 NAVY = "#071629"
 NAVY_LIGHT = "#142C49"
-GOLD = "#F1BE55"
 WHITE = "#FFF9ED"
-MUTED = "#BCC8D7"
 RED = "#BA2039"
-CARD_LAYOUT = "portal-cta-v1"
+CARD_LAYOUT = "editorial-photo-v2"
+VALID_LAYOUTS = {CARD_LAYOUT, "portal-cta-v1"}
 
 FONT_DIR = Path("/usr/share/fonts/truetype/dejavu")
 REGULAR = FONT_DIR / "DejaVuSans.ttf"
@@ -64,7 +62,7 @@ def editorial_asset(item):
 ILLUSTRATION_TOPICS = (
     (r"struj|elektrodistrib|dalekovod", (0,)),
     (r"vodovod|vodosnabdev|bez vode", (1,)),
-    (r"železnic|voz\b|prug|pruz", (3,)),
+    (r"železnic|\bvoz\b|prug|pruz", (3,)),
     (r"autobus|gradski prevoz", (4,)),
     (r"saobraćaj|autoput|radovi na putu", (2,)),
     (r"penzij", (7,)),
@@ -127,7 +125,7 @@ EDITORIAL_BANKS = {
         (r"prevar|internet", (23,)), (r"požar|vatrogasc", (5, 6, 7, 8)),
         (r"poplav", (9,)), (r"sud|presud|tužilašt", (15, 16, 17, 18)),
         (r"zatvor", (19,)), (r"proval|krađ", (21, 24)),
-        (r"potrag|nestal|spasav", (13, 14, 25)), (r"prug|voz\b", (26,)),
+        (r"potrag|nestal|spasav", (13, 14, 25)), (r"prug|\bvoz\b", (26,)),
         (r"udes|saobraćaj|sudar", (2, 3, 4, 27)), (r"istrag", (20, 22)),
         (r"hitna pomoć|bolnic", (10, 11, 12)),
     ), (0, 1, 20, 29)),
@@ -177,7 +175,10 @@ def select_editorial_image(item):
     category = str(item.get("kategorija") or "").strip().casefold()
     digest = hashlib.sha256(str(item.get("id") or title).encode()).digest()
     bank = EDITORIAL_BANKS.get("vreme" if category == "vremenska prognoza" else category)
-    if bank:
+    if category == "društvo" and re.search(r"grejanj|toplan|elektrodistrib|bez struje", title):
+        name, row_edges = GENERAL_ROWS[0]
+        index = 0
+    elif bank:
         name, row_edges, topics, defaults = bank
         options = next((cells for pattern, cells in topics if re.search(pattern, title)), defaults)
         index = options[digest[0] % len(options)]
@@ -200,46 +201,74 @@ def select_editorial_image(item):
 def draw_poster(item, width, height, destination, asset=None, illustration=None):
     image = Image.new("RGB", (width, height), NAVY)
     vertical = height > 1500
-    photo_top, photo_bottom = (245, 970) if vertical else (145, 715)
-    if illustration is not None:
-        image.paste(ImageOps.fit(illustration, (width, photo_bottom - photo_top)), (0, photo_top))
-    elif asset:
+    photo_bottom = round(height * (0.59 if vertical else 0.69))
+    left, right = (76, width - 145) if vertical else (65, width - 65)
+    if illustration is None and asset:
         with Image.open(ROOT / "scripts" / "card_assets" / f"{asset}.jpg") as source:
-            photo = ImageOps.fit(source.convert("RGB"), (width, photo_bottom - photo_top))
-        image.paste(photo, (0, photo_top))
+            illustration = source.convert("RGB")
+    if illustration is not None:
+        image.paste(ImageOps.fit(illustration, (width, photo_bottom)), (0, 0))
+        # Darken the top for the wordmark and blend the photo into the text panel.
+        fade = Image.new("L", (1, photo_bottom))
+        fade.putdata([
+            max(round(170 * max(0, 1 - y / 215)),
+                round(255 * max(0, (y - photo_bottom + 240) / 240) ** 1.4))
+            for y in range(photo_bottom)
+        ])
+        image.paste(NAVY, (0, 0, width, photo_bottom), fade.resize((width, photo_bottom)))
+    else:
+        ImageDraw.Draw(image).rectangle((0, 0, width, photo_bottom), fill=NAVY_LIGHT)
+
     draw = ImageDraw.Draw(image)
-    left, right = (85, 875) if vertical else (76, width - 76)
-    if not asset and illustration is None:
-        draw.rectangle((0, photo_top, width, photo_bottom), fill=NAVY_LIGHT)
-        for offset in (0, 76, 152):
-            draw.arc((350 + offset, photo_top + 35, width + 200, photo_bottom - 35),
-                     120, 288, fill="#294666", width=4)
-        draw.line((left, photo_bottom - 25, right, photo_bottom - 25), fill=GOLD, width=3)
-    logo_y = 145 if vertical else 46
-    draw.text((left, logo_y), "TRAG", font=font(74, True), fill=WHITE)
-    draw.text((left + 235, logo_y), "24", font=font(74, True), fill=GOLD)
-    if asset or illustration is not None:
-        label_x = right - 12
-        label_y = photo_bottom - 16
-        draw.text((label_x, label_y), "AI ilustracija", font=font(19),
+    logo_top = 140 if vertical else 53
+    logo_font = font(66, True)
+    draw.text((left, logo_top), "TRAG", font=logo_font, fill=WHITE, anchor="lt")
+    badge_x = left + round(draw.textlength("TRAG", font=logo_font)) + 12
+    draw.rectangle((badge_x, logo_top - 8, badge_x + 110, logo_top + 58), fill=RED)
+    draw.text((badge_x + 55, logo_top + 25), "24", font=logo_font, fill=WHITE, anchor="mm")
+    if illustration is not None:
+        draw.text((right, photo_bottom - 46), "AI ilustracija", font=font(19),
                   fill=WHITE, anchor="rd", stroke_width=2, stroke_fill=NAVY)
-    category = "SERVIS" if asset == "struja" else str(item.get("kategorija") or "VESTI").upper()
-    draw.text((left, photo_bottom + 27), category, font=font(32, True), fill="#FF475B")
-    title = str(item.get("naslov") or "TRAG 24")
-    for size in range(78, 31, -2):
+
+    category = "SERVISNE INFORMACIJE" if asset == "struja" else str(
+        item.get("kategorija") or "VESTI"
+    ).upper()
+    category_y = photo_bottom + 12
+    category_font = font(28, True)
+    while category and draw.textlength(category, font=category_font) > right - left:
+        category = category[:-1]
+    draw.text((left, category_y), category, font=category_font, fill="#FF475B", anchor="lt")
+    rule_y = category_y + 41
+    draw.line((left, rule_y, right, rule_y), fill="#E32C50", width=3)
+
+    top = rule_y + 22
+    footer_y = height - (300 if vertical else 63)
+    title = " ".join(str(item.get("naslov") or "TRAG 24").split())
+    for size in range(104 if not vertical else 96, 29, -2):
         face = font(size, True)
+        spacing = max(4, size // 9)
         lines = wrap(draw, title, face, right - left)
-        line_height = int(size * 1.14)
-        if len(lines) * line_height <= 306:
+        if not lines or any(draw.textlength(line, font=face) > right - left for line in lines):
+            continue
+        bounds = draw.multiline_textbbox((0, 0), "\n".join(lines), font=face, spacing=spacing)
+        if bounds[3] - bounds[1] <= footer_y - top - 26:
             break
-    draw.multiline_text((left, photo_bottom + 90), "\n".join(lines), font=face, fill=WHITE, spacing=max(4, size // 12))
-    date = str(item.get("datum") or "")
-    try:
-        date = datetime.strptime(date, "%Y-%m-%d").strftime("%d.%m.%Y.")
-    except ValueError:
-        pass
-    draw.text((left, height - (520 if vertical else 192)), date, font=font(32), fill=MUTED)
-    draw.text((left, height - (460 if vertical else 132)), "Posetite www.trag24.rs", font=font(35, True), fill=WHITE)
+    else:
+        # Keep exceptional headlines inside the card. The article retains the full title.
+        title = title[:200]
+        while title:
+            lines = wrap(draw, title + "…", face, right - left)
+            bounds = draw.multiline_textbbox((0, 0), "\n".join(lines), font=face, spacing=spacing)
+            if (bounds[3] - bounds[1] <= footer_y - top - 26
+                    and all(draw.textlength(line, font=face) <= right - left for line in lines)):
+                break
+            title = title[:-1]
+        else:
+            lines = ["TRAG 24"]
+            bounds = draw.multiline_textbbox((0, 0), "TRAG 24", font=face, spacing=spacing)
+    draw.multiline_text((left, top - bounds[1]), "\n".join(lines), font=face, fill=WHITE, spacing=spacing)
+    draw.text((left, footer_y), "www.trag24.rs", font=font(31, True), fill=WHITE, anchor="lt")
+
     metadata = PngImagePlugin.PngInfo()
     metadata.add_text("trag24_layout", CARD_LAYOUT)
     temporary = destination.with_suffix(".png.tmp")
@@ -253,7 +282,7 @@ def draw_poster(item, width, height, destination, asset=None, illustration=None)
 def has_current_layout(path, size):
     try:
         with Image.open(path) as image:
-            if image.size != size or image.info.get("trag24_layout") != CARD_LAYOUT:
+            if image.size != size or image.info.get("trag24_layout") not in VALID_LAYOUTS:
                 return False
             image.verify()
             return True

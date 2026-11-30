@@ -131,25 +131,36 @@ footer a{color:white}
       kartica.appendChild(element('div', 'tag', 'TRAG 24 | ' + (a.kategorija || 'ANALIZE').toLocaleUpperCase('sr')));
       kartica.appendChild(element('h2', '', a.naslov || ''));
       
-const putanjaSlike = a.slika || a.image || '';
+      const rubrika = {
+        'Hronika': 'hronika', 'Sport': 'sport', 'Društvo': 'drustvo', 'Zabava': 'zabava'
+      }[a.kategorija];
+      const postojecaSlika = a.slika || a.image || '';
+      const rezerva = './scripts/card_assets/hd-studio.jpg?v=2';
+      const putanjaSlike = rubrika
+        ? './scripts/card_assets/analiza-' + rubrika + '.jpg'
+        : typeof postojecaSlika === 'string' && /^(https?:\/\/|\.?\/|slike\/)/i.test(postojecaSlika.trim())
+          ? postojecaSlika.trim() : rezerva;
 
-if (typeof putanjaSlike === 'string' &&
-    putanjaSlike.trim() &&
-    /^(https?:\/\/|\.?\/|slike\/)/i.test(putanjaSlike.trim())) {
-  const slika = document.createElement('img');
-  slika.src = putanjaSlike.trim();
-  slika.alt = 'Ilustracija analize: ' + (a.naslov || 'TRAG 24');
-  slika.loading = 'lazy';
-  slika.style.width = '100%';
-  slika.style.height = 'auto';
-  slika.style.aspectRatio = '4 / 5';
-  slika.style.objectFit = 'cover';
-  slika.style.borderRadius = '12px';
-  slika.style.marginTop = '16px';
-  slika.style.marginBottom = '20px';
-  kartica.appendChild(slika);
-}
-
+      const slika = document.createElement('img');
+      slika.alt = 'Ilustracija analize: ' + (a.naslov || 'TRAG 24');
+      slika.loading = 'lazy';
+      slika.style.width = '100%';
+      slika.style.height = 'auto';
+      slika.style.aspectRatio = '4 / 5';
+      slika.style.objectFit = rubrika || putanjaSlike === rezerva ? 'contain' : 'cover';
+      slika.style.background = '#142238';
+      slika.style.borderRadius = '12px';
+      slika.style.marginTop = '16px';
+      slika.style.marginBottom = '20px';
+      slika.addEventListener('error', () => {
+        if (slika.getAttribute('src') === rezerva) slika.remove();
+        else {
+          slika.style.objectFit = 'contain';
+          slika.src = rezerva;
+        }
+      });
+      slika.src = putanjaSlike;
+      kartica.appendChild(slika);
 
       const meta = [a.datum, a.autor].filter(Boolean).join(' · ');
       if (meta) kartica.appendChild(element('p', '', meta));

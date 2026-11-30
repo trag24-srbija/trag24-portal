@@ -3,7 +3,7 @@ import json
 import re
 from pathlib import Path
 from datetime import datetime
-from PIL import Image, ImageDraw, ImageFont, PngImagePlugin
+from PIL import Image, ImageDraw, ImageFont, ImageOps, PngImagePlugin
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "analize.json"
@@ -48,7 +48,19 @@ def wrap(draw, text, face, max_width):
     return lines
 
 
-def draw_poster(item, width, height, destination):
+def editorial_asset(item):
+    title = str(item.get("naslov", "")).casefold()
+    category = str(item.get("kategorija", "")).casefold()
+    if "isključenj" in title and "struj" in title:
+        return "struja"
+    if "balet" in title or "žizel" in title:
+        return "balet"
+    if category == "sport" and re.search(r"košark|selektor alimpijević", title):
+        return "kosarka"
+    return None
+
+
+def draw_poster(item, width, height, destination, asset=None):
     image = Image.new("RGB", (width, height), NAVY)
     draw = ImageDraw.Draw(image)
 
@@ -112,13 +124,21 @@ def draw_poster(item, width, height, destination):
         item.get("kategorija", "ANALIZA")
     ).upper()
 
+    category_top = 310
+    if asset:
+        photo_height = int(height * 0.35)
+        with Image.open(ROOT / "scripts" / "card_assets" / f"{asset}.jpg") as source:
+            photo = ImageOps.fit(source.convert("RGB"), (width, photo_height))
+        image.paste(photo, (0, 275))
+        category_top = 275 + photo_height + 26
+
     draw.rounded_rectangle(
-        (margin, 310, margin + 390, 380),
+        (margin, category_top, margin + 390, category_top + 70),
         radius=15,
         fill=RED
     )
     draw.text(
-        (margin + 22, 327),
+        (margin + 22, category_top + 17),
         category[:19],
         font=font(29, True),
         fill=WHITE
@@ -126,7 +146,7 @@ def draw_poster(item, width, height, destination):
 
     # Naslov se prilagodjava prostoru
     title = str(item.get("naslov", "TRAG 24"))
-    top = 430
+    top = category_top + 105
     bottom_limit = height - 270
 
     for size in range(69, 30, -2):
@@ -162,7 +182,7 @@ def draw_poster(item, width, height, destination):
 
     draw.text(
         (width - margin, footer_y + 75),
-        "Originalna ilustracija",
+        "AI ilustracija" if asset else "Originalna ilustracija",
         font=font(23),
         fill=MUTED,
         anchor="ra"
@@ -207,12 +227,14 @@ def main():
         portrait = IMAGES / f"{uid}.png"
         story = IMAGES / f"{uid}-story.png"
 
+        asset = editorial_asset(item) if not portrait.exists() else None
+
         if not has_current_layout(portrait):
-            draw_poster(item, 1080, 1350, portrait)
+            draw_poster(item, 1080, 1350, portrait, asset)
             print("Kreirana slika:", portrait.name)
 
         if not has_current_layout(story):
-            draw_poster(item, 1080, 1920, story)
+            draw_poster(item, 1080, 1920, story, asset)
             print("Kreirana Story slika:", story.name)
 
         expected = f"slike/{uid}.png"

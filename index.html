@@ -636,7 +636,7 @@ function newsPhoto(x) {
 }
 
 function appendNewsContent(el, x, featured, meta, headline, summary) {
-  const photo = newsPhoto(x) || (featured ? 'studio' : null);
+  const photo = newsPhoto(x) || 'studio';
   const copy = document.createElement('div');
   copy.className = 'news-copy';
   copy.append(meta, headline);
@@ -644,7 +644,6 @@ function appendNewsContent(el, x, featured, meta, headline, summary) {
 
   copy.append(sourceNode(x));
   el.append(copy);
-  if (!photo) return;
 
   const figure = document.createElement('figure');
   figure.className = photo === 'studio' ? 'news-visual news-visual-studio' : 'news-visual';
@@ -652,16 +651,21 @@ function appendNewsContent(el, x, featured, meta, headline, summary) {
   img.alt = '';
   img.loading = featured ? 'eager' : 'lazy';
   img.decoding = 'async';
-  img.src = './scripts/card_assets/hd-' + photo + '.jpg';
   const label = document.createElement('figcaption');
   label.textContent = 'AI ilustracija';
   figure.append(img, label);
   el.classList.add('has-news-photo');
   el.append(figure);
   img.addEventListener('error', () => {
+    if (!figure.classList.contains('news-visual-studio')) {
+      figure.classList.add('news-visual-studio');
+      img.src = './scripts/card_assets/hd-studio.jpg';
+      return;
+    }
     figure.remove();
     el.classList.remove('has-news-photo');
-  }, {once:true});
+  });
+  img.src = './scripts/card_assets/hd-' + photo + '.jpg';
 }
 
 function story(x,featured){const el=document.createElement('article');el.className='story';const meta=document.createElement('div');meta.className='meta';const cat=document.createElement('span');cat.className='label';cat.textContent=normCat(x.category);const date=document.createElement('span');date.className='date';date.textContent=formatDate(x.published_at);meta.append(cat,date);const h=document.createElement('h3');h.textContent=x.title;const p=document.createElement('p');p.className='summary';p.textContent=(x.summary||'').replace(/^Prema objavi medija [^:]+:\s*/,'').replace(/\. Navodi nisu nezavisno potvrđeni od strane (FOKUS|TRAG) 24\.?$/,'');appendNewsContent(el,x,featured,meta,h,p);return el}

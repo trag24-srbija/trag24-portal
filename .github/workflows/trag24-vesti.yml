@@ -2,6 +2,11 @@ name: TRAG 24 - automatske vesti
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - scripts/update_news.py
+      - scripts/rewrite_headlines.py
+      - .github/workflows/trag24-vesti.yml
   schedule:
   - cron: '7,22,37,52 * * * *'
 
@@ -18,11 +23,15 @@ jobs:
     steps:
       - name: Preuzmi repozitorijum
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Podesi Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - name: Pokreni prikupljanje vesti
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: python scripts/update_news.py
       - name: Sacuvaj nove vesti
         run: |
@@ -31,5 +40,6 @@ jobs:
           git add news.json
           if ! git diff --cached --quiet; then
             git commit -m "TRAG 24: azurirane vesti"
-            git push
+            git pull --rebase origin main
+            git push origin HEAD:main
           fi

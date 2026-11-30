@@ -10,6 +10,8 @@ from pathlib import Path
 from urllib.parse import urlparse
 from zoneinfo import ZoneInfo
 
+from rewrite_headlines import rewrite_headlines
+
 FILE = Path(__file__).resolve().parent.parent / 'news.json'
 FEEDS = {
     'RTS': 'https://www.rts.rs/vesti/rss.html',
@@ -222,7 +224,7 @@ def main():
         elif x.get('category') == 'Alta banka':
             x['category'] = 'Ekonomija'
         if x.get('region') not in ('Srbija', 'Svet'):
-            x['region'] = region(x.get('title', ''))
+            x['region'] = region(x.get('source_title') or x.get('title', ''))
     
     sve_vesti = sorted(
         items.values(),
@@ -261,6 +263,7 @@ def main():
         reverse=True
     )
 
+    rewrite_headlines(articles)
     FILE.write_text(json.dumps({'updated_at': now.isoformat(), 'articles': articles}, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     print(f'Ukupno dodato {added}; sačuvano {len(articles)} vesti.')
 

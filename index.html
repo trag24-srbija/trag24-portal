@@ -55,24 +55,20 @@ if ('serviceWorker' in navigator) {
   line-height: 1.35 !important;
   font-weight: 700 !important;
 }
-.news-visual { position:relative; margin:0; overflow:hidden; border-radius:7px; background:#172236; }
-.news-visual img { display:block; width:100%; aspect-ratio:1; object-fit:cover; }
-.news-visual figcaption { position:absolute; right:4px; bottom:4px; padding:3px 5px; border-radius:3px; background:#101a2be8; color:#fff; font:600 10px/1.2 system-ui,sans-serif; }
-.feature-main.has-news-photo { padding:0; overflow:hidden; background:#fff; border-color:#e3e0d9; }
-.feature-main.has-news-photo::before { display:none; }
-.feature-main.has-news-photo .news-visual { border-radius:0; }
-.feature-main.has-news-photo .news-visual img { aspect-ratio:16/9; }
-.feature-main.has-news-photo .news-visual-studio img { aspect-ratio:4/3; object-position:center 12%; }
-.feature-main.has-news-photo .news-copy { padding:17px 19px 0; }
-.feature-main.has-news-photo .source { margin:0 19px 17px; border-color:#e3e0d9; }
-.feature-main.has-news-photo :is(h2,.date,.summary,.source span) { color:#172236 !important; }
-.feature-main.has-news-photo :is(.label,.source a) { color:#ac2034 !important; }
-.news-row { display:grid; grid-template-columns:minmax(0,1fr) clamp(66px,22%,108px); gap:12px; align-items:start; }
-.news-copy { min-width:0; overflow-wrap:anywhere; }
-.news-row .meta { flex-wrap:wrap; row-gap:3px; }
-@media(max-width:600px) {
-  .news-row { grid-template-columns:minmax(0,1fr) clamp(76px,27%,108px); gap:10px; }
-  .news-row h3 { font-size:clamp(18px,5.1vw,22px) !important; }
+#featured[hidden] { display:none; }
+#feed .story { padding:0; display:grid; align-items:stretch; overflow:hidden; }
+#feed .story.has-news-photo { grid-template-columns:minmax(0,1fr) clamp(78px,27%,132px); }
+#feed .news-copy { min-width:0; padding:13px; overflow-wrap:anywhere; }
+#feed .news-copy .meta { flex-wrap:wrap; gap:4px 8px; }
+#feed .story h3 { font-size:18px !important; line-height:1.26 !important; margin:7px 0; }
+#feed .news-copy .source { flex-wrap:wrap; gap:4px 6px; }
+#feed .news-copy .source a { margin-left:auto; }
+.news-visual { position:relative; margin:0; min-width:0; background:#172236; }
+.news-visual img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.news-visual-studio img { object-fit:contain; }
+.news-visual figcaption { position:absolute; right:3px; bottom:3px; padding:2px 4px; border-radius:3px; background:#101a2bed; color:#fff; font:600 9px/1.2 system-ui,sans-serif; }
+@media(min-width:601px) {
+  #feed .story h3 { font-size:19px !important; }
 }
 
 </style></head><body>
@@ -606,7 +602,7 @@ body {
   }
 }
 </style>
-<main class="container main"><div class="intro"><div><div class="eyebrow">NAJNOVIJE INFORMACIJE</div><h1 id="heading">Vesti iz Srbije</h1></div><div class="note">Pregled najnovijih objava uz jasno označene izvore.</div></div><nav aria-label="Rubrike" class="category-nav" id="categories"></nav><div class="tools"><h2 id="listTitle">Najnovije vesti</h2><input aria-label="Pretraži vesti" id="search" placeholder="Pretraži vesti…" type="search"/></div><div class="notice" id="status" role="status">Učitavanje vesti…</div><section aria-label="Izdvojene vesti" class="featured" hidden="" id="featured"></section><div class="section-heading"><h2>OSTALE VESTI</h2><span id="count"></span></div><section aria-label="Sve vesti" class="feed" id="feed"></section><section class="editorial"><h2>Urednička napomena</h2><p>TRAG 24 automatski prikazuje naslove i informacije iz javno dostupnih medijskih izvora. Redakcija TRAG 24 ne potvrđuje nezavisno navode drugih medija. Svaka objava sadrži vezu ka izvornom članku. Automatsko razvrstavanje po temi i geografiji može sadržati greške.</p></section></main>
+<main class="container main"><div class="intro"><div><div class="eyebrow">NAJNOVIJE INFORMACIJE</div><h1 id="heading">Vesti iz Srbije</h1></div><div class="note">Pregled najnovijih objava uz jasno označene izvore.</div></div><nav aria-label="Rubrike" class="category-nav" id="categories"></nav><div class="tools"><h2 id="listTitle">Najnovije vesti</h2><input aria-label="Pretraži vesti" id="search" placeholder="Pretraži vesti…" type="search"/></div><div class="notice" id="status" role="status">Učitavanje vesti…</div><section aria-label="Izdvojene vesti" class="featured" hidden="" id="featured"></section><div class="section-heading"><h2>VESTI</h2><span id="count"></span></div><section aria-label="Sve vesti" class="feed" id="feed"></section><section class="editorial"><h2>Urednička napomena</h2><p>TRAG 24 automatski prikazuje naslove i informacije iz javno dostupnih medijskih izvora. Redakcija TRAG 24 ne potvrđuje nezavisno navode drugih medija. Svaka objava sadrži vezu ka izvornom članku. Automatsko razvrstavanje po temi i geografiji može sadržati greške.</p></section></main>
 <footer><div class="container"><strong>TRAG 24</strong><span>© <span id="year"></span> · Srbija i svet · Izvori uz svaku vest</span></div><div style="text-align:center;margin-top:15px;">
   <a href="/trag24-portal/politika-privatnosti.html" style="color:white;text-decoration:underline;">
     Politika privatnosti
@@ -639,18 +635,16 @@ function newsPhoto(x) {
   return {Sport:'sport', Politika:'politika', Ekonomija:'ekonomija', Zabava:'zabava', Vreme:'vreme'}[cat] || null;
 }
 
-function appendNewsContent(el, x, kind, meta, headline, summary) {
-  const featured = kind === 'feature-main';
+function appendNewsContent(el, x, featured, meta, headline, summary) {
   const photo = newsPhoto(x) || (featured ? 'studio' : null);
   const copy = document.createElement('div');
   copy.className = 'news-copy';
   copy.append(meta, headline);
-  if (kind !== 'side-story' && summary.textContent && summary.textContent !== x.title) copy.append(summary);
+  if (summary.textContent && summary.textContent !== x.title) copy.append(summary);
 
-  if (!photo) {
-    el.append(copy);
-    return;
-  }
+  copy.append(sourceNode(x));
+  el.append(copy);
+  if (!photo) return;
 
   const figure = document.createElement('figure');
   figure.className = photo === 'studio' ? 'news-visual news-visual-studio' : 'news-visual';
@@ -662,27 +656,17 @@ function appendNewsContent(el, x, kind, meta, headline, summary) {
   const label = document.createElement('figcaption');
   label.textContent = 'AI ilustracija';
   figure.append(img, label);
-  if (featured) {
-    el.classList.add('has-news-photo');
-    el.append(figure, copy);
-  } else {
-    const row = document.createElement('div');
-    row.className = 'news-row';
-    row.append(copy, figure);
-    el.append(row);
-  }
+  el.classList.add('has-news-photo');
+  el.append(figure);
   img.addEventListener('error', () => {
-    if (!featured) figure.parentElement?.replaceWith(copy);
-    else {
-      figure.remove();
-      el.classList.remove('has-news-photo');
-    }
+    figure.remove();
+    el.classList.remove('has-news-photo');
   }, {once:true});
 }
 
-function story(x,kind){const el=document.createElement('article');el.className=kind||'story';const meta=document.createElement('div');meta.className='meta';const cat=document.createElement('span');cat.className='label';cat.textContent=normCat(x.category);const date=document.createElement('span');date.className='date';date.textContent=formatDate(x.published_at);meta.append(cat,date);const h=document.createElement(kind==='feature-main'?'h2':'h3');h.textContent=x.title;const p=document.createElement('p');p.className='summary';p.textContent=(x.summary||'').replace(/^Prema objavi medija [^:]+:\s*/,'').replace(/\. Navodi nisu nezavisno potvrđeni od strane (FOKUS|TRAG) 24\.?$/,'');appendNewsContent(el,x,kind,meta,h,p);el.append(sourceNode(x));return el}
+function story(x,featured){const el=document.createElement('article');el.className='story';const meta=document.createElement('div');meta.className='meta';const cat=document.createElement('span');cat.className='label';cat.textContent=normCat(x.category);const date=document.createElement('span');date.className='date';date.textContent=formatDate(x.published_at);meta.append(cat,date);const h=document.createElement('h3');h.textContent=x.title;const p=document.createElement('p');p.className='summary';p.textContent=(x.summary||'').replace(/^Prema objavi medija [^:]+:\s*/,'').replace(/\. Navodi nisu nezavisno potvrđeni od strane (FOKUS|TRAG) 24\.?$/,'');appendNewsContent(el,x,featured,meta,h,p);return el}
 function buildCategories(){const n=$('categories');n.replaceChildren();for(const c of cats){const b=document.createElement('button');b.textContent=c==='Sve'?'Sve vesti':c;b.className=active===c?'active':'';b.setAttribute('aria-pressed',String(active===c));b.onclick=()=>{if(c==='Vreme'){window.location.href='./vreme.html';return}active=c;buildCategories();render()};n.append(b)}}document.querySelectorAll('.region').forEach(b=>b.onclick=()=>{region=b.dataset.region;active='Sve';document.querySelectorAll('.region').forEach(x=>x.classList.toggle('active',x===b));$('heading').textContent=region==='Srbija'?'Vesti iz Srbije':'Vesti iz sveta';buildCategories();render()});$('search').addEventListener('input',render);
-function render(){const q=$('search').value.toLocaleLowerCase('sr');$('listTitle').textContent=active==='Sve'?'Najnovije vesti':active;const arr=items.filter(x=>newsRegion(x)===region&&(active==='Sve'||normCat(x.category)===active)&&[x.title,x.summary||''].join(' ').toLocaleLowerCase('sr').includes(q));const featured=$('featured'),feed=$('feed');featured.replaceChildren();feed.replaceChildren();featured.hidden=!arr.length;$('count').textContent=arr.length+' objava';if(arr.length){featured.append(story(arr[0],'feature-main'));const side=document.createElement('div');side.className='side';for(const x of arr.slice(1,3))side.append(story(x,'side-story'));featured.append(side);for(const x of arr.slice(3))feed.append(story(x,'story'))}$('status').style.display=arr.length?'none':'block';$('status').textContent=items.length?'Nema vesti za izabranu rubriku ili pretragu.':'Trenutno nema dostupnih vesti.'}
+function render(){const q=$('search').value.toLocaleLowerCase('sr');$('listTitle').textContent=active==='Sve'?'Najnovije vesti':active;const arr=items.filter(x=>newsRegion(x)===region&&(active==='Sve'||normCat(x.category)===active)&&[x.title,x.summary||''].join(' ').toLocaleLowerCase('sr').includes(q));const feed=$('feed');feed.replaceChildren();$('featured').hidden=true;$('count').textContent=arr.length+' objava';arr.forEach((item,index)=>feed.append(story(item,index===0)));$('status').style.display=arr.length?'none':'block';$('status').textContent=items.length?'Nema vesti za izabranu rubriku ili pretragu.':'Trenutno nema dostupnih vesti.'}
 async function load(){try{const r=await fetch('./news.json',{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);const data=await r.json();if(!Array.isArray(data.articles))throw Error('Format');items=data.articles.filter(x=>x&&typeof x.title==='string'&&typeof x.category==='string'&&typeof x.source_url==='string'&&/^https:\/\//.test(x.source_url));render()}catch(e){$('status').textContent='Vesti trenutno nisu dostupne. Pokušajte ponovo kasnije.';console.error(e)}}buildCategories();load();
 </script>
 

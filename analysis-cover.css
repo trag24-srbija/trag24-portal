@@ -17,7 +17,7 @@
   .analysis-cover .analysis-panel :is(h1,h2) {
     margin:3% 0 0 !important; color:#fff !important;
     font-family:system-ui,sans-serif !important; font-weight:800 !important;
-    font-size:clamp(11px,4.2cqw,26px) !important; line-height:1.12 !important;
+    font-size:clamp(12px,4.55cqw,28px) !important; line-height:1.12 !important;
     letter-spacing:normal !important; text-transform:none !important;
     overflow-wrap:anywhere; display:-webkit-box; -webkit-box-orient:vertical;
     -webkit-line-clamp:5; overflow:hidden;

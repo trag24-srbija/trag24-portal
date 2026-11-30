@@ -30,7 +30,7 @@ footer{background:#142238;color:white;text-align:center;padding:25px 15px;margin
 
 footer a{color:white}
 </style>
-<link rel="stylesheet" href="./analysis-cover.css">
+<link rel="stylesheet" href="./analysis-cover.css?v=2">
 </head>
 <body>
 <div style="position:sticky;top:0;z-index:1000;background:#F7F6F3;">
@@ -130,14 +130,12 @@ footer a{color:white}
     for (const a of vidljive) {
       const kartica = element('article', 'card', '');
       const rubrika = {
-        'Hronika': 'hronika', 'Sport': 'sport', 'Društvo': 'drustvo', 'Zabava': 'zabava'
+        'Hronika': 'analiza-hronika', 'Sport': 'analiza-sport',
+        'Društvo': 'analiza-drustvo', 'Zabava': 'analiza-zabava',
+        'Politika': 'hd-politika', 'Ekonomija': 'hd-ekonomija', 'Vreme': 'hd-vreme'
       }[a.kategorija];
-      const postojecaSlika = a.slika || a.image || '';
       const rezerva = './scripts/card_assets/hd-studio.jpg?v=2';
-      const putanjaSlike = rubrika
-        ? './scripts/card_assets/analiza-' + rubrika + '.jpg'
-        : typeof postojecaSlika === 'string' && /^(https?:\/\/|\.?\/|slike\/)/i.test(postojecaSlika.trim())
-          ? postojecaSlika.trim() : rezerva;
+      const putanjaSlike = rubrika ? './scripts/card_assets/' + rubrika + '.jpg' : rezerva;
 
       const slika = document.createElement('img');
       slika.alt = 'Ilustracija analize: ' + (a.naslov || 'TRAG 24');
@@ -168,7 +166,6 @@ footer a{color:white}
       }
       kartica.append(okvir);
 
-      oznaka.hidden = !rubrika && putanjaSlike !== rezerva;
       slika.addEventListener('error', () => {
         if (slika.getAttribute('src') === rezerva) {
           slika.style.visibility = 'hidden';

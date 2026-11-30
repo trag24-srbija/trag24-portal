@@ -8,7 +8,7 @@ import json
 import re
 import xml.etree.ElementTree as ET
 from pathlib import Path
-from urllib.parse import quote
+from urllib.parse import quote, urlsplit
 from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -151,7 +151,27 @@ def write_page(item, uid, image_path, image_url):
     date = display_date(item)
     author = str(item.get("autor", "TRAG 24"))
     description = summary(item)
-    image_src = "../" + image_path
+    category = str(item.get("kategorija") or "Analize")
+    asset = {
+        "Hronika": "analiza-hronika", "Sport": "analiza-sport",
+        "Društvo": "analiza-drustvo", "Zabava": "analiza-zabava",
+        "Politika": "hd-politika", "Ekonomija": "hd-ekonomija", "Vreme": "hd-vreme",
+    }.get(category, "hd-studio")
+    image_src = f"../scripts/card_assets/{asset}.jpg"
+    source_footer = ""
+    for source in item.get("izvori") or []:
+        if not isinstance(source, str) or not source.startswith(("https://", "http://")):
+            continue
+        try:
+            domain = urlsplit(source).hostname
+        except ValueError:
+            continue
+        if domain:
+            source_footer = (
+                f'<div class="analysis-source"><span>Izvor: {esc(domain.removeprefix("www."))}</span>'
+                f'<a href="{esc(source)}" target="_blank" rel="noopener noreferrer">Pročitaj izvor ↗</a></div>'
+            )
+            break
 
     image_size = (
         ("1200", "630")
@@ -196,10 +216,10 @@ h2{{font-size:23px;margin-top:27px}}
 p,li{{font-size:17px}}
 a{{color:#a92338;overflow-wrap:anywhere}}
 .meta{{color:#657389;font-size:14px}}
-.cover{{display:block;width:100%;height:auto;max-width:650px;margin:22px auto}}
 .notice{{font-size:13px;color:#637083;border-top:1px solid #e2e8f0;padding-top:15px}}
 footer a{{color:white}}
 </style>
+<link rel="stylesheet" href="../analysis-cover.css">
 </head>
 <body>
 <header>
@@ -208,10 +228,17 @@ footer a{{color:white}}
 </header>
 <main>
 <a href="../index.html" style="display:inline-block;background:#b92336;color:#fff;padding:12px 18px;border-radius:10px;text-decoration:none;font-weight:700;margin-bottom:12px">← Sve vesti</a>
+<div class="analysis-cover">
+<img src="{esc(image_src)}" alt="">
+<span class="analysis-brand" aria-hidden="true">TRAG <b>24</b></span>
+<span class="analysis-label">AI ilustracija</span>
+<div class="analysis-panel">
+<div class="analysis-meta"><span class="analysis-category">{esc(category.upper())}</span><span>{esc(date)}</span></div>
 <h1>{esc(title)}</h1>
+</div>
+{source_footer}
+</div>
 <p class="meta">{esc(date)} · {esc(author)}</p>
-<img class="cover" src="{esc(image_src)}"
-alt="Ilustracija analize: {esc(title)}">
 {article_body(item)}
 </main>
 <footer>

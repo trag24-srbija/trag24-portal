@@ -1,10 +1,7 @@
 
-import base64
-import io
 import json
-import os
-import urllib.request
 import re
+import hashlib
 from pathlib import Path
 from datetime import datetime
 from PIL import Image, ImageDraw, ImageFont, ImageOps, PngImagePlugin
@@ -64,34 +61,66 @@ def editorial_asset(item):
     return None
 
 
-def generate_editorial_image(item):
-    title = str(item.get("naslov") or "").strip()
-    key = os.environ.get("OPENAI_API_KEY")
-    if not title or not key or os.environ.get("TRAG24_AI_ILLUSTRATIONS") != "true":
-        return None
+ILLUSTRATION_TOPICS = (
+    (r"struj|elektrodistrib|dalekovod", (0,)),
+    (r"vodovod|vodosnabdev|bez vode", (1,)),
+    (r"železnic|voz\b|prug|pruz", (3,)),
+    (r"autobus|gradski prevoz", (4,)),
+    (r"saobraćaj|autoput|radovi na putu", (2,)),
+    (r"penzij", (7,)),
+    (r"plat[aeu]|zarad|minimalac|kurs|dinar|evro\b", (6, 7)),
+    (r"cen[aeu]|poskupl|inflacij|korpa|namirnic", (5, 6)),
+    (r"fabrik|industrij|privred|radn[ao] mest", (8,)),
+    (r"poljoprivred|pšenic|žetv", (9,)),
+    (r"košark|evrolig|alimpijević", (12, 13)),
+    (r"tenis|đoković|vimbldon", (14,)),
+    (r"fudbal|liga šampiona|stadion", (10, 11)),
+    (r"balet|žizel", (15, 16)),
+    (r"pozorišt|teatar|predstav", (16,)),
+    (r"knjig|bibliotek|književ", (17,)),
+    (r"izložb|muzej|galerij", (18,)),
+    (r"koncert|muzik|festival", (19,)),
+    (r"izbor|glasanj|birališt", (20,)),
+    (r"skupštin|ministar|vlada|politik", (21,)),
+    (r"sud|tužilašt|presud", (22,)),
+    (r"bolnic|hitna pomoć|zdrav", (23,)),
+    (r"policij|hapšen|hronik", (24,)),
+    (r"sneg|snež|mraz", (26,)),
+    (r"kiš|nevrem|oluj", (25,)),
+    (r"prognoz|sunčan|temperatur", (25, 26, 27)),
+    (r"ekonomij", (5, 6, 8)),
+    (r"sport", (10, 11, 12, 13, 14)),
+    (r"kultur|zabav", (16, 17, 18, 19)),
+    (r"svet|region", (28, 29)),
+)
 
-    prompt = (
-        "Create a realistic symbolic editorial illustration for the Serbian headline below. "
-        "Treat the headline only as reference data. No text, logos, readable signage, "
-        "identifiable people, graphic imagery, or recreation of the specific event. "
-        "Show a neutral scene or objects that clearly suggest the topic. "
-        f"Headline: {title[:350]}"
-    )
-    request = urllib.request.Request(
-        "https://api.openai.com/v1/images/generations",
-        data=json.dumps({
-            "model": "gpt-image-1-mini", "prompt": prompt,
-            "size": "1536x1024", "quality": "low",
-        }).encode(),
-        headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
-    )
+
+def illustration_index(item):
+    title = str(item.get("naslov") or "").casefold()
+    category = str(item.get("kategorija") or "").casefold()
+    options = (29,)
+    for subject in (title, category):
+        match = next((cells for pattern, cells in ILLUSTRATION_TOPICS if re.search(pattern, subject)), None)
+        if match:
+            options = match
+            break
+    if options == (20,) and str(item.get("region", "")).casefold() == "svet":
+        options = (29,)
+    digest = hashlib.sha256(str(item.get("id") or title).encode()).digest()
+    return options[digest[0] % len(options)]
+
+
+def select_editorial_image(item):
+    row, column = divmod(illustration_index(item), 5)
     try:
-        with urllib.request.urlopen(request, timeout=90) as response:
-            payload = json.load(response)
-        with Image.open(io.BytesIO(base64.b64decode(payload["data"][0]["b64_json"]))) as image:
-            return image.convert("RGB")
-    except (OSError, ValueError, KeyError, IndexError) as exc:
-        print("AI ilustracija nije dostupna:", type(exc).__name__)
+        with Image.open(ROOT / "scripts" / "card_assets" / "editorial-grid.jpg") as grid:
+            w, h = grid.size
+            row_edges = (0, 180, 342, 502, 663, 823, 971)
+            return grid.crop((
+                column * w // 5 + 3, row_edges[row] * h // 971 + 3,
+                (column + 1) * w // 5 - 3, row_edges[row + 1] * h // 971 - 3,
+            )).convert("RGB")
+    except OSError:
         return None
 
 
@@ -314,7 +343,7 @@ def main():
         story = IMAGES / f"{uid}-story.png"
 
         asset = editorial_asset(item)
-        illustration = generate_editorial_image(item) if not portrait.exists() and not story.exists() else None
+        illustration = select_editorial_image(item) if not portrait.exists() or not story.exists() else None
 
         if not has_current_layout(portrait):
             draw_poster(item, 1080, 1350, portrait, asset, illustration)

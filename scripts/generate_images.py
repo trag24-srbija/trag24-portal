@@ -13,8 +13,8 @@ NAVY = "#071629"
 NAVY_LIGHT = "#142C49"
 WHITE = "#FFF9ED"
 RED = "#BA2039"
-CARD_LAYOUT = "editorial-photo-hd-v3"
-VALID_LAYOUTS = {CARD_LAYOUT, "editorial-photo-v2", "portal-cta-v1"}
+CARD_LAYOUT = "editorial-glass-v4"
+VALID_LAYOUTS = {CARD_LAYOUT}
 
 FONT_DIR = Path("/usr/share/fonts/truetype/dejavu")
 REGULAR = FONT_DIR / "DejaVuSans.ttf"
@@ -126,54 +126,66 @@ def select_editorial_image(item):
 def draw_poster(item, width, height, destination, asset=None, illustration=None):
     image = Image.new("RGB", (width, height), NAVY)
     vertical = height > 1500
-    photo_bottom = round(height * (0.59 if vertical else 0.69))
-    left, right = (76, width - 145) if vertical else (65, width - 65)
+    photo_bottom = round(height * (0.82 if vertical else 0.88))
+    left, right = (76, width - 145) if vertical else (52, width - 52)
     if illustration is not None:
-        image.paste(ImageOps.fit(illustration, (width, photo_bottom), Image.Resampling.LANCZOS), (0, 0))
-        # Darken the top for the wordmark and blend the photo into the text panel.
-        fade = Image.new("L", (1, photo_bottom))
-        fade.putdata([
-            max(round(170 * max(0, 1 - y / 215)),
-                round(255 * max(0, (y - photo_bottom + 240) / 240) ** 1.4))
-            for y in range(photo_bottom)
-        ])
-        image.paste(NAVY, (0, 0, width, photo_bottom), fade.resize((width, photo_bottom)))
+        photo = ImageOps.fit(illustration, (width, photo_bottom), Image.Resampling.LANCZOS,
+                             centering=(0.5, 0.25))
+        image.paste(photo, (0, 0))
     else:
         ImageDraw.Draw(image).rectangle((0, 0, width, photo_bottom), fill=NAVY_LIGHT)
 
+    panel_top = round(height * (0.51 if vertical else 0.49))
+    panel_bottom = photo_bottom - 15
+    panel_left, panel_right = left - 23, right + 23
+    overlay = Image.new("RGBA", image.size)
+    glass = ImageDraw.Draw(overlay)
+    glass.rounded_rectangle(
+        (panel_left, panel_top, panel_right, panel_bottom),
+        radius=24, fill=(8, 29, 58, 227), outline=(105, 164, 205, 240), width=3
+    )
+    image = Image.alpha_composite(image.convert("RGBA"), overlay).convert("RGB")
     draw = ImageDraw.Draw(image)
     logo_top = 140 if vertical else 53
     logo_font = font(66, True)
-    draw.text((left, logo_top), "TRAG", font=logo_font, fill=WHITE, anchor="lt")
+    draw.text((left, logo_top), "TRAG", font=logo_font, fill=WHITE,
+              anchor="lt", stroke_width=2, stroke_fill=NAVY)
     badge_x = left + round(draw.textlength("TRAG", font=logo_font)) + 12
-    draw.rectangle((badge_x, logo_top - 8, badge_x + 110, logo_top + 58), fill=RED)
+    draw.rounded_rectangle((badge_x, logo_top - 8, badge_x + 110, logo_top + 58), radius=7, fill=RED)
     draw.text((badge_x + 55, logo_top + 25), "24", font=logo_font, fill=WHITE, anchor="mm")
     if illustration is not None:
-        draw.text((right, photo_bottom - 46), "AI ilustracija", font=font(19),
-                  fill=WHITE, anchor="rd", stroke_width=2, stroke_fill=NAVY)
+        label = "AI ilustracija"
+        label_font = font(23, True)
+        label_width = round(draw.textlength(label, font=label_font))
+        draw.rounded_rectangle((right - label_width - 23, logo_top, right, logo_top + 39),
+                               radius=7, fill=NAVY)
+        draw.text((right - 12, logo_top + 9), label, font=label_font, fill=WHITE, anchor="rt")
 
     category = "SERVISNE INFORMACIJE" if asset == "struja" else str(
         item.get("kategorija") or "VESTI"
     ).upper()
-    category_y = photo_bottom + 12
+    category_y = panel_top + 25
     category_font = font(28, True)
     while category and draw.textlength(category, font=category_font) > right - left:
         category = category[:-1]
-    draw.text((left, category_y), category, font=category_font, fill="#FF475B", anchor="lt")
+    badge_width = round(draw.textlength(category, font=category_font))
+    draw.rounded_rectangle((left - 9, category_y - 6, left + badge_width + 9, category_y + 32),
+                           radius=6, fill="#144EAA")
+    draw.text((left, category_y), category, font=category_font, fill=WHITE, anchor="lt")
     rule_y = category_y + 41
-    draw.line((left, rule_y, right, rule_y), fill="#E32C50", width=3)
+    draw.line((left, rule_y, right, rule_y), fill="#6DA6CF", width=3)
 
     top = rule_y + 22
-    footer_y = height - (300 if vertical else 63)
+    footer_y = photo_bottom + 28
     title = " ".join(str(item.get("naslov") or "TRAG 24").split())
-    for size in range(104 if not vertical else 96, 29, -2):
+    for size in range(66 if not vertical else 62, 29, -2):
         face = font(size, True)
         spacing = max(4, size // 9)
         lines = wrap(draw, title, face, right - left)
-        if not lines or any(draw.textlength(line, font=face) > right - left for line in lines):
+        if not lines or len(lines) > 5 or any(draw.textlength(line, font=face) > right - left for line in lines):
             continue
         bounds = draw.multiline_textbbox((0, 0), "\n".join(lines), font=face, spacing=spacing)
-        if bounds[3] - bounds[1] <= footer_y - top - 26:
+        if bounds[3] - bounds[1] <= panel_bottom - top - 22:
             break
     else:
         # Keep exceptional headlines inside the card. The article retains the full title.
@@ -181,7 +193,7 @@ def draw_poster(item, width, height, destination, asset=None, illustration=None)
         while title:
             lines = wrap(draw, title + "…", face, right - left)
             bounds = draw.multiline_textbbox((0, 0), "\n".join(lines), font=face, spacing=spacing)
-            if (bounds[3] - bounds[1] <= footer_y - top - 26
+            if (len(lines) <= 5 and bounds[3] - bounds[1] <= panel_bottom - top - 22
                     and all(draw.textlength(line, font=face) <= right - left for line in lines)):
                 break
             title = title[:-1]

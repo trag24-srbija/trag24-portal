@@ -197,7 +197,7 @@ def select_editorial_image(item):
         return None
 
 
-def draw_reels_cover(item, width, height, destination, asset, illustration=None):
+def draw_poster(item, width, height, destination, asset=None, illustration=None):
     image = Image.new("RGB", (width, height), NAVY)
     vertical = height > 1500
     photo_top, photo_bottom = (245, 970) if vertical else (145, 715)
@@ -242,158 +242,22 @@ def draw_reels_cover(item, width, height, destination, asset, illustration=None)
     draw.text((left, height - (460 if vertical else 132)), "Posetite www.trag24.rs", font=font(35, True), fill=WHITE)
     metadata = PngImagePlugin.PngInfo()
     metadata.add_text("trag24_layout", CARD_LAYOUT)
-    image.save(destination, "PNG", optimize=True, pnginfo=metadata)
-
-
-def draw_poster(item, width, height, destination, asset=None, illustration=None):
-    if not destination.exists():
-        draw_reels_cover(item, width, height, destination, asset, illustration)
-        return
-
-    image = Image.new("RGB", (width, height), NAVY)
-    draw = ImageDraw.Draw(image)
-
-    margin = 65
-    usable = width - margin * 2
-
-    # Originalna dekorativna ilustracija
-    draw.ellipse(
-        (width - 570, height - 650,
-         width + 240, height + 160),
-        fill=NAVY_LIGHT
-    )
-    draw.ellipse(
-        (-360, height - 390, 420, height + 390),
-        outline=GOLD,
-        width=5
-    )
-
-    for offset in range(0, 260, 34):
-        draw.arc(
-            (width - 520 - offset,
-             height - 530 - offset,
-             width + 140 + offset,
-             height + 130 + offset),
-            190, 330,
-            fill="#294666",
-            width=3
-        )
-
-    # Logo
-    draw.text(
-        (margin, 70), "TRAG",
-        font=font(92, True), fill=WHITE
-    )
-    draw.text(
-        (390, 70), "24",
-        font=font(92, True), fill=GOLD
-    )
-
-    draw.line(
-        (margin, 195, width - margin, 195),
-        fill=GOLD, width=4
-    )
-
-    date = item.get("datum", "")
+    temporary = destination.with_suffix(".png.tmp")
     try:
-        date = datetime.strptime(
-            date, "%Y-%m-%d"
-        ).strftime("%d.%m.%Y.")
-    except ValueError:
-        pass
-
-    draw.text(
-        (margin, 225),
-        date + "  |  AI pregled izvora",
-        font=font(27),
-        fill=MUTED
-    )
-
-    category = str(
-        item.get("kategorija", "ANALIZA")
-    ).upper()
-
-    category_top = 310
-    if asset:
-        photo_height = int(height * 0.35)
-        with Image.open(ROOT / "scripts" / "card_assets" / f"{asset}.jpg") as source:
-            photo = ImageOps.fit(source.convert("RGB"), (width, photo_height))
-        image.paste(photo, (0, 275))
-        category_top = 275 + photo_height + 26
-
-    draw.rounded_rectangle(
-        (margin, category_top, margin + 390, category_top + 70),
-        radius=15,
-        fill=RED
-    )
-    draw.text(
-        (margin + 22, category_top + 17),
-        category[:19],
-        font=font(29, True),
-        fill=WHITE
-    )
-
-    # Naslov se prilagodjava prostoru
-    title = str(item.get("naslov", "TRAG 24"))
-    top = category_top + 105
-    bottom_limit = height - 270
-
-    for size in range(69, 30, -2):
-        face = font(size, True)
-        lines = wrap(draw, title, face, usable)
-        line_height = int(size * 1.38)
-        if top + len(lines) * line_height < bottom_limit:
-            break
-
-    y = top
-    for line in lines:
-        draw.text(
-            (margin, y),
-            line,
-            font=face,
-            fill=WHITE
-        )
-        y += line_height
-
-    # Donja traka
-    footer_y = height - 160
-    draw.line(
-        (margin, footer_y, width - margin, footer_y),
-        fill=GOLD, width=4
-    )
-
-    draw.text(
-        (margin, footer_y + 32),
-        "TRAG 24  |  ANALIZE",
-        font=font(28, True),
-        fill=WHITE
-    )
-
-    draw.text(
-        (width - margin, footer_y + 75),
-        "AI ilustracija" if asset else "Originalna ilustracija",
-        font=font(23),
-        fill=MUTED,
-        anchor="ra"
-    )
-
-    draw.text(
-        (margin, footer_y + 72),
-        "Posetite portal www.trag24.rs",
-        font=font(29, True),
-        fill=GOLD
-    )
-
-    metadata = PngImagePlugin.PngInfo()
-    metadata.add_text("trag24_layout", CARD_LAYOUT)
-    image.save(destination, "PNG", optimize=True, pnginfo=metadata)
+        image.save(temporary, "PNG", optimize=True, pnginfo=metadata)
+        temporary.replace(destination)
+    finally:
+        temporary.unlink(missing_ok=True)
 
 
-def has_current_layout(path):
+def has_current_layout(path, size):
     try:
         with Image.open(path) as image:
-            return image.info.get("trag24_layout") == CARD_LAYOUT
-    except OSError:
+            if image.size != size or image.info.get("trag24_layout") != CARD_LAYOUT:
+                return False
+            image.verify()
+            return True
+    except (OSError, SyntaxError):
         return False
 
 
@@ -416,16 +280,15 @@ def main():
         portrait = IMAGES / f"{uid}.png"
         story = IMAGES / f"{uid}-story.png"
 
-        asset = editorial_asset(item)
-        illustration = select_editorial_image(item) if not portrait.exists() or not story.exists() else None
-
-        if not has_current_layout(portrait):
-            draw_poster(item, 1080, 1350, portrait, asset, illustration)
-            print("Kreirana slika:", portrait.name)
-
-        if not has_current_layout(story):
-            draw_poster(item, 1080, 1920, story, asset, illustration)
-            print("Kreirana Story slika:", story.name)
+        cards = ((portrait, 1350), (story, 1920))
+        pending = [(path, height) for path, height in cards
+                   if not has_current_layout(path, (1080, height))]
+        if pending:
+            asset = editorial_asset(item)
+            illustration = select_editorial_image(item)
+            for path, height in pending:
+                draw_poster(item, 1080, height, path, asset, illustration)
+                print("Kreirana slika:", path.name)
 
         expected = f"slike/{uid}.png"
         if item.get("slika") != expected:

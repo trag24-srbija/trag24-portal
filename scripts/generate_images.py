@@ -60,7 +60,45 @@ def editorial_asset(item):
     return None
 
 
+def draw_reels_cover(item, width, height, destination, asset):
+    image = Image.new("RGB", (width, height), NAVY)
+    photo_top, photo_bottom = 245, 970
+    with Image.open(ROOT / "scripts" / "card_assets" / f"{asset}.jpg") as source:
+        photo = ImageOps.fit(source.convert("RGB"), (width, photo_bottom - photo_top))
+    image.paste(photo, (0, photo_top))
+    draw = ImageDraw.Draw(image)
+    left, right = 85, 875
+    draw.text((left, 145), "TRAG", font=font(74, True), fill=WHITE)
+    draw.text((left + 235, 145), "24", font=font(74, True), fill=GOLD)
+    draw.rounded_rectangle((left, 900, left + 216, 946), radius=8, fill=NAVY)
+    draw.text((left + 13, 907), "AI ilustracija", font=font(26), fill=WHITE)
+    category = "SERVIS" if asset == "struja" else str(item.get("kategorija") or "VESTI").upper()
+    draw.text((left, 997), category, font=font(32, True), fill="#FF475B")
+    title = str(item.get("naslov") or "TRAG 24")
+    for size in range(78, 31, -2):
+        face = font(size, True)
+        lines = wrap(draw, title, face, right - left)
+        line_height = int(size * 1.14)
+        if len(lines) * line_height <= 306:
+            break
+    draw.multiline_text((left, 1060), "\n".join(lines), font=face, fill=WHITE, spacing=max(4, size // 12))
+    date = str(item.get("datum") or "")
+    try:
+        date = datetime.strptime(date, "%Y-%m-%d").strftime("%d.%m.%Y.")
+    except ValueError:
+        pass
+    draw.text((left, 1400), date, font=font(32), fill=MUTED)
+    draw.text((left, 1460), "Posetite www.trag24.rs", font=font(35, True), fill=WHITE)
+    metadata = PngImagePlugin.PngInfo()
+    metadata.add_text("trag24_layout", CARD_LAYOUT)
+    image.save(destination, "PNG", optimize=True, pnginfo=metadata)
+
+
 def draw_poster(item, width, height, destination, asset=None):
+    if asset and height * 9 == width * 16:
+        draw_reels_cover(item, width, height, destination, asset)
+        return
+
     image = Image.new("RGB", (width, height), NAVY)
     draw = ImageDraw.Draw(image)
 
@@ -234,7 +272,7 @@ def main():
             print("Kreirana slika:", portrait.name)
 
         if not has_current_layout(story):
-            draw_poster(item, 1080, 1920, story, asset)
+            draw_poster(item, 1080, 1920, story, editorial_asset(item))
             print("Kreirana Story slika:", story.name)
 
         expected = f"slike/{uid}.png"

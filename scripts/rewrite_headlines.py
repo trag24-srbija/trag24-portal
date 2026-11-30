@@ -26,7 +26,8 @@ def request_rewrites(batch, key):
     payload = {
         "model": "gpt-4.1-mini",
         "instructions": INSTRUCTIONS,
-        "input": json.dumps(originals, ensure_ascii=False),
+        "input": "Ulazni JSON. Vrati JSON objekat preformulisanih naslova.\n"
+                 + json.dumps(originals, ensure_ascii=False),
         "text": {"format": {"type": "json_object"}},
         "max_output_tokens": 2400,
         "store": False,
@@ -66,7 +67,13 @@ def rewrite_headlines(articles):
         try:
             titles = request_rewrites(batch, key)
         except HTTPError as exc:
-            print(f"Preformulisanje privremeno nedostupno (HTTP {exc.code}).")
+            error_type = ""
+            try:
+                error = json.load(exc).get("error", {})
+                error_type = str(error.get("param") or error.get("code") or "")
+            except (OSError, ValueError, AttributeError):
+                pass
+            print(f"Preformulisanje privremeno nedostupno (HTTP {exc.code}; {error_type}).")
             break
         except (OSError, ValueError) as exc:
             print(f"Preformulisanje privremeno nedostupno ({type(exc).__name__}).")

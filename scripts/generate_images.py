@@ -78,6 +78,8 @@ def select_editorial_image(item):
     region = str(item.get("region") or "").strip().casefold()
     if category == "sport" and re.search(r"košark|evrolig|alimpijević|\bnba\b", title):
         choice = "kosarka"
+    elif category == "sport" and re.search(r"tenis|đoković|vimbldon|rolan garos", title):
+        choice = "tenis"
     elif region == "svet" or category == "svet":
         if re.search(r"diplomat|pregovor|samit|bilateral", title):
             choice = "diplomatija"
@@ -91,6 +93,14 @@ def select_editorial_image(item):
         r"bez struje|isključenj\w* struj|elektrodistribucij", title
     ):
         choice = "struja"
+    elif category in {"društvo", "servis", "servisne informacije"} and re.search(
+        r"bez vode|vodovod|vodosnabdev|prekid isporuke vode", title
+    ):
+        choice = "voda"
+    elif category in {"društvo", "servis", "servisne informacije"} and re.search(
+        r"radovi na (put|auto-put|autoput)|asfaltir|rekonstrukcij\w* ulic", title
+    ):
+        choice = "radovi"
     elif category in {"društvo", "servis", "servisne informacije"} and re.search(
         r"tramvaj|gradski prevoz", title
     ):

@@ -208,9 +208,7 @@ jobs:
           if editorial is None:
               raise SystemExit('AI urednik nije vratio ispravan odgovor posle ponovnih pokušaja.')
           tekst, naslovi, tags = editorial
-          uvod = 'Dobro veče. Pratite Trag dvadeset četiri. Donosimo vam pregled najvažnijih događaja koji su obeležili današnji dan.'
-          kraj = 'Hvala na pažnji. Pratite nas i budite u toku. Trag dvadeset četiri, vaš trag do informacija.'
-          final = uvod + '\n\n' + tekst + '\n\n' + kraj
+          final = tekst
           Path('vesti.txt').write_text(final,encoding='utf-8')
           caption = 'TRAG 24 – VESTI U 20 | ' + today + '\n\n' + '\n'.join('• '+x for x in naslovi) + '\n\nPratite nas i budite u toku.\n' + ' '.join('#'+x for x in tags)
           Path('opis.json').write_text(json.dumps({'datum':today,'naslov':'TRAG 24 – VESTI U 20 | '+today,'opis':caption,'naslovi':naslovi,'video_url':f'https://github.com/trag24-srbija/trag24-portal/releases/download/vesti-{today}-20/TRAG24-VESTI-U-20.mp4'},ensure_ascii=False),encoding='utf-8')
@@ -243,7 +241,7 @@ jobs:
           font_path = subprocess.check_output(["fc-match","-f","%{file}","DejaVu Sans:style=Bold"],text=True).strip()
           if not font_path or "DejaVuSans-Bold" not in font_path:
               raise SystemExit("Nedostaje DejaVu Sans Bold font.")
-          caption_font = ImageFont.truetype(font_path,53)
+          caption_font = ImageFont.truetype(font_path,48)
           headline_font = ImageFont.truetype(font_path,44)
           def fit_lines(words,font,width):
               lines=[]; line=""
@@ -259,7 +257,7 @@ jobs:
               dur = w.getnframes()/w.getframerate()
           if not 0 < dur <= 115:
               raise SystemExit('Glas je predug ili neispravan.')
-          tempo = max(1,dur/86)
+          tempo = max(1,dur/77)
           Path('tempo.txt').write_text(str(tempo))
           original = Path('vesti.txt').read_text(encoding='utf-8').split()
           # Originalni tekst je vec prosledjen TTS-u.
@@ -274,11 +272,11 @@ jobs:
               for word in original
           ]
           total = sum(weights)
-          times = [1.0]
+          times = [8.0]
           elapsed = 0.0
           for weight in weights:
               elapsed += weight
-              times.append(1.0 + (dur / tempo) * elapsed / total)
+              times.append(8.0 + (dur / tempo) * elapsed / total)
           print('Titlovi: okvirni tajming prema originalnom TTS tekstu; '
                 'govorno podudaranje nije uslov za emitovanje.')
           def av(t):
@@ -297,7 +295,7 @@ jobs:
           ScaledBorderAndShadow: yes
           [V4+ Styles]
           Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding
-          Style: Captions,DejaVu Sans,53,&H00FFFFFF,&H00FFFFFF,&H500A1A2C,&H500A1A2C,-1,0,0,0,100,100,0,0,3,12,0,5,60,150,0,1
+          Style: Captions,DejaVu Sans,48,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,0,0,5,80,80,0,1
           Style: Headline,DejaVu Sans,44,&H0061BEF1,&H0061BEF1,&H40081A2C,&H40081A2C,-1,0,0,0,100,100,0,0,3,10,0,8,100,130,175,1
           Style: Date,DejaVu Sans,39,&H0061BEF1,&H0061BEF1,&H40081A2C,&H40081A2C,-1,0,0,0,100,100,0,0,3,8,0,9,60,100,60,1
           Style: Brand,DejaVu Sans,43,&H00FFFFFF,&H00FFFFFF,&H40081A2C,&H40081A2C,-1,0,0,0,100,100,0,0,3,8,0,7,65,100,60,1
@@ -312,13 +310,7 @@ jobs:
           cue(0,89.5,'Date',day)
           cue(0,89.5,'Brand','TRAG 24  |  VESTI U 20')
           cue(0,89.5,'Brand',r'{\pos(65,115)\fs33}Posetite portal www.trag24.rs')
-          headings=meta['naslovi']
-          for i,start in enumerate(range(0,90,10)):
-              h=headings[i%len(headings)]
-              lines=fit_lines(h.split(),headline_font,810)
-              if len(lines)>2 or any(headline_font.getlength(x)>810 for x in lines):
-                  lines=['NAJVAŽNIJE TEME DANA']
-              cue(start,min(start+10,89.5),'Headline',r'\N'.join(safe(x) for x in lines))
+          cue(times[-1],89.5,'Captions',r'{\pos(544,940)}Pratite TRAG 24')
           i=0
           while i<len(original):
               j=i+1
@@ -333,7 +325,7 @@ jobs:
               lines=fit_lines(original[i:j],caption_font,790)
               if len(lines)>2 or any(caption_font.getlength(x)>790 for x in lines):
                   raise SystemExit('Titl ne staje u bezbednu zonu.')
-              cue(start,end,'Captions',r'{\pos(495,1435)}'+r'\N'.join(safe(x) for x in lines))
+              cue(start,end,'Captions',r'{\pos(544,940)}'+r'\N'.join(safe(x) for x in lines))
               srt.append(f'{len(srt)+1}\n{sv(start)} --> {sv(end)}\n'+ '\n'.join(lines)+'\n')
               i=j
           Path('titlovi.ass').write_text(header+'\n'.join(events)+'\n',encoding='utf-8')
@@ -346,13 +338,12 @@ jobs:
         run: |
           set -euo pipefail
           FF=$(python -c 'import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())')
-          VIDEO=trag24-vesti-podloga.mov
-          if [ ! -f "$VIDEO" ]; then VIDEO=trag24-vesti-podloga.mp4; fi
+          VIDEO=assets/trag24-studio-vertical.mp4
           test -s "$VIDEO"
           TEMPO=$(cat tempo.txt)
           "$FF" -hide_banner -loglevel error -nostdin -y -stream_loop -1 -i "$VIDEO" -i glas.wav \
             -filter_complex_threads 2 \
-            -filter_complex "[0:a]volume=5,apad,atrim=duration=90[m];[1:a]atempo=$TEMPO,loudnorm=I=-17:TP=-2:LRA=7,adelay=1000:all=1,apad,atrim=duration=90[g];[m][g]amix=inputs=2:duration=longest:normalize=0,alimiter=limit=0.95:level=0[a]" \
+            -filter_complex "[0:a]volume='if(lt(t,8),1,0.16)':eval=frame,apad,atrim=duration=90[m];[1:a]atempo=$TEMPO,loudnorm=I=-17:TP=-2:LRA=7,adelay=8000:all=1,apad,atrim=duration=90[g];[m][g]amix=inputs=2:duration=longest:normalize=0,alimiter=limit=0.95:level=0[a]" \
             -map 0:v:0 -map '[a]' -vf 'scale=1080:1920:force_original_aspect_ratio=decrease:force_divisible_by=2,pad=1080:1920:(ow-iw)/2:(oh-ih)/2,setsar=1,fps=30,ass=titlovi.ass' \
             -t 89.5 -c:v libx264 -preset veryfast -crf 23 -pix_fmt yuv420p -threads 4 \
             -c:a aac -b:a 160k -ar 48000 -ac 2 -movflags +faststart -use_editlist 0 TRAG24-VESTI-U-20.mp4

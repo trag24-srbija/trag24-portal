@@ -42,13 +42,25 @@ gtag('consent', 'default', {
   'ad_user_data': 'denied',
   'ad_personalization': 'denied'
 });
-gtag('js', new Date());
-gtag('config', 'G-33ZW61DWWD');
+function trag24ReadConsent() {
+  try {
+    return localStorage.getItem('trag24_analytics_consent');
+  } catch {
+    return null;
+  }
+}
 
-if (localStorage.getItem('trag24_analytics_consent') === 'granted') {
-  gtag('consent', 'update', {
-    'analytics_storage': 'granted'
-  });
+let trag24AnalyticsStarted = false;
+function trag24StartAnalytics() {
+  if (trag24AnalyticsStarted) return;
+  trag24AnalyticsStarted = true;
+  gtag('consent', 'update', { analytics_storage: 'granted' });
+  gtag('js', new Date());
+  gtag('config', 'G-33ZW61DWWD');
+}
+
+if (trag24ReadConsent() === 'granted') {
+  trag24StartAnalytics();
 }
 </script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-33ZW61DWWD"></script>
@@ -94,15 +106,15 @@ TRAG 24 | <a href="../">Najnovije vesti</a>
 </div>
 <script>
 function trag24Consent(accepted) {
-  localStorage.setItem('trag24_analytics_consent', accepted ? 'granted' : 'denied');
-  if (typeof gtag === 'function') {
-    gtag('consent', 'update', {
-      analytics_storage: accepted ? 'granted' : 'denied'
-    });
+  try {
+    localStorage.setItem('trag24_analytics_consent', accepted ? 'granted' : 'denied');
+  } catch {
+    // The choice still applies for this page if storage is unavailable.
   }
+  if (accepted) trag24StartAnalytics();
   document.getElementById('trag24-cookie-banner').style.display = 'none';
 }
-if (!localStorage.getItem('trag24_analytics_consent')) {
+if (!trag24ReadConsent()) {
   document.getElementById('trag24-cookie-banner').style.display = 'block';
 }
 </script>

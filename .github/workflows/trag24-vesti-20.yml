@@ -343,7 +343,7 @@ jobs:
           TEMPO=$(cat tempo.txt)
           "$FF" -hide_banner -loglevel error -nostdin -y -stream_loop -1 -i "$VIDEO" -i glas.wav \
             -filter_complex_threads 2 \
-            -filter_complex "[0:a]volume='if(lt(t,8),1,0.16)':eval=frame,apad,atrim=duration=90[m];[1:a]atempo=$TEMPO,loudnorm=I=-17:TP=-2:LRA=7,adelay=8000:all=1,apad,atrim=duration=90[g];[m][g]amix=inputs=2:duration=longest:normalize=0,alimiter=limit=0.95:level=0[a]" \
+            -filter_complex "[0:a]aresample=48000,aformat=channel_layouts=stereo,atrim=duration=8,asetpts=PTS-STARTPTS[intro];[1:a]atempo=$TEMPO,loudnorm=I=-17:TP=-2:LRA=7,aresample=48000,aformat=channel_layouts=stereo,asetpts=PTS-STARTPTS[news];[intro][news]concat=n=2:v=0:a=1,apad[a]" \
             -map 0:v:0 -map '[a]' -vf 'scale=1080:1920:force_original_aspect_ratio=decrease:force_divisible_by=2,pad=1080:1920:(ow-iw)/2:(oh-ih)/2,setsar=1,fps=30,ass=titlovi.ass' \
             -t 89.5 -c:v libx264 -preset veryfast -crf 23 -pix_fmt yuv420p -threads 4 \
             -c:a aac -b:a 160k -ar 48000 -ac 2 -movflags +faststart -use_editlist 0 TRAG24-VESTI-U-20.mp4

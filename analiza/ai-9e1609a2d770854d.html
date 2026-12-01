@@ -33,6 +33,25 @@ a{color:#a92338;overflow-wrap:anywhere}
 footer a{color:white}
 </style>
 <link rel="stylesheet" href="../analysis-cover.css">
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('consent', 'default', {
+  'analytics_storage': 'denied',
+  'ad_storage': 'denied',
+  'ad_user_data': 'denied',
+  'ad_personalization': 'denied'
+});
+gtag('js', new Date());
+gtag('config', 'G-33ZW61DWWD');
+
+if (localStorage.getItem('trag24_analytics_consent') === 'granted') {
+  gtag('consent', 'update', {
+    'analytics_storage': 'granted'
+  });
+}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-33ZW61DWWD"></script>
 </head>
 <body>
 <header>
@@ -69,5 +88,28 @@ footer a{color:white}
 <footer>
 TRAG 24 | <a href="../">Najnovije vesti</a>
 </footer>
+<div id="trag24-cookie-banner" style="display:none;position:fixed;bottom:0;left:0;right:0;z-index:99999;background:#101d30;color:white;padding:20px;text-align:center;font:15px Arial,sans-serif;box-shadow:0 -3px 15px #0005">
+  <div style="max-width:850px;margin:auto">
+    TRAG 24 koristi analitičke kolačiće samo uz vašu saglasnost, radi praćenja posećenosti portala.
+    <div style="margin-top:14px">
+      <button onclick="trag24Consent(true)" style="background:#e5b74d;color:#101d30;border:0;padding:12px 22px;border-radius:7px;font-weight:bold;margin:4px">Prihvatam</button>
+      <button onclick="trag24Consent(false)" style="background:transparent;color:white;border:1px solid white;padding:12px 22px;border-radius:7px;margin:4px">Odbijam</button>
+    </div>
+  </div>
+</div>
+<script>
+function trag24Consent(accepted) {
+  localStorage.setItem('trag24_analytics_consent', accepted ? 'granted' : 'denied');
+  if (typeof gtag === 'function') {
+    gtag('consent', 'update', {
+      analytics_storage: accepted ? 'granted' : 'denied'
+    });
+  }
+  document.getElementById('trag24-cookie-banner').style.display = 'none';
+}
+if (!localStorage.getItem('trag24_analytics_consent')) {
+  document.getElementById('trag24-cookie-banner').style.display = 'block';
+}
+</script>
 </body>
 </html>

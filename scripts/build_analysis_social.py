@@ -144,7 +144,22 @@ def display_date(item):
     return date
 
 
-def write_page(item, uid, image_path, image_url):
+def homepage_analytics():
+    page = (ROOT / "index.html").read_text(encoding="utf-8")
+    head = re.search(
+        r"<script>\s*window\.dataLayer = .*?</script>\s*"
+        r'<script async src="https://www\.googletagmanager\.com/gtag/js\?[^"]+"></script>',
+        page, re.S,
+    )
+    consent = re.search(
+        r'<div id="trag24-cookie-banner"(?=\s|>).*?</script>', page, re.S,
+    )
+    if not head or not consent:
+        raise RuntimeError("Nedostaje podešavanje analitike ili saglasnosti sa početne strane.")
+    return head.group(), consent.group()
+
+
+def write_page(item, uid, image_path, image_url, analytics):
     title = str(item["naslov"]).strip()
     page_url = (
         BASE + "analiza/" + quote(uid) + ".html"
@@ -221,6 +236,7 @@ a{{color:#a92338;overflow-wrap:anywhere}}
 footer a{{color:white}}
 </style>
 <link rel="stylesheet" href="../analysis-cover.css">
+{analytics[0]}
 </head>
 <body>
 <header>
@@ -245,6 +261,7 @@ footer a{{color:white}}
 <footer>
 TRAG 24 | <a href="../">Najnovije vesti</a>
 </footer>
+{analytics[1]}
 </body>
 </html>
 '''
@@ -268,6 +285,7 @@ def generate():
         )
     )
 
+    analytics = homepage_analytics()
     OUT.mkdir(exist_ok=True)
     rss = ET.Element("rss", {"version": "2.0"})
     channel = ET.SubElement(rss, "channel")
@@ -311,7 +329,7 @@ def generate():
         )
 
         page_url = write_page(
-            item, uid, image_path, image_url
+            item, uid, image_path, image_url, analytics
         )
 
         if published >= 30:

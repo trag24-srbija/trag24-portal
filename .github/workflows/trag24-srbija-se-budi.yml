@@ -14,6 +14,9 @@ on:
         required: false
         default: false
   schedule:
+    # Ranija priprema ostavlja vreme za izradu; slanje i dalje čeka 08:00.
+    - cron: '25 7 * * *'
+      timezone: 'Europe/Belgrade'
     - cron: '50 7 * * *'
       timezone: 'Europe/Belgrade'
     - cron: '12 8 * * *'
@@ -29,7 +32,7 @@ concurrency:
 jobs:
   priprema:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 55
     steps:
       - name: Proveri da li je današnje izdanje već poslato u objavu
         id: existing

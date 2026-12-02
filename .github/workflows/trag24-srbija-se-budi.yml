@@ -16,6 +16,8 @@ on:
   schedule:
     - cron: '50 7 * * *'
       timezone: 'Europe/Belgrade'
+    - cron: '12 8 * * *'
+      timezone: 'Europe/Belgrade'
 
 permissions:
   contents: write
@@ -27,20 +29,38 @@ concurrency:
 jobs:
   priprema:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
+      - name: Proveri da li je današnje izdanje već poslato u objavu
+        id: existing
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TZ: Europe/Belgrade
+          DATE_OVERRIDE: ${{ inputs.date }}
+          MANUAL_APPROVED: ${{ inputs.approve_publish || false }}
+        run: |
+          set -euo pipefail
+          DAY=${DATE_OVERRIDE:-$(date +%F)}
+          if { [ "$GITHUB_EVENT_NAME" = schedule ] || [ "$MANUAL_APPROVED" = true ]; } && gh release view "srbija-se-budi-$DAY" --repo "$GITHUB_REPOSITORY" --json isDraft --jq '.isDraft == false' | grep -qx true; then
+            echo 'skip=true' >> "$GITHUB_OUTPUT"
+          fi
       - name: Preuzmi repo
+        if: steps.existing.outputs.skip != 'true'
         uses: actions/checkout@v4
       - name: Python
+        if: steps.existing.outputs.skip != 'true'
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - name: Alati za video
+        if: steps.existing.outputs.skip != 'true'
         run: |
           pip install --only-binary=:all: pillow imageio-ffmpeg==0.6.0
       - name: Napravi jutarnji video iz objavljenih analiza
+        if: steps.existing.outputs.skip != 'true'
         id: video
         env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           DATE_OVERRIDE: ${{ inputs.date }}
           TZ: Europe/Belgrade
         run: |
@@ -63,7 +83,6 @@ jobs:
           path: |
             morning_output/SRBIJA-SE-BUDI.mp4
             morning_output/opis.json
-            morning_output/slide-*.png
           retention-days: 7
       - name: Sacuvaj jutarnji video u GitHub Releases
         if: steps.video.outputs.ready == 'true'
@@ -75,6 +94,15 @@ jobs:
           set -euo pipefail
           DATE=$(python -c 'import json;print(json.load(open("morning_output/opis.json"))["datum"])')
           TAG="srbija-se-budi-$DATE"
+          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ] && [ "$MANUAL_APPROVED" != true ]; then
+            echo "Preview saved as artifact."
+            exit 0
+          fi
+          if [ "$GITHUB_EVENT_NAME" = schedule ]; then
+            NOW=$(date +%s)
+            TARGET=$(date -d "$DATE 08:00" +%s)
+            if [ "$NOW" -lt "$TARGET" ]; then sleep "$((TARGET - NOW))"; fi
+          fi
           FILES=(morning_output/SRBIJA-SE-BUDI.mp4 morning_output/opis.json)
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" "${FILES[@]}" --clobber
@@ -120,12 +148,14 @@ jobs:
           fi
           send_to_make() {
             local channel="$1" hook="$2" output="$3" code
-            code=$(curl --silent --show-error --max-time 30 --retry 0 -X POST -H 'Content-Type: application/json' --data-binary @"$PACKET" -o "$output" -w '%{http_code}' "$hook")
+            code=$(curl --silent --show-error --max-time 30 --retry 0 -X POST -H 'Content-Type: application/json' --data-binary @"$PACKET" -o "$output" -w '%{http_code}' "$hook") || return 1
             case "$code" in
               200|201|202) echo "Make $channel accepted morning payload (HTTP $code); downstream platform posting not verified.";;
               *) echo "::error::Make $channel rejected morning payload: HTTP $code"; exit 1;;
             esac
           }
-          send_to_make facebook "$FACEBOOK_HOOK" /tmp/trag24-morning-facebook.json
-          send_to_make instagram "$INSTAGRAM_HOOK" /tmp/trag24-morning-instagram.json
-          send_to_make tiktok "$TIKTOK_HOOK" /tmp/trag24-morning-tiktok.json
+          FAILED=0
+          send_to_make facebook "$FACEBOOK_HOOK" /tmp/trag24-morning-facebook.json || FAILED=1
+          send_to_make instagram "$INSTAGRAM_HOOK" /tmp/trag24-morning-instagram.json || FAILED=1
+          send_to_make tiktok "$TIKTOK_HOOK" /tmp/trag24-morning-tiktok.json || FAILED=1
+          exit "$FAILED"

@@ -1,10 +1,19 @@
 #!/usr/bin/env python3
 """Automatic morning video from multi-source TRAG 24 analyses."""
-import json, re, math, datetime as dt, argparse, subprocess
+import argparse
+import base64
+import datetime as dt
+import json
+import os
+import re
+import subprocess
+import wave
+from urllib.request import Request, urlopen
+from urllib.parse import urlencode
 from pathlib import Path
 from urllib.parse import urlparse
 from zoneinfo import ZoneInfo
-from PIL import Image, ImageDraw, ImageFont
+from PIL import ImageFont
 
 TZ=ZoneInfo("Europe/Belgrade")
 KEYS=re.compile(r"srbij|beograd|zemun|smederev|novi sad|niš|kragujev|subotic|pančev|leskov|kraljev|vojvodin|kosov|skupštin|polumaraton",re.I)
@@ -42,164 +51,140 @@ def recent(day):
         if len(chosen)==3:break
     return chosen
 
-def font(size,bold=False):
-    f="DejaVuSans-Bold.ttf" if bold else "DejaVuSans.ttf"
-    return ImageFont.truetype("/usr/share/fonts/truetype/dejavu/"+f,size)
+API = "https://generativelanguage.googleapis.com/v1beta"
+INTRO = 8
+STUDIO = Path("assets/trag24-studio-vertical.mp4")
 
-def lines(draw,text,f,width,n):
-    result=[];line=""
-    for word in text.split():
-        trial=(line+" "+word).strip()
-        if line and draw.textbbox((0,0),trial,font=f)[2]>width:
-            result.append(line);line=word
-        else:line=trial
-    if line:result.append(line)
-    return result[:n]
 
-def render(day, article, i, total):
-    """Premium 9:16 morning template, with legible text for mobile viewing."""
-    im=Image.new("RGB",(1080,1920),"#08182C")
-    d=ImageDraw.Draw(im,"RGBA")
-    WHITE="#F6F8FC"; GOLD="#F1BE61"; MUTED="#E0E7F0"; RED="#DE354C"
-    for y in range(1920):
-        t=y/1920
-        d.line((0,y,1080,y),fill=(int(7+5*t),int(22+7*t),int(42+11*t),255))
-    # Faint globe and editorial curves
-    d.ellipse((615,45,1060,490),outline=(158,188,221,72),width=2)
-    for factor in (.37,.7):
-        r=int(222*factor)
-        d.ellipse((838-r,45,838+r,490),outline=(158,188,221,48),width=2)
-    d.arc((-320,1370,1350,2000),10,165,fill=(213,164,83,45),width=2)
+def gemini(path, body=None):
+    headers = {"x-goog-api-key": os.environ["GEMINI_API_KEY"]}
+    data = None
+    if body is not None:
+        headers["Content-Type"] = "application/json"
+        data = json.dumps(body).encode()
+    with urlopen(Request(API + path, data=data, headers=headers), timeout=60) as response:
+        return json.load(response)
 
-    def wrapped(text,face,max_width):
-        result=[]; current=""
-        for word in str(text).split():
-            test=(current+" "+word).strip()
-            if current and d.textbbox((0,0),test,font=face)[2]>max_width:
-                result.append(current);current=word
-            else:current=test
-        if current:result.append(current)
-        return result
 
-    def fit(text,max_width,max_height,start,minimum,bold,leading=1.24):
-        for size in range(start,minimum-1,-1):
-            face=font(size,bold); parts=wrapped(text,face,max_width)
-            step=round(size*leading)
-            if len(parts)*step<=max_height and all(
-                    d.textbbox((0,0),part,font=face)[2]<=max_width for part in parts):
-                return face,parts,step
-        face=font(minimum,bold); parts=wrapped(text,face,max_width)
-        step=round(minimum*leading)
-        if len(parts)*step>max_height:
-            parts=parts[:max(1,max_height//step)]
-            last=parts[-1]
-            while last and d.textbbox((0,0),last+"…",font=face)[2]>max_width:
-                last=last[:-1]
-            parts[-1]=last.rstrip()+"…"
-        return face,parts,step
+def narrate(topics, root):
+    voices = gemini("/voices?" + urlencode({"search": "Lumi"}))
+    voice_ids = {v["id"] for v in voices["voices"]
+                 if (v.get("displayName") or v.get("display_name")) == "Lumi"}
+    if len(voice_ids) != 1:
+        raise RuntimeError("Lumi: nije pronađen jedinstven glas.")
+    voice = voice_ids.pop()
+    for i, topic in enumerate(topics):
+        script = topic["title"].rstrip(".!?") + "."
+        result = gemini("/interactions", {
+            "model": "gemini-3.8-flash-lite-tts",
+            "input": [{"type": "user_input", "content": [{
+                "type": "text", "text": script,
+                "annotations": [{"type": "speech_metadata", "style": "friendly and professional"}]
+            }]}],
+            "response_format": {"type": "audio"},
+            "generation_config": {"speech_config": [{"voice": voice}]},
+        })
+        audio = [item["data"] for step in result["steps"] if step["type"] == "model_output"
+                 for item in step["content"] if item["type"] == "audio"]
+        (root / f"voice-{i}.wav").write_bytes(base64.b64decode(audio[-1], validate=True))
 
-    def gold(x,y,text,face):
-        d.text((x+2,y+3),text,font=face,fill=(0,0,0,110))
-        d.text((x,y),text,font=face,fill=GOLD)
 
-    # TRAG 24 brand: red mark, white wordmark, gold show title
-    d.rectangle((75,127,100,190),fill=RED)
-    d.text((125,113),"TRAG 24",font=font(74,True),fill=WHITE)
-    show="SRBIJA SE BUDI"
-    show_face=font(89,True)
-    while d.textbbox((0,0),show,font=show_face)[2]>932:
-        show_face=font(show_face.size-1,True)
-    gold(75,344,show,show_face)
-    meta=f"08:00  |  JUTARNJI PREGLED  |  {day:%d.%m.%Y.}"
-    meta_face=font(36,True)
-    while d.textbbox((0,0),meta,font=meta_face)[2]>935:
-        meta_face=font(meta_face.size-1,True)
-    d.text((77,462),meta,font=meta_face,fill="#E7EAF0")
-    d.line((74,543,1006,543),fill=RED,width=5)
+def caption(title, face):
+    lines = [""]
+    for word in title.split():
+        trial = " ".join(filter(None, (lines[-1], word)))
+        if face.getlength(trial) <= 390:
+            lines[-1] = trial
+        elif len(lines) < 5 and face.getlength(word) <= 390:
+            lines.append(word)
+        else:
+            while lines[-1] and face.getlength(lines[-1] + "…") > 390:
+                lines[-1] = lines[-1][:-1]
+            lines[-1] = lines[-1].rstrip() + "…"
+            break
+    return r"\N".join(lines).replace("{", "(").replace("}", ")")
 
-    # Main article panel
-    d.rounded_rectangle((64,614,1026,1605),radius=40,fill=(0,0,0,75))
-    d.rounded_rectangle((58,607,1020,1598),radius=40,
-                        fill="#112B4B",outline="#B79459",width=3)
-    d.line((100,613,978,613),fill=(251,207,115,100),width=2)
-    d.rounded_rectangle((101,655,462,731),radius=12,fill="#E4B45C")
-    if article is None:
-        d.text((121,669),"JUTARNJI PREGLED",font=font(28,True),fill="#0A1A2C")
-        gold(102,821,"DOBRO JUTRO, SRBIJO",font(50,True))
-        d.text((102,957),"Najvažnije teme dana",font=font(44,True),fill=WHITE)
-        d.text((102,1031),"iz više objavljenih izvora",font=font(39),fill=MUTED)
-    else:
-        d.text((121,663),f"TEMA {i:02d} / {total:02d}",
-               font=font(42,True),fill="#091B31")
-        headline=str(article.get("title",""))
-        face,parts,step=fit(headline,865,320,59,41,True,1.23)
-        y=766
-        for part in parts:
-            d.text((101,y),part,font=face,fill=WHITE)
-            y+=step
 
-        # Summary is almost headline-sized, not tiny fine print.
-        summary_y=max(1122,y+22)
-        summary_height=max(100,1481-summary_y)
-        summary=str(article.get("summary",""))
-        face,parts,step=fit(summary,860,summary_height,48,38,False,1.24)
-        for part in parts:
-            d.text((101,summary_y),part,font=face,fill=WHITE)
-            summary_y+=step
+def stamp(seconds):
+    minutes, centis = divmod(round(seconds * 100), 6000)
+    whole, frac = divmod(centis, 100)
+    return f"0:{minutes:02}:{whole:02}.{frac:02}"
 
-        d.line((101,1491,976,1491),fill=(243,193,97,175),width=2)
-        sources="IZVORI: "+", ".join(article.get("sources",[]))
-        face=font(32,True)
-        while d.textbbox((0,0),sources,font=face)[2]>867 and face.size>24:
-            face=font(face.size-1,True)
-        gold(101,1517,sources,face)
 
-    # Readable, aligned source note and footer
-    d.rectangle((75,1691,82,1786),fill=GOLD)
-    d.text((104,1675),"PREGLED OBJAVLJENIH IZVORA",
-           font=font(38,True),fill=WHITE)
-    d.text((104,1740),"Posetite portal www.trag24.rs",
-           font=font(35),fill=MUTED)
-    d.rectangle((0,1824,1080,1920),fill="#081324")
-    d.line((0,1824,1080,1824),fill=RED,width=5)
-    d.text((76,1851),"TRAG24  |  JUTRO",font=font(34,True),fill=WHITE)
-    gold(878,1849,"08:00",font(36,True))
-    return im
+def render_studio(chosen, root):
+    import imageio_ffmpeg
+
+    face = ImageFont.truetype("DejaVuSans-Bold.ttf", 22)
+    header = """[Script Info]
+ScriptType: v4.00+
+PlayResX: 512
+PlayResY: 910
+WrapStyle: 2
+[V4+ Styles]
+Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding
+Style: Studio,DejaVu Sans,22,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,0,0,5,35,35,0,1
+[Events]
+Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
+"""
+    cues = []
+    now = INTRO
+    inputs = []
+    filters = []
+    for i, item in enumerate(chosen):
+        path = root / f"voice-{i}.wav"
+        with wave.open(str(path)) as wav:
+            duration = wav.getnframes() / wav.getframerate()
+        end = now + duration
+        cues.append((now, end, caption(item["title"], face)))
+        inputs += ["-i", str(path)]
+        filters.append(f"[{i+1}:a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,asetpts=PTS-STARTPTS[v{i}]")
+        now = end
+
+    if now > 86:
+        raise RuntimeError("Naracija je preduga za odobreni studijski snimak.")
+    cues.append((now, 89.5, "Pratite TRAG 24"))
+    ass = root / "studio.ass"
+    content = [f"Dialogue: 0,{stamp(start)},{stamp(end)},Studio,,0,0,0,,"
+               + r"{\pos(257,446)}" + label for start, end, label in cues]
+    ass.write_text(header + "\n".join(content) + "\n", encoding="utf-8")
+
+    tracks = "".join(f"[v{i}]" for i in range(len(chosen)))
+    filters += [
+        f"{tracks}concat=n={len(chosen)}:v=0:a=1,adelay={INTRO * 1000}:all=1,apad[news]",
+        "[0:a]aresample=48000,volume='if(lt(t,8),1,0.16)':eval=frame[studio]",
+        "[studio][news]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95:level=0:latency=1[a]",
+    ]
+    mp4 = root / "SRBIJA-SE-BUDI.mp4"
+    subprocess.run([
+        imageio_ffmpeg.get_ffmpeg_exe(), "-hide_banner", "-loglevel", "error", "-y",
+        "-i", str(STUDIO), *inputs, "-filter_complex", ";".join(filters),
+        "-map", "0:v:0", "-map", "[a]", "-vf", f"ass={ass},scale=1080:1920,setsar=1",
+        "-t", "89.5", "-c:v", "libx264", "-preset", "veryfast", "-crf", "23",
+        "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k",
+        "-movflags", "+faststart", str(mp4),
+    ], check=True)
+
 
 def main():
-    p=argparse.ArgumentParser()
-    p.add_argument("--date",default="")
-    args=p.parse_args()
-    day=dt.date.fromisoformat(args.date) if args.date else dt.datetime.now(TZ).date()
-    chosen=recent(day)
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--date", default="")
+    args = parser.parse_args()
+    day = dt.date.fromisoformat(args.date) if args.date else dt.datetime.now(TZ).date()
+    chosen = recent(day)
     if not chosen:
         print("SKIP: nema svežih analiza o Srbiji sa najmanje dva izvora")
         return
-    root=Path("morning_output");root.mkdir(exist_ok=True)
-    cards=[None]+chosen
-    durations=[2.4]+[7.6]*len(chosen)
-    listfile=root/"slides.ffconcat"
-    with listfile.open("w",encoding="utf-8") as f:
-        f.write("ffconcat version 1.0\n")
-        for i,(item,seconds) in enumerate(zip(cards,durations)):
-            render(day,item,i,len(chosen)).save(root/f"slide-{i}.png")
-            f.write(f"file 'slide-{i}.png'\nduration {seconds}\n")
-        f.write(f"file 'slide-{len(cards)-1}.png'\n")
-    import imageio_ffmpeg
-    ff=imageio_ffmpeg.get_ffmpeg_exe()
-    bg=Path("trag24-vesti-podloga.mov")
-    if not bg.exists():bg=Path("trag24-vesti-podloga.mp4")
-    mp4=root/"SRBIJA-SE-BUDI.mp4"
-    cmd=[ff,"-hide_banner","-loglevel","error","-nostdin","-y","-safe","0","-f","concat","-i",str(listfile)]
-    if bg.exists():cmd+=["-stream_loop","-1","-i",str(bg),"-map","0:v:0","-map","1:a?"]
-    dur=sum(durations)
-    cmd+=["-vf","fps=24,scale=1080:1920,format=yuv420p","-t",str(dur),"-c:v","libx264","-preset","veryfast","-crf","24","-pix_fmt","yuv420p"]
-    if bg.exists():cmd+=["-c:a","aac","-b:a","128k","-af",f"volume=0.20,afade=t=out:st={dur-1.2:.2f}:d=1.2"]
-    cmd+=["-movflags","+faststart",str(mp4)]
-    subprocess.run(cmd,check=True)
-    if mp4.stat().st_size<10000:raise RuntimeError("Video nije napravljen")
-    meta={"program":"Srbija se budi","datum":day.isoformat(),"vreme":"08:00 Europe/Belgrade","status":"nacrt","teme":chosen,"napomena":"Pregled objavljenih analiza sa najmanje dva navedena izvora; bez nezavisne potvrde"}
-    (root/"opis.json").write_text(json.dumps(meta,ensure_ascii=False,indent=2),encoding="utf-8")
-    print("OK, jutarnji video:",mp4,"tema:",len(chosen))
+    root = Path("morning_output")
+    root.mkdir(exist_ok=True)
+    narrate(chosen, root)
+    render_studio(chosen, root)
+    meta = {
+        "program": "Srbija se budi", "datum": day.isoformat(),
+        "vreme": "08:00 Europe/Belgrade", "status": "nacrt", "teme": chosen,
+        "napomena": "Pregled objavljenih analiza sa najmanje dva navedena izvora; bez nezavisne potvrde",
+    }
+    (root / "opis.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
 
-if __name__=="__main__":main()
+
+if __name__ == "__main__":
+    main()

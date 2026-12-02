@@ -63,8 +63,18 @@ FEEDS = {
 SPORT_ONLY_SOURCES = {'B92 Sport', 'Mozzart Sport', 'Mondo Sport'}
 
 
+FIRE_INCIDENT = re.compile(
+    r'\b(?:po[žz]ar\w*|izgor\w*|planul[aoie]|zapaljen\w*|'
+    r'požar\w*|пожар\w*|изгор\w*|планул[аоие]|запаљен\w*)\b'
+    r'|\b(?:hauba|vozilo|automobil|auto|por[šs]e)\b[^.!?]{0,80}'
+    r'\b(?:se rastopila|se istopila|potpuno uništen)\w*'
+)
+
+
 def category(title):
     s = title.casefold()
+    if FIRE_INCIDENT.search(s):
+        return 'Hronika'
     if any(w in s for w in ('vremenska prognoza', 'vremenske prilike', 'vreme danas', 'vreme sutra', 'temperatur', 'meteorolo', 'rhmz', 'nevreme', 'pljuskov', 'grmljavin', 'sneg', 'mraz', 'toplotni talas')):
         return 'Vreme'
     if any(w in s for w in ('uhap', 'hapšen', 'hapsen', 'pritvor', 'tužila', 'tuzila', 'policij', 'istrag', 'optuž', 'optuz', 'ubist', 'nesreć', 'nesrec', 'požar', 'pozar', 'sud')):
@@ -217,7 +227,10 @@ def main():
             x['summary'] = x['summary'].replace('FOKUS 24', 'TRAG 24')
             if x['summary'].startswith('Prema objavi medija ') and 'Navodi nisu nezavisno potvrđeni' in x['summary']:
                 x['summary'] = ''
-        if x.get('category') == 'Hapšenja i istrage':
+        if x.get('category') == 'Hapšenja i istrage' or (
+            x.get('category') in ('Ekonomija', 'Društvo', 'Vreme')
+            and FIRE_INCIDENT.search((x.get('source_title') or x.get('title') or '').casefold())
+        ):
             x['category'] = 'Hronika'
         elif x.get('category') == 'Opozicija':
             x['category'] = 'Politika'

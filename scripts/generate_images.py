@@ -172,6 +172,7 @@ def draw_poster(item, width, height, destination, asset=None, illustration=None)
 
     metadata = PngImagePlugin.PngInfo()
     metadata.add_text("trag24_layout", CARD_LAYOUT)
+    metadata.add_text("trag24_category", category)
     temporary = destination.with_suffix(".png.tmp")
     try:
         image.save(temporary, "PNG", optimize=True, pnginfo=metadata)
@@ -180,10 +181,12 @@ def draw_poster(item, width, height, destination, asset=None, illustration=None)
         temporary.unlink(missing_ok=True)
 
 
-def has_current_layout(path, size):
+def has_current_layout(path, size, category=None):
     try:
         with Image.open(path) as image:
             if image.size != size or image.info.get("trag24_layout") not in VALID_LAYOUTS:
+                return False
+            if category is not None and image.info.get("trag24_category") != category:
                 return False
             image.verify()
             return True
@@ -211,8 +214,10 @@ def main():
         story = IMAGES / f"{uid}-story.png"
 
         cards = ((portrait, 1350), (story, 1920))
+        # Regenerate the two cards for the corrected Mirijevo article once.
+        corrected_category = "HRONIKA" if uid == "ai-49e087b661ce702b" else None
         pending = [(path, height) for path, height in cards
-                   if not has_current_layout(path, (1080, height))]
+                   if not has_current_layout(path, (1080, height), corrected_category)]
         if pending:
             asset = editorial_asset(item)
             illustration = select_editorial_image(item)

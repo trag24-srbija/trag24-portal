@@ -6,7 +6,10 @@ on:
     paths:
       - '.github/workflows/trag24-vesti-20-make.yml'
   schedule:
-    # Prvi termin u 20:00 po lokalnom vremenu, uz automatsku DST proveru.
+    # Pripremi predaju pre punog sata; video se šalje od 20:00.
+    - cron: '54 19 * * *'
+      timezone: 'Europe/Belgrade'
+    # Prvi rezervni termin u 20:00 po lokalnom vremenu, uz DST proveru.
     - cron: '0 18,19 * * *'
     # Rezervne provere ako video ili Make privremeno nisu dostupni.
     - cron: '55 19 * * *'
@@ -22,7 +25,7 @@ concurrency:
 jobs:
   predaja-make:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 15
     env:
       TZ: Europe/Belgrade
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -41,6 +44,12 @@ jobs:
           echo "tag=$TAG" >> "$GITHUB_OUTPUT"
           echo "day=$DAY" >> "$GITHUB_OUTPUT"
           NOW_HHMM=$(date +%H%M)
+          if [ "$GITHUB_EVENT_NAME" = schedule ] && [ "$NOW_HHMM" -ge 1954 ] && [ "$NOW_HHMM" -lt 2000 ]; then
+            TARGET=$(date -d "$DAY 20:00" +%s)
+            NOW=$(date +%s)
+            if [ "$NOW" -lt "$TARGET" ]; then sleep "$((TARGET - NOW))"; fi
+            NOW_HHMM=$(date +%H%M)
+          fi
           if [ "$NOW_HHMM" -lt 2000 ]; then
             echo "Pre 20:00 po vremenu Srbije: jos nije vreme za javnu objavu."
             echo "ready=false" >> "$GITHUB_OUTPUT"

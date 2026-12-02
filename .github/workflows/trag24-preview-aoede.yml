@@ -1,0 +1,27 @@
+name: TRAG 24 - proba glasa Aoede
+on:
+  push:
+    branches: [preview/kore-2026-12-02]
+    paths: [.github/workflows/trag24-preview-aoede.yml]
+permissions:
+  contents: read
+jobs:
+  audio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Generiši probni glas
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TEXT: 'U Srbiji je danas veoma hladno. Ujutru je ponegde moguća poledica, a tokom dana najviša temperatura biće između minus tri i jednog stepena. U Beogradu se očekuje sunčano vreme, uz najviše jedan stepen.'
+        run: |
+          set -euo pipefail
+          jq -n --arg text "$TEXT" '{model:"gemini-3.8-flash-lite-tts",input:[{type:"user_input",content:[{type:"text",text:$text,annotations:[{type:"speech_metadata",style:"Professional Serbian Ekavian TV news anchor. Calm, firm delivery, clear diction and steady pace."}]}]}],response_format:{type:"audio"},generation_config:{speech_config:[{voice:"Aoede"}]}}' > request.json
+          curl -fsS --retry 2 --max-time 90 'https://generativelanguage.googleapis.com/v1beta/interactions' -H "x-goog-api-key: $GEMINI_API_KEY" -H 'Content-Type: application/json' -d @request.json > response.json
+          jq -er '[.steps[] | select(.type=="model_output") | .content[] | select(.type=="audio")] | last | .data' response.json | base64 -d > aoede.wav
+          test -s aoede.wav
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aoede-proba
+          path: aoede.wav
+          retention-days: 1

@@ -66,7 +66,7 @@ def gemini(path, body=None):
 
 
 def narrate(topics, root):
-    voice = "Kore"
+    voice = "Aoede"
     for i, topic in enumerate(topics):
         script = topic["title"].rstrip(".!?") + "."
         result = gemini("/interactions", {

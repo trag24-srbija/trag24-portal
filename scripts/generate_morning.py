@@ -9,7 +9,6 @@ import re
 import subprocess
 import wave
 from urllib.request import Request, urlopen
-from urllib.parse import urlencode
 from pathlib import Path
 from urllib.parse import urlparse
 from zoneinfo import ZoneInfo
@@ -67,19 +66,14 @@ def gemini(path, body=None):
 
 
 def narrate(topics, root):
-    voices = gemini("/voices?" + urlencode({"search": "Lumi"}))
-    voice_ids = {v["id"] for v in voices["voices"]
-                 if (v.get("displayName") or v.get("display_name")) == "Lumi"}
-    if len(voice_ids) != 1:
-        raise RuntimeError("Lumi: nije pronađen jedinstven glas.")
-    voice = voice_ids.pop()
+    voice = "Kore"
     for i, topic in enumerate(topics):
         script = topic["title"].rstrip(".!?") + "."
         result = gemini("/interactions", {
             "model": "gemini-3.8-flash-lite-tts",
             "input": [{"type": "user_input", "content": [{
                 "type": "text", "text": script,
-                "annotations": [{"type": "speech_metadata", "style": "friendly and professional"}]
+                "annotations": [{"type": "speech_metadata", "style": "Professional Serbian Ekavian TV news anchor. Calm, firm delivery, clear diction and steady pace."}]
             }]}],
             "response_format": {"type": "audio"},
             "generation_config": {"speech_config": [{"voice": voice}]},

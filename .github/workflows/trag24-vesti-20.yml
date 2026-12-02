@@ -74,7 +74,7 @@ jobs:
           from pathlib import Path
           s = Path('.github/workflows/trag24-vesti-20.yml').read_text(encoding='utf-8')
           blocks = [
-              ('AI urednik i opis emisije', 'Gemini Lumi'),
+              ('AI urednik i opis emisije', 'Gemini Kore'),
               ('Titlovi i dnevni naslovi', 'Montaza PRO'),
           ]
           for first, last in blocks:
@@ -215,15 +215,14 @@ jobs:
           print(final)
           PY
 
-      - name: Gemini Lumi
+      - name: Gemini Kore
         if: steps.plan.outputs.run == 'true'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           set -euo pipefail
-          curl -fsS --retry 3 --retry-delay 6 --retry-max-time 180 -G 'https://generativelanguage.googleapis.com/v1beta/voices' -H "x-goog-api-key: $GEMINI_API_KEY" --data-urlencode 'search=Lumi' > voices.json
-          VOICE=$(jq -er '[.voices[] | select(.displayName == "Lumi" or .display_name == "Lumi") | .id] | unique | if length == 1 then .[0] else error("Lumi ID nije jednoznacan") end' voices.json)
-          jq -n --arg voice "$VOICE" --arg text "$(cat vesti.txt)" '{model:"gemini-3.8-flash-lite-tts",input:[{type:"user_input",content:[{type:"text",text:$text,annotations:[{type:"speech_metadata",style:"friendly and professional"}]}]}],response_format:{type:"audio"},generation_config:{speech_config:[{voice:$voice}]}}' > request.json
+          VOICE=Kore
+          jq -n --arg voice "$VOICE" --arg text "$(cat vesti.txt)" '{model:"gemini-3.8-flash-lite-tts",input:[{type:"user_input",content:[{type:"text",text:$text,annotations:[{type:"speech_metadata",style:"Professional Serbian Ekavian TV news anchor. Calm, firm delivery, clear diction and steady pace."}]}]}],response_format:{type:"audio"},generation_config:{speech_config:[{voice:$voice}]}}' > request.json
           curl -fsS --retry 3 --retry-delay 6 --retry-max-time 240 --max-time 120 'https://generativelanguage.googleapis.com/v1beta/interactions' -H "x-goog-api-key: $GEMINI_API_KEY" -H 'Content-Type: application/json' -d @request.json > response.json
           jq -er '[.steps[] | select(.type=="model_output") | .content[] | select(.type=="audio")] | last | .data' response.json | base64 -d > glas.wav
           test -s glas.wav

@@ -13,6 +13,7 @@ on:
   schedule:
     # GitHub cron koristi UTC: obe mogucnosti zimskog/letnjeg sata.
     # Lokalni vecernji prozor propusta i rezervne pokusaje.
+    - cron: '25 17,18 * * *'
     - cron: '40 17,18 * * *'
     - cron: '15 18,19 * * *'
     - cron: '45 18,19 * * *'
@@ -108,7 +109,7 @@ jobs:
           if [ "$GITHUB_EVENT_NAME" = "schedule" ]; then
             OFFICIAL=true
             LOCAL_HHMM=$(date +%H%M)
-            if [ "$LOCAL_HHMM" -lt 1930 ] || [ "$LOCAL_HHMM" -gt 2130 ]; then
+            if [ "$LOCAL_HHMM" -lt 1925 ] || [ "$LOCAL_HHMM" -gt 2130 ]; then
               RUN=false
               echo "Preskocen UTC termin izvan vecernjeg prozora Srbije ($LOCAL_HHMM)."
             fi

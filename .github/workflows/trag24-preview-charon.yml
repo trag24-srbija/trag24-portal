@@ -20,9 +20,8 @@ jobs:
           curl -fsS --retry 2 --max-time 90 'https://generativelanguage.googleapis.com/v1beta/interactions' -H "x-goog-api-key: $GEMINI_API_KEY" -H 'Content-Type: application/json' -d @request.json > response.json
           jq -er '[.steps[] | select(.type=="model_output") | .content[] | select(.type=="audio")] | last | .data' response.json | base64 -d > charon.wav
           test -s charon.wav
-          ffmpeg -v error -i charon.wav -b:a 128k TRAG24-Charon-proba.mp3
       - uses: actions/upload-artifact@v4
         with:
           name: charon-proba
-          path: TRAG24-Charon-proba.mp3
+          path: charon.wav
           retention-days: 1

@@ -74,50 +74,12 @@ HD_CATEGORIES = {
 
 def select_editorial_image(item):
     category = str(item.get("kategorija") or "").strip().casefold()
-    title = str(item.get("naslov") or "").casefold()
-    region = str(item.get("region") or "").strip().casefold()
-    if category == "sport" and re.search(r"košark|evrolig|alimpijević|\bnba\b", title):
-        choice = "kosarka"
-    elif category == "sport" and re.search(r"tenis|đoković|vimbldon|rolan garos", title):
-        choice = "tenis"
-    elif region == "svet" or category == "svet":
-        if re.search(r"diplomat|pregovor|samit|bilateral", title):
-            choice = "diplomatija"
-        elif category == "politika":
-            choice = "svetska-politika"
-        else:
-            choice = "svet"
-    elif category in {"vreme", "vremenska prognoza"} and re.search(r"sneg|snež|mećav", title):
-        choice = "sneg"
-    elif category in {"društvo", "servis", "servisne informacije"} and re.search(
-        r"bez struje|isključenj\w* struj|elektrodistribucij", title
-    ):
-        choice = "struja"
-    elif category in {"društvo", "servis", "servisne informacije"} and re.search(
-        r"bez vode|vodovod|vodosnabdev|prekid isporuke vode", title
-    ):
-        choice = "voda"
-    elif category in {"društvo", "servis", "servisne informacije"} and re.search(
-        r"radovi na (put|auto-put|autoput)|asfaltir|rekonstrukcij\w* ulic", title
-    ):
-        choice = "radovi"
-    elif category in {"društvo", "servis", "servisne informacije"} and re.search(
-        r"tramvaj|gradski prevoz", title
-    ):
-        choice = "servis"
-    else:
-        choice = HD_CATEGORIES.get(category)
-    assets = ROOT / "scripts" / "card_assets"
-    candidates = (choice, "studio") if choice else ("studio",)
-    for candidate in candidates:
+    choice = HD_CATEGORIES.get(category, "sve-vesti")
+    assets = ROOT / "assets" / "rubrike"
+    for candidate in dict.fromkeys((choice, "sve-vesti")):
         try:
-            with Image.open(assets / f"hd-{candidate}.jpg") as photo:
-                if min(photo.size) >= 1080:
-                    photo = photo.convert("RGB")
-                    if candidate == "studio":
-                        # The card draws its own wordmark, address and AI label.
-                        photo = photo.crop((0, 174, photo.width, 1115))
-                    return photo
+            with Image.open(assets / f"{candidate}.webp") as photo:
+                return photo.convert("RGB")
         except OSError:
             continue
     return None

@@ -651,30 +651,15 @@ body {
 const cats=['Sve','Politika','Hronika','Društvo','Sport','Ekonomija','Zabava','Vreme'];const domains={'RTS':'www.rts.rs','N1':'n1info.rs','Danas':'www.danas.rs','Blic':'www.blic.rs','Nova.rs':'nova.rs','Telegraf':'www.telegraf.rs','Kurir':'www.kurir.rs','Novosti':'www.novosti.rs','Politika':'www.politika.rs'};let region='Srbija',active='Sve',items=[];const $=id=>document.getElementById(id);$('year').textContent=new Date().getFullYear();$('today').textContent=new Intl.DateTimeFormat('sr-RS',{timeZone:'Europe/Belgrade',day:'2-digit',month:'long',year:'numeric'}).format(new Date());
 function normCat(c){return {'Opozicija':'Politika','Hapšenja i istrage':'Hronika','Alta banka':'Ekonomija'}[c]||c}function newsRegion(x){return x.region==='Svet'?'Svet':'Srbija'}function formatDate(v){if(!v)return '';const d=new Date(v);if(Number.isNaN(d.getTime()))return '';if(d.getTime()>Date.now()+60000)return 'Vreme u proveri';return new Intl.DateTimeFormat('sr-RS',{timeZone:'Europe/Belgrade',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}).format(d)}
 function sourceNode(x){const div=document.createElement('div');div.className='source';let domain='';try{domain=domains[x.source]||new URL(x.source_url).hostname}catch{}const img=document.createElement('img');img.src='https://www.google.com/s2/favicons?domain='+encodeURIComponent(domain)+'&sz=64';img.alt='';img.loading='lazy';const name=document.createElement('span');name.textContent='Izvor: '+(x.source||domain);const a=document.createElement('a');a.href=x.source_url;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Pročitaj izvor ↗';div.append(img,name,a);return div}
-function newsPhoto(x) {
-  const cat = normCat(x.category);
-  const text = (x.source_title || x.title).toLocaleLowerCase('sr');
-  const matches = (pattern) => pattern.test(text);
-  if (cat === 'Sport') {
-    if (matches(/košark|evrolig|\bnba\b|кошарк|евролиг/)) return 'kosarka';
-    if (matches(/tenis|đoković|тенис|ђоковић/)) return 'tenis';
-  }
-  if (newsRegion(x) === 'Svet') return cat === 'Politika' ? 'svetska-politika' : 'svet';
-  if (cat === 'Društvo') {
-    if (matches(/iseljen|породиц|исељен|porodic|premin|премин/)) return null;
-    if (matches(/bez struje|elektrodistrib|без струје|електродистриб/)) return 'struja';
-    if (matches(/bez vode|vodovod|без воде|водовод/)) return 'voda';
-    if (matches(/radovi na put|asfaltir|радови на пут|асфалт/)) return 'radovi';
-    if (matches(/tramvaj|gradski prevoz|трамвај|градски превоз/)) return 'servis';
-  }
-  if (cat === 'Hronika') return matches(/policij|saobraćajn|udes|полициј|саобраћајн|удес/) ? 'hronika' : null;
-  return {Sport:'sport', Politika:'politika', Ekonomija:'ekonomija', Zabava:'zabava', Vreme:'vreme'}[cat] || null;
-}
-
-const studioPhotoUrl = './scripts/card_assets/hd-studio.jpg?v=2';
+const categoryPhotos = {
+  Politika: 'politika', Hronika: 'hronika', Društvo: 'drustvo',
+  Sport: 'sport', Ekonomija: 'ekonomija', Zabava: 'zabava', Vreme: 'vreme',
+};
+const categoryPhotoBase = './assets/rubrike/';
+const generalPhotoUrl = categoryPhotoBase + 'sve-vesti.webp';
 
 function appendNewsContent(el, x, featured, meta, headline, summary) {
-  const photo = newsPhoto(x) || 'studio';
+  const photo = categoryPhotos[normCat(x.category)] || 'sve-vesti';
   const copy = document.createElement('div');
   copy.className = 'news-copy';
   copy.append(meta, headline);
@@ -695,7 +680,7 @@ function appendNewsContent(el, x, featured, meta, headline, summary) {
   el.append(face, details);
 
   const figure = document.createElement('figure');
-  figure.className = photo === 'studio' ? 'news-visual news-visual-studio' : 'news-visual';
+  figure.className = 'news-visual';
   const img = document.createElement('img');
   img.alt = '';
   img.loading = featured ? 'eager' : 'lazy';
@@ -706,15 +691,14 @@ function appendNewsContent(el, x, featured, meta, headline, summary) {
   el.classList.add('has-news-photo');
   face.prepend(figure);
   img.addEventListener('error', () => {
-    if (!figure.classList.contains('news-visual-studio')) {
-      figure.classList.add('news-visual-studio');
-      img.src = studioPhotoUrl;
+    if (img.getAttribute('src') !== generalPhotoUrl) {
+      img.src = generalPhotoUrl;
       return;
     }
     figure.remove();
     el.classList.remove('has-news-photo');
   });
-  img.src = photo === 'studio' ? studioPhotoUrl : './scripts/card_assets/hd-' + photo + '.jpg';
+  img.src = categoryPhotoBase + photo + '.webp';
 }
 
 function story(x,featured){const el=document.createElement('article');el.className='story';const meta=document.createElement('div');meta.className='meta';const cat=document.createElement('span');cat.className='label';cat.textContent=normCat(x.category);const date=document.createElement('span');date.className='date';date.textContent=formatDate(x.published_at);meta.append(cat,date);const h=document.createElement('h3');h.textContent=x.title;const p=document.createElement('p');p.className='summary';p.textContent=(x.summary||'').replace(/^Prema objavi medija [^:]+:\s*/,'').replace(/\. Navodi nisu nezavisno potvrđeni od strane (FOKUS|TRAG) 24\.?$/,'');appendNewsContent(el,x,featured,meta,h,p);return el}

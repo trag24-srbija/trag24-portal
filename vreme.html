@@ -16,6 +16,9 @@
     .back{color:#fff;border:1px solid #ffffff66;border-radius:10px;padding:10px 15px;text-decoration:none;font-weight:650;font-size:14px}
     .hero{padding:44px 0 28px}.eyebrow{color:#9b741b;text-transform:uppercase;font-size:12px;letter-spacing:2px;font-weight:800}
     h1{font-size:clamp(29px,5vw,45px);line-height:1.1;margin:10px 0}.intro{color:var(--muted);max-width:680px;line-height:1.6;margin:0}
+    .weather-illustration{margin:0 0 22px}
+    .weather-illustration img{display:block;width:100%;height:clamp(150px,32vw,285px);object-fit:cover;border-radius:14px}
+    .weather-illustration figcaption{margin-top:5px;color:#526478;font-size:12px}
     .toolbar{margin:20px 0 22px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
     #updated{font-size:13px;color:var(--muted)}
     input{border:1px solid var(--border);border-radius:12px;padding:13px 16px;width:min(100%,310px);font-size:15px;background:#fff;outline-color:var(--gold)}
@@ -39,6 +42,7 @@
   <header><div class="wrap top"><a class="logo" href="./index.html">TRAG <span>24</span></a><a class="back" href="./index.html">← Nazad na vesti</a></div></header>
   <main class="wrap">
     <section class="hero"><div class="eyebrow">TRAG 24 • Vreme u Srbiji</div><h1>Vremenska prognoza</h1><p class="intro">Pregled prognoziranih temperatura i vremenskih prilika za naredna tri dana, po gradovima. Podaci se automatski osvežavaju; prognoza nije isto što i trenutno merenje.</p></section>
+    <figure class="weather-illustration"><img src="./assets/rubrike/vreme.webp" alt="" width="1122" height="1402" decoding="async"><figcaption>AI ilustracija</figcaption></figure>
     <div class="toolbar"><div id="updated" role="status">Učitavanje prognoze…</div><input id="search" type="search" aria-label="Pronađi grad" placeholder="Pronađi grad…"></div>
     <section id="cities" class="grid" aria-label="Prognoze po gradovima"></section>
     <p class="note">Za opasne vremenske pojave pratite <a href="https://www.hidmet.gov.rs/latin/upozorenja/index1.php" target="_blank" rel="noopener noreferrer">zvanična upozorenja RHMZ Srbije</a>. Prognoze mogu da se promene; navedeni minimumi i maksimumi izračunati su iz raspoloživih modelskih satnih podataka.</p>

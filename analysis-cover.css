@@ -8,12 +8,16 @@
   .analysis-brand b { background:#c61338; padding:.12em .2em; border-radius:4px; }
   .analysis-cover .analysis-label { position:absolute; top:3%; right:3%; background:#0c192deb; padding:3px 5px; border-radius:4px; font:700 clamp(9px,2.7cqw,14px)/1.2 system-ui,sans-serif; }
   .analysis-panel {
-    position:absolute; inset:50% 1.5% 13.5%; box-sizing:border-box; overflow:hidden;
+    position:absolute; inset:48% 1.5% 13.5%; box-sizing:border-box; overflow:hidden;
     padding:2.5% 3%; border:1px solid #70a9d5; border-radius:10px;
     background:linear-gradient(140deg,#0c3152c9,#0a1b34ed);
   }
   .analysis-panel .analysis-meta { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:4px 8px; padding-bottom:1.5%; border-bottom:1px solid #78add5; font:600 clamp(9px,2.8cqw,15px)/1.25 system-ui,sans-serif; }
-  .analysis-panel .analysis-category { padding:3px 5px; border-radius:4px; background:#194b86; }
+  .analysis-panel .analysis-category {
+    max-width:100%; overflow-wrap:anywhere; padding:3px 8px;
+    border-radius:4px; background:#194b86;
+    font-size:16px; font-size:clamp(14px,5cqw,26px); font-weight:800; line-height:1.12;
+  }
   .analysis-cover .analysis-panel :is(h1,h2) {
     margin:3% 0 0 !important; color:#fff !important;
     font-family:system-ui,sans-serif !important; font-weight:800 !important;

@@ -13,8 +13,8 @@ NAVY = "#071629"
 NAVY_LIGHT = "#142C49"
 WHITE = "#FFF9ED"
 RED = "#BA2039"
-CARD_LAYOUT = "editorial-glass-v4"
-VALID_LAYOUTS = {CARD_LAYOUT}
+CARD_LAYOUT = "editorial-glass-v5"
+VALID_LAYOUTS = {CARD_LAYOUT, "editorial-glass-v4"}
 
 FONT_DIR = Path("/usr/share/fonts/truetype/dejavu")
 REGULAR = FONT_DIR / "DejaVuSans.ttf"
@@ -127,14 +127,19 @@ def draw_poster(item, width, height, destination, asset=None, illustration=None)
         item.get("kategorija") or "VESTI"
     ).upper()
     category_y = panel_top + 25
-    category_font = font(28, True)
-    while category and draw.textlength(category, font=category_font) > right - left:
-        category = category[:-1]
+    category_font = font(42, True)
+    while draw.textlength(category, font=category_font) > right - left and category_font.size > 32:
+        category_font = font(category_font.size - 2, True)
+    if draw.textlength(category, font=category_font) > right - left:
+        while draw.textlength(category + "…", font=category_font) > right - left:
+            category = category[:-1]
+        category = category.rstrip() + "…"
     badge_width = round(draw.textlength(category, font=category_font))
-    draw.rounded_rectangle((left - 9, category_y - 6, left + badge_width + 9, category_y + 32),
-                           radius=6, fill="#144EAA")
+    badge_bottom = category_y + draw.textbbox((0, 0), category, font=category_font, anchor="lt")[3] + 9
+    draw.rounded_rectangle((left - 10, category_y - 7, left + badge_width + 10, badge_bottom),
+                           radius=7, fill="#144EAA")
     draw.text((left, category_y), category, font=category_font, fill=WHITE, anchor="lt")
-    rule_y = category_y + 41
+    rule_y = badge_bottom + 9
     draw.line((left, rule_y, right, rule_y), fill="#6DA6CF", width=3)
 
     top = rule_y + 22

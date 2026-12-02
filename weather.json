@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-02T03:59:18.803972+00:00",
+  "updated_at": "2026-12-02T10:08:42.295599+00:00",
   "source": "MET Norway",
   "source_url": "https://api.met.no/",
   "license": "CC BY 4.0",
@@ -11,7 +11,7 @@
       "forecast": [
         {
           "date": "2026-12-02",
-          "min_c": -6,
+          "min_c": -3,
           "max_c": 0,
           "condition": "Vedro",
           "icon": "☀️"
@@ -25,21 +25,21 @@
         },
         {
           "date": "2026-12-04",
-          "min_c": -3,
+          "min_c": -4,
           "max_c": 2,
           "condition": "Oblačno",
           "icon": "☁️"
         }
       ],
-      "retrieved_at": "2026-12-02T03:59:10.298967+00:00"
+      "retrieved_at": "2026-12-02T10:08:33.075962+00:00"
     },
     {
       "name": "Novi Sad",
       "forecast": [
         {
           "date": "2026-12-02",
-          "min_c": -6,
-          "max_c": 1,
+          "min_c": -3,
+          "max_c": 0,
           "condition": "Vedro",
           "icon": "☀️"
         },
@@ -53,29 +53,29 @@
         {
           "date": "2026-12-04",
           "min_c": -4,
-          "max_c": 4,
-          "condition": "Vedro",
-          "icon": "☀️"
+          "max_c": 2,
+          "condition": "Delimično oblačno",
+          "icon": "🌤️"
         }
       ],
-      "retrieved_at": "2026-12-02T03:59:11.226986+00:00"
+      "retrieved_at": "2026-12-02T10:08:33.987759+00:00"
     },
     {
       "name": "Niš",
       "forecast": [
         {
           "date": "2026-12-02",
-          "min_c": -7,
-          "max_c": -1,
+          "min_c": -6,
+          "max_c": 0,
           "condition": "Vedro",
           "icon": "☀️"
         },
         {
           "date": "2026-12-03",
           "min_c": -8,
-          "max_c": 2,
-          "condition": "Vedro",
-          "icon": "☀️"
+          "max_c": 3,
+          "condition": "Delimično oblačno",
+          "icon": "🌤️"
         },
         {
           "date": "2026-12-04",
@@ -85,7 +85,7 @@
           "icon": "☀️"
         }
       ],
-      "retrieved_at": "2026-12-02T03:59:12.202548+00:00"
+      "retrieved_at": "2026-12-02T10:08:34.765238+00:00"
     },
     {
       "name": "Kragujevac",
@@ -94,60 +94,60 @@
           "date": "2026-12-02",
           "min_c": -11,
           "max_c": -2,
-          "condition": "Delimično oblačno",
-          "icon": "🌤️"
+          "condition": "Vedro",
+          "icon": "☀️"
         },
         {
           "date": "2026-12-03",
           "min_c": -11,
           "max_c": 1,
-          "condition": "Vedro",
-          "icon": "☀️"
+          "condition": "Delimično oblačno",
+          "icon": "🌤️"
         },
         {
           "date": "2026-12-04",
           "min_c": -10,
           "max_c": 2,
-          "condition": "Oblačno",
-          "icon": "☁️"
+          "condition": "Delimično oblačno",
+          "icon": "🌤️"
         }
       ],
-      "retrieved_at": "2026-12-02T03:59:13.375923+00:00"
+      "retrieved_at": "2026-12-02T10:08:36.877052+00:00"
     },
     {
       "name": "Subotica",
       "forecast": [
         {
           "date": "2026-12-02",
-          "min_c": -6,
-          "max_c": 1,
+          "min_c": -5,
+          "max_c": -1,
           "condition": "Delimično oblačno",
           "icon": "🌤️"
         },
         {
           "date": "2026-12-03",
-          "min_c": -6,
-          "max_c": 3,
+          "min_c": -7,
+          "max_c": 2,
           "condition": "Vedro",
           "icon": "☀️"
         },
         {
           "date": "2026-12-04",
-          "min_c": -4,
+          "min_c": -5,
           "max_c": 4,
-          "condition": "Delimično oblačno",
-          "icon": "🌤️"
+          "condition": "Vedro",
+          "icon": "☀️"
         }
       ],
-      "retrieved_at": "2026-12-02T03:59:14.299261+00:00"
+      "retrieved_at": "2026-12-02T10:08:38.406240+00:00"
     },
     {
       "name": "Smederevo",
       "forecast": [
         {
           "date": "2026-12-02",
-          "min_c": -6,
-          "max_c": 1,
+          "min_c": -4,
+          "max_c": 0,
           "condition": "Vedro",
           "icon": "☀️"
         },
@@ -160,21 +160,21 @@
         },
         {
           "date": "2026-12-04",
-          "min_c": -3,
-          "max_c": 2,
+          "min_c": -4,
+          "max_c": 3,
           "condition": "Oblačno",
           "icon": "☁️"
         }
       ],
-      "retrieved_at": "2026-12-02T03:59:15.223731+00:00"
+      "retrieved_at": "2026-12-02T10:08:39.206809+00:00"
     },
     {
       "name": "Velika Plana",
       "forecast": [
         {
           "date": "2026-12-02",
-          "min_c": -9,
-          "max_c": -1,
+          "min_c": -6,
+          "max_c": 0,
           "condition": "Vedro",
           "icon": "☀️"
         },
@@ -188,26 +188,26 @@
         {
           "date": "2026-12-04",
           "min_c": -6,
-          "max_c": 2,
-          "condition": "Oblačno",
-          "icon": "☁️"
+          "max_c": 3,
+          "condition": "Delimično oblačno",
+          "icon": "🌤️"
         }
       ],
-      "retrieved_at": "2026-12-02T03:59:16.139299+00:00"
+      "retrieved_at": "2026-12-02T10:08:40.041345+00:00"
     },
     {
       "name": "Kraljevo",
       "forecast": [
         {
           "date": "2026-12-02",
-          "min_c": -14,
+          "min_c": -9,
           "max_c": -5,
           "condition": "Vedro",
           "icon": "☀️"
         },
         {
           "date": "2026-12-03",
-          "min_c": -10,
+          "min_c": -11,
           "max_c": 0,
           "condition": "Delimično oblačno",
           "icon": "🌤️"
@@ -216,18 +216,18 @@
           "date": "2026-12-04",
           "min_c": -9,
           "max_c": 1,
-          "condition": "Oblačno",
-          "icon": "☁️"
+          "condition": "Delimično oblačno",
+          "icon": "🌤️"
         }
       ],
-      "retrieved_at": "2026-12-02T03:59:17.111375+00:00"
+      "retrieved_at": "2026-12-02T10:08:40.711837+00:00"
     },
     {
       "name": "Užice",
       "forecast": [
         {
           "date": "2026-12-02",
-          "min_c": -11,
+          "min_c": -6,
           "max_c": 0,
           "condition": "Vedro",
           "icon": "☀️"
@@ -236,25 +236,25 @@
           "date": "2026-12-03",
           "min_c": -11,
           "max_c": 5,
-          "condition": "Delimično oblačno",
-          "icon": "🌤️"
+          "condition": "Vedro",
+          "icon": "☀️"
         },
         {
           "date": "2026-12-04",
           "min_c": -8,
           "max_c": 3,
-          "condition": "Oblačno",
-          "icon": "☁️"
+          "condition": "Delimično oblačno",
+          "icon": "🌤️"
         }
       ],
-      "retrieved_at": "2026-12-02T03:59:18.033950+00:00"
+      "retrieved_at": "2026-12-02T10:08:41.658301+00:00"
     },
     {
       "name": "Novi Pazar",
       "forecast": [
         {
           "date": "2026-12-02",
-          "min_c": -8,
+          "min_c": -6,
           "max_c": 3,
           "condition": "Vedro",
           "icon": "☀️"
@@ -270,11 +270,11 @@
           "date": "2026-12-04",
           "min_c": -6,
           "max_c": 6,
-          "condition": "Oblačno",
-          "icon": "☁️"
+          "condition": "Delimično oblačno",
+          "icon": "🌤️"
         }
       ],
-      "retrieved_at": "2026-12-02T03:59:18.803892+00:00"
+      "retrieved_at": "2026-12-02T10:08:42.295538+00:00"
     }
   ]
 }

@@ -52,3 +52,47 @@ jobs:
             git pull --rebase origin main
             git push origin HEAD:main
           fi
+
+      - name: Potvrdi najnovije vesti na javnom sajtu
+        timeout-minutes: 11
+        run: |
+          python -u - <<'PY'
+          import json
+          import time
+          from datetime import datetime, timezone
+          from pathlib import Path
+          from urllib.request import Request, urlopen
+
+          def timestamp(document):
+              value = datetime.fromisoformat(document["updated_at"])
+              if value.tzinfo is None:
+                  raise ValueError("updated_at mora da sadrži vremensku zonu")
+              return value
+
+          expected = timestamp(json.loads(Path("news.json").read_text(encoding="utf-8")))
+          deadline = time.monotonic() + 600
+          while True:
+              try:
+                  remaining = max(1, deadline - time.monotonic())
+                  request = Request(
+                      f"https://www.trag24.rs/news.json?verify={time.time_ns()}",
+                      headers={"Cache-Control": "no-cache", "Accept": "application/json"},
+                  )
+                  with urlopen(request, timeout=min(10, remaining)) as response:
+                      public = json.load(response)
+                  actual = timestamp(public)
+                  if not isinstance(public.get("articles"), list) or not public["articles"]:
+                      raise ValueError("javni JSON nema vesti")
+                  if actual > datetime.now(timezone.utc):
+                      raise ValueError("javni updated_at je u budućnosti")
+                  if actual >= expected:
+                      print(f"Objava potvrđena: javno {actual.isoformat()}, očekivano {expected.isoformat()}")
+                      break
+                  print(f"Čekam GitHub Pages: javno {actual.isoformat()}, očekivano {expected.isoformat()}")
+              except (OSError, ValueError, TypeError, KeyError) as error:
+                  print(f"Javni JSON trenutno nije potvrđen: {error}")
+              remaining = deadline - time.monotonic()
+              if remaining <= 0:
+                  raise SystemExit("::error title=GitHub Pages::Uvoz je sačuvan, ali javna objava nije potvrđena u 10 minuta.")
+              time.sleep(min(30, remaining))
+          PY

@@ -10,6 +10,10 @@ on:
         description: 'Napravi zvanicnu emisiju'
         type: boolean
         default: false
+  workflow_run:
+    workflows: [TRAG 24 - automatske vesti]
+    types: [completed]
+    branches: [main]
   schedule:
     # GitHub cron koristi UTC: obe mogucnosti zimskog/letnjeg sata.
     # Lokalni vecernji prozor propusta i rezervne pokusaje.
@@ -88,7 +92,7 @@ jobs:
           print('OK: Python i premium natpisi')
           PY
   vesti:
-    if: github.event.schedule != '10 20 * * *' && github.event.schedule != '10 21 * * *' && (github.event_name != 'push' || contains(github.event.head_commit.message, '[emit-vesti-20-2026-11-23]'))
+    if: (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success') && github.event.schedule != '10 20 * * *' && github.event.schedule != '10 21 * * *' && (github.event_name != 'push' || contains(github.event.head_commit.message, '[emit-vesti-20]'))
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -106,7 +110,7 @@ jobs:
           TAG="vesti-$DATE-20"
           RUN=true
           OFFICIAL=false
-          if [ "$GITHUB_EVENT_NAME" = "schedule" ]; then
+          if [ "$GITHUB_EVENT_NAME" = "schedule" ] || [ "$GITHUB_EVENT_NAME" = "workflow_run" ]; then
             OFFICIAL=true
             LOCAL_HHMM=$(date +%H%M)
             if [ "$LOCAL_HHMM" -lt 1925 ] || [ "$LOCAL_HHMM" -gt 2130 ]; then

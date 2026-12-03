@@ -7,7 +7,7 @@ const PUBLIC_NEWS = "https://www.trag24.rs/news.json";
 const REPOSITORY = "https://api.github.com/repos/trag24-srbija/trag24-portal";
 const WORKFLOW = REPOSITORY + "/actions/workflows/trag24-vesti.yml";
 const SOURCE_NEWS = "https://raw.githubusercontent.com/trag24-srbija/trag24-portal/main/news.json";
-const MAX_AGE_MS = 20 * 60_000;
+const MAX_AGE_MS = 10 * 60_000;
 const MAX_PUBLISH_DELAY_MS = 10 * 60_000;
 const ACTIVE_STATES = new Set(["queued", "in_progress", "requested", "waiting", "pending"]);
 

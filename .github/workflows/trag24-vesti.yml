@@ -8,6 +8,7 @@ on:
       - scripts/update_news.py
       - scripts/rewrite_headlines.py
       - .github/workflows/trag24-vesti.yml
+      - .github/trag24-news-refresh.txt
   schedule:
   - cron: '9,24,39,54 * * * *'
 

@@ -3,6 +3,7 @@ name: TRAG 24 - automatske vesti
 on:
   workflow_dispatch:
   push:
+    branches: [main]
     paths:
       - scripts/update_news.py
       - scripts/rewrite_headlines.py
@@ -24,6 +25,7 @@ jobs:
       - name: Preuzmi repozitorijum
         uses: actions/checkout@v4
         with:
+          ref: main
           fetch-depth: 0
       - name: Podesi Python
         uses: actions/setup-python@v5

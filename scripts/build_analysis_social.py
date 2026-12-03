@@ -169,11 +169,18 @@ def write_page(item, uid, image_path, image_url, analytics):
     description = summary(item)
     category = str(item.get("kategorija") or "Analize")
     asset = {
-        "Hronika": "analiza-hronika", "Sport": "analiza-sport",
-        "Društvo": "analiza-drustvo", "Zabava": "analiza-zabava",
-        "Politika": "hd-politika", "Ekonomija": "hd-ekonomija", "Vreme": "hd-vreme",
-    }.get(category, "hd-studio")
-    image_src = f"../scripts/card_assets/{asset}.jpg"
+        "politika": "politika",
+        "hronika": "hronika",
+        "društvo": "drustvo",
+        "sport": "sport",
+        "ekonomija": "ekonomija",
+        "zabava": "zabava",
+        "vreme": "vreme",
+        "vremenska prognoza": "vreme",
+        "kultura": "zabava",
+        "privreda": "ekonomija",
+    }.get(category.strip().casefold(), "sve-vesti")
+    image_src = f"../assets/rubrike/{asset}.webp"
     source_footer = ""
     for source in item.get("izvori") or []:
         if not isinstance(source, str) or not source.startswith(("https://", "http://")):

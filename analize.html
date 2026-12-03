@@ -130,12 +130,19 @@ footer a{color:white}
     for (const a of vidljive) {
       const kartica = element('article', 'card', '');
       const rubrika = {
-        'Hronika': 'analiza-hronika', 'Sport': 'analiza-sport',
-        'Društvo': 'analiza-drustvo', 'Zabava': 'analiza-zabava',
-        'Politika': 'hd-politika', 'Ekonomija': 'hd-ekonomija', 'Vreme': 'hd-vreme'
-      }[a.kategorija];
-      const rezerva = './scripts/card_assets/hd-studio.jpg?v=2';
-      const putanjaSlike = rubrika ? './scripts/card_assets/' + rubrika + '.jpg' : rezerva;
+        "politika": "politika",
+        "hronika": "hronika",
+        "društvo": "drustvo",
+        "sport": "sport",
+        "ekonomija": "ekonomija",
+        "zabava": "zabava",
+        "vreme": "vreme",
+        "vremenska prognoza": "vreme",
+        "kultura": "zabava",
+        "privreda": "ekonomija",
+      }[(a.kategorija || '').trim().toLocaleLowerCase('sr')];
+      const rezerva = './assets/rubrike/sve-vesti.webp';
+      const putanjaSlike = rubrika ? './assets/rubrike/' + rubrika + '.webp' : rezerva;
 
       const slika = document.createElement('img');
       slika.alt = 'Ilustracija analize: ' + (a.naslov || 'TRAG 24');

@@ -9,7 +9,10 @@ on:
       - 'scripts/update_analize.py'
       - 'scripts/generate_images.py'
       - '.github/workflows/trag24-analize.yml'
-      - '.github/trag24-news-refresh.txt'
+  workflow_run:
+    workflows: [TRAG 24 - automatske vesti]
+    types: [completed]
+    branches: [main]
   schedule:
         - cron: '15 * * * *'
 
@@ -22,6 +25,10 @@ concurrency:
 
 jobs:
   obrada-analiza:
+    if: >-
+      github.event_name != 'workflow_run' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       startsWith(github.event.workflow_run.head_commit.message, 'TRAG 24: rezervno osvežavanje vesti'))
     runs-on: ubuntu-latest
 
     steps:

@@ -4,10 +4,12 @@ name: TRAG 24 - automatska obrada analiza
 on:
   workflow_dispatch:
   push:
+    branches: [main]
     paths:
       - 'scripts/update_analize.py'
       - 'scripts/generate_images.py'
       - '.github/workflows/trag24-analize.yml'
+      - '.github/trag24-news-refresh.txt'
   schedule:
         - cron: '15 * * * *'
 
@@ -25,6 +27,9 @@ jobs:
     steps:
       - name: Preuzmi repozitorijum
         uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
 
       - name: Podesi Python
         uses: actions/setup-python@v5

@@ -170,43 +170,94 @@ jobs:
           DATE_FOR_REELS: ${{ steps.media.outputs.day }}
           PRODUCER_RUN_ID: ${{ steps.media.outputs.producer_run_id }}
           VIDEO_ARTIFACT_ID: ${{ steps.media.outputs.artifact_id }}
-      - name: Prosledi tri Reels objave u Make
+      - name: Prosledi Reels u Make i evidentiraj ishod po mreži
         if: steps.media.outputs.ready == 'true'
         env:
           TAG: ${{ steps.media.outputs.tag }}
         shell: bash
         run: |
           set -euo pipefail
-          for config in FB_HOOK IG_HOOK TT_HOOK; do
-            if [ -z "${!config}" ]; then
-              echo "::error::Make webhook nije konfigurisan: $config."
-              exit 1
+          assets=$(gh release view "$TAG" --json assets --jq '.assets[].name')
+          issues=0
+
+          save_receipt() {
+            local status=$1 http_status=$2
+            jq -n --slurpfile packet make-2000.json \
+              --arg platform "$platform" --arg status "$status" \
+              --arg http_status "$http_status" --arg run "$GITHUB_RUN_ID" \
+              --arg at "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+              '{date: $packet[0].date, post_id: $packet[0].posts[0].id,
+                platform: $platform, status: $status, http_status: $http_status,
+                delivery_run_id: $run, updated_at: $at}' > "$receipt" || return
+            gh release upload "$TAG" "$receipt" --clobber
+          }
+
+          for platform in facebook instagram tiktok; do
+            receipt="make-2000-$platform.json"
+            case "$platform" in
+              facebook) hook="$FB_HOOK" ;;
+              instagram) hook="$IG_HOOK" ;;
+              tiktok) hook="$TT_HOOK" ;;
+            esac
+
+            if grep -Fxq "$receipt" <<< "$assets"; then
+              if ! gh release download "$TAG" --pattern "$receipt" --clobber; then
+                echo "::error::$platform: prethodna potvrda nije dostupna."
+                issues=1
+                continue
+              fi
+              if ! prior=$(jq -er '.status' "$receipt"); then
+                echo "::error::$platform: prethodna potvrda je nečitljiva."
+                issues=1
+                continue
+              fi
+              case "$prior" in
+                accepted) echo "$platform: Make je već primio paket."; continue ;;
+                rejected) ;;
+                *)
+                  echo "::error::$platform: prethodno slanje treba proveriti u Make istoriji pre ponavljanja."
+                  issues=1
+                  continue
+                  ;;
+              esac
+            fi
+
+            if [ -z "$hook" ]; then
+              echo "::error::$platform: Make webhook nije konfigurisan."
+              issues=1
+              continue
+            fi
+
+            if ! save_receipt sending ""; then
+              echo "::error::$platform: pokušaj nije upisan, slanje je preskočeno."
+              issues=1
+              continue
+            fi
+
+            # Jedan HTTP pokušaj. Istek vremena može značiti da je Make već primio paket.
+            if code=$(curl -s --max-time 45 -X POST -H 'Content-Type: application/json' \
+                --data-binary @make-2000.json -o /dev/null -w '%{http_code}' "$hook"); then
+              case "$code" in
+                200|201|202) status=accepted ;;
+                401|403|404|410|429) status=rejected ;;
+                *) status=uncertain ;;
+              esac
+            else
+              status=uncertain
+            fi
+
+            if ! save_receipt "$status" "$code"; then
+              echo "::error::$platform: ishod nije upisan. Proveriti Make istoriju."
+              issues=1
+              continue
+            fi
+
+            if [ "$status" = accepted ]; then
+              echo "$platform: Make je primio paket (HTTP $code). Javna objava proverava se zasebno."
+            else
+              echo "::error::$platform: $status (HTTP $code)."
+              issues=1
             fi
           done
-          sent=0
-          for platform in Facebook Instagram TikTok; do
-            case "$platform" in
-              Facebook) HOOK="$FB_HOOK";;
-              Instagram) HOOK="$IG_HOOK";;
-              TikTok) HOOK="$TT_HOOK";;
-            esac
-            code=$(curl -sS --max-time 45 --retry 2 --retry-delay 5 --retry-all-errors \
-              -X POST -H 'Content-Type: application/json' --data-binary @make-2000.json \
-              -o "/tmp/make-$platform.json" -w '%{http_code}' "$HOOK")
-            case "$code" in
-              200|201|202) echo "$platform: Make primio paket (HTTP $code)."; sent=$((sent+1));;
-              *) echo "::error::$platform: Make odbio paket (HTTP $code)."; exit 1;;
-            esac
-          done
-          test "$sent" -eq 3
-          python - <<'PY'
-          import json
-          from pathlib import Path
-          p=json.loads(Path("make-2000.json").read_text(encoding="utf-8"))
-          Path("make-2000-sent-v2.json").write_text(json.dumps({
-              "date":p["date"],"post_id":p["posts"][0]["id"],
-              "status":"Accepted by configured Make webhooks; final platform publishing must be checked in Make History"
-          },ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-          PY
-          gh release upload "$TAG" make-2000-sent-v2.json --clobber
-          echo "Slanje zavrseno. HTTP 200 znaci prijem u Make, ne potvrdu Reels objavljivanja."
+
+          exit "$issues"

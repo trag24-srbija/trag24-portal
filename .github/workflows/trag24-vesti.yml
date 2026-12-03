@@ -7,6 +7,7 @@ on:
     paths:
       - scripts/update_news.py
       - scripts/rewrite_headlines.py
+      - scripts/generate_rss.py
       - .github/workflows/trag24-vesti.yml
       - .github/trag24-news-refresh.txt
   schedule:
@@ -36,11 +37,13 @@ jobs:
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: python scripts/update_news.py
-      - name: Sacuvaj nove vesti
+      - name: Osvezi RSS iz istih vesti
+        run: python scripts/generate_rss.py
+      - name: Sacuvaj nove vesti i RSS
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add news.json
+          git add news.json feed.xml
           if ! git diff --cached --quiet; then
             git commit -m "TRAG 24: azurirane vesti"
             git pull --rebase origin main

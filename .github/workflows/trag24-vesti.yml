@@ -8,7 +8,7 @@ on:
       - scripts/rewrite_headlines.py
       - .github/workflows/trag24-vesti.yml
   schedule:
-  - cron: '7,22,37,52 * * * *'
+  - cron: '9,24,39,54 * * * *'
 
 permissions:
   contents: write

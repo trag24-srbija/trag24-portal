@@ -2,6 +2,10 @@ name: TRAG 24 - VESTI U 20 - Reels Make
 
 on:
   workflow_dispatch:
+  workflow_run:
+    workflows: [TRAG 24 - VESTI U 20]
+    types: [completed]
+    branches: [main]
   push:
     paths:
       - '.github/workflows/trag24-vesti-20-make.yml'
@@ -24,8 +28,9 @@ concurrency:
 
 jobs:
   predaja-make:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 45
     env:
       TZ: Europe/Belgrade
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -44,7 +49,7 @@ jobs:
           echo "tag=$TAG" >> "$GITHUB_OUTPUT"
           echo "day=$DAY" >> "$GITHUB_OUTPUT"
           NOW_HHMM=$(date +%H%M)
-          if [ "$GITHUB_EVENT_NAME" = schedule ] && [ "$NOW_HHMM" -ge 1954 ] && [ "$NOW_HHMM" -lt 2000 ]; then
+          if { [ "$GITHUB_EVENT_NAME" = schedule ] && [ "$NOW_HHMM" -ge 1954 ]; } || { [ "$GITHUB_EVENT_NAME" = workflow_run ] && [ "$NOW_HHMM" -ge 1925 ]; }; then
             TARGET=$(date -d "$DAY 20:00" +%s)
             NOW=$(date +%s)
             if [ "$NOW" -lt "$TARGET" ]; then sleep "$((TARGET - NOW))"; fi

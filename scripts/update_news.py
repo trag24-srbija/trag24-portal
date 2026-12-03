@@ -29,7 +29,7 @@ FEEDS = {
     'Vreme': 'https://vreme.com/feed/',
     'Insajder': 'https://insajder.net/feed/',
     '021.rs': 'https://www.021.rs/rss/',
-    'Niške Vesti': 'https://niskevesti.rs/feed/',
+    'Niške Vesti': 'https://niskevesti.rs/rss.xml',
     'Južne vesti': 'https://www.juznevesti.com/feed/',
 
 

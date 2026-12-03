@@ -11,7 +11,10 @@ on:
       - .github/workflows/trag24-vesti.yml
       - .github/trag24-news-refresh.txt
   schedule:
-  - cron: '9,24,39,54 * * * *'
+    - cron: '4 * * * *'
+    - cron: '19 * * * *'
+    - cron: '34 * * * *'
+    - cron: '49 * * * *'
 
 permissions:
   contents: write

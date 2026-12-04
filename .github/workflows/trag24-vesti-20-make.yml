@@ -11,7 +11,7 @@ on:
       - '.github/workflows/trag24-vesti-20-make.yml'
   schedule:
     # Pripremi predaju pre punog sata; video se šalje od 20:00.
-    - cron: '54 19 * * *'
+    - cron: '47 19 * * *'
       timezone: 'Europe/Belgrade'
     # Prvi rezervni termin u 20:00 po lokalnom vremenu, uz DST proveru.
     - cron: '0 18,19 * * *'
@@ -30,7 +30,7 @@ jobs:
   predaja-make:
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 65
     env:
       TZ: Europe/Belgrade
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -49,7 +49,7 @@ jobs:
           echo "tag=$TAG" >> "$GITHUB_OUTPUT"
           echo "day=$DAY" >> "$GITHUB_OUTPUT"
           NOW_HHMM=$(date +%H%M)
-          if { [ "$GITHUB_EVENT_NAME" = schedule ] && [ "$NOW_HHMM" -ge 1954 ]; } || { [ "$GITHUB_EVENT_NAME" = workflow_run ] && [ "$NOW_HHMM" -ge 1925 ]; }; then
+          if { [ "$GITHUB_EVENT_NAME" = schedule ] && [ "$NOW_HHMM" -ge 1947 ]; } || { [ "$GITHUB_EVENT_NAME" = workflow_run ] && [ "$NOW_HHMM" -ge 1907 ]; }; then
             TARGET=$(date -d "$DAY 20:00" +%s)
             NOW=$(date +%s)
             if [ "$NOW" -lt "$TARGET" ]; then sleep "$((TARGET - NOW))"; fi

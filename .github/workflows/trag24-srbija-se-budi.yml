@@ -132,7 +132,7 @@ jobs:
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" "${FILES[@]}" --clobber
           else
-            gh release create "$TAG" "${FILES[@]}" --draft --target "$GITHUB_SHA" --title "TRAG 24 - SRBIJA SE BUDI - $DATE" --notes "Jutarnji video iz objavljenih analiza sa vise izvora. Nacrt za pregled. Nije objavljeno na drustvenim mrezama." --latest=false
+            gh release create "$TAG" "${FILES[@]}" --draft --title "TRAG 24 - SRBIJA SE BUDI - $DATE" --notes "Jutarnji video iz objavljenih analiza sa vise izvora. Nacrt za pregled. Nije objavljeno na drustvenim mrezama." --latest=false
           fi
           # A scheduled, source-checked edition must be publicly downloadable by Make.
           # Manual preview never publishes unless explicitly approved.

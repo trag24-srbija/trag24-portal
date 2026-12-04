@@ -11,10 +11,10 @@ on:
       - .github/workflows/trag24-vesti.yml
       - .github/trag24-news-refresh.txt
   schedule:
-    - cron: '4 * * * *'
-    - cron: '19 * * * *'
-    - cron: '34 * * * *'
-    - cron: '49 * * * *'
+    - cron: '8 * * * *'
+    - cron: '23 * * * *'
+    - cron: '38 * * * *'
+    - cron: '53 * * * *'
 
 permissions:
   contents: write
@@ -26,6 +26,7 @@ concurrency:
 jobs:
   objavljivanje:
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     steps:
       - name: Preuzmi repozitorijum
         uses: actions/checkout@v4

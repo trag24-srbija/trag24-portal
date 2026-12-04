@@ -1,6 +1,13 @@
 name: TRAG 24 - SRBIJA SE BUDI 08
 
 on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/trag24-srbija-se-budi.yml']
+  workflow_run:
+    workflows: [TRAG 24 - automatske vesti]
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
     inputs:
       date:
@@ -15,6 +22,8 @@ on:
         default: false
   schedule:
     # Ranija priprema ostavlja vreme za izradu; slanje i dalje čeka 08:00.
+    - cron: '10 7 * * *'
+      timezone: 'Europe/Belgrade'
     - cron: '25 7 * * *'
       timezone: 'Europe/Belgrade'
     - cron: '50 7 * * *'
@@ -31,8 +40,11 @@ concurrency:
 
 jobs:
   priprema:
+    if: >-
+      (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success') &&
+      (github.event_name != 'push' || contains(github.event.head_commit.message, '[emit-srbija-se-budi]'))
     runs-on: ubuntu-latest
-    timeout-minutes: 55
+    timeout-minutes: 80
     steps:
       - name: Proveri da li je današnje izdanje već poslato u objavu
         id: existing
@@ -44,7 +56,14 @@ jobs:
         run: |
           set -euo pipefail
           DAY=${DATE_OVERRIDE:-$(date +%F)}
-          if { [ "$GITHUB_EVENT_NAME" = schedule ] || [ "$MANUAL_APPROVED" = true ]; } && gh release view "srbija-se-budi-$DAY" --repo "$GITHUB_REPOSITORY" --json isDraft --jq '.isDraft == false' | grep -qx true; then
+          if [ "$GITHUB_EVENT_NAME" = workflow_run ]; then
+            local_time=$(date +%H%M)
+            if [[ "$local_time" < 0710 || "$local_time" > 0930 ]]; then
+              echo 'skip=true' >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          fi
+          if { [ "$GITHUB_EVENT_NAME" != workflow_dispatch ] || [ "$MANUAL_APPROVED" = true ]; } && gh release view "srbija-se-budi-$DAY" --repo "$GITHUB_REPOSITORY" --json isDraft --jq '.isDraft == false' | grep -qx true; then
             echo 'skip=true' >> "$GITHUB_OUTPUT"
           fi
       - name: Preuzmi repo
@@ -101,11 +120,14 @@ jobs:
             echo "Preview saved as artifact."
             exit 0
           fi
-          if [ "$GITHUB_EVENT_NAME" = schedule ]; then
+          if [ "$GITHUB_EVENT_NAME" != workflow_dispatch ]; then
             NOW=$(date +%s)
             TARGET=$(date -d "$DATE 08:00" +%s)
             if [ "$NOW" -lt "$TARGET" ]; then sleep "$((TARGET - NOW))"; fi
           fi
+          python scripts/prepare_make_morning_payload.py --date "$DATE" --metadata morning_output/opis.json \
+            --video morning_output/SRBIJA-SE-BUDI.mp4 --github-run-id "$GITHUB_RUN_ID" \
+            --out "morning_output/TRAG24-MAKE-08-$DATE.json" --approved
           FILES=(morning_output/SRBIJA-SE-BUDI.mp4 morning_output/opis.json)
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" "${FILES[@]}" --clobber
@@ -114,7 +136,7 @@ jobs:
           fi
           # A scheduled, source-checked edition must be publicly downloadable by Make.
           # Manual preview never publishes unless explicitly approved.
-          if [ "$GITHUB_EVENT_NAME" = "schedule" ] || { [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ] && [ "$MANUAL_APPROVED" = "true" ]; }; then
+          if [ "$GITHUB_EVENT_NAME" != workflow_dispatch ] || [ "$MANUAL_APPROVED" = true ]; then
             gh release edit "$TAG" --draft=false --latest=false --notes "Jutarnja emisija SRBIJA SE BUDI ($DATE); video dostupan za autorizovanu objavu."
             test "$(gh release view "$TAG" --json isDraft --jq '.isDraft')" = false
             echo "Morning MP4 public: https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/SRBIJA-SE-BUDI.mp4"
@@ -125,6 +147,7 @@ jobs:
       - name: Posalji odobrenu jutarnju emisiju Make kanalima
         if: steps.video.outputs.ready == 'true'
         env:
+          GH_TOKEN: ${{ github.token }}
           FACEBOOK_HOOK: ${{ secrets.MAKE_REELS_TEST_WEBHOOK_URL }}
           INSTAGRAM_HOOK: ${{ secrets.MAKE_INSTAGRAM_REELS_WEBHOOK_URL }}
           TIKTOK_HOOK: ${{ secrets.MAKE_TIKTOK_REELS_WEBHOOK_URL }}
@@ -133,32 +156,50 @@ jobs:
         run: |
           set -euo pipefail
           DATE=$(python -c 'import json;print(json.load(open("morning_output/opis.json"))["datum"])')
-          VIDEO=morning_output/SRBIJA-SE-BUDI.mp4
-          META=morning_output/opis.json
-          PACKET=morning_output/TRAG24-MAKE-08-$DATE.json
-          APPROVAL=()
-          if [ "$GITHUB_EVENT_NAME" = "schedule" ] || { [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ] && [ "$MANUAL_APPROVED" = "true" ]; }; then
-            APPROVAL=(--approved)
-          fi
-          python scripts/prepare_make_morning_payload.py --date "$DATE" --metadata "$META" --video "$VIDEO" --github-run-id "$GITHUB_RUN_ID" --out "$PACKET" "${APPROVAL[@]}"
-          if [ "${#APPROVAL[@]}" -eq 0 ]; then
-            echo "Preview-only; webhooks not called."
+          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ] && [ "$MANUAL_APPROVED" != true ]; then
             exit 0
           fi
-          if [ -z "${FACEBOOK_HOOK:-}" ] || [ -z "${INSTAGRAM_HOOK:-}" ] || [ -z "${TIKTOK_HOOK:-}" ]; then
-            echo '::error::One or more Make webhooks are missing; no cross-platform publishing attempted.'
-            exit 1
-          fi
-          send_to_make() {
-            local channel="$1" hook="$2" output="$3" code
-            code=$(curl --silent --show-error --max-time 30 --retry 0 -X POST -H 'Content-Type: application/json' --data-binary @"$PACKET" -o "$output" -w '%{http_code}' "$hook") || return 1
-            case "$code" in
-              200|201|202) echo "Make $channel accepted morning payload (HTTP $code); downstream platform posting not verified.";;
-              *) echo "::error::Make $channel rejected morning payload: HTTP $code"; exit 1;;
+          PACKET=morning_output/TRAG24-MAKE-08-$DATE.json
+          test -s "$PACKET"
+          TAG="srbija-se-budi-$DATE"
+          issues=0
+          for platform in facebook instagram tiktok; do
+            case "$platform" in
+              facebook) hook="$FACEBOOK_HOOK" ;;
+              instagram) hook="$INSTAGRAM_HOOK" ;;
+              tiktok) hook="$TIKTOK_HOOK" ;;
             esac
-          }
-          FAILED=0
-          send_to_make facebook "$FACEBOOK_HOOK" /tmp/trag24-morning-facebook.json || FAILED=1
-          send_to_make instagram "$INSTAGRAM_HOOK" /tmp/trag24-morning-instagram.json || FAILED=1
-          send_to_make tiktok "$TIKTOK_HOOK" /tmp/trag24-morning-tiktok.json || FAILED=1
-          exit "$FAILED"
+            if [ -z "$hook" ]; then
+              echo "::error::$platform: Make webhook nije konfigurisan."
+              issues=1
+              continue
+            fi
+
+            code=""
+            if code=$(curl --silent --show-error --max-time 45 -X POST -H 'Content-Type: application/json' \
+                --data-binary @"$PACKET" -o /dev/null -w '%{http_code}' "$hook"); then
+              case "$code" in
+                200|201|202) status=accepted ;;
+                401|403|404|410|429) status=rejected ;;
+                *) status=uncertain ;;
+              esac
+            else
+              status=uncertain
+            fi
+
+            receipt="make-0800-$platform.json"
+            if ! jq -n --arg date "$DATE" --arg platform "$platform" --arg status "$status" \
+                --arg http "$code" --arg run "$GITHUB_RUN_ID" \
+                '{date: $date, platform: $platform, status: $status, http_status: $http, delivery_run_id: $run}' > "$receipt" ||
+              ! gh release upload "$TAG" "$receipt"; then
+              echo "::error::$platform: nije sačuvana potvrda o pokušaju. Proveriti Make istoriju."
+              issues=1
+            fi
+            if [ "$status" = accepted ]; then
+              echo "$platform: Make je primio paket (HTTP $code)."
+            else
+              echo "::error::$platform: Make status $status (HTTP $code)."
+              issues=1
+            fi
+          done
+          exit "$issues"

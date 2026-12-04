@@ -396,7 +396,7 @@ jobs:
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" "${FILES[@]}" --clobber
           else
-            gh release create "$TAG" "${FILES[@]}" --draft --target "$GITHUB_SHA" --title "TRAG 24 - VESTI U 20 - $DATE" --notes 'Zvanicna vecernja emisija TRAG 24.' --latest=false
+            gh release create "$TAG" "${FILES[@]}" --draft --title "TRAG 24 - VESTI U 20 - $DATE" --notes 'Zvanicna vecernja emisija TRAG 24.' --latest=false
           fi
           gh release edit "$TAG" --draft=false --latest=false
           echo "https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/TRAG24-VESTI-U-20.mp4"

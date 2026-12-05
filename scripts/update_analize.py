@@ -24,7 +24,13 @@ MODEL = "gpt-4.1-mini"
 
 MAX_INPUT_CHARS = 6500
 MAX_SOURCES = 3
-MAX_ANALYSES_PER_RUN = 3
+MAX_ANALYSES_PER_RUN = 5
+
+SERBIAN_CYRILLIC = str.maketrans(dict(zip(
+    "абвгдђежзијклљмнњопрстћуфхцчџш",
+    "a b v g d dj e z z i j k l lj m n nj o p r s t c u f h c c dz s".split(),
+    strict=True,
+)))
 
 STOP = set("""
 danas sutra juce najnovije vesti vest srbija srbiji
@@ -46,7 +52,7 @@ def load(path, default):
 
 def normalize(value):
     value = unicodedata.normalize(
-        "NFKD", str(value).casefold()
+        "NFKD", str(value).casefold().translate(SERBIAN_CYRILLIC).replace("đ", "dj")
     )
     value = "".join(
         c for c in value

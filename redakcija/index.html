@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="sr-Latn">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Pošalji vest | TRAG 24</title>
+<style>
+:root{font:16px system-ui;color:#172236;background:#f5f6f8}
+*{box-sizing:border-box}body{margin:0}header{background:white;border-bottom:3px solid #b92336}
+header div,main{width:min(800px,calc(100% - 32px));margin:auto}header div{padding:20px 0}
+.brand{font-size:32px;font-weight:900;color:#101d30;text-decoration:none;letter-spacing:-1px}
+.brand b{color:white;background:#b92336;padding:1px 5px}main{padding:24px 0 48px}
+h1,h2{font-family:Georgia,serif}section,article,form{background:white;border:1px solid #dce2e9;border-radius:6px;padding:20px;margin-bottom:16px}
+article form,section form{padding:0;border:0;margin:0}label{display:block;font-weight:650;margin:12px 0}
+input,select,textarea{display:block;width:100%;font:inherit;margin-top:5px;padding:9px;border:1px solid #8492a5;border-radius:4px;background:white;color:inherit}
+input[type=checkbox]{width:auto;display:inline;margin-right:5px}textarea{min-height:100px}
+button{font:inherit;font-weight:700;background:#17283f;color:white;border:0;border-radius:4px;padding:10px 14px;margin:4px 8px 4px 0;cursor:pointer}
+button.primary{background:#a51f32}button:disabled{opacity:.6;cursor:wait}img{max-width:100%;max-height:420px}
+.note{color:#4f6076}.story-text{white-space:pre-wrap;overflow-wrap:anywhere}nav{margin:14px 0}a{color:#8f1830}
+[hidden]{display:none!important}
+</style>
+<header><div><a class="brand" href="../">TRAG <b>24</b></a></div></header>
+<main>
+<h1 id="heading">Pošalji vest</h1>
+<p id="status" role="status" aria-live="polite"></p>
+<section id="signin" hidden>
+<p>Potvrdi imejl da bi poslao vest i pratio status prijave.</p>
+<form id="login"><label>Imejl <input name="email" type="email" required autocomplete="email"></label><button class="primary">Pošalji link za prijavu</button></form>
+</section>
+<nav id="account" hidden><button id="signout">Odjavi se</button><button id="editor-link" hidden>Urednički panel</button></nav>
+<form id="submission" hidden>
+<label>Ime autora za objavu <input name="author" required minlength="2" maxlength="100"></label>
+<label>Naslov <input name="title" required minlength="5" maxlength="180"></label>
+<label>Tekst vesti <textarea name="body" required minlength="30" maxlength="12000"></textarea></label>
+<label>Rubrika <select name="category" required><option value="">Izaberite rubriku</option><option>Politika</option><option>Hronika</option><option>Društvo</option><option>Sport</option><option>Ekonomija</option><option>Zabava</option><option>Vreme</option></select></label>
+<label>Region <select name="region"><option>Srbija</option><option>Svet</option></select></label>
+<label>Mesto događaja <input name="place" required minlength="2" maxlength="120"></label>
+<label>Izvor <input name="source" required minlength="2" maxlength="500"></label>
+<label>Kontakt za redakciju <input name="contact" required minlength="3" maxlength="180"></label>
+<p class="note">Kontakt se ne prikazuje uz objavljenu vest. U tekst vesti ne unosite privatne kontakt podatke.</p>
+<label>Fotografija <input name="image" type="file" accept="image/jpeg,image/png,image/webp" required></label>
+<label><input type="checkbox" required> Imam pravo da dostavim fotografiju i odobravam njenu objavu uz vest.</label>
+<button class="primary">Pošalji redakciji</button><button type="button" id="cancel" hidden>Otkaži doradu</button>
+</form>
+<div id="content"></div>
+</main>
+<script type="module" src="./app.js"></script>
+</html>

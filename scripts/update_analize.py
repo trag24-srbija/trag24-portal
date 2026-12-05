@@ -287,7 +287,6 @@ Ukupno približno 350 do 550 reči.
 
 def main():
     now = datetime.now(timezone.utc)
-    local = now.astimezone(TZ)
 
     news = load(NEWS, {}).get("articles", [])
     data = load(ANALYSES, {"analize": []})
@@ -444,10 +443,11 @@ def main():
             print("Nema objave za ovu temu.")
             continue
 
+        completed_at = datetime.now(timezone.utc)
         analyses.append({
             "id": uid,
-            "datum": local.strftime("%Y-%m-%d"),
-            "objavljeno_u": now.isoformat(),
+            "datum": completed_at.astimezone(TZ).date().isoformat(),
+            "objavljeno_u": completed_at.isoformat(),
             "kategorija": group["category"],
             "region": result["region"],
             "naslov": result["title"],

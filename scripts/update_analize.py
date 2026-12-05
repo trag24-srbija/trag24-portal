@@ -24,6 +24,7 @@ MODEL = "gpt-4.1-mini"
 
 MAX_INPUT_CHARS = 6500
 MAX_SOURCES = 3
+MAX_ANALYSES_PER_RUN = 3
 
 STOP = set("""
 danas sutra juce najnovije vesti vest srbija srbiji
@@ -379,6 +380,7 @@ def main():
         reverse=True
     )
 
+    published = 0
     for group in groups:
         unique = {}
 
@@ -434,7 +436,7 @@ def main():
 
         if not result:
             print("Nema objave za ovu temu.")
-            return
+            continue
 
         analyses.append({
             "id": uid,
@@ -463,10 +465,12 @@ def main():
             encoding="utf-8"
         )
 
+        published += 1
         print("AI analiza sačuvana.")
-        return
+        if published >= MAX_ANALYSES_PER_RUN:
+            break
 
-    print("Nema dovoljno izvora za novu analizu.")
+    print(f"Broj novih analiza: {published}.")
 
 
 if __name__ == "__main__":

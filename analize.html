@@ -66,6 +66,25 @@ footer a{color:white}
     return el;
   }
 
+  const datumAnalize = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Europe/Belgrade', day: '2-digit', month: '2-digit', year: 'numeric'
+  });
+  const vremeAnalize = new Intl.DateTimeFormat('sr-Latn-RS', {
+    timeZone: 'Europe/Belgrade', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+  });
+
+  function prikaziDatumAnalize(analiza) {
+    const zapis = analiza.objavljeno_u;
+    if (typeof zapis !== 'string' || !/[Tt].*(?:[Zz]|[+-]\d{2}:?\d{2})$/.test(zapis)) {
+      return analiza.datum || '';
+    }
+
+    const trenutak = new Date(zapis);
+    if (Number.isNaN(trenutak.getTime())) return analiza.datum || '';
+
+    return datumAnalize.format(trenutak).replaceAll('/', '.') + '. u ' + vremeAnalize.format(trenutak);
+  }
+
   try {
     const odgovor = await fetch('./analize.json', {
       cache: 'no-store'
@@ -155,7 +174,8 @@ footer a{color:white}
       const panel = element('figcaption', 'analysis-panel', '');
       const podaci = element('div', 'analysis-meta', '');
       podaci.append(element('span', 'analysis-category', (a.kategorija || 'Analize').toLocaleUpperCase('sr')));
-      if (a.datum) podaci.append(element('span', '', a.datum));
+      const datumIVreme = prikaziDatumAnalize(a);
+      if (datumIVreme) podaci.append(element('span', '', datumIVreme));
       panel.append(podaci, element('h2', '', a.naslov || ''));
       okvir.append(slika, znak, oznaka, panel);
       const prviIzvor = Array.isArray(a.izvori)
@@ -184,7 +204,7 @@ footer a{color:white}
       });
       slika.src = putanjaSlike;
 
-      const meta = [a.datum, a.autor].filter(Boolean).join(' · ');
+      const meta = [datumIVreme, a.autor].filter(Boolean).join(' · ');
       if (meta) kartica.appendChild(element('p', '', meta));
 
       

@@ -1,6 +1,7 @@
 
 
 #!/usr/bin/env python3
+from copy import deepcopy
 import datetime as dt
 import email.utils
 import hashlib
@@ -305,6 +306,11 @@ def generate():
     ):
         ET.SubElement(channel, key).text = value
 
+    story_rss = deepcopy(rss)
+    story_channel = story_rss.find("channel")
+    story_channel.find("title").text = "TRAG 24 - Analize Story"
+    story_channel.find("description").text = "Vertikalne kartice analiza TRAG 24"
+
     processed = set()
     published = 0
 
@@ -393,13 +399,31 @@ def generate():
         except (ValueError, TypeError):
             pass
 
-    ET.indent(rss, space="  ")
+        story_path = ROOT / "slike" / f"{uid}-story.png"
+        if story_path.is_file():
+            story_url = (
+                BASE + f"slike/{uid}-story.png?v="
+                + hashlib.sha256(story_path.read_bytes()).hexdigest()[:12]
+            )
+            story_entry = deepcopy(entry)
+            story_entry.find(f"{{{MEDIA_NS}}}content").set("url", story_url)
+            story_entry.find("enclosure").attrib.update({
+                "url": story_url,
+                "type": "image/png",
+                "length": str(story_path.stat().st_size),
+            })
+            story_channel.append(story_entry)
 
-    ET.ElementTree(rss).write(
-        ROOT / "analize-feed.xml",
-        encoding="utf-8",
-        xml_declaration=True
-    )
+    for filename, feed in (
+        ("analize-feed.xml", rss),
+        ("analize-story-feed.xml", story_rss),
+    ):
+        ET.indent(feed, space="  ")
+        ET.ElementTree(feed).write(
+            ROOT / filename,
+            encoding="utf-8",
+            xml_declaration=True,
+        )
 
     print(
         f"TRAG 24: {len(processed)} stranica, "

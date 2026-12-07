@@ -56,15 +56,22 @@ jobs:
         run: |
           set -euo pipefail
           DAY=${DATE_OVERRIDE:-$(date +%F)}
-          if [ "$GITHUB_EVENT_NAME" = workflow_run ]; then
+          if [ "$GITHUB_EVENT_NAME" = workflow_run ] || [ "$GITHUB_EVENT_NAME" = schedule ]; then
             local_time=$(date +%H%M)
             if [[ "$local_time" < 0710 || "$local_time" > 0930 ]]; then
               echo 'skip=true' >> "$GITHUB_OUTPUT"
               exit 0
             fi
           fi
-          if { [ "$GITHUB_EVENT_NAME" != workflow_dispatch ] || [ "$MANUAL_APPROVED" = true ]; } && gh release view "srbija-se-budi-$DAY" --repo "$GITHUB_REPOSITORY" --json isDraft --jq '.isDraft == false' | grep -qx true; then
-            echo 'skip=true' >> "$GITHUB_OUTPUT"
+          if { [ "$GITHUB_EVENT_NAME" != workflow_dispatch ] || [ "$MANUAL_APPROVED" = true ]; } &&
+              release=$(gh release view "srbija-se-budi-$DAY" --repo "$GITHUB_REPOSITORY" --json isDraft,assets 2>/dev/null) &&
+              jq -e '.isDraft == false' <<< "$release" >/dev/null; then
+            # Older public releases have no reliable pre-send ledger. Do not replay them.
+            if [ "$DAY" != "$(date +%F)" ] || ! jq -e 'any(.assets[]; .name == "morning-delivery-v2.json")' <<< "$release" >/dev/null; then
+              echo 'skip=true' >> "$GITHUB_OUTPUT"
+            else
+              echo "recover=$DAY" >> "$GITHUB_OUTPUT"
+            fi
           fi
       - name: Preuzmi repo
         if: steps.existing.outputs.skip != 'true'
@@ -79,7 +86,7 @@ jobs:
         run: |
           pip install --only-binary=:all: pillow imageio-ffmpeg==0.6.0
       - name: Napravi jutarnji video iz objavljenih analiza
-        if: steps.existing.outputs.skip != 'true'
+        if: steps.existing.outputs.skip != 'true' && steps.existing.outputs.recover == ''
         id: video
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -128,8 +135,10 @@ jobs:
           python scripts/prepare_make_morning_payload.py --date "$DATE" --metadata morning_output/opis.json \
             --video morning_output/SRBIJA-SE-BUDI.mp4 --github-run-id "$GITHUB_RUN_ID" \
             --out "morning_output/TRAG24-MAKE-08-$DATE.json" --approved
-          FILES=(morning_output/SRBIJA-SE-BUDI.mp4 morning_output/opis.json)
-          if gh release view "$TAG" >/dev/null 2>&1; then
+          jq -n --arg day "$DATE" '{version: 2, date: $day}' > morning_output/morning-delivery-v2.json
+          FILES=(morning_output/SRBIJA-SE-BUDI.mp4 morning_output/opis.json morning_output/morning-delivery-v2.json)
+          if existing=$(gh release view "$TAG" --json isDraft 2>/dev/null); then
+            jq -e '.isDraft == true' <<< "$existing" > /dev/null || { echo "::error::Ne menjam već javno izdanje."; exit 1; }
             gh release upload "$TAG" "${FILES[@]}" --clobber
           else
             gh release create "$TAG" "${FILES[@]}" --draft --title "TRAG 24 - SRBIJA SE BUDI - $DATE" --notes "Jutarnji video iz objavljenih analiza sa vise izvora. Nacrt za pregled. Nije objavljeno na drustvenim mrezama." --latest=false
@@ -144,8 +153,23 @@ jobs:
             echo "Morning video retained as private draft; no public Make calls."
           fi
 
+      - name: Nastavi samo nepotvrđene isporuke istog jutarnjeg izdanja
+        if: steps.existing.outputs.recover != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DAY: ${{ steps.existing.outputs.recover }}
+        run: |
+          set -euo pipefail
+          mkdir -p morning_output
+          TAG="srbija-se-budi-$DAY"
+          gh release download "$TAG" --dir morning_output --pattern SRBIJA-SE-BUDI.mp4 --pattern opis.json --pattern morning-delivery-v2.json
+          jq -e --arg day "$DAY" '.version == 2 and .date == $day' morning_output/morning-delivery-v2.json >/dev/null
+          python scripts/prepare_make_morning_payload.py --date "$DAY" --metadata morning_output/opis.json \
+            --video morning_output/SRBIJA-SE-BUDI.mp4 --github-run-id "$GITHUB_RUN_ID" \
+            --out "morning_output/TRAG24-MAKE-08-$DAY.json" --approved
+
       - name: Posalji odobrenu jutarnju emisiju Make kanalima
-        if: steps.video.outputs.ready == 'true'
+        if: steps.video.outputs.ready == 'true' || steps.existing.outputs.recover != ''
         env:
           GH_TOKEN: ${{ github.token }}
           FACEBOOK_HOOK: ${{ secrets.MAKE_REELS_TEST_WEBHOOK_URL }}
@@ -162,7 +186,14 @@ jobs:
           PACKET=morning_output/TRAG24-MAKE-08-$DATE.json
           test -s "$PACKET"
           TAG="srbija-se-budi-$DATE"
+          assets=$(gh release view "$TAG" --json assets,isDraft --jq 'if .isDraft then error("release is draft") else .assets[].name end')
           issues=0
+          save_receipt() {
+            jq -n --arg date "$DATE" --arg platform "$platform" --arg status "$1" \
+              --arg http "$2" --arg run "$GITHUB_RUN_ID" \
+              '{date: $date, platform: $platform, status: $status, http_status: $http, delivery_run_id: $run}' > "$receipt" &&
+            gh release upload "$TAG" "$receipt" --clobber
+          }
           for platform in facebook instagram tiktok; do
             case "$platform" in
               facebook) hook="$FACEBOOK_HOOK" ;;
@@ -175,6 +206,45 @@ jobs:
               continue
             fi
 
+            receipt="make-0800-$platform.json"
+            claim="make-0800-$platform-claim.json"
+            if grep -Fxq "$claim" <<< "$assets"; then
+              if ! gh release download "$TAG" --pattern "$claim" --clobber ||
+                 ! claim_run=$(jq -er '.delivery_run_id | strings' "$claim") ||
+                 ! grep -Fxq "$receipt" <<< "$assets"; then
+                echo "::error::$platform: postoji pokušaj bez potvrde; prvo proveriti Make."
+                issues=1
+                continue
+              fi
+            else
+              claim_run=""
+            fi
+            if grep -Fxq "$receipt" <<< "$assets"; then
+              if ! gh release download "$TAG" --pattern "$receipt" --clobber ||
+                 ! prior=$(jq -er --arg date "$DATE" --arg platform "$platform" 'select(.date == $date and .platform == $platform) | .status' "$receipt"); then
+                echo "::error::$platform: potvrda nije čitljiva; ne ponavljam."
+                issues=1
+                continue
+              fi
+              case "$prior" in
+                accepted) echo "$platform: Make je već prihvatio paket."; continue ;;
+                rejected)
+                  if [ -n "$claim_run" ] && [ "$(jq -r '.delivery_run_id' "$receipt")" != "$claim_run" ]; then
+                    echo "::error::$platform: prethodna greška nije ishod poslednjeg pokušaja."
+                    issues=1
+                    continue
+                  fi
+                  ;;
+                *) echo "::error::$platform: neizvestan ishod; prvo proveriti Make istoriju."; issues=1; continue ;;
+              esac
+            fi
+            # Keep the claim separate: a failed receipt upload must not erase it.
+            if ! jq -n --arg run "$GITHUB_RUN_ID" '{delivery_run_id: $run}' > "$claim" ||
+               ! gh release upload "$TAG" "$claim" --clobber; then
+              echo "::error::$platform: pokušaj nije upisan; ne šaljem."
+              issues=1
+              continue
+            fi
             code=""
             if code=$(curl --silent --show-error --max-time 45 -X POST -H 'Content-Type: application/json' \
                 --data-binary @"$PACKET" -o /dev/null -w '%{http_code}' "$hook"); then
@@ -187,11 +257,7 @@ jobs:
               status=uncertain
             fi
 
-            receipt="make-0800-$platform.json"
-            if ! jq -n --arg date "$DATE" --arg platform "$platform" --arg status "$status" \
-                --arg http "$code" --arg run "$GITHUB_RUN_ID" \
-                '{date: $date, platform: $platform, status: $status, http_status: $http, delivery_run_id: $run}' > "$receipt" ||
-              ! gh release upload "$TAG" "$receipt"; then
+            if ! save_receipt "$status" "$code"; then
               echo "::error::$platform: nije sačuvana potvrda o pokušaju. Proveriti Make istoriju."
               issues=1
             fi

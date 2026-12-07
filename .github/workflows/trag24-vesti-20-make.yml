@@ -6,9 +6,6 @@ on:
     workflows: [TRAG 24 - VESTI U 20]
     types: [completed]
     branches: [main]
-  push:
-    paths:
-      - '.github/workflows/trag24-vesti-20-make.yml'
   schedule:
     # Pripremi predaju pre punog sata; video se šalje od 20:00.
     - cron: '47 19 * * *'
@@ -55,8 +52,8 @@ jobs:
             if [ "$NOW" -lt "$TARGET" ]; then sleep "$((TARGET - NOW))"; fi
             NOW_HHMM=$(date +%H%M)
           fi
-          if [ "$NOW_HHMM" -lt 2000 ]; then
-            echo "Pre 20:00 po vremenu Srbije: jos nije vreme za javnu objavu."
+          if [ "$NOW_HHMM" -lt 2000 ] || [ "$NOW_HHMM" -gt 2145 ]; then
+            echo "Van termina 20:00–21:45 po Beogradu; nema zakasnelog slanja."
             echo "ready=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
@@ -194,12 +191,24 @@ jobs:
 
           for platform in facebook instagram tiktok; do
             receipt="make-2000-$platform.json"
+            claim="make-2000-$platform-claim.json"
             case "$platform" in
               facebook) hook="$FB_HOOK" ;;
               instagram) hook="$IG_HOOK" ;;
               tiktok) hook="$TT_HOOK" ;;
             esac
 
+            if grep -Fxq "$claim" <<< "$assets"; then
+              if ! gh release download "$TAG" --pattern "$claim" --clobber ||
+                 ! claim_run=$(jq -er '.delivery_run_id | strings' "$claim") ||
+                 ! grep -Fxq "$receipt" <<< "$assets"; then
+                echo "::error::$platform: postoji pokušaj bez potvrde; prvo proveriti Make."
+                issues=1
+                continue
+              fi
+            else
+              claim_run=""
+            fi
             if grep -Fxq "$receipt" <<< "$assets"; then
               if ! gh release download "$TAG" --pattern "$receipt" --clobber; then
                 echo "::error::$platform: prethodna potvrda nije dostupna."
@@ -213,7 +222,13 @@ jobs:
               fi
               case "$prior" in
                 accepted) echo "$platform: Make je već primio paket."; continue ;;
-                rejected) ;;
+                rejected)
+                  if [ -n "$claim_run" ] && [ "$(jq -r '.delivery_run_id' "$receipt")" != "$claim_run" ]; then
+                    echo "::error::$platform: prethodna greška nije ishod poslednjeg pokušaja."
+                    issues=1
+                    continue
+                  fi
+                  ;;
                 *)
                   echo "::error::$platform: prethodno slanje treba proveriti u Make istoriji pre ponavljanja."
                   issues=1
@@ -228,7 +243,9 @@ jobs:
               continue
             fi
 
-            if ! save_receipt sending ""; then
+            # Keep the claim separate: a failed receipt upload must not erase it.
+            if ! jq -n --arg run "$GITHUB_RUN_ID" '{delivery_run_id: $run}' > "$claim" ||
+               ! gh release upload "$TAG" "$claim" --clobber; then
               echo "::error::$platform: pokušaj nije upisan, slanje je preskočeno."
               issues=1
               continue

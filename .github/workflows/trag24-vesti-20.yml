@@ -2,8 +2,10 @@ name: TRAG 24 - VESTI U 20
 
 on:
   push:
+    branches: [main]
     paths:
       - '.github/workflows/trag24-vesti-20.yml'
+      - '.github/trag24-vesti20-refresh.txt'
   workflow_dispatch:
     inputs:
       official:
@@ -15,13 +17,17 @@ on:
     types: [completed]
     branches: [main]
   schedule:
-    # GitHub cron koristi UTC: obe mogucnosti zimskog/letnjeg sata.
-    # Lokalni vecernji prozor propusta i rezervne pokusaje.
-    - cron: '7 17,18 * * *'
-    - cron: '25 17,18 * * *'
-    - cron: '40 17,18 * * *'
-    - cron: '15 18,19 * * *'
-    - cron: '45 18,19 * * *'
+    # Produkcija u zoni Beograda; kasne UTC provere ne pokreću montažu.
+    - cron: '9 19 * * *'
+      timezone: 'Europe/Belgrade'
+    - cron: '25 19 * * *'
+      timezone: 'Europe/Belgrade'
+    - cron: '40 19 * * *'
+      timezone: 'Europe/Belgrade'
+    - cron: '15 20 * * *'
+      timezone: 'Europe/Belgrade'
+    - cron: '45 20 * * *'
+      timezone: 'Europe/Belgrade'
     - cron: '10 20 * * *'
     - cron: '10 21 * * *'
 
@@ -93,11 +99,13 @@ jobs:
           print('OK: Python i premium natpisi')
           PY
   vesti:
-    if: (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success') && github.event.schedule != '10 20 * * *' && github.event.schedule != '10 21 * * *' && (github.event_name != 'push' || contains(github.event.head_commit.message, '[emit-vesti-20]'))
+    if: (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' || github.event.workflow_run.conclusion == 'failure') && github.event.schedule != '10 20 * * *' && github.event.schedule != '10 21 * * *' && (github.event_name != 'push' || contains(github.event.head_commit.message, '[emit-vesti-20]'))
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Kontrola emisije
         id: plan
@@ -111,20 +119,21 @@ jobs:
           TAG="vesti-$DATE-20"
           RUN=true
           OFFICIAL=false
-          if [ "$GITHUB_EVENT_NAME" = "schedule" ] || [ "$GITHUB_EVENT_NAME" = "workflow_run" ]; then
+          if [ "$GITHUB_EVENT_NAME" = "schedule" ] || [ "$GITHUB_EVENT_NAME" = "workflow_run" ] || [ "$GITHUB_EVENT_NAME" = "push" ]; then
             OFFICIAL=true
             LOCAL_HHMM=$(date +%H%M)
             if [ "$LOCAL_HHMM" -lt 1907 ] || [ "$LOCAL_HHMM" -gt 2130 ]; then
               RUN=false
-              echo "Preskocen UTC termin izvan vecernjeg prozora Srbije ($LOCAL_HHMM)."
+              echo "Preskočen termin izvan večernjeg prozora Srbije ($LOCAL_HHMM)."
+            fi
+            if [ "$GITHUB_EVENT_NAME" = push ] && [ "$(cat .github/trag24-vesti20-refresh.txt 2>/dev/null || true)" != "$DATE" ]; then
+              RUN=false
+              echo "Rezervni zahtev nije za današnje izdanje."
             fi
             
             if gh release view "$TAG" --json assets,isDraft --jq '(.isDraft == false) and any(.assets[]; .name == "TRAG24-VESTI-U-20.mp4" and .size > 0) and any(.assets[]; .name == "opis.json" and .size > 0)' 2>/dev/null | grep -qx true; then
               RUN=false
             fi
-          elif [ "$GITHUB_EVENT_NAME" = "push" ]; then
-            # Jednokratna vanredna obrada uz oznaku u commit poruci.
-            OFFICIAL=true
           elif [ "$(jq -r '.inputs.official // false' "$GITHUB_EVENT_PATH")" = "true" ]; then
             OFFICIAL=true
           fi

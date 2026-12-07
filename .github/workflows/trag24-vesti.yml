@@ -54,7 +54,9 @@ jobs:
             git push origin HEAD:main
           fi
 
+      # With custom Pages enabled, the publication workflow owns this check.
       - name: Potvrdi najnovije vesti na javnom sajtu
+        if: vars.TRAG24_CUSTOM_PAGES != '1'
         timeout-minutes: 11
         run: |
           python -u - <<'PY'

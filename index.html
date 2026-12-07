@@ -482,7 +482,13 @@ body {
     const header = document.createElement('div');
     header.id = 'signature-header';
     parts[0].before(header);
-    parts.forEach(part => header.appendChild(part));
+    const start = document.createElement('div');
+    start.className = 'signature-start';
+    const row = document.createElement('div');
+    row.className = 'signature-start-row';
+    row.append(parts[1], parts[2], parts[3]);
+    start.append(row);
+    header.append(parts[0], start, parts[4]);
   }
 })();
 </script>
@@ -1219,6 +1225,57 @@ body {
 @media (min-width: 800px) {
   html { scroll-padding-top: calc(var(--trag24-desktop-section-bar) + 50px); }
   #categories { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+}
+</style>
+
+<style id="trag24-desktop-compact-start">
+.signature-start, .signature-start-row { display: contents; }
+@media (min-width: 601px) {
+  .signature-start { display: block; background: #fff; }
+  .signature-start-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 5px 14px;
+    width: min(1120px, calc(100% - 36px));
+    margin-inline: auto;
+    padding: 7px 0;
+  }
+  #signature-header .utility .container { padding: 5px 0; }
+  #signature-header .masthead { grid-column: 1; grid-row: 1; width: 100%; padding: 0; }
+  #signature-header .logo { font-size: 38px; }
+  #signature-header .tagline { margin-top: 4px; font-size: 9px; }
+  #signature-header .game-cards {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: min(350px, 100%);
+    gap: 7px;
+    padding: 0;
+    margin: 0;
+  }
+  #signature-header .game-card { min-height: 38px; padding: 4px 7px; gap: 6px; }
+  #signature-header .game-card strong { font-size: 12px; }
+  #signature-header .game-card small { font-size: 9px; }
+  #signature-header .game-icon, #signature-header .game-arrow { font-size: 16px; }
+  #signature-header .trag-social { grid-column: 2; grid-row: 1; border: 0; }
+  #signature-header .trag-social-inner { width: auto; padding: 0; }
+  #signature-header .trag-social-title { display: none; }
+  #signature-header .trag-social-links { gap: 5px; }
+  #signature-header .trag-social-link { width: 32px; height: 32px; border-radius: 8px; }
+  #signature-header .trag-share { min-height: 32px; padding: 0 8px; border-radius: 8px; }
+  #signature-header .trag-social-link svg, #signature-header .trag-share svg { width: 17px; height: 17px; }
+  .main { padding-top: 13px; }
+  .intro { margin-bottom: 10px; }
+  .intro h1 { font-size: clamp(29px, 3vw, 36px); margin-top: 4px; }
+  #categories { margin-bottom: 8px; }
+  .tools { margin-bottom: 10px; }
+  .tools input { padding-block: 7px; }
+  .section-heading { margin: 12px 0 10px; }
+}
+@media (min-width: 850px) {
+  .signature-start-row { grid-template-columns: auto minmax(280px, 340px) auto; justify-content: space-between; }
+  #signature-header .game-cards { grid-column: 2; grid-row: 1; width: 100%; }
+  #signature-header .trag-social { grid-column: 3; }
 }
 </style>
 

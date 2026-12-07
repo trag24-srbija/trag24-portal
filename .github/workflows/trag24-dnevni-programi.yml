@@ -27,6 +27,10 @@ on:
         required: false
         type: boolean
         default: false
+  workflow_run:
+    workflows: [TRAG 24 - automatske vesti]
+    types: [completed]
+    branches: [main]
   schedule:
     - cron: '0 11 * * *'
       timezone: 'Europe/Belgrade'
@@ -131,22 +135,25 @@ jobs:
           retention-days: 7
           if-no-files-found: warn
   nacrti:
-    if: github.event_name != 'push'
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
       TZ: Europe/Belgrade
     steps:
-      - name: Repo
-        uses: actions/checkout@v4
       - name: Odredi termin emisije
+        id: slot
+        env:
+          GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
           set -euo pipefail
+          AUTO_PUBLISH=false
+          case "$GITHUB_EVENT_NAME" in schedule|workflow_run) AUTO_PUBLISH=true;; esac
           if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
             PROGRAM=$(jq -r '.inputs.program' "$GITHUB_EVENT_PATH")
             DATE_OVERRIDE=$(jq -r '.inputs.date // ""' "$GITHUB_EVENT_PATH")
-          else
+          elif [ "$GITHUB_EVENT_NAME" = "schedule" ]; then
             SCHEDULE=$(jq -r '.schedule' "$GITHUB_EVENT_PATH")
             case "$SCHEDULE" in
               '0 11 * * *') PROGRAM=11;;
@@ -155,17 +162,45 @@ jobs:
               '0 23 * * *') PROGRAM=23;;
               *) echo "Nepoznat termin: $SCHEDULE"; exit 1;;
             esac
-            DATE_OVERRIDE=""
+          else
+            PROGRAM=$(date +%H)
+          fi
+          if [ "$AUTO_PUBLISH" = true ]; then
+            DATE_OVERRIDE=$(date +%F)
+            HOUR=$(date +%H)
+            MINUTE=$((10#$(date +%M)))
+            case "$PROGRAM" in 11|14|17|23) ;; *) exit 0;; esac
+            if [ "$PROGRAM" != "$HOUR" ] || [ "$MINUTE" -gt 32 ] || { [ "$GITHUB_EVENT_NAME" = workflow_run ] && [ "$MINUTE" -lt 12 ]; }; then
+              echo "Izvan termina: nema zakasnele ili prerane objave."
+              exit 0
+            fi
+            TAG="premium-$PROGRAM-$DATE_OVERRIDE"
+            HTTP_CODE=$(curl -fsS --max-time 15 -o /dev/null -w '%{http_code}' \
+              -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' \
+              "https://api.github.com/repos/$GITHUB_REPOSITORY/releases/tags/$TAG") || [ "$HTTP_CODE" = 404 ]
+            case "$HTTP_CODE" in
+              200) echo "Izdanje vec postoji; nema ponovne objave."; exit 0;;
+              404) ;;
+              *) echo "::error::Ne mogu bezbedno da proverim izdanje (HTTP $HTTP_CODE)."; exit 1;;
+            esac
           fi
           echo "PROGRAM=$PROGRAM" >> "$GITHUB_ENV"
           echo "DATE_OVERRIDE=$DATE_OVERRIDE" >> "$GITHUB_ENV"
+          echo "AUTO_PUBLISH=$AUTO_PUBLISH" >> "$GITHUB_ENV"
+          echo "ready=true" >> "$GITHUB_OUTPUT"
+      - name: Repo
+        if: steps.slot.outputs.ready == 'true'
+        uses: actions/checkout@v4
       - name: Python
+        if: steps.slot.outputs.ready == 'true'
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - name: Pillow
+        if: steps.slot.outputs.ready == 'true'
         run: 'pip install --only-binary=:all: Pillow imageio-ffmpeg==0.6.0'
       - name: Generisi odgovarajuci premium nacrt
+        if: steps.slot.outputs.ready == 'true'
         id: image
         shell: bash
         run: |
@@ -219,13 +254,19 @@ jobs:
           IMAGE="${{ steps.image.outputs.image }}"
           META="${{ steps.image.outputs.meta }}"
           VIDEO="${{ steps.reel.outputs.video }}"
-          if gh release view "$TAG" >/dev/null 2>&1; then
+          if [ "$AUTO_PUBLISH" = true ] && { [ "$DATE" != "$(date +%F)" ] || [ "$PROGRAM" != "$(date +%H)" ] || [ "$((10#$(date +%M)))" -gt 45 ]; }; then
+            echo "::error::Priprema je probila termin; nema objave."
+            exit 1
+          fi
+          if [ "$AUTO_PUBLISH" = true ]; then
+            gh release create "$TAG" "$IMAGE" "$VIDEO" "$META" --draft --target "$GITHUB_SHA" --title "TRAG 24 - PREMIUM $PROGRAM - $DATE" --notes "Premium dnevni nacrt." --latest=false
+          elif gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" "$IMAGE" "$VIDEO" "$META" --clobber
           else
             gh release create "$TAG" "$IMAGE" "$VIDEO" "$META" --draft --target "$GITHUB_SHA" --title "TRAG 24 - PREMIUM $PROGRAM - $DATE" --notes "Premium dnevni nacrt. Nije automatski objavljen na drustvenim mrezama." --latest=false
           fi
           # Only authorised public episodes become publicly fetchable for Instagram.
-          if [ "$GITHUB_EVENT_NAME" = "schedule" ] || { [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ] && [ "$MANUAL_APPROVED" = "true" ]; }; then
+          if [ "$AUTO_PUBLISH" = true ] || { [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ] && [ "$MANUAL_APPROVED" = "true" ]; }; then
             gh release edit "$TAG" --draft=false --latest=false \
               --notes "Odobrena TRAG 24 emisija $PROGRAM:00 ($DATE). Video dostupan za objavu na drustvenim mrezama."
             test "$(gh release view "$TAG" --json isDraft --jq '.isDraft')" = false
@@ -250,51 +291,32 @@ jobs:
           DATE=$(python -c 'import json,sys;print(json.load(open(sys.argv[1],encoding="utf-8"))["datum"])' "$META")
           PACKET="program_output/TRAG24-MAKE-$PROGRAM-$DATE.json"
           APPROVAL=()
-          if [ "$GITHUB_EVENT_NAME" = "schedule" ] || { [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ] && [ "$MANUAL_APPROVED" = "true" ]; }; then
+          if [ "$AUTO_PUBLISH" = true ] || { [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ] && [ "$MANUAL_APPROVED" = "true" ]; }; then
             APPROVAL=(--approved)
           fi
           python scripts/prepare_make_premium_payload.py \
             --program "$PROGRAM" --date "$DATE" \
             --metadata "$META" --video "$VIDEO" \
             --github-run-id "$GITHUB_RUN_ID" --out "$PACKET" "${APPROVAL[@]}"
-          # Official automatic editions can be published only with the Make filter
-          # publish_enabled=true, a matching MP4 filename, and deduplication.
-          # Manual runs require approve_publish=true; normal manual previews stay private.
-          if [ -n "${HOOK:-}" ]; then
-            HTTP_CODE=$(curl --silent --show-error --max-time 30 --retry 0 \
-              -X POST -H 'Content-Type: application/json' \
-              --data-binary @"$PACKET" \
-              -o /tmp/make-facebook-response.json -w '%{http_code}' "$HOOK")
-            case "$HTTP_CODE" in
-              200|201|202) echo "Facebook Make prihvatio paket za $PROGRAM:00 (HTTP $HTTP_CODE), approval=${#APPROVAL[@]}";;
-              *) echo "::error::Facebook Make nije prihvatio paket: HTTP $HTTP_CODE"; exit 1;;
-            esac
-          else
-            echo "::notice::Facebook Make webhook nije povezan; nema Facebook slanja."
-          fi
-          # Separate Make webhook: Instagram scenario stays inactive until user finishes its configuration.
-          # Never print webhook secret URL in logs.
-          if [ -n "${IG_HOOK:-}" ]; then
-            IG_HTTP_CODE=$(curl --silent --show-error --max-time 30 --retry 0 \
-              -X POST -H 'Content-Type: application/json' \
-              --data-binary @"$PACKET" \
-              -o /tmp/make-instagram-response.json -w '%{http_code}' "$IG_HOOK")
-            case "$IG_HTTP_CODE" in
-              200|201|202) echo "Instagram Make prihvatio paket za $PROGRAM:00 (HTTP $IG_HTTP_CODE), approval=${#APPROVAL[@]}";;
-              *) echo "::error::Instagram Make nije prihvatio paket: HTTP $IG_HTTP_CODE"; exit 1;;
-            esac
-          else
-            echo "::notice::Instagram Make webhook nije povezan; nema Instagram slanja."
-          fi
-          if [ -n "${TIKTOK_HOOK:-}" ]; then
-            TT_HTTP_CODE=$(curl --silent --show-error --max-time 30 --retry 0 \
-              -X POST -H 'Content-Type: application/json' \
-              --data-binary @"$PACKET" \
-              -o /tmp/make-tiktok-response.json -w '%{http_code}' "$TIKTOK_HOOK")
-            case "$TT_HTTP_CODE" in
-              200|201|202) echo "TikTok Make webhook prihvatio paket (HTTP $TT_HTTP_CODE).";;
-              *) echo "::error::TikTok Make nije prihvatio paket: HTTP $TT_HTTP_CODE"; exit 1;;
-            esac
-          else
-            echo "::notice::TikTok Make webhook nije povezan; nema TikTok slanja."
-          fi
+          # Greska jedne mreze ne sme zaustaviti preostale; nema slepog ponavljanja.
+          FAILED=0
+          send_to_make() {
+            local name=$1 hook=$2 code
+            if [ -z "$hook" ]; then
+              echo "::notice::$name Make nije povezan."
+              return 0
+            fi
+            if code=$(curl --silent --show-error --max-time 30 --retry 0 \
+              -X POST -H 'Content-Type: application/json' --data-binary @"$PACKET" \
+              -o /dev/null -w '%{http_code}' "$hook"); then
+              case "$code" in
+                200|201|202) echo "$name Make prihvatio paket (HTTP $code); nije potvrda javne objave."; return 0;;
+              esac
+            fi
+            echo "::error::$name Make nije potvrdio prijem paketa (HTTP ${code:-000})."
+            FAILED=1
+          }
+          send_to_make Facebook "${HOOK:-}"
+          send_to_make Instagram "${IG_HOOK:-}"
+          send_to_make TikTok "${TIKTOK_HOOK:-}"
+          exit "$FAILED"

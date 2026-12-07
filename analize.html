@@ -174,7 +174,7 @@ footer a{color:white}
       const znak = element('span', 'analysis-brand', 'TRAG ');
       znak.append(element('b', '', '24'));
       znak.setAttribute('aria-hidden', 'true');
-      const oznaka = element('span', 'analysis-label', 'AI ilustracija');
+      const oznaka = element('span', 'analysis-label', a.newsroom_photo ? 'Fotografija uz vest' : 'AI ilustracija');
       const panel = element('figcaption', 'analysis-panel', '');
       const podaci = element('div', 'analysis-meta', '');
       podaci.append(element('span', 'analysis-category', (a.kategorija || 'Analize').toLocaleUpperCase('sr')));
@@ -204,9 +204,10 @@ footer a{color:white}
           return;
         }
         oznaka.hidden = false;
+        oznaka.textContent = 'AI ilustracija';
         slika.src = rezerva;
       });
-      slika.src = putanjaSlike;
+      slika.src = a.newsroom_photo || putanjaSlike;
 
       const meta = [datumIVreme, a.autor].filter(Boolean).join(' · ');
       if (meta) kartica.appendChild(element('p', '', meta));

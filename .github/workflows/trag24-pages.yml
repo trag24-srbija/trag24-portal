@@ -1,0 +1,53 @@
+name: TRAG 24 - laki paket za sajt
+
+on:
+  pull_request:
+    paths:
+      - scripts/build_pages.py
+      - .github/workflows/trag24-pages.yml
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'docs/**'
+      - '.github/trag24-news-refresh.txt'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: trag24-pages-${{ github.event_name == 'pull_request' && github.ref || 'production' }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'Pillow==12.1.1'
+      - name: Pripremi i proveri velicinu sajta
+        run: python scripts/build_pages.py --output "${RUNNER_TEMP}/trag24-site"
+      - name: Pakovanje za Pages samo kada je ukljuceno
+        if: github.ref == 'refs/heads/main' && vars.TRAG24_CUSTOM_PAGES == '1'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: ${{ runner.temp }}/trag24-site
+
+  deploy:
+    if: github.ref == 'refs/heads/main' && vars.TRAG24_CUSTOM_PAGES == '1'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Objavi provereni paket
+        id: deployment
+        uses: actions/deploy-pages@v4

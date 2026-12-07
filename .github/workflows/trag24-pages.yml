@@ -11,6 +11,10 @@ on:
       - 'docs/**'
       - '.github/trag24-news-refresh.txt'
   workflow_dispatch:
+  workflow_run:
+    workflows: ['TRAG 24 - automatske vesti']
+    branches: [main]
+    types: [completed]
 
 permissions:
   contents: read
@@ -21,16 +25,25 @@ concurrency:
 
 jobs:
   build:
+    if: (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success') && (github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch' || vars.TRAG24_CUSTOM_PAGES == '1')
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    outputs:
+      news_updated_at: ${{ steps.feed.outputs.updated_at }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'workflow_run' && 'main' || github.ref }}
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: python -m pip install 'Pillow==12.1.1'
       - name: Pripremi i proveri velicinu sajta
         run: python scripts/build_pages.py --output "${RUNNER_TEMP}/trag24-site"
+      - name: Zabelezi verziju vesti
+        id: feed
+        run: echo "updated_at=$(jq -er '.updated_at' news.json)" >> "${GITHUB_OUTPUT}"
       - name: Pakovanje za Pages samo kada je ukljuceno
         if: github.ref == 'refs/heads/main' && vars.TRAG24_CUSTOM_PAGES == '1'
         uses: actions/upload-pages-artifact@v4
@@ -51,3 +64,26 @@ jobs:
       - name: Objavi provereni paket
         id: deployment
         uses: actions/deploy-pages@v4
+      - name: Potvrdi novu verziju na javnom sajtu
+        env:
+          EXPECTED: ${{ needs.build.outputs.news_updated_at }}
+        run: |
+          python -u - <<'PY'
+          import json, os, time
+          from datetime import datetime
+          from urllib.request import Request, urlopen
+          expected = datetime.fromisoformat(os.environ["EXPECTED"])
+          for _ in range(12):
+              try:
+                  req = Request(f"https://www.trag24.rs/news.json?verify={time.time_ns()}", headers={"Cache-Control": "no-cache"})
+                  with urlopen(req, timeout=10) as res:
+                      data = json.load(res)
+                  if data.get("articles") and datetime.fromisoformat(data["updated_at"]) >= expected:
+                      print("Javni sajt prikazuje nove vesti.")
+                      break
+              except (OSError, ValueError, KeyError, TypeError):
+                  pass
+              time.sleep(15)
+          else:
+              raise SystemExit("Pages deployment completed, but the public feed is not up to date.")
+          PY

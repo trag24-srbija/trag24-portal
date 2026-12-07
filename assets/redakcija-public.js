@@ -4,6 +4,7 @@
   const uuid = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
   const categories = {Sport:'Sport', Zabava:'Zabava', Vremenska:'Vreme'};
   const publicationId = row => 'redakcija-' + row.id;
+  const photoUrl = id => root+'/functions/v1/trag24-public-photo?id='+encodeURIComponent(id);
   function normalize(rows) {
     const seen = new Set();
     return (Array.isArray(rows) ? rows : []).filter(row => {
@@ -16,7 +17,7 @@
     }).map(row => ({
       id:publicationId(row), title:row.title, body:row.body, published_at:row.published_at,
       category:Object.hasOwn(categories,row.category) ? categories[row.category] : 'Društvo',
-      region:row.category==='Svet'?'Svet':'Srbija'
+      region:row.category==='Svet'?'Svet':'Srbija', photo:row.has_photo===true?photoUrl(row.id):null
     }));
   }
   async function fetchPublic() {
@@ -34,12 +35,12 @@
     const summary=row.body.replace(/\s+/g,' ').trim();
     return { id:row.id, title:row.title, summary:summary.length>360?summary.slice(0,357)+'…':summary,
       category:row.category, region:row.region, published_at:row.published_at, source:'TRAG 24 Redakcija',
-      source_url:new URL('./analize.html#'+row.id,location.href).href, newsroom:true };
+      source_url:new URL('./analize.html#'+row.id,location.href).href, newsroom:true, newsroom_photo:row.photo };
   }
   function analysis(row) {
     return { id:row.id, naslov:row.title, kategorija:row.category, region:row.region,
       objavljeno_u:row.published_at, tekst:row.body.split(/\n+/).filter(Boolean), status:'objavljeno',
-      autor:'TRAG 24 Redakcija', newsroom:true };
+      autor:'TRAG 24 Redakcija', newsroom:true, newsroom_photo:row.photo };
   }
   window.trag24Redakcija = {fetchPublic, news, analysis};
 })();

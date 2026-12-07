@@ -207,6 +207,18 @@ jobs:
             fi
 
             receipt="make-0800-$platform.json"
+            claim="make-0800-$platform-claim.json"
+            if grep -Fxq "$claim" <<< "$assets"; then
+              if ! gh release download "$TAG" --pattern "$claim" --clobber ||
+                 ! claim_run=$(jq -er '.delivery_run_id | strings' "$claim") ||
+                 ! grep -Fxq "$receipt" <<< "$assets"; then
+                echo "::error::$platform: postoji pokušaj bez potvrde; prvo proveriti Make."
+                issues=1
+                continue
+              fi
+            else
+              claim_run=""
+            fi
             if grep -Fxq "$receipt" <<< "$assets"; then
               if ! gh release download "$TAG" --pattern "$receipt" --clobber ||
                  ! prior=$(jq -er --arg date "$DATE" --arg platform "$platform" 'select(.date == $date and .platform == $platform) | .status' "$receipt"); then
@@ -216,11 +228,19 @@ jobs:
               fi
               case "$prior" in
                 accepted) echo "$platform: Make je već prihvatio paket."; continue ;;
-                rejected) ;;
+                rejected)
+                  if [ -n "$claim_run" ] && [ "$(jq -r '.delivery_run_id' "$receipt")" != "$claim_run" ]; then
+                    echo "::error::$platform: prethodna greška nije ishod poslednjeg pokušaja."
+                    issues=1
+                    continue
+                  fi
+                  ;;
                 *) echo "::error::$platform: neizvestan ishod; prvo proveriti Make istoriju."; issues=1; continue ;;
               esac
             fi
-            if ! save_receipt sending ""; then
+            # Keep the claim separate: a failed receipt upload must not erase it.
+            if ! jq -n --arg run "$GITHUB_RUN_ID" '{delivery_run_id: $run}' > "$claim" ||
+               ! gh release upload "$TAG" "$claim" --clobber; then
               echo "::error::$platform: pokušaj nije upisan; ne šaljem."
               issues=1
               continue

@@ -1259,7 +1259,11 @@ body {
   #signature-header .game-icon, #signature-header .game-arrow { font-size: 16px; }
   #signature-header .trag-social { grid-column: 2; grid-row: 1; border: 0; }
   #signature-header .trag-social-inner { width: auto; padding: 0; }
-  #signature-header .trag-social-title { display: none; }
+  #signature-header .trag-social-title {
+    display: inline;
+    font-size: 10px;
+    letter-spacing: .3px;
+  }
   #signature-header .trag-social-links { gap: 5px; }
   #signature-header .trag-social-link { width: 32px; height: 32px; border-radius: 8px; }
   #signature-header .trag-share { min-height: 32px; padding: 0 8px; border-radius: 8px; }
@@ -1272,10 +1276,28 @@ body {
   .tools input { padding-block: 7px; }
   .section-heading { margin: 12px 0 10px; }
 }
-@media (min-width: 850px) {
-  .signature-start-row { grid-template-columns: auto minmax(280px, 340px) auto; justify-content: space-between; }
+@media (min-width: 601px) {
+  .signature-start-row {
+    grid-template-columns: auto minmax(165px, 340px) auto;
+    justify-content: space-between;
+  }
   #signature-header .game-cards { grid-column: 2; grid-row: 1; width: 100%; }
   #signature-header .trag-social { grid-column: 3; }
+}
+@media (min-width: 601px) and (max-width: 849px) {
+  .signature-start-row { column-gap: 7px; }
+  #signature-header .logo { font-size: 29px; }
+  #signature-header .tagline { font-size: 7px; letter-spacing: .8px; }
+  #signature-header .game-cards { gap: 4px; }
+  #signature-header .game-card { padding-inline: 4px; gap: 3px; }
+  #signature-header .game-card strong { font-size: 10px; }
+  #signature-header .game-card small, #signature-header .game-arrow { display: none; }
+  #signature-header .game-card { grid-template-columns: auto minmax(0, 1fr); }
+  #signature-header .game-icon { font-size: 13px; }
+  #signature-header .trag-social-inner, #signature-header .trag-social-links { gap: 4px; }
+  #signature-header .trag-social-title { font-size: 9px; letter-spacing: 0; }
+  #signature-header .trag-social-link { width: 27px; height: 31px; }
+  #signature-header .trag-share { min-height: 31px; gap: 3px; padding-inline: 5px; font-size: 10px; }
 }
 </style>
 

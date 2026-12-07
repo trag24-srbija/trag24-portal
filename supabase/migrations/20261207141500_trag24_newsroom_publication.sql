@@ -11,15 +11,16 @@ create table if not exists newsroom_private.publications (
   title text not null,
   body text not null,
   category text not null,
+  photo_path text,
   published_at timestamptz not null default now()
 );
 revoke all on newsroom_private.publications from public, anon, authenticated;
 
 create or replace function public.trag24_public_newsroom()
-returns table(id uuid, title text, body text, category text, published_at timestamptz)
+returns table(id uuid, title text, body text, category text, published_at timestamptz, has_photo boolean)
 language sql stable security definer set search_path = ''
 as $$
-  select p.id, p.title, p.body, p.category, p.published_at
+  select p.id, p.title, p.body, p.category, p.published_at, p.photo_path is not null
   from newsroom_private.publications p
   order by p.published_at desc, p.id desc
   limit 100
@@ -27,7 +28,7 @@ $$;
 revoke all on function public.trag24_public_newsroom() from public;
 grant execute on function public.trag24_public_newsroom() to anon, authenticated;
 
-create or replace function public.trag24_approve_and_publish(p_id uuid)
+create or replace function public.trag24_approve_and_publish(p_id uuid, p_include_photo boolean default false)
 returns void language plpgsql security definer set search_path = ''
 as $$
 declare item public.newsroom_submissions%rowtype;
@@ -47,10 +48,18 @@ begin
     raise exception 'Samo vest koja čeka pregled može da se objavi.' using errcode = '22023';
   end if;
   perform public.newsroom_review(p_id, 'approved', '');
-  insert into newsroom_private.publications(id,title,body,category)
-    values(item.id,item.title,item.body,item.category);
+  insert into newsroom_private.publications(id,title,body,category,photo_path)
+    values(item.id,item.title,item.body,item.category,case when p_include_photo then item.photo_path else null end);
 end
 $$;
-revoke all on function public.trag24_approve_and_publish(uuid) from public, anon;
-grant execute on function public.trag24_approve_and_publish(uuid) to authenticated;
+revoke all on function public.trag24_approve_and_publish(uuid,boolean) from public, anon;
+grant execute on function public.trag24_approve_and_publish(uuid,boolean) to authenticated;
+-- Path is available only to the server, and only for an already published photo.
+create or replace function public.trag24_published_photo_path(p_id uuid)
+returns text language sql stable security definer set search_path = ''
+as $
+  select p.photo_path from newsroom_private.publications p where p.id=p_id
+$;
+revoke all on function public.trag24_published_photo_path(uuid) from public, anon, authenticated;
+grant execute on function public.trag24_published_photo_path(uuid) to service_role;
 commit;

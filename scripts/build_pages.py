@@ -2,6 +2,9 @@
 import argparse
 import concurrent.futures
 import io
+import hashlib
+import os
+import tempfile
 import re
 import shutil
 import subprocess
@@ -18,14 +21,29 @@ def per_image_limit(image_count, fixed_bytes, budget=DEFAULT_BUDGET):
     remaining = budget - 30_000_000 - fixed_bytes
     if remaining < 80_000 * max(image_count, 1):
         raise ValueError("Not enough space to stage images safely; archive policy needs review.")
-    return min(MAX_IMAGE, remaining // max(image_count, 1))
+    available = min(MAX_IMAGE, remaining // max(image_count, 1))
+    return (available // 25_000) * 25_000
 
 def copy_page_file(args):
-    src, dest, optimize, limit = args
+    src, dest, optimize, limit, cache = args
     dest.parent.mkdir(parents=True, exist_ok=True)
     if not optimize or src.stat().st_size <= limit:
         shutil.copyfile(src, dest)
-        return
+        return 0
+    cached = None
+    if cache is not None:
+        digest = hashlib.sha256(src.read_bytes()).hexdigest()
+        cached = cache / f"v1-{limit}-{digest}.png"
+        if cached.is_file() and not cached.is_symlink() and cached.stat().st_size <= limit:
+            try:
+                with Image.open(cached) as baked:
+                    if baked.format != "PNG":
+                        raise ValueError("Cached file is not PNG")
+                    baked.verify()
+                shutil.copyfile(cached, dest)
+                return 1
+            except (OSError, SyntaxError, ValueError):
+                pass
     with Image.open(src) as image:
         image.load()
         # Keep dimensions, transparency and the PNG path used by existing feeds.
@@ -36,10 +54,14 @@ def copy_page_file(args):
             image.quantize(colors=colors, method=method, dither=Image.Dither.NONE).save(result, format="PNG", optimize=True)
             if result.tell() <= limit:
                 dest.write_bytes(result.getbuffer())
-                return
+                if cached is not None:
+                    with tempfile.NamedTemporaryFile(dir=cache, delete=False) as temp:
+                        temp.write(result.getbuffer())
+                    os.replace(temp.name, cached)
+                return 0
     raise ValueError(f"Cannot optimize {src.name} without changing the original dimensions")
 
-def stage(source, output, budget):
+def stage(source, output, budget, cache=None):
     if output.exists():
         raise ValueError("Choose a new output directory")
     tracked = subprocess.check_output(["git", "-C", str(source), "ls-files", "-z"]).decode().split("\0")
@@ -60,9 +82,10 @@ def stage(source, output, budget):
             fixed_bytes += src.stat().st_size
     limit = per_image_limit(count, fixed_bytes, budget)
     output.mkdir()
+    if cache is not None:
+        cache.mkdir(parents=True, exist_ok=True)
     with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
-        for _ in pool.map(copy_page_file, ((src, dest, opt, limit) for src, dest, opt in files)):
-            pass
+        hits = sum(pool.map(copy_page_file, ((src, dest, opt, limit, cache) for src, dest, opt in files)))
     for name in ("index.html", "news.json", "analize.html", "analize.json", "CNAME", "analize-feed.xml", "analize-story-feed.xml"):
         if not (output / name).is_file():
             raise ValueError(f"Missing required public file: {name}")
@@ -70,12 +93,13 @@ def stage(source, output, budget):
     total = sum(p.stat().st_size for p in output.rglob("*") if p.is_file())
     if total >= budget:
         raise ValueError(f"Staging size {total:,} is at or above {budget:,} bytes")
-    print(f"Staged {len(files)} paths, including {count} generated PNGs; {total:,} bytes.")
+    print(f"Staged {len(files)} paths, including {count} generated PNGs ({hits} cache hits); {total:,} bytes.")
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser()
     cli.add_argument("--source", type=Path, default=Path.cwd())
     cli.add_argument("--output", type=Path, required=True)
     cli.add_argument("--budget", type=int, default=DEFAULT_BUDGET)
+    cli.add_argument("--cache", type=Path)
     args = cli.parse_args()
-    stage(args.source.resolve(), args.output.resolve(), args.budget)
+    stage(args.source.resolve(), args.output.resolve(), args.budget, args.cache.resolve() if args.cache else None)

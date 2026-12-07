@@ -6,9 +6,6 @@ on:
     workflows: [TRAG 24 - VESTI U 20]
     types: [completed]
     branches: [main]
-  push:
-    paths:
-      - '.github/workflows/trag24-vesti-20-make.yml'
   schedule:
     # Pripremi predaju pre punog sata; video se šalje od 20:00.
     - cron: '47 19 * * *'
@@ -55,8 +52,8 @@ jobs:
             if [ "$NOW" -lt "$TARGET" ]; then sleep "$((TARGET - NOW))"; fi
             NOW_HHMM=$(date +%H%M)
           fi
-          if [ "$NOW_HHMM" -lt 2000 ]; then
-            echo "Pre 20:00 po vremenu Srbije: jos nije vreme za javnu objavu."
+          if [ "$NOW_HHMM" -lt 2000 ] || [ "$NOW_HHMM" -gt 2145 ]; then
+            echo "Van termina 20:00–21:45 po Beogradu; nema zakasnelog slanja."
             echo "ready=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi

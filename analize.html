@@ -31,6 +31,7 @@ footer{background:#142238;color:white;text-align:center;padding:25px 15px;margin
 footer a{color:white}
 </style>
 <link rel="stylesheet" href="./analysis-cover.css?v=3">
+<script src="./assets/redakcija-public.js"></script>
 </head>
 <body>
 <div style="position:sticky;top:0;z-index:1000;background:#F7F6F3;">
@@ -86,13 +87,15 @@ footer a{color:white}
   }
 
   try {
+    const urednicke = window.trag24Redakcija?.fetchPublic() ?? Promise.resolve([]);
     const odgovor = await fetch('./analize.json', {
       cache: 'no-store'
     });
     if (!odgovor.ok) throw new Error('Učitavanje nije uspelo');
 
     const podaci = await odgovor.json();
-    const analize = (podaci.analize || [])
+    const redakcija = (await urednicke).map(row => window.trag24Redakcija.analysis(row));
+    const analize = [...(podaci.analize || []), ...redakcija]
       .filter(a => a && a.status === 'objavljeno')
       .sort((a, b) => (b.objavljeno_u || b.datum || '').localeCompare(a.objavljeno_u || a.datum || ''));
 
@@ -148,6 +151,7 @@ footer a{color:white}
 
     for (const a of vidljive) {
       const kartica = element('article', 'card', '');
+      if (a.newsroom) { kartica.id = a.id; kartica.style.scrollMarginTop = '100px'; }
       const rubrika = {
         "politika": "politika",
         "hronika": "hronika",
@@ -257,7 +261,7 @@ if (delovi && (naslovi.includes(delovi[1].trim().toUpperCase()) || delovi[1].tri
       }
 
 const napomena = document.createElement('p');
-napomena.textContent =
+napomena.textContent = a.newsroom ? 'Vest je pregledala i odobrila redakcija TRAG 24.' :
   'Ova analiza je pripremljena uz pomoć veštačke inteligencije ' +
   'na osnovu javno dostupnih vesti navedenih medija. ' +
   'Navodi izvora nisu nužno nezavisno potvrđeni.';
@@ -272,6 +276,8 @@ kartica.appendChild(napomena);
     dugmadRegiona();
     dugmad();
     prikazi();
+    const cilj = location.hash.slice(1);
+    if (cilj.startsWith('redakcija-')) document.getElementById(cilj)?.scrollIntoView();
   } catch (greska) {
     lista.replaceChildren(
       element('article', 'card', 'Analize trenutno nisu dostupne. Pokušajte ponovo kasnije.')

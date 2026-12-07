@@ -39,8 +39,19 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install 'Pillow==12.1.1'
+      - name: Ključ dnevne keš memorije slika
+        id: cache_day
+        run: echo "key=$(date -u +%F)" >> "$GITHUB_OUTPUT"
+      - name: Sačuvaj obrađene fotografije između objava
+        if: github.ref == 'refs/heads/main' && vars.TRAG24_CUSTOM_PAGES == '1'
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/trag24-image-cache
+          key: trag24-pages-png-v1-${{ steps.cache_day.outputs.key }}
+          restore-keys: |
+            trag24-pages-png-v1-
       - name: Pripremi i proveri velicinu sajta
-        run: python scripts/build_pages.py --output "${RUNNER_TEMP}/trag24-site"
+        run: python scripts/build_pages.py --output "${RUNNER_TEMP}/trag24-site" --cache "${RUNNER_TEMP}/trag24-image-cache"
       - name: Zabelezi verziju vesti
         id: feed
         run: echo "updated_at=$(jq -er '.updated_at' news.json)" >> "${GITHUB_OUTPUT}"

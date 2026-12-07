@@ -707,7 +707,7 @@ function appendNewsContent(el, x, featured, meta, headline, summary) {
 }
 
 function story(x,featured){const el=document.createElement('article');el.className='story';const meta=document.createElement('div');meta.className='meta';const cat=document.createElement('span');cat.className='label';cat.textContent=normCat(x.category);const date=document.createElement('span');date.className='date';date.textContent=formatDate(x.published_at);meta.append(cat,date);const h=document.createElement('h3');h.textContent=x.title;const p=document.createElement('p');p.className='summary';p.textContent=(x.summary||'').replace(/^Prema objavi medija [^:]+:\s*/,'').replace(/\. Navodi nisu nezavisno potvrđeni od strane (FOKUS|TRAG) 24\.?$/,'');appendNewsContent(el,x,featured,meta,h,p);return el}
-function buildCategories(){const n=$('categories');n.replaceChildren();for(const c of cats){const b=document.createElement('button');b.textContent=c==='Sve'?'Sve vesti':c;b.className=active===c?'active':'';b.setAttribute('aria-pressed',String(active===c));b.onclick=()=>{if(c==='Vreme'){window.location.href='./vreme.html';return}active=c;for(const [i,button] of [...n.children].entries()){const selected=cats[i]===active;button.classList.toggle('active',selected);button.setAttribute('aria-pressed',String(selected))}render();if(window.matchMedia('(max-width: 600px)').matches){const pinnedTop=parseFloat(getComputedStyle(n).top)||0;const results=$('listTitle').closest('.tools');const gap=pinnedTop+n.offsetHeight;if(n.getBoundingClientRect().top<=pinnedTop+1&&results.getBoundingClientRect().top<gap){window.scrollTo({top:window.scrollY+results.getBoundingClientRect().top-gap-8,behavior:'instant'})}}};n.append(b)}}document.querySelectorAll('.region').forEach(b=>b.onclick=()=>{region=b.dataset.region;active='Sve';document.querySelectorAll('.region').forEach(x=>x.classList.toggle('active',x===b));$('heading').textContent=region==='Srbija'?'Vesti iz Srbije':'Vesti iz sveta';buildCategories();render()});$('search').addEventListener('input',render);
+function buildCategories(){const n=$('categories');n.replaceChildren();for(const c of cats){const b=document.createElement('button');b.textContent=c==='Sve'?'Sve vesti':c;b.className=active===c?'active':'';b.setAttribute('aria-pressed',String(active===c));b.onclick=()=>{if(c==='Vreme'){window.location.href='./vreme.html';return}active=c;for(const [i,button] of [...n.children].entries()){const selected=cats[i]===active;button.classList.toggle('active',selected);button.setAttribute('aria-pressed',String(selected))}render();if(getComputedStyle(n).position==='sticky'){const pinnedTop=parseFloat(getComputedStyle(n).top)||0;const results=$('listTitle').closest('.tools');const gap=pinnedTop+n.offsetHeight;if(n.getBoundingClientRect().top<=pinnedTop+1&&results.getBoundingClientRect().top<gap){window.scrollTo({top:window.scrollY+results.getBoundingClientRect().top-gap-8,behavior:'instant'})}}};n.append(b)}}document.querySelectorAll('.region').forEach(b=>b.onclick=()=>{region=b.dataset.region;active='Sve';document.querySelectorAll('.region').forEach(x=>x.classList.toggle('active',x===b));$('heading').textContent=region==='Srbija'?'Vesti iz Srbije':'Vesti iz sveta';buildCategories();render()});$('search').addEventListener('input',render);
 function render(){const q=$('search').value.toLocaleLowerCase('sr');$('listTitle').textContent=active==='Sve'?'Najnovije vesti':active;const arr=items.filter(x=>newsRegion(x)===region&&(active==='Sve'||normCat(x.category)===active)&&[x.title,x.summary||''].join(' ').toLocaleLowerCase('sr').includes(q));const feed=$('feed');feed.replaceChildren();$('featured').hidden=true;$('count').textContent=arr.length+' objava';arr.forEach((item,index)=>feed.append(story(item,index===0)));$('status').style.display=arr.length?'none':'block';$('status').textContent=items.length?'Nema vesti za izabranu rubriku ili pretragu.':'Trenutno nema dostupnih vesti.'}
 async function load(){try{const r=await fetch('./news.json',{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);const data=await r.json();if(!Array.isArray(data.articles))throw Error('Format');items=data.articles.filter(x=>x&&typeof x.title==='string'&&typeof x.category==='string'&&typeof x.source_url==='string'&&/^https:\/\//.test(x.source_url));render()}catch(e){$('status').textContent='Vesti trenutno nisu dostupne. Pokušajte ponovo kasnije.';console.error(e)}}buildCategories();load();
 </script>
@@ -1172,6 +1172,53 @@ body {
   #trag24-vrh {
     bottom: calc(55px + env(safe-area-inset-bottom, 0px)) !important;
   }
+}
+</style>
+
+<style id="trag24-desktop-sticky">
+@media (min-width: 601px) {
+  html {
+    --trag24-desktop-section-bar: 46px;
+    scroll-padding-top: calc(var(--trag24-desktop-section-bar) + 94px);
+  }
+  #signature-header { display: contents; }
+  #signature-header .nav-shell {
+    position: sticky;
+    top: 0;
+    z-index: 950;
+    height: var(--trag24-desktop-section-bar);
+    box-shadow: 0 2px 6px #101A2B26;
+  }
+  #signature-header .nav { height: 100%; }
+  #signature-header .nav .region,
+  #signature-header .nav a {
+    height: 100%;
+    padding: 0 16px !important;
+    line-height: 1;
+  }
+  #categories {
+    position: sticky;
+    top: var(--trag24-desktop-section-bar);
+    z-index: 900;
+    gap: 5px;
+    padding: 5px 0;
+    margin-bottom: 14px;
+    background: #F7F6F3;
+    box-shadow: 0 1px 0 #E3E0D9;
+  }
+  #categories button {
+    min-height: 34px;
+    padding: 5px 3px;
+    line-height: 1.2;
+  }
+  #categories button:focus-visible {
+    outline: 2px solid #AC2034;
+    outline-offset: -2px;
+  }
+}
+@media (min-width: 800px) {
+  html { scroll-padding-top: calc(var(--trag24-desktop-section-bar) + 50px); }
+  #categories { grid-template-columns: repeat(8, minmax(0, 1fr)); }
 }
 </style>
 

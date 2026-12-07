@@ -57,9 +57,9 @@ grant execute on function public.trag24_approve_and_publish(uuid,boolean) to aut
 -- Path is available only to the server, and only for an already published photo.
 create or replace function public.trag24_published_photo_path(p_id uuid)
 returns text language sql stable security definer set search_path = ''
-as $
+as $$
   select p.photo_path from newsroom_private.publications p where p.id=p_id
-$;
+$$;
 revoke all on function public.trag24_published_photo_path(uuid) from public, anon, authenticated;
 grant execute on function public.trag24_published_photo_path(uuid) to service_role;
 commit;

@@ -111,7 +111,8 @@ if ('serviceWorker' in navigator) {
 #feed .news-details .source { flex-wrap:wrap; gap:5px 8px; border-color:#33435a; color:#d3dce9; }
 #feed .news-details .source a { margin-left:auto; color:#a9d6ff; text-decoration:underline; }
 
-</style></head><body>
+</style><script src="./assets/redakcija-public.js"></script>
+</head><body>
 <div class="utility"><div class="container"><span>NEZAVISAN PREGLED MEDIJSKIH OBJAVA</span><span id="today"></span></div></div>
 <header class="container masthead"><div><div class="logo">TRAG <b>24</b></div><div class="tagline">SRBIJA · SVET · DOGAĐAJI</div></div></header>
 <nav class="container game-cards" id="arena-games" aria-label="TRAG 24 Arena">
@@ -661,7 +662,7 @@ body {
 <script>
 const cats=['Sve','Politika','Hronika','Društvo','Sport','Ekonomija','Zabava','Vreme'];const domains={'RTS':'www.rts.rs','N1':'n1info.rs','Danas':'www.danas.rs','Blic':'www.blic.rs','Nova.rs':'nova.rs','Telegraf':'www.telegraf.rs','Kurir':'www.kurir.rs','Novosti':'www.novosti.rs','Politika':'www.politika.rs'};let region='Srbija',active='Sve',items=[];const $=id=>document.getElementById(id);$('year').textContent=new Date().getFullYear();$('today').textContent=new Intl.DateTimeFormat('sr-RS',{timeZone:'Europe/Belgrade',day:'2-digit',month:'long',year:'numeric'}).format(new Date());
 function normCat(c){return {'Opozicija':'Politika','Hapšenja i istrage':'Hronika','Alta banka':'Ekonomija'}[c]||c}function newsRegion(x){return x.region==='Svet'?'Svet':'Srbija'}function formatDate(v){if(!v)return '';const d=new Date(v);if(Number.isNaN(d.getTime()))return '';if(d.getTime()>Date.now()+60000)return 'Vreme u proveri';return new Intl.DateTimeFormat('sr-RS',{timeZone:'Europe/Belgrade',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}).format(d)}
-function sourceNode(x){const div=document.createElement('div');div.className='source';let domain='';try{domain=domains[x.source]||new URL(x.source_url).hostname}catch{}const img=document.createElement('img');img.src='https://www.google.com/s2/favicons?domain='+encodeURIComponent(domain)+'&sz=64';img.alt='';img.loading='lazy';const name=document.createElement('span');name.textContent='Izvor: '+(x.source||domain);const a=document.createElement('a');a.href=x.source_url;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Pročitaj izvor ↗';div.append(img,name,a);return div}
+function sourceNode(x){const div=document.createElement('div');div.className='source';let domain='';try{domain=domains[x.source]||new URL(x.source_url).hostname}catch{}const img=document.createElement('img');img.src='https://www.google.com/s2/favicons?domain='+encodeURIComponent(domain)+'&sz=64';img.alt='';img.loading='lazy';const name=document.createElement('span');name.textContent='Izvor: '+(x.source||domain);const a=document.createElement('a');a.href=x.source_url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=x.newsroom?'Pročitaj celu vest ↗':'Pročitaj izvor ↗';div.append(img,name,a);return div}
 const categoryPhotos = {
   Politika: 'politika', Hronika: 'hronika', Društvo: 'drustvo',
   Sport: 'sport', Ekonomija: 'ekonomija', Zabava: 'zabava', Vreme: 'vreme',
@@ -697,25 +698,31 @@ function appendNewsContent(el, x, featured, meta, headline, summary) {
   img.loading = featured ? 'eager' : 'lazy';
   img.decoding = 'async';
   const label = document.createElement('figcaption');
-  label.textContent = 'AI ilustracija';
+  label.textContent = x.newsroom_photo ? 'Fotografija uz vest' : 'AI ilustracija';
   figure.append(img, label);
   el.classList.add('has-news-photo');
   face.prepend(figure);
   img.addEventListener('error', () => {
     if (img.getAttribute('src') !== generalPhotoUrl) {
+      label.textContent = 'AI ilustracija';
       img.src = generalPhotoUrl;
       return;
     }
     figure.remove();
     el.classList.remove('has-news-photo');
   });
-  img.src = categoryPhotoBase + photo + '.webp';
+  img.src = x.newsroom_photo || categoryPhotoBase + photo + '.webp';
 }
 
 function story(x,featured){const el=document.createElement('article');el.className='story';const meta=document.createElement('div');meta.className='meta';const cat=document.createElement('span');cat.className='label';cat.textContent=normCat(x.category);const date=document.createElement('span');date.className='date';date.textContent=formatDate(x.published_at);meta.append(cat,date);const h=document.createElement('h3');h.textContent=x.title;const p=document.createElement('p');p.className='summary';p.textContent=(x.summary||'').replace(/^Prema objavi medija [^:]+:\s*/,'').replace(/\. Navodi nisu nezavisno potvrđeni od strane (FOKUS|TRAG) 24\.?$/,'');appendNewsContent(el,x,featured,meta,h,p);return el}
 function buildCategories(){const n=$('categories');n.replaceChildren();for(const c of cats){const b=document.createElement('button');b.textContent=c==='Sve'?'Sve vesti':c;b.className=active===c?'active':'';b.setAttribute('aria-pressed',String(active===c));b.onclick=()=>{if(c==='Vreme'){window.location.href='./vreme.html';return}active=c;for(const [i,button] of [...n.children].entries()){const selected=cats[i]===active;button.classList.toggle('active',selected);button.setAttribute('aria-pressed',String(selected))}render();if(getComputedStyle(n).position==='sticky'){const pinnedTop=parseFloat(getComputedStyle(n).top)||0;const results=$('listTitle').closest('.tools');const gap=pinnedTop+n.offsetHeight;if(n.getBoundingClientRect().top<=pinnedTop+1&&results.getBoundingClientRect().top<gap){window.scrollTo({top:window.scrollY+results.getBoundingClientRect().top-gap-8,behavior:'instant'})}}};n.append(b)}}document.querySelectorAll('.region').forEach(b=>b.onclick=()=>{region=b.dataset.region;active='Sve';document.querySelectorAll('.region').forEach(x=>x.classList.toggle('active',x===b));$('heading').textContent=region==='Srbija'?'Vesti iz Srbije':'Vesti iz sveta';buildCategories();render()});$('search').addEventListener('input',render);
 function render(){const q=$('search').value.toLocaleLowerCase('sr');$('listTitle').textContent=active==='Sve'?'Najnovije vesti':active;const arr=items.filter(x=>newsRegion(x)===region&&(active==='Sve'||normCat(x.category)===active)&&[x.title,x.summary||''].join(' ').toLocaleLowerCase('sr').includes(q));const feed=$('feed');feed.replaceChildren();$('featured').hidden=true;$('count').textContent=arr.length+' objava';arr.forEach((item,index)=>feed.append(story(item,index===0)));$('status').style.display=arr.length?'none':'block';$('status').textContent=items.length?'Nema vesti za izabranu rubriku ili pretragu.':'Trenutno nema dostupnih vesti.'}
-async function load(){try{const r=await fetch('./news.json',{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);const data=await r.json();if(!Array.isArray(data.articles))throw Error('Format');items=data.articles.filter(x=>x&&typeof x.title==='string'&&typeof x.category==='string'&&typeof x.source_url==='string'&&/^https:\/\//.test(x.source_url));render()}catch(e){$('status').textContent='Vesti trenutno nisu dostupne. Pokušajte ponovo kasnije.';console.error(e)}}buildCategories();load();
+async function load(){try{const r=await fetch('./news.json',{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);const data=await r.json();if(!Array.isArray(data.articles))throw Error('Format');items=data.articles.filter(x=>x&&typeof x.title==='string'&&typeof x.category==='string'&&typeof x.source_url==='string'&&/^https:\/\//.test(x.source_url));render()}catch(e){$('status').textContent='Vesti trenutno nisu dostupne. Pokušajte ponovo kasnije.';console.error(e)}}buildCategories();const regularNewsLoading=load();
+if(window.trag24Redakcija) window.trag24Redakcija.fetchPublic().then(rows=>{
+  if(!rows.length)return;
+  const merge=()=>{const newsroom=rows.map(window.trag24Redakcija.news); const publishedUrls=new Set(newsroom.map(x=>x.source_url)); items=[...items.filter(x=>!publishedUrls.has(x.source_url)),...newsroom].sort((a,b)=>(Date.parse(b.published_at)||0)-(Date.parse(a.published_at)||0));render()};
+  Promise.resolve(regularNewsLoading).then(merge);
+});
 </script>
 
 <div id="trag24-cookie-banner" style="display:none;position:fixed;bottom:0;left:0;right:0;z-index:99999;background:#101d30;color:white;padding:20px;text-align:center;font:15px Arial,sans-serif;box-shadow:0 -3px 15px #0005">

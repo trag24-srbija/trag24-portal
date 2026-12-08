@@ -70,9 +70,28 @@ FIRE_INCIDENT = re.compile(
 )
 
 
+
+CHILD_FATALITY = re.compile(
+    r'\b(?:'
+    r'(?:preminu\w*|poginu\w*|strada\w*|премину\w*|погину\w*|страда\w*)'
+    r'\s+(?:(?:je|su|је|су)\s+)?'
+    r'(?:(?:\w+godišnj\w*|\w+годишњ\w*)\s+)?'
+    r'(?:dete|dečak|devojčica|beba|дете|дечак|девојчица|беба)'
+    r'|'
+    r'(?:dete|dečak|devojčica|beba|дете|дечак|девојчица|беба)'
+    r'\s+(?:(?:je|је)\s+)?'
+    r'(?:preminu\w*|poginu\w*|strada\w*|премину\w*|погину\w*|страда\w*)'
+    r')\b'
+)
+PRICE_TERM = re.compile(
+    r'\b(?:cen(?:a|e|i|u|o|om|ama|ovn\w*)'
+    r'|цен(?:а|е|и|у|о|ом|ама|овн\w*))\b'
+)
+
+
 def category(title):
     s = title.casefold()
-    if FIRE_INCIDENT.search(s):
+    if FIRE_INCIDENT.search(s) or CHILD_FATALITY.search(s):
         return 'Hronika'
     if any(w in s for w in ('vremenska prognoza', 'vremenske prilike', 'vreme danas', 'vreme sutra', 'temperatur', 'meteorolo', 'rhmz', 'nevreme', 'pljuskov', 'grmljavin', 'sneg', 'mraz', 'toplotni talas')):
         return 'Vreme'
@@ -82,7 +101,7 @@ def category(title):
         return 'Sport'
     if any(w in s for w in ('pevač', 'pevac', 'pevačic', 'muzik', 'film', 'serij', 'koncert', 'estrad', 'glum', 'festival', 'rijaliti')):
         return 'Zabava'
-    if any(w in s for w in ('privred', 'ekonom', 'inflacij', 'plat', 'penzij', 'budžet', 'budzet', 'investic', 'bank', 'cen', 'berz', 'porez', 'evr', 'dinara')):
+    if PRICE_TERM.search(s) or any(w in s for w in ('privred', 'ekonom', 'inflacij', 'plat', 'penzij', 'budžet', 'budzet', 'investic', 'bank', 'berz', 'porez', 'evr', 'dinara')):
         return 'Ekonomija'
     if any(w in s for w in ('vlada', 'predsednik', 'skupštin', 'skupstin', 'izbor', 'ministar', 'strank', 'opozicij', 'protest', 'studentsk', 'poslanik', 'politi')):
         return 'Politika'
@@ -226,9 +245,10 @@ def main():
             x['summary'] = x['summary'].replace('FOKUS 24', 'TRAG 24')
             if x['summary'].startswith('Prema objavi medija ') and 'Navodi nisu nezavisno potvrđeni' in x['summary']:
                 x['summary'] = ''
-        if x.get('category') == 'Hapšenja i istrage' or (
+        original_title = (x.get('source_title') or x.get('title') or '').casefold()
+        if CHILD_FATALITY.search(original_title) or x.get('category') == 'Hapšenja i istrage' or (
             x.get('category') in ('Ekonomija', 'Društvo', 'Vreme')
-            and FIRE_INCIDENT.search((x.get('source_title') or x.get('title') or '').casefold())
+            and FIRE_INCIDENT.search(original_title)
         ):
             x['category'] = 'Hronika'
         elif x.get('category') == 'Opozicija':

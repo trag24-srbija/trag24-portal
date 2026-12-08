@@ -48,16 +48,29 @@ def copy_page_file(args):
         image.load()
         # Keep dimensions, transparency and the PNG path used by existing feeds.
         image = image.convert("RGBA" if "A" in image.getbands() or "transparency" in image.info else "RGB")
-        for colors in (192, 128, 96, 64, 48, 32, 24, 16, 12, 8):
+        # Quantize once per palette, try ordinary PNG compression first.
+        # The expensive optimize=True path is a fallback, not the default.
+        def save_if_fits(palette, **options):
             result = io.BytesIO()
-            method = Image.Quantize.FASTOCTREE if image.mode == "RGBA" else Image.Quantize.MEDIANCUT
-            image.quantize(colors=colors, method=method, dither=Image.Dither.NONE).save(result, format="PNG", optimize=True)
-            if result.tell() <= limit:
-                dest.write_bytes(result.getbuffer())
-                if cached is not None:
-                    with tempfile.NamedTemporaryFile(dir=cache, delete=False) as temp:
-                        temp.write(result.getbuffer())
-                    os.replace(temp.name, cached)
+            palette.save(result, format="PNG", **options)
+            if result.tell() > limit:
+                return False
+            dest.write_bytes(result.getbuffer())
+            if cached is not None:
+                with tempfile.NamedTemporaryFile(dir=cache, delete=False) as temp:
+                    temp.write(result.getbuffer())
+                os.replace(temp.name, cached)
+            return True
+
+        for colors in (192, 128, 96, 64, 48, 32, 24, 16, 12, 8):
+            palette = image.quantize(colors=colors, method=Image.Quantize.FASTOCTREE, dither=Image.Dither.NONE)
+            if save_if_fits(palette, compress_level=3) or save_if_fits(palette, compress_level=6):
+                return 0
+        # Keep the original quality/size fallback for difficult images.
+        method = Image.Quantize.FASTOCTREE if image.mode == "RGBA" else Image.Quantize.MEDIANCUT
+        for colors in (192, 128, 96, 64, 48, 32, 24, 16, 12, 8):
+            palette = image.quantize(colors=colors, method=method, dither=Image.Dither.NONE)
+            if save_if_fits(palette, optimize=True):
                 return 0
     raise ValueError(f"Cannot optimize {src.name} without changing the original dimensions")
 
@@ -84,8 +97,13 @@ def stage(source, output, budget, cache=None):
     output.mkdir()
     if cache is not None:
         cache.mkdir(parents=True, exist_ok=True)
-    with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
-        hits = sum(pool.map(copy_page_file, ((src, dest, opt, limit, cache) for src, dest, opt in files)))
+    print(f"Staging {len(files)} files; {count} generated images; image limit {limit:,} bytes.", flush=True)
+    with concurrent.futures.ThreadPoolExecutor(max_workers=min(4, os.cpu_count() or 2)) as pool:
+        hits = 0
+        for index, hit in enumerate(pool.map(copy_page_file, ((src, dest, opt, limit, cache) for src, dest, opt in files)), 1):
+            hits += hit
+            if index % 100 == 0 or index == len(files):
+                print(f"Staging progress: {index}/{len(files)}; cache hits: {hits}", flush=True)
     for name in ("index.html", "news.json", "analize.html", "analize.json", "CNAME", "analize-feed.xml", "analize-story-feed.xml"):
         if not (output / name).is_file():
             raise ValueError(f"Missing required public file: {name}")

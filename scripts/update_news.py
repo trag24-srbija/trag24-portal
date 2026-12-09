@@ -11,6 +11,7 @@ from urllib.parse import urlparse
 from zoneinfo import ZoneInfo
 
 from rewrite_headlines import rewrite_headlines
+from category_rules import is_sport
 
 FILE = Path(__file__).resolve().parent.parent / 'news.json'
 FEEDS = {
@@ -238,7 +239,7 @@ def main():
                 items[uid] = {
                     'id': uid, 'title': title[:220],
                     'summary': '',
-                    'category': 'Sport' if source in SPORT_ONLY_SOURCES else category(title), 'region': region(title),
+                    'category': 'Sport' if is_sport(title, [link], source) else category(title), 'region': region(title),
                     'source': source, 'source_url': link,
                     'published_at': date.isoformat(timespec='minutes'),
                     'verification_status': 'preneto_iz_izvora',
@@ -257,7 +258,9 @@ def main():
             if x['summary'].startswith('Prema objavi medija ') and 'Navodi nisu nezavisno potvrđeni' in x['summary']:
                 x['summary'] = ''
         original_title = (x.get('source_title') or x.get('title') or '').casefold()
-        if CHILD_FATALITY.search(original_title) or x.get('category') == 'Hapšenja i istrage' or (
+        if is_sport(original_title, [x.get('source_url', '')], x.get('source', '')):
+            x['category'] = 'Sport'
+        elif CHILD_FATALITY.search(original_title) or x.get('category') == 'Hapšenja i istrage' or (
             x.get('source') not in SPORT_ONLY_SOURCES and BOMB_INCIDENT.search(original_title)
         ) or (
             x.get('category') in ('Ekonomija', 'Društvo', 'Vreme')

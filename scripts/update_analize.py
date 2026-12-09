@@ -13,6 +13,7 @@ from datetime import datetime, timedelta, timezone
 from html.parser import HTMLParser
 from pathlib import Path
 from zoneinfo import ZoneInfo
+from category_rules import is_sport
 
 ROOT = Path(__file__).resolve().parent.parent
 NEWS = ROOT / "news.json"
@@ -304,6 +305,9 @@ def main():
         if not isinstance(item, dict):
             continue
 
+        if is_sport(item.get("source_title") or item.get("title"), [item.get("source_url", "")], item.get("source", "")):
+            item = dict(item, category="Sport")
+
         if item.get("category") not in (
             "Politika", "Hronika",
             "Ekonomija", "Društvo",
@@ -448,7 +452,7 @@ def main():
             "id": uid,
             "datum": completed_at.astimezone(TZ).date().isoformat(),
             "objavljeno_u": completed_at.isoformat(),
-            "kategorija": group["category"],
+            "kategorija": "Sport" if is_sport(result["title"], [a["url"] for a in articles]) else group["category"],
             "region": result["region"],
             "naslov": result["title"],
             "slika": f"slike/{uid}.png",

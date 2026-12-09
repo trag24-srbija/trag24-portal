@@ -89,9 +89,20 @@ PRICE_TERM = re.compile(
 )
 
 
+BOMB_INCIDENT = re.compile(
+    r'\b(?:bombašk\w*\s+napad\w*|bombask\w*\s+napad\w*|бомбашк\w*\s+напад\w*|'
+    r'(?:bačen\w*|bacen\w*|бачен\w*)\s+(?:\w+\s+){0,3}'
+    r'(?:bomb[aeu]|бомб[ауе]|eksplozivn\w*\s+naprav\w*|експлозивн\w*\s+направ\w*)|'
+    r'(?:bomb[aeu]|бомб[ауе]|eksplozivn\w*\s+naprav\w*|експлозивн\w*\s+направ\w*)'
+    r'\s+(?:\w+\s+){0,3}(?:bačen\w*|bacen\w*|бачен\w*)|'
+    r'(?:bomb[aeu]|бомб[ауе])\s+na\s+(?:(?:dve|tri|više)\s+)?'
+    r'(?:firm\w*|restoran\w*|kuć\w*|objek\w*|lokal\w*))\b'
+)
+
+
 def category(title):
     s = title.casefold()
-    if FIRE_INCIDENT.search(s) or CHILD_FATALITY.search(s):
+    if FIRE_INCIDENT.search(s) or CHILD_FATALITY.search(s) or BOMB_INCIDENT.search(s):
         return 'Hronika'
     if any(w in s for w in ('vremenska prognoza', 'vremenske prilike', 'vreme danas', 'vreme sutra', 'temperatur', 'meteorolo', 'rhmz', 'nevreme', 'pljuskov', 'grmljavin', 'sneg', 'mraz', 'toplotni talas')):
         return 'Vreme'
@@ -247,6 +258,8 @@ def main():
                 x['summary'] = ''
         original_title = (x.get('source_title') or x.get('title') or '').casefold()
         if CHILD_FATALITY.search(original_title) or x.get('category') == 'Hapšenja i istrage' or (
+            x.get('source') not in SPORT_ONLY_SOURCES and BOMB_INCIDENT.search(original_title)
+        ) or (
             x.get('category') in ('Ekonomija', 'Društvo', 'Vreme')
             and FIRE_INCIDENT.search(original_title)
         ):

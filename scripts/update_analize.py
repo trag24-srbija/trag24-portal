@@ -139,6 +139,35 @@ def read_article(url):
         return ""
 
 
+class AnalysisApiLimited(Exception):
+    """Stop this batch without discarding analyses saved earlier."""
+
+
+_API_LIMIT_FIELDS = {
+    "rate_limit_error", "rate_limit_exceeded", "slow_down",
+    "requests", "tokens", "insufficient_quota", "billing_hard_limit_reached",
+    "billing_not_active", "credit_balance_exhausted", "usage_limit_exceeded",
+    "organization_usage_limit_exceeded", "organization_spend_limit_exceeded",
+    "project_spend_limit_exceeded", "api_key_spend_limit_exceeded",
+}
+
+
+def api_limit_detail(exc):
+    # Never log the provider message, request body, or credentials.
+    try:
+        payload = json.loads(exc.read(16_384))
+        error = payload.get("error", {})
+        if not isinstance(error, dict):
+            return "nepoznat"
+    except (OSError, ValueError, AttributeError):
+        return "nepoznat"
+    values = [
+        value for key in ("type", "code")
+        if isinstance(value := error.get(key), str) and value in _API_LIMIT_FIELDS
+    ]
+    return "/".join(dict.fromkeys(values)) or "nepoznat"
+
+
 def ai_analysis(articles):
     if not API_KEY:
         print("OPENAI_API_KEY nije podešen.")
@@ -281,6 +310,16 @@ Ukupno približno 350 do 550 reči.
             "region": region_value,
         }
 
+    except urllib.error.HTTPError as exc:
+        if exc.code == 429:
+            try:
+                detail = api_limit_detail(exc)
+            finally:
+                exc.close()
+            raise AnalysisApiLimited(detail) from None
+        print("AI analiza nije uspela: HTTP", exc.code)
+        exc.close()
+        return None
     except Exception as exc:
         print("AI analiza nije uspela:", str(exc)[:250])
         return None
@@ -441,7 +480,12 @@ def main():
             "izvora."
         )
 
-        result = ai_analysis(articles)
+        try:
+            result = ai_analysis(articles)
+        except AnalysisApiLimited as exc:
+            print(f"::warning::OpenAI API vratio HTTP 429 ({exc}); "
+                  "obrada je zaustavljena do sledećeg ciklusa.")
+            break
 
         if not result:
             print("Nema objave za ovu temu.")

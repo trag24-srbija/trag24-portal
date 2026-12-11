@@ -42,7 +42,7 @@ _CHRONICLE_SERVICE = re.compile(
     r"ne\s+palit\w*\s+(?:vatru|strnjik\w*)|"
     r"(?:kontrolisano|plansko)\s+paljenj\w*)\b"
 )
-_CHRONICLE_FIRE = re.compile(r"\b(?:pozar\w*|vatrogasc\w*)\b")
+_CHRONICLE_FIRE = re.compile(r"\b(?:pozar\w*|vatrogasc\w*|izgore\w*)\b")
 _NO_INJURIES = re.compile(r"\b(?:bez povredjen\w*|nema povredjen\w*|nije bilo povredjen\w*)\b")
 _CHRONICLE_MORE_RISK = re.compile(
     r"\b(?:det[ei]\w*|uceni[kc]\w*|skol\w*|tinejdz\w*|"

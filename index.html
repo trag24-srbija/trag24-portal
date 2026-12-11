@@ -1368,7 +1368,7 @@ body {
 }
 </style>
 
-<style id="trag24-mobile-news-grid">
+<style id="trag24-mobile-news-grid" data-source-footer="aligned">
 .news-mobile-category { display:none; }
 @media (max-width:600px) {
   #feed {
@@ -1388,7 +1388,7 @@ body {
   }
   #feed .news-visual img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
   #feed .news-visual figcaption {
-    top:5px; right:5px; background:#101c2eeF; font-size:10px; padding:3px 5px;
+    top:5px; right:5px; background:#101c2eeF; font-size:8px; line-height:1.2; padding:2px 4px;
   }
   #feed .news-brand { display:none; }
   #feed .news-mobile-category {
@@ -1419,17 +1419,23 @@ body {
   }
   #feed .story:first-child h3 { font-size:clamp(21px,5.8vw,30px) !important; line-height:1.17 !important; }
   #feed .news-copy .news-ai-disclosure { order:2; color:#455870 !important; margin-top:0 !important; font-size:11px !important; }
-  #feed .news-details { padding:0 0 3px; }
+  #feed .news-details { flex:1 0 auto; padding:8px 0 0; }
   #feed .news-details .summary { color:#455870; margin:.25rem 0 .45rem; }
   #feed .news-details .source {
-    display:flex; align-items:baseline; column-gap:8px; row-gap:0;
-    border:0; padding:0; margin:0; padding-top:2px; color:#455870; font-size:11px;
+    display:grid; grid-template-columns:minmax(0,1fr); align-items:end;
+    gap:0; border:0; border-top:1px solid #dcd9d0;
+    padding:5px 0 0; margin:auto 0 0; color:#455870; font-size:11px; line-height:1.3;
   }
+  #feed .news-details .source span { min-height:2.6em; overflow-wrap:anywhere; }
   #feed .news-details .source img { display:none; }
   #feed .news-details .source a {
-    margin:0; min-height:44px; display:inline-flex; align-items:center; color:#83152b;
+    margin:0; min-height:44px; display:flex; align-items:center; color:#83152b;
     font-weight:750; text-underline-offset:2px;
   }
+  #feed .story:first-child .news-details .source {
+    grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:8px;
+  }
+  #feed .story:first-child .news-details .source span { min-height:0; }
 }
 </style>
 

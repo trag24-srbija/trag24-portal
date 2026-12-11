@@ -42,3 +42,12 @@ test('unexpected content type is not served publicly',async()=>{
  const {handler}=mocks(id+'/'+id+'.jpg','text/html');
  assert.equal((await handler(req)).status,503);
 });
+for (const ext of ['png','webp']) {
+ test('approved '+ext+' is served with matching content type',async()=>{
+  const {handler}=mocks(id+'/'+id+'.'+ext,'image/'+ext);
+  const r=await handler(req);assert.equal(r.status,200);assert.equal(r.headers.get('content-type'),'image/'+ext);
+ });
+}
+test('valid image MIME must match file extension',async()=>{
+ const {handler}=mocks(id+'/'+id+'.png','image/jpeg');assert.equal((await handler(req)).status,503);
+});

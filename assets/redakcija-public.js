@@ -2,7 +2,7 @@
   const root = 'https://qdhkdvjxsrljcnxmwpvj.supabase.co';
   const apikey = 'sb_publishable_MvvoNjdb-GrQjdL7omBw0Q_sqU_9zcr';
   const uuid = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
-  const categories = {Sport:'Sport', Zabava:'Zabava', Vremenska:'Vreme'};
+  const categories = Object.freeze({Politika:'Politika',Hronika:'Hronika','Društvo':'Društvo',Sport:'Sport',Ekonomija:'Ekonomija',Zabava:'Zabava',Vreme:'Vreme',Vremenska:'Vreme'});
   const publicationId = row => 'redakcija-' + row.id;
   const photoUrl = id => root+'/functions/v1/trag24-public-photo?id='+encodeURIComponent(id);
   function normalize(rows) {

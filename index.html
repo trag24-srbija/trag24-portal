@@ -112,7 +112,17 @@ if ('serviceWorker' in navigator) {
 #feed .news-details .source a { margin-left:auto; color:#a9d6ff; text-decoration:underline; }
 
 </style><script src="./assets/redakcija-public.js"></script>
-</head><body>
+<style id="newsroom-card-v2">
+.newsroom-v2{--nr-navy:#15263d;--nr-gold:#e9cc94;--nr-ivory:#fff9eb}
+.story.newsroom-v2 .news-face,.card.newsroom-v2 .analysis-cover{display:block;position:relative;overflow:hidden;padding:0;border:1px solid #b49661;border-radius:10px;background:var(--nr-navy);color:var(--nr-ivory)}
+.story.newsroom-v2 .news-visual,.card.newsroom-v2 .analysis-cover>img{display:block;position:relative;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;inset:auto;margin:0;border-radius:0;background:#18324d}
+.story.newsroom-v2 .news-visual>img{display:block;width:100%;height:100%;aspect-ratio:16/9;object-fit:cover}
+.story.newsroom-v2 .news-copy,.card.newsroom-v2 .analysis-panel{position:relative;inset:auto;display:block;margin:0;padding:clamp(.85rem,3vw,1.35rem);background:var(--nr-navy);color:var(--nr-ivory);border:0;border-radius:0;box-shadow:none}
+.newsroom-v2 .room-mark{display:block;color:var(--nr-gold);font:850 .7rem/1.3 system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;margin:0 0 .35rem}
+.story.newsroom-v2 .news-copy h3,.card.newsroom-v2 .analysis-panel h2{margin:.35rem 0;color:var(--nr-ivory);font:700 clamp(1.35rem,4.5vw,2rem)/1.15 Georgia,serif;overflow-wrap:anywhere}
+.story.newsroom-v2 .news-copy .meta,.card.newsroom-v2 .analysis-meta{color:#d6deea}
+.newsroom-v2 .room-byline{color:#d6deea;font-size:.85rem;margin:.65rem 0 0}
+</style></head><body>
 <div class="utility"><div class="container"><span>NEZAVISAN PREGLED MEDIJSKIH OBJAVA</span><span id="today"></span></div></div>
 <header class="container masthead"><div><div class="logo">TRAG <b>24</b></div><div class="tagline">SRBIJA · SVET · DOGAĐAJI</div></div></header>
 <nav class="container game-cards" id="arena-games" aria-label="TRAG 24 Arena">
@@ -674,7 +684,11 @@ function appendNewsContent(el, x, featured, meta, headline, summary) {
   const photo = categoryPhotos[normCat(x.category)] || 'sve-vesti';
   const copy = document.createElement('div');
   copy.className = 'news-copy';
-  copy.append(meta, headline);
+  if (x.newsroom) {
+    const mark = document.createElement('span'); mark.className='room-mark'; mark.textContent='TRAG 24 · Redakcija';
+    const byline = document.createElement('p'); byline.className='room-byline'; byline.textContent=x.source || 'TRAG 24 Redakcija';
+    copy.append(mark, meta, headline, byline);
+  } else copy.append(meta, headline);
   const face = document.createElement('div');
   face.className = 'news-face';
   const brand = document.createElement('span');
@@ -714,7 +728,7 @@ function appendNewsContent(el, x, featured, meta, headline, summary) {
   img.src = x.newsroom_photo || categoryPhotoBase + photo + '.webp';
 }
 
-function story(x,featured){const el=document.createElement('article');el.className='story';const meta=document.createElement('div');meta.className='meta';const cat=document.createElement('span');cat.className='label';cat.textContent=normCat(x.category);const date=document.createElement('span');date.className='date';date.textContent=formatDate(x.published_at);meta.append(cat,date);const h=document.createElement('h3');h.textContent=x.title;const p=document.createElement('p');p.className='summary';p.textContent=(x.summary||'').replace(/^Prema objavi medija [^:]+:\s*/,'').replace(/\. Navodi nisu nezavisno potvrđeni od strane (FOKUS|TRAG) 24\.?$/,'');appendNewsContent(el,x,featured,meta,h,p);return el}
+function story(x,featured){const el=document.createElement('article');el.className=x.newsroom?'story newsroom-v2':'story';const meta=document.createElement('div');meta.className='meta';const cat=document.createElement('span');cat.className='label';cat.textContent=normCat(x.category);const date=document.createElement('span');date.className='date';date.textContent=formatDate(x.published_at);meta.append(cat,date);const h=document.createElement('h3');h.textContent=x.title;const p=document.createElement('p');p.className='summary';p.textContent=(x.summary||'').replace(/^Prema objavi medija [^:]+:\s*/,'').replace(/\. Navodi nisu nezavisno potvrđeni od strane (FOKUS|TRAG) 24\.?$/,'');appendNewsContent(el,x,featured,meta,h,p);return el}
 function buildCategories(){const n=$('categories');n.replaceChildren();for(const c of cats){const b=document.createElement('button');b.textContent=c==='Sve'?'Sve vesti':c;b.className=active===c?'active':'';b.setAttribute('aria-pressed',String(active===c));b.onclick=()=>{if(c==='Vreme'){window.location.href='./vreme.html';return}active=c;for(const [i,button] of [...n.children].entries()){const selected=cats[i]===active;button.classList.toggle('active',selected);button.setAttribute('aria-pressed',String(selected))}render();if(getComputedStyle(n).position==='sticky'){const pinnedTop=parseFloat(getComputedStyle(n).top)||0;const results=$('listTitle').closest('.tools');const gap=pinnedTop+n.offsetHeight;if(n.getBoundingClientRect().top<=pinnedTop+1&&results.getBoundingClientRect().top<gap){window.scrollTo({top:window.scrollY+results.getBoundingClientRect().top-gap-8,behavior:'instant'})}}};n.append(b)}}document.querySelectorAll('.region').forEach(b=>b.onclick=()=>{region=b.dataset.region;active='Sve';document.querySelectorAll('.region').forEach(x=>x.classList.toggle('active',x===b));$('heading').textContent=region==='Srbija'?'Vesti iz Srbije':'Vesti iz sveta';buildCategories();render()});$('search').addEventListener('input',render);
 function render(){const q=$('search').value.toLocaleLowerCase('sr');$('listTitle').textContent=active==='Sve'?'Najnovije vesti':active;const arr=items.filter(x=>newsRegion(x)===region&&(active==='Sve'||normCat(x.category)===active)&&[x.title,x.summary||''].join(' ').toLocaleLowerCase('sr').includes(q));const feed=$('feed');feed.replaceChildren();$('featured').hidden=true;$('count').textContent=arr.length+' objava';arr.forEach((item,index)=>feed.append(story(item,index===0)));$('status').style.display=arr.length?'none':'block';$('status').textContent=items.length?'Nema vesti za izabranu rubriku ili pretragu.':'Trenutno nema dostupnih vesti.'}
 async function load(){try{const r=await fetch('./news.json',{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);const data=await r.json();if(!Array.isArray(data.articles))throw Error('Format');items=data.articles.filter(x=>x&&typeof x.title==='string'&&typeof x.category==='string'&&typeof x.source_url==='string'&&/^https:\/\//.test(x.source_url));render()}catch(e){$('status').textContent='Vesti trenutno nisu dostupne. Pokušajte ponovo kasnije.';console.error(e)}}buildCategories();const regularNewsLoading=load();

@@ -4,20 +4,21 @@
 <style>
 :root{color-scheme:light;--navy:#16263b;--dark:#152033;--muted:#43516a;--red:#a8172e;--line:#d1d9e3;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
 *{box-sizing:border-box}body{margin:0;background:#f3f5f8;color:var(--dark);line-height:1.55}.top{background:#fff;border-bottom:3px solid var(--red)}.top>div,main{width:min(100% - 2rem,46rem);margin:auto}.top>div{padding:.8rem 0;display:flex;align-items:center;justify-content:space-between;gap:.7rem}.logo{font-weight:900;font-size:1.25rem;text-decoration:none;color:var(--navy);white-space:nowrap}.logo b{background:var(--red);color:#fff;padding:.17em .32em}.top span{color:var(--muted);font-size:.9rem}.intro{background:var(--navy);color:#fff;border-radius:.85rem;padding:clamp(1.25rem,5vw,2.5rem);margin:1.25rem 0}.intro p{margin:.5rem 0 0}.kicker{color:#ffcbd5;font-size:.8rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase}h1{font:700 clamp(2rem,6vw,3rem)/1.1 Georgia,serif;margin:.5rem 0}.card{border:1px solid var(--line);background:#fff;border-radius:.85rem;padding:clamp(1rem,4vw,2rem);margin-bottom:1.4rem}.grid{display:grid;gap:.9rem}.pair{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}label{display:block;font-weight:700;margin-bottom:.28rem}input,textarea,select{display:block;width:100%;min-height:44px;padding:.65rem;border:1px solid #8b98aa;border-radius:.45rem;color:inherit;background:#fff;font:inherit}textarea{min-height:8rem;resize:vertical}.hint{color:var(--muted);margin:.2rem 0;font-size:.94rem}.actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.4rem}button{cursor:pointer;min-height:44px;border:1px solid transparent;border-radius:.45rem;background:var(--red);color:#fff;font:700 1rem/1.2 system-ui;padding:.65rem .95rem}button.secondary{background:#fff;color:var(--navy);border-color:var(--navy)}a{color:var(--red)}.prepared{margin-top:.7rem}:focus-visible{outline:3px solid #035dba;outline-offset:2px}[hidden]{display:none}@media(max-width:520px){.pair{grid-template-columns:1fr}}
-</style></head><body>
+.story-preview{margin:.2rem 0;padding:1rem;border:1px solid #dacaa9;background:#f6f3eb;border-radius:12px}.story-preview h2{margin:0 0 .65rem;font-size:1.05rem}.draft-story{overflow:hidden;border-radius:10px;background:#15263d;color:#fff9eb;border:1px solid #b49661}.draft-visual{aspect-ratio:16/9;background:linear-gradient(140deg,#1c3553,#102033);display:grid;place-items:center;color:#e4d2af;font-size:.93rem}.draft-visual img{width:100%;height:100%;min-height:0;object-fit:cover;object-position:50% var(--crop,50%);grid-area:1/1}.draft-body{padding:clamp(.85rem,3vw,1.35rem);overflow-wrap:anywhere}.draft-mark{font-size:.7rem;color:#e9cc94;letter-spacing:.1em;font-weight:850;text-transform:uppercase}.draft-title{margin:.3rem 0;font:700 clamp(1.35rem,5vw,2rem)/1.15 Georgia,serif}.draft-lead{margin:.45rem 0;color:#e9eef5}.draft-meta{margin:.65rem 0 0;color:#d6deea;font-size:.85rem}.photo-tools input[type=range]{padding:0}.photo-tools label{margin-top:.4rem}.draft-visual>span:not([hidden]){padding:.6rem;text-align:center}</style></head><body>
 <header class="top"><div><a href="../" class="logo" aria-label="TRAG 24, naslovna">TRAG <b>24</b></a><span>Redakcija</span></div></header>
 <main>
 <section class="intro" aria-labelledby="title"><div class="kicker">TRAG 24 Redakcija</div><h1 id="title">Pošalji vest</h1><p>Imate informaciju, priču ili fotografiju iz svog mesta? Pošaljite je redakciji. Urednik odlučuje šta će biti objavljeno.</p></section>
 <section class="card" aria-label="Obrazac za redakciju">
-<p class="hint">U ovoj verziji prijava ide mejlom, ne direktno u urednički panel. Fotografiju priložite u mejlu pre slanja. Šaljite samo materijal koji imate pravo da podelite.</p>
+<p class="hint">Popunite obrazac i pogledajte karticu pre slanja. Prijavu šaljete iz svog mejla; urednik odlučuje o objavi. Šaljite samo materijal koji imate pravo da podelite.</p>
 <form id="submission" class="grid" hidden>
 <div><label for="titleInput">Naslov vesti</label><input id="titleInput" name="title" required maxlength="140"></div>
 <div class="pair"><div><label for="section">Rubrika</label><select id="section" name="section" required><option value="">Izaberite rubriku</option><option>Srbija</option><option>Svet</option><option>Analize</option><option>Ekonomija</option><option>Sport</option><option>Zabava</option><option>Ostalo</option></select></div>
 <div><label for="place">Mesto</label><input id="place" name="place" required maxlength="100"></div></div>
-<div><label for="article">Šta se dogodilo?</label><textarea id="article" name="article" required maxlength="10200"></textarea></div>
+<div><label for="lead">Kratak uvod (opciono)</label><input id="lead" name="lead" maxlength="280" placeholder="Jedna rečenica: šta čitalac treba prvo da zna?"></div><div><label for="article">Šta se dogodilo?</label><textarea id="article" name="article" required maxlength="10200"></textarea></div>
 <div><label for="source">Izvor ili link (ako ga ima)</label><input id="source" name="source" maxlength="300"></div>
 <div class="pair"><div><label for="name">Ime i prezime</label><input id="name" name="name" autocomplete="name" required maxlength="100"></div><div><label for="email">Kontakt imejl</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="160"></div></div>
-<div class="actions"><button type="submit">Otvori mejl za slanje</button><button type="button" class="secondary" id="copy">Kopiraj prijavu</button></div>
+<div class="photo-tools"><label for="draftPhoto">Fotografija za pregled (opciono)</label><input id="draftPhoto" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="photoHint"><p id="photoHint" class="hint">JPG, PNG ili WebP do 10 MB. Slika ostaje na uređaju dok je ne priložite svom mejlu.</p><div id="cropControls" hidden><label for="draftCrop">Položaj slike: gornji ↔ donji deo</label><input id="draftCrop" type="range" min="0" max="100" value="50"></div><p class="hint" id="photoStatus" role="status"></p></div>
+<section class="story-preview" aria-labelledby="draftHeading"><h2 id="draftHeading">Kako bi izgledala vest</h2><article class="draft-story" id="editorial-preview-v2"><div class="draft-visual"><img id="draftImage" alt="" hidden><span id="draftPlaceholder">Prostor za naslovnu fotografiju</span></div><div class="draft-body"><div class="draft-mark" id="draftTag">Autorska vest · pregled</div><h3 id="draftTitle" class="draft-title">Ovde ide naslov vesti</h3><p id="draftLead" class="draft-lead" hidden></p><p id="draftMeta" class="draft-meta">Autor · Datum objave</p></div></article><p class="hint">Ovo je pregled, ne objava. Kontakt imejl se ne prikazuje na kartici.</p></section><div class="actions"><button type="submit">Otvori mejl za slanje</button><button type="button" class="secondary" id="copy">Kopiraj prijavu</button></div>
 <div><p class="hint" id="status" role="status"></p><textarea class="prepared" id="prepared" aria-label="Pripremljena prijava za kopiranje" readonly hidden></textarea></div>
 </form>
 <p class="hint">Možete nam pisati i direktno: <a href="mailto:trag24.srbija@gmail.com">trag24.srbija@gmail.com</a>. Kontakt se koristi za odgovor redakcije, ne objavljuje se uz vest. <a href="../politika-privatnosti.html">Kako koristimo podatke iz prijave</a>.</p>
@@ -30,7 +31,7 @@ function details(){
  for(const key of ['title','section','place','article','name','email']){
   if(!v(key)){form.elements.namedItem(key).focus();status.textContent='Popunite sva obavezna polja.';return null;}
  }
- return {subject:'TRAG 24: '+v('title').replace(/[\r\n]+/g,' '),body:['Rubrika: '+v('section'),'Mesto: '+v('place'),'Autor: '+v('name'),'Kontakt: '+v('email'),'Izvor: '+(v('source')||'nije naveden'),'',v('article')].join('\r\n')};
+ return {subject:'TRAG 24: '+v('title').replace(/[\r\n]+/g,' '),body:['Rubrika: '+v('section'),'Mesto: '+v('place'),'Autor: '+v('name'),'Kontakt: '+v('email'),'Izvor: '+(v('source')||'nije naveden'),...(v('lead')?['Uvod: '+v('lead')]:[]),...(photoUrl?['Predloženi položaj fotografije: '+Number(crop.value)+'% po visini (fotografija ide kao prilog).']:[]),'',v('article')].join('\r\n')};
 }
 function show(text){preview.hidden=false;preview.value=text;preview.focus();preview.select();}
 form.addEventListener('submit',(e)=>{
@@ -38,7 +39,7 @@ form.addEventListener('submit',(e)=>{
  const d=details();if(!d)return;
  const link='mailto:trag24.srbija@gmail.com?subject='+encodeURIComponent(d.subject)+'&body='+encodeURIComponent(d.body);
  if(link.length>1700){show(d.subject+'\n\n'+d.body);status.textContent='Za duži tekst kopirajte pripremljenu prijavu ispod i nalepite je u mejl redakciji.';return;}
- status.textContent='Ako se mejl ne otvori, izaberite „Kopiraj prijavu“. Prijava je poslata tek kad je pošaljete iz svog mejla.';
+ status.textContent='U otvorenom mejlu priložite fotografiju i pošaljite prijavu. Ako se mejl ne otvori, izaberite „Kopiraj prijavu“.';
  window.location.href=link;
 });
 document.querySelector('#copy').addEventListener('click',async()=>{
@@ -46,6 +47,38 @@ document.querySelector('#copy').addEventListener('click',async()=>{
  try{await navigator.clipboard.writeText(text);status.textContent='Prijava je kopirana. Nalepite je u mejl na trag24.srbija@gmail.com, dodajte fotografiju i pošaljite.';}
  catch{show(text);status.textContent='Označili smo pripremljenu prijavu. Kopirajte je i nalepite u mejl redakciji.';}
 });
+const $draft=id=>document.getElementById(id);
+const photoInput=$draft('draftPhoto'), photo=$draft('draftImage'), crop=$draft('draftCrop'), photoStatus=$draft('photoStatus');
+let photoUrl='';
+function updateDraft(){
+ const value=id=>$draft(id).value.trim();
+ $draft('draftTitle').textContent=value('titleInput')||'Ovde ide naslov vesti';
+ $draft('draftTag').textContent=value('section')?[value('section'),value('place')].filter(Boolean).join(' · '):'Autorska vest · pregled';
+ const lead=value('lead');$draft('draftLead').textContent=lead;$draft('draftLead').hidden=!lead;
+ $draft('draftMeta').textContent=(value('name')||'Autor')+' · Datum objave';
+ photo.style.setProperty('--crop',Number(crop.value)+'%');
+}
+function resetPhoto(){
+ if(photoUrl)URL.revokeObjectURL(photoUrl);
+ photoUrl='';photo.hidden=true;photo.removeAttribute('src');
+ $draft('draftPlaceholder').hidden=false;$draft('cropControls').hidden=true;
+}
+photo.addEventListener('load',()=>{
+ if(!photoUrl)return;
+ photo.hidden=false;$draft('draftPlaceholder').hidden=true;$draft('cropControls').hidden=false;
+});
+photo.addEventListener('error',()=>{
+ resetPhoto();photoInput.value='';photoStatus.textContent='Fotografija ne može da se otvori. Izaberite drugu.';
+});
+photoInput.addEventListener('change',()=>{
+ resetPhoto();photoStatus.textContent='';const f=photoInput.files[0];if(!f)return;
+ if(!['image/jpeg','image/png','image/webp'].includes(f.type)||f.size>10*1024*1024){
+  photoInput.value='';photoStatus.textContent='Izaberite JPG, PNG ili WebP do 10 MB.';return;
+ }
+ crop.value=50;updateDraft();
+ photoUrl=URL.createObjectURL(f);photo.src=photoUrl;
+});
+form.addEventListener('input',updateDraft);form.addEventListener('change',updateDraft);updateDraft();
 form.hidden=false;
 </script>
 </body></html>

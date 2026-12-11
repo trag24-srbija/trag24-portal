@@ -240,7 +240,7 @@ def main():
         old = []
     items = {
         item['id']: item for item in old
-        if isinstance(item, dict) and item.get('id') and item.get('source') in FEEDS and not hold_news(item)
+        if isinstance(item, dict) and item.get('id') and item.get('source') in FEEDS and not hold_news(item, allow_service_chronicle=True)
     }
     success, added = 0, 0
     for source, url in FEEDS.items():
@@ -334,7 +334,7 @@ def main():
         elif x.get('region') not in ('Srbija', 'Svet'):
             x['region'] = region(original_title)
     
-    eligible = [x for x in items.values() if not hold_news(x)]
+    eligible = [x for x in items.values() if not hold_news(x, allow_service_chronicle=True)]
     print(f'Nova ili reklasifikovana zadržavanja: {len(items) - len(eligible)}.')
     sve_vesti = sorted(
         eligible,

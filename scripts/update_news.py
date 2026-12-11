@@ -7,7 +7,7 @@ import re
 import urllib.request
 import xml.etree.ElementTree as ET
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import unquote, urlparse
 from zoneinfo import ZoneInfo
 
 from rewrite_headlines import rewrite_headlines
@@ -101,6 +101,50 @@ BOMB_INCIDENT = re.compile(
 )
 
 
+# Use only verified source section paths, never words from the article slug.
+SOURCE_SECTIONS = {
+    'informer.rs': {('hronika',): 'Hronika'},
+    'republika.rs': {('hronika',): 'Hronika', ('zabava',): 'Zabava'},
+    'rts.rs': {('vesti', 'hronika'): 'Hronika'},
+    'nova.rs': {('vesti', 'hronika'): 'Hronika', ('zabava',): 'Zabava'},
+    'b92.net': {('info', 'hronika'): 'Hronika'},
+    'juznevesti.com': {('hronika',): 'Hronika'},
+    '013info.rs': {('pancevo', 'hronika'): 'Hronika'},
+}
+ROBBERY = re.compile(
+    r'\b(?:plja[čc]k\w*|razbojni\w*|пљачк\w*|разбојни\w*)\b'
+)
+FICTION_OR_METAPHOR = re.compile(
+    r'\b(?:u filmu|film o|u seriji|serija o|kra[đd]a vek[a]? na terenu|'
+    r'plja[čc]ka kupaca|plja[čc]ka naroda|у филму|филм о|у серији)\b'
+)
+REALITY = re.compile(r'\b(?:rijaliti\w*|ријалити\w*)\b')
+
+
+def source_section(url):
+    parsed = urlparse(url or '')
+    host = (parsed.hostname or '').removeprefix('www.').casefold()
+    parts = tuple(unquote(p).casefold() for p in parsed.path.strip('/').split('/'))
+    for prefix, label in SOURCE_SECTIONS.get(host, {}).items():
+        if len(parts) > len(prefix) and parts[:len(prefix)] == prefix:
+            return label
+    return None
+
+
+def category_correction(title, url):
+    label = source_section(url)
+    if label:
+        return label
+    s = title.casefold()
+    if REALITY.search(s):
+        return 'Zabava'
+    if ROBBERY.search(s) and not FICTION_OR_METAPHOR.search(s):
+        # Without a source section, require another concrete incident signal.
+        if re.search(r'\b(?:proval\w*|razbojnik\w*|alarm\w*|plja[čc]ka[šs]\w*|провал\w*|аларм\w*)\b', s):
+            return 'Hronika'
+    return None
+
+
 def category(title):
     s = title.casefold()
     if FIRE_INCIDENT.search(s) or CHILD_FATALITY.search(s) or BOMB_INCIDENT.search(s):
@@ -134,6 +178,15 @@ def region(title):
     if foreign and not domestic:
         return 'Svet'
     return 'Neodređeno'
+
+
+def article_region(title, url):
+    parsed = urlparse(url or '')
+    if ((parsed.hostname or '').removeprefix('www.') == 'informer.rs'
+            and parsed.path.startswith('/hronika/region/')
+            and re.search(r'\bklad(?:anj|nju|nja)\b', title.casefold())):
+        return 'Svet'
+    return None
 
 
 def clean(value):
@@ -258,7 +311,11 @@ def main():
             if x['summary'].startswith('Prema objavi medija ') and 'Navodi nisu nezavisno potvrđeni' in x['summary']:
                 x['summary'] = ''
         original_title = (x.get('source_title') or x.get('title') or '').casefold()
-        if is_sport(original_title, [x.get('source_url', '')], x.get('source', '')):
+        source_url = x.get('source_url', '')
+        corrected_category = category_correction(original_title, source_url)
+        if corrected_category:
+            x['category'] = corrected_category
+        elif is_sport(original_title, [source_url], x.get('source', '')):
             x['category'] = 'Sport'
         elif CHILD_FATALITY.search(original_title) or x.get('category') == 'Hapšenja i istrage' or (
             x.get('source') not in SPORT_ONLY_SOURCES and BOMB_INCIDENT.search(original_title)
@@ -271,8 +328,11 @@ def main():
             x['category'] = 'Politika'
         elif x.get('category') == 'Alta banka':
             x['category'] = 'Ekonomija'
-        if x.get('region') not in ('Srbija', 'Svet'):
-            x['region'] = region(x.get('source_title') or x.get('title', ''))
+        corrected_region = article_region(original_title, source_url)
+        if corrected_region:
+            x['region'] = corrected_region
+        elif x.get('region') not in ('Srbija', 'Svet'):
+            x['region'] = region(original_title)
     
     sve_vesti = sorted(
         items.values(),

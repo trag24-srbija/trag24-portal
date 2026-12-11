@@ -756,7 +756,7 @@ function appendNewsContent(el, x, featured, meta, headline, summary) {
 
   const details = document.createElement('div');
   details.className = 'news-details';
-  if (summary.textContent && summary.textContent !== x.title) details.append(summary);
+  if (!x.judicial && summary.textContent && summary.textContent !== x.title) details.append(summary);
   if (x.archived && x.other_sources.length) {
     const more = document.createElement('details');
     more.className = 'chronicle-other-sources';

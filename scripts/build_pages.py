@@ -3,6 +3,7 @@ import argparse
 import concurrent.futures
 import io
 import hashlib
+import json
 import os
 import tempfile
 import re
@@ -107,6 +108,17 @@ def stage(source, output, budget, cache=None):
     for name in ("index.html", "news.json", "analize.html", "analize.json", "CNAME", "analize-feed.xml", "analize-story-feed.xml"):
         if not (output / name).is_file():
             raise ValueError(f"Missing required public file: {name}")
+    # Do not expose held analysis bodies in the public data file. The repository
+    # keeps the original records for review and does not publish a new queue.
+    analyses_path = output / "analize.json"
+    document = json.loads(analyses_path.read_text(encoding="utf-8"))
+    rows = document.get("analize", [])
+    public_rows = [row for row in rows if not (
+        isinstance(row, dict) and row.get("status") == "zadrzano_za_urednika"
+    )]
+    if len(rows) != len(public_rows):
+        document["analize"] = public_rows
+        analyses_path.write_text(json.dumps(document, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     (output / ".nojekyll").touch()
     total = sum(p.stat().st_size for p in output.rglob("*") if p.is_file())
     if total >= budget:

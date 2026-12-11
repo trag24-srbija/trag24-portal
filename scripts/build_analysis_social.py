@@ -10,6 +10,7 @@ import json
 import re
 import xml.etree.ElementTree as ET
 from pathlib import Path
+from editorial_hold import hold_analysis
 from urllib.parse import quote, urlsplit
 from zoneinfo import ZoneInfo
 
@@ -147,17 +148,14 @@ def display_date(item):
 
 def homepage_analytics():
     page = (ROOT / "index.html").read_text(encoding="utf-8")
-    head = re.search(
-        r"<script>\s*window\.dataLayer = .*?</script>\s*"
-        r'<script async src="https://www\.googletagmanager\.com/gtag/js\?[^"]+"></script>',
-        page, re.S,
-    )
-    consent = re.search(
-        r'<div id="trag24-cookie-banner"(?=\s|>).*?</script>', page, re.S,
-    )
-    if not head or not consent:
-        raise RuntimeError("Nedostaje podešavanje analitike ili saglasnosti sa početne strane.")
-    return head.group(), consent.group()
+    def section(label):
+        result = re.search(
+            rf"<!-- TRAG24 ANALYTICS {label} -->(.*?)<!-- /TRAG24 ANALYTICS {label} -->",
+            page, re.S,
+        )
+        # In case the shared template is missing, do not load analytics.
+        return result.group(1).strip() if result else ""
+    return section("HEAD"), section("BANNER")
 
 
 def write_page(item, uid, image_path, image_url, analytics):
@@ -267,7 +265,7 @@ footer a{{color:white}}
 {article_body(item)}
 </main>
 <footer>
-TRAG 24 | <a href="../">Najnovije vesti</a>
+TRAG 24 | <a href="../">Najnovije vesti</a> | <a href="../politika-privatnosti.html">Politika privatnosti</a> | <a href="../?analitika=podesavanja">Podešavanja analitike</a>
 </footer>
 {analytics[1]}
 </body>
@@ -319,10 +317,21 @@ def generate():
         key=lambda a: str(a.get("objavljeno_u") or a.get("datum", "")),
         reverse=True
     ):
-        if (
-            not isinstance(item, dict)
-            or item.get("status") != "objavljeno"
-        ):
+        if not isinstance(item, dict):
+            continue
+        if item.get('status') == 'zadrzano_za_urednika':
+            uid = str(item.get('id', ''))
+            if re.fullmatch(r'ai-[a-z0-9]+', uid):
+                old_page = OUT / (uid + '.html')
+                held_page = ('<!doctype html><html lang="sr"><meta charset="utf-8">'
+                             '<meta name="robots" content="noindex">'
+                             '<title>Vest na proveri | TRAG 24</title>'
+                             '<main><h1>Vest je privremeno povučena radi uredničke provere.</h1>'
+                             '<a href="../analize.html">Nazad na Analize</a></main></html>\n')
+                if old_page.is_file() and old_page.read_text(encoding='utf-8') != held_page:
+                    old_page.write_text(held_page, encoding='utf-8')
+            continue
+        if item.get('status') != 'objavljeno':
             continue
 
         uid = str(item.get("id", "")).strip()
@@ -345,7 +354,7 @@ def generate():
             item, uid, image_path, image_url, analytics
         )
 
-        if published >= 30:
+        if published >= 30 or (uid.startswith("ai-") and hold_analysis(item)):
             continue
 
         published += 1

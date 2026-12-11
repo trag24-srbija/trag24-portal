@@ -10,7 +10,7 @@ from pathlib import Path
 from urllib.parse import unquote, urlparse
 from zoneinfo import ZoneInfo
 
-from rewrite_headlines import rewrite_headlines
+from editorial_hold import hold_news
 from category_rules import is_sport
 
 FILE = Path(__file__).resolve().parent.parent / 'news.json'
@@ -240,7 +240,7 @@ def main():
         old = []
     items = {
         item['id']: item for item in old
-        if isinstance(item, dict) and item.get('id') and item.get('source') in FEEDS
+        if isinstance(item, dict) and item.get('id') and item.get('source') in FEEDS and not hold_news(item)
     }
     success, added = 0, 0
     for source, url in FEEDS.items():
@@ -302,8 +302,8 @@ def main():
             print(f'{source}: učitano ({mode}), dodato {count}')
         except (OSError, ValueError, ET.ParseError) as exc:
             print(f'{source}: greška: {exc}')
-    if not success:
-        print('Nijedan izvor nije uspešno učitan; postojeće vesti ostaju netaknute.')
+    if not success and len(old) == len(items):
+        print('Nijedan izvor nije učitan; nema bezbednosnih izmena feeda.')
         return
     for x in items.values():
         if isinstance(x.get('summary'), str):
@@ -334,8 +334,10 @@ def main():
         elif x.get('region') not in ('Srbija', 'Svet'):
             x['region'] = region(original_title)
     
+    eligible = [x for x in items.values() if not hold_news(x)]
+    print(f'Nova ili reklasifikovana zadržavanja: {len(items) - len(eligible)}.')
     sve_vesti = sorted(
-        items.values(),
+        eligible,
         key=lambda x: x.get('published_at', ''),
         reverse=True
     )
@@ -371,7 +373,6 @@ def main():
         reverse=True
     )
 
-    rewrite_headlines(articles)
     FILE.write_text(json.dumps({'updated_at': now.isoformat(), 'articles': articles}, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     print(f'Ukupno dodato {added}; sačuvano {len(articles)} vesti.')
 

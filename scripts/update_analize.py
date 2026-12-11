@@ -14,6 +14,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from zoneinfo import ZoneInfo
 from category_rules import is_sport
+from editorial_hold import hold_news, hold_analysis
 
 ROOT = Path(__file__).resolve().parent.parent
 NEWS = ROOT / "news.json"
@@ -338,10 +339,27 @@ def main():
     if not isinstance(analyses, list):
         analyses = []
 
+    # Stop redistribution of recent sensitive AI analyses without erasing the archive.
+    held = 0
+    for item in analyses:
+        if not isinstance(item, dict) or item.get('status') != 'objavljeno' or not str(item.get('id', '')).startswith('ai-'):
+            continue
+        try:
+            age = now - datetime.fromisoformat(str(item.get('objavljeno_u', '')).replace('Z', '+00:00'))
+        except (ValueError, TypeError):
+            continue
+        if timedelta(0) <= age <= timedelta(hours=48) and hold_analysis(item):
+            item['status'] = 'zadrzano_za_urednika'
+            held += 1
+    if held:
+        data['analize'] = analyses
+        ANALYSES.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    print(f'Zadržane skorašnje analize: {held}.')
+
     candidates = []
 
     for item in news:
-        if not isinstance(item, dict):
+        if not isinstance(item, dict) or hold_news(item):
             continue
 
         if is_sport(item.get("source_title") or item.get("title"), [item.get("source_url", "")], item.get("source", "")):
@@ -489,6 +507,16 @@ def main():
 
         if not result:
             print("Nema objave za ovu temu.")
+            continue
+
+        new_analysis = {
+            "kategorija": group["category"],
+            "naslov": result["title"],
+            "tekst": result["sections"],
+            "izvori": [x["url"] for x in articles],
+        }
+        if hold_analysis(new_analysis):
+            print("Analiza zadržana pre objave; potrebna urednička provera.")
             continue
 
         completed_at = datetime.now(timezone.utc)

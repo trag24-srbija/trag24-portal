@@ -15,6 +15,8 @@ from category_rules import is_sport
 
 FILE = Path(__file__).resolve().parent.parent / 'news.json'
 FEEDS = {
+    'Putevi Srbije': 'https://www.putevi-srbije.rs/index.php/sr/servisne-informacije?format=feed&type=rss',
+    'Južne vesti – Hronika': 'https://www.juznevesti.com/hronika/feed/',
     'RTS': 'https://www.rts.rs/vesti/rss.html',
     'N1': 'https://n1info.rs/feed/',
     'Danas': 'https://www.danas.rs/feed/',
@@ -232,6 +234,47 @@ def parse_entries(data):
     return [], 'nema čitljivih stavki'
 
 
+
+ROAD_SOURCE = 'Putevi Srbije'
+ROAD_BULLETIN = re.compile(
+    r'(?P<day>\d{1,2})\.(?P<month>\d{1,2})\.(?P<year>\d{4})\.\s+'
+    r'(?:SERVISNE INFORMACIJE|СЕРВИСНЕ ИНФОРМАЦИЈЕ)\s*[-–]\s*(?P<hour>\d{1,2})[.:](?P<minute>\d{2})',
+    re.IGNORECASE,
+)
+
+
+def road_link(link):
+    url = urlparse(link)
+    return (url.scheme == 'https' and url.netloc in {'www.putevi-srbije.rs', 'putevi-srbije.rs'}
+            and url.path.startswith('/index.php/sr/servisne-informacije-all/')
+            and len(url.path.split('/')) == 5 and not url.query and not url.fragment)
+
+
+def road_bulletin(title, link, now):
+    match = ROAD_BULLETIN.fullmatch(title)
+    if not match or not road_link(link):
+        return None
+    try:
+        d = dt.datetime(**{k: int(v) for k, v in match.groupdict().items()},
+                        tzinfo=ZoneInfo('Europe/Belgrade')).astimezone(dt.timezone.utc)
+    except ValueError:
+        return None
+    if not now - dt.timedelta(hours=30) <= d <= now + dt.timedelta(minutes=2):
+        return None
+    label = d.astimezone(ZoneInfo('Europe/Belgrade')).strftime('%H:%M')
+    return {
+        'id': hashlib.sha256(link.encode()).hexdigest()[:20],
+        'title': f'Stanje na državnim putevima: servisni izveštaj u {label}',
+        'summary': '',
+        'category': 'Hronika',
+        'region': 'Srbija',
+        'source': ROAD_SOURCE,
+        'source_url': link,
+        'published_at': d.isoformat(timespec='minutes'),
+        'verification_status': 'preneto_iz_izvora',
+    }
+
+
 def main():
     now = dt.datetime.now(dt.timezone.utc)
     try:
@@ -241,6 +284,14 @@ def main():
     items = {
         item['id']: item for item in old
         if isinstance(item, dict) and item.get('id') and item.get('source') in FEEDS and not hold_news(item, allow_service_chronicle=True)
+    }
+    cutoff = (now - dt.timedelta(hours=30)).isoformat(timespec='minutes')
+    road_items = {
+        x['id']: x for x in old if isinstance(x, dict) and x.get('id')
+        and x.get('source') == ROAD_SOURCE and x.get('category') == 'Hronika'
+        and x.get('region') == 'Srbija' and road_link(x.get('source_url', ''))
+        and str(x.get('published_at', '')) >= cutoff
+        and re.fullmatch(r'Stanje na državnim putevima: servisni izveštaj u \d{2}:\d{2}', x.get('title', ''))
     }
     success, added = 0, 0
     for source, url in FEEDS.items():
@@ -266,6 +317,11 @@ def main():
                 link = link.strip()
                 rawdate = get_text(entry, ('pubDate', '{http://www.w3.org/2005/Atom}published', '{http://www.w3.org/2005/Atom}updated'))
                 if not title or not link.startswith('https://') or not urlparse(link).hostname or not rawdate:
+                    continue
+                if source == ROAD_SOURCE:
+                    bulletin = road_bulletin(title, link, now)
+                    if bulletin:
+                        road_items[bulletin['id']] = bulletin
                     continue
                 try:
                     date = email.utils.parsedate_to_datetime(rawdate)
@@ -336,6 +392,8 @@ def main():
     
     eligible = [x for x in items.values() if not hold_news(x, allow_service_chronicle=True)]
     print(f'Nova ili reklasifikovana zadržavanja: {len(items) - len(eligible)}.')
+    if road_items:
+        eligible.append(max(road_items.values(), key=lambda x: x['published_at']))
     sve_vesti = sorted(
         eligible,
         key=lambda x: x.get('published_at', ''),

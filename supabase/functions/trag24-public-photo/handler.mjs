@@ -1,6 +1,7 @@
 const uuid = '[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}';
 const idPattern = new RegExp('^'+uuid+'$', 'i');
-const pathPattern = new RegExp('^'+uuid+'/'+uuid+'\\.jpg$', 'i');
+const pathPattern = new RegExp('^'+uuid+'/'+uuid+'\\.(jpg|png|webp)$', 'i');
+const allowedTypes = Object.freeze({jpg:'image/jpeg',png:'image/png',webp:'image/webp'});
 const missing = () => new Response('Not found',{status:404,headers:{'Cache-Control':'no-store'}});
 const unavailable = () => new Response('Unavailable',{status:503,headers:{'Cache-Control':'no-store'}});
 export function makeHandler({base, serviceKey, request=fetch}) {
@@ -17,11 +18,13 @@ export function makeHandler({base, serviceKey, request=fetch}) {
       });
       if (!result.ok) return unavailable();
       const path = await result.json();
-      if (typeof path!=='string' || !pathPattern.test(path)) return missing();
+      const extension = typeof path==='string' ? path.match(pathPattern)?.[1].toLowerCase() : null;
+      if (!extension) return missing();
+      const mediaType = allowedTypes[extension];
       const photo = await request(base+'/storage/v1/object/authenticated/newsroom-photos/'+path,{headers});
       if (photo.status===404) return missing();
-      if (!photo.ok || photo.headers.get('content-type')?.split(';')[0]!=='image/jpeg' || !photo.body) return unavailable();
-      return new Response(photo.body,{headers:{'Content-Type':'image/jpeg','Cache-Control':'public, max-age=60','X-Content-Type-Options':'nosniff'}});
+      if (!photo.ok || photo.headers.get('content-type')?.split(';')[0].trim().toLowerCase()!==mediaType || !photo.body) return unavailable();
+      return new Response(photo.body,{headers:{'Content-Type':mediaType,'Cache-Control':'public, max-age=60','X-Content-Type-Options':'nosniff'}});
     } catch { return unavailable(); }
   };
 }

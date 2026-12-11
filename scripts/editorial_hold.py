@@ -33,11 +33,45 @@ def _crime_path(url):
         return False
     return any(_normalized(part) in {"hronika", "crna-hronika"} for part in path.split("/") if part)
 
-def hold_news(item):
-    return (str(item.get("id", "")) in _KNOWN
-            or item.get("category") in {"Hronika", "Hapšenja i istrage"}
-            or _crime_path(item.get("source_url"))
-            or any(hold_text(item.get(key)) for key in ("title", "source_title", "summary")))
+# In regular news, re-open only service information and clearly non-injury fire reports.
+# Analysis intake and all other callers retain the stricter default.
+_CHRONICLE_SERVICE = re.compile(
+    r"\b(?:preventivn\w*\s+(?:akcij\w*|kontrol\w*)|"
+    r"bezbednost\w*\s+(?:(?:u|na)\s+)?saobracaj\w*|"
+    r"(?:apel\w*|upozor\w*|savet\w*)\s+(?:mup\w*|policij\w*|vozac\w*|vatrogasc\w*)|"
+    r"ne\s+palit\w*\s+(?:vatru|strnjik\w*)|"
+    r"(?:kontrolisano|plansko)\s+paljenj\w*)\b"
+)
+_CHRONICLE_FIRE = re.compile(r"\b(?:pozar\w*|vatrogasc\w*)\b")
+_NO_INJURIES = re.compile(r"\b(?:bez povredjen\w*|nema povredjen\w*|nije bilo povredjen\w*)\b")
+_CHRONICLE_MORE_RISK = re.compile(
+    r"\b(?:det[ei]\w*|uceni[kc]\w*|skol\w*|tinejdz\w*|"
+    r"nestal\w*|nestan\w*|poginu\w*|premin\w*|strada\w*|smrt\w*|ranjen\w*|"
+    r"samoub\w*|nasil\w*|pucnj\w*|puca\w*|bomb\w*|eksploz\w*|"
+    r"haps\w*|krivic\w*|krivc\w*|kradj\w*|proval\w*|optuz\w*|presud\w*|"
+    r"istrag\w*|istraz\w*|tuzil\w*)\b"
+)
+
+def hold_news(item, *, allow_service_chronicle=False):
+    checks = ("title", "source_title", "summary")
+    if str(item.get("id", "")) in _KNOWN or any(hold_text(item.get(key)) for key in checks):
+        return True
+    if item.get("category") not in {"Hronika", "Hapšenja i istrage"} and not _crime_path(item.get("source_url")):
+        return False
+    if not allow_service_chronicle or item.get("category") != "Hronika":
+        return True
+    title = item.get("title") or ""
+    if (item.get("verification_status") != "preneto_iz_izvora"
+            or (item.get("source_title") or title) != title
+            or not item.get("source") or not str(item.get("source_url") or "").startswith("https://")):
+        return True
+    if any(_CHRONICLE_MORE_RISK.search(_normalized(item.get(key))) for key in checks):
+        return True
+    title = _normalized(title)
+    if re.search(r"\b(?:povred\w*|ozljed\w*)\b", _NO_INJURIES.sub("", title)):
+        return True
+    return not (_CHRONICLE_SERVICE.search(title)
+                or (_CHRONICLE_FIRE.search(title) and _NO_INJURIES.search(title)))
 
 def hold_analysis(item):
     sources = item.get("izvori")

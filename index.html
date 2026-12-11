@@ -723,6 +723,7 @@ function appendNewsContent(el, x, featured, meta, headline, summary) {
   copy.append(meta, headline);
   if (x.source_title && x.title !== x.source_title) {
     const note = document.createElement('div');
+    note.className = 'news-ai-disclosure';
     note.textContent = 'Naslov obrađen uz pomoć AI';
     note.style.cssText = 'font-size:.8rem;line-height:1.35;color:#d1e5fb;margin-top:.45rem';
     copy.append(note);
@@ -751,7 +752,11 @@ function appendNewsContent(el, x, featured, meta, headline, summary) {
   img.decoding = 'async';
   const label = document.createElement('figcaption');
   label.textContent = 'AI ilustracija';
-  figure.append(img, label);
+  const mobileCategory = document.createElement('span');
+  mobileCategory.className = 'news-mobile-category';
+  mobileCategory.textContent = normCat(x.category);
+  mobileCategory.setAttribute('aria-hidden', 'true');
+  figure.append(img, label, mobileCategory);
   el.classList.add('has-news-photo');
   face.prepend(figure);
   img.addEventListener('error', () => {
@@ -1360,6 +1365,71 @@ body {
   #signature-header .trag-social-title { font-size: 9px; letter-spacing: 0; }
   #signature-header .trag-social-link { width: 27px; height: 31px; }
   #signature-header .trag-share { min-height: 31px; gap: 3px; padding-inline: 5px; font-size: 10px; }
+}
+</style>
+
+<style id="trag24-mobile-news-grid">
+.news-mobile-category { display:none; }
+@media (max-width:600px) {
+  #feed {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:18px 10px;
+    align-items:stretch;
+  }
+  #feed .story:first-child { grid-column:1/-1; }
+  #feed .story {
+    min-width:0; border:0; border-bottom:1px solid #dcd9d0; border-radius:0;
+    background:transparent; color:#111a2a; box-shadow:none;
+  }
+  #feed .news-face { aspect-ratio:auto; container-type:normal; background:transparent; }
+  #feed .news-visual {
+    position:relative; inset:auto; z-index:auto; width:100%; aspect-ratio:2/1;
+    overflow:hidden; background:#e6ebf0; border-radius:3px;
+  }
+  #feed .news-visual img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  #feed .news-visual figcaption {
+    top:5px; right:5px; background:#101c2eeF; font-size:10px; padding:3px 5px;
+  }
+  #feed .news-brand { display:none; }
+  #feed .news-mobile-category {
+    display:block; position:absolute; left:0; bottom:0; max-width:96%;
+    padding:4px 7px 3px; background:#a8172e; color:white; border-top-right-radius:3px;
+    font:800 clamp(9px,2.6vw,11px)/1.15 system-ui,sans-serif;
+    letter-spacing:.28px; text-transform:uppercase; overflow-wrap:anywhere;
+  }
+  #feed .story:first-child .news-mobile-category { padding:5px 9px; font-size:12px; }
+  #feed .news-copy {
+    position:static; inset:auto; display:flex; gap:4px; min-height:0;
+    padding:8px 0 0; border:0; border-radius:0; background:transparent; box-shadow:none;
+  }
+  #feed .news-copy .meta {
+    order:1; align-items:center; justify-content:flex-start; margin:0; padding:0; border:0;
+  }
+  #feed .news-copy .label {
+    padding:3px 5px; font-size:10px; background:#a8172e; border-radius:3px;
+  }
+  #feed .has-news-photo .news-copy .label {
+    position:absolute; width:1px; height:1px; padding:0; clip-path:inset(50%); overflow:hidden; white-space:nowrap;
+  }
+  #feed .news-copy .date { color:#4e6075; font-size:11px; }
+  #feed .story h3 {
+    display:block; -webkit-line-clamp:unset; overflow:visible; color:#101a2b;
+    font:800 clamp(14.5px,4vw,18px)/1.23 system-ui,-apple-system,"Segoe UI",sans-serif !important;
+    overflow-wrap:anywhere; margin:0; letter-spacing:-.012em;
+  }
+  #feed .story:first-child h3 { font-size:clamp(21px,5.8vw,30px) !important; line-height:1.17 !important; }
+  #feed .news-copy .news-ai-disclosure { order:2; color:#455870 !important; margin-top:0 !important; font-size:11px !important; }
+  #feed .news-details { padding:0 0 3px; }
+  #feed .news-details .summary { color:#455870; margin:.25rem 0 .45rem; }
+  #feed .news-details .source {
+    display:flex; align-items:baseline; column-gap:8px; row-gap:0;
+    border:0; padding:0; margin:0; padding-top:2px; color:#455870; font-size:11px;
+  }
+  #feed .news-details .source img { display:none; }
+  #feed .news-details .source a {
+    margin:0; min-height:44px; display:inline-flex; align-items:center; color:#83152b;
+    font-weight:750; text-underline-offset:2px;
+  }
 }
 </style>
 

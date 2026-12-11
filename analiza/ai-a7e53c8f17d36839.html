@@ -34,36 +34,42 @@ footer a{color:white}
 </style>
 <link rel="stylesheet" href="../analysis-cover.css">
 <script>
-window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('consent', 'default', {
-  'analytics_storage': 'denied',
-  'ad_storage': 'denied',
-  'ad_user_data': 'denied',
-  'ad_personalization': 'denied'
-});
+const trag24MeasurementId = 'G-33ZW61DWWD';
+const trag24ConsentKey = 'trag24_analytics_consent';
+const trag24DisableKey = 'ga-disable-' + trag24MeasurementId;
 function trag24ReadConsent() {
-  try {
-    return localStorage.getItem('trag24_analytics_consent');
-  } catch {
-    return null;
+  try { return localStorage.getItem(trag24ConsentKey); } catch { return null; }
+}
+window[trag24DisableKey] = true;
+function trag24StartAnalytics() {
+  window[trag24DisableKey] = false;
+  if (document.getElementById('trag24-ga-loader')) {
+    window.gtag('consent','update',{analytics_storage:'granted'});
+    return;
+  }
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = window.gtag || function(){ window.dataLayer.push(arguments); };
+  window.gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+  window.gtag('js',new Date());
+  window.gtag('config',trag24MeasurementId,{allow_google_signals:false,allow_ad_personalization_signals:false});
+  const script = document.createElement('script');
+  script.id = 'trag24-ga-loader';
+  script.async = true;
+  script.src = 'https://www.googletagmanager.com/gtag/js?id=' + trag24MeasurementId;
+  document.head.append(script);
+}
+function trag24StopAnalytics() {
+  window[trag24DisableKey] = true;
+  if (window.gtag) window.gtag('consent','update',{analytics_storage:'denied'});
+  for (const cookie of document.cookie.split(';')) {
+    const name = cookie.split('=')[0].trim();
+    if (!/^_ga(?:$|_[A-Za-z0-9]+$)/.test(name)) continue;
+    document.cookie = name + '=; Max-Age=0; Path=/';
+    document.cookie = name + '=; Max-Age=0; Path=/; Domain=trag24.rs';
   }
 }
-
-let trag24AnalyticsStarted = false;
-function trag24StartAnalytics() {
-  if (trag24AnalyticsStarted) return;
-  trag24AnalyticsStarted = true;
-  gtag('consent', 'update', { analytics_storage: 'granted' });
-  gtag('js', new Date());
-  gtag('config', 'G-33ZW61DWWD');
-}
-
-if (trag24ReadConsent() === 'granted') {
-  trag24StartAnalytics();
-}
+if (trag24ReadConsent() === 'granted') trag24StartAnalytics();
 </script>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-33ZW61DWWD"></script>
 </head>
 <body>
 <header>
@@ -98,28 +104,35 @@ if (trag24ReadConsent() === 'granted') {
 <p class="notice">Ova analiza je pripremljena uz pomoć veštačke inteligencije na osnovu javno dostupnih izvora. Navodi izvora nisu nužno nezavisno potvrđeni.</p>
 </main>
 <footer>
-TRAG 24 | <a href="../">Najnovije vesti</a>
+TRAG 24 | <a href="../">Najnovije vesti</a> | <a href="../politika-privatnosti.html">Politika privatnosti</a> | <a href="../?analitika=podesavanja">Podešavanja analitike</a>
 </footer>
-<div id="trag24-cookie-banner" style="display:none;position:fixed;bottom:0;left:0;right:0;z-index:99999;background:#101d30;color:white;padding:20px;text-align:center;font:15px Arial,sans-serif;box-shadow:0 -3px 15px #0005">
+<div id="trag24-cookie-banner" role="region" aria-label="Podešavanja analitike" style="display:none;position:fixed;bottom:0;left:0;right:0;z-index:99999;background:#101d30;color:white;padding:20px;text-align:center;font:15px Arial,sans-serif;box-shadow:0 -3px 15px #0005">
   <div style="max-width:850px;margin:auto">
-    TRAG 24 koristi analitičke kolačiće samo uz vašu saglasnost, radi praćenja posećenosti portala.
+    Google Analytics koristimo samo ako prihvatite, za merenje posećenosti. Odbijanje ne utiče na čitanje vesti. <a href="/politika-privatnosti.html" style="color:white;text-decoration:underline">Politika privatnosti</a>
     <div style="margin-top:14px">
-      <button onclick="trag24Consent(true)" style="background:#e5b74d;color:#101d30;border:0;padding:12px 22px;border-radius:7px;font-weight:bold;margin:4px">Prihvatam</button>
-      <button onclick="trag24Consent(false)" style="background:transparent;color:white;border:1px solid white;padding:12px 22px;border-radius:7px;margin:4px">Odbijam</button>
+      <button type="button" onclick="trag24Consent(true)" style="background:#fff;color:#101d30;border:1px solid #fff;padding:10px 18px;min-height:44px;border-radius:7px;font-weight:700;margin:4px">Prihvatam analitiku</button>
+      <button type="button" onclick="trag24Consent(false)" style="background:#fff;color:#101d30;border:1px solid #fff;padding:10px 18px;min-height:44px;border-radius:7px;font-weight:700;margin:4px">Odbijam analitiku</button>
     </div>
   </div>
 </div>
 <script>
+function trag24OpenConsent() {
+  const banner = document.getElementById('trag24-cookie-banner');
+  banner.style.display = 'block';
+  banner.querySelector('button').focus();
+}
 function trag24Consent(accepted) {
-  try {
-    localStorage.setItem('trag24_analytics_consent', accepted ? 'granted' : 'denied');
-  } catch {
-    // The choice still applies for this page if storage is unavailable.
-  }
+  try { localStorage.setItem(trag24ConsentKey,accepted ? 'granted' : 'denied'); } catch {}
   if (accepted) trag24StartAnalytics();
+  else trag24StopAnalytics();
   document.getElementById('trag24-cookie-banner').style.display = 'none';
 }
-if (!trag24ReadConsent()) {
+const trag24ConsentUrl = new URL(location.href);
+if (trag24ConsentUrl.searchParams.get('analitika') === 'podesavanja') {
+  trag24ConsentUrl.searchParams.delete('analitika');
+  history.replaceState(null,'',trag24ConsentUrl);
+  trag24OpenConsent();
+} else if (!trag24ReadConsent()) {
   document.getElementById('trag24-cookie-banner').style.display = 'block';
 }
 </script>

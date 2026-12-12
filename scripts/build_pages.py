@@ -25,10 +25,34 @@ def per_image_limit(image_count, fixed_bytes, budget=DEFAULT_BUDGET):
     available = min(MAX_IMAGE, remaining // max(image_count, 1))
     return (available // 25_000) * 25_000
 
+def valid_png(path):
+    try:
+        with Image.open(path) as image:
+            if image.format != "PNG":
+                return False
+            image.verify()
+        return True
+    except (OSError, SyntaxError, ValueError, Image.DecompressionBombError):
+        return False
+
+def placeholder(src, dest, limit):
+    # Keep the public URL and media type valid, even for broken source images.
+    size = (1080, 1920) if src.name.endswith("-story.png") else (1200, 630)
+    result = io.BytesIO()
+    Image.new("RGB", size, "#101d30").save(result, format="PNG", optimize=True)
+    if result.tell() > limit:
+        raise ValueError("Fallback PNG would exceed the reserved image budget")
+    dest.write_bytes(result.getbuffer())
+    print(f"::warning::Using a neutral placeholder for image {src.name}", flush=True)
+    return 0
+
 def copy_page_file(args):
     src, dest, optimize, limit, cache = args
     dest.parent.mkdir(parents=True, exist_ok=True)
-    if not optimize or src.stat().st_size <= limit:
+    if not optimize:
+        shutil.copyfile(src, dest)
+        return 0
+    if src.stat().st_size <= limit and valid_png(src):
         shutil.copyfile(src, dest)
         return 0
     cached = None
@@ -45,35 +69,47 @@ def copy_page_file(args):
                 return 1
             except (OSError, SyntaxError, ValueError):
                 pass
-    with Image.open(src) as image:
-        image.load()
-        # Keep dimensions, transparency and the PNG path used by existing feeds.
-        image = image.convert("RGBA" if "A" in image.getbands() or "transparency" in image.info else "RGB")
-        # Quantize once per palette, try ordinary PNG compression first.
-        # The expensive optimize=True path is a fallback, not the default.
-        def save_if_fits(palette, **options):
-            result = io.BytesIO()
-            palette.save(result, format="PNG", **options)
-            if result.tell() > limit:
-                return False
-            dest.write_bytes(result.getbuffer())
-            if cached is not None:
-                with tempfile.NamedTemporaryFile(dir=cache, delete=False) as temp:
-                    temp.write(result.getbuffer())
-                os.replace(temp.name, cached)
-            return True
+    try:
+        with Image.open(src) as original:
+            if original.format != "PNG":
+                raise ValueError("Expected generated PNG")
+            original.load()
+            mode = "RGBA" if "A" in original.getbands() or "transparency" in original.info else "RGB"
+            image = original.convert(mode)
+    except (OSError, SyntaxError, ValueError, Image.DecompressionBombError):
+        return placeholder(src, dest, limit)
 
-        for colors in (192, 128, 96, 64, 48, 32, 24, 16, 12, 8):
-            palette = image.quantize(colors=colors, method=Image.Quantize.FASTOCTREE, dither=Image.Dither.NONE)
-            if save_if_fits(palette, compress_level=3) or save_if_fits(palette, compress_level=6):
+    def save_if_fits(candidate, **options):
+        result = io.BytesIO()
+        candidate.save(result, format="PNG", **options)
+        if result.tell() > limit:
+            return False
+        dest.write_bytes(result.getbuffer())
+        if cached is not None:
+            with tempfile.NamedTemporaryFile(dir=cache, delete=False) as temp:
+                temp.write(result.getbuffer())
+            os.replace(temp.name, cached)
+        return True
+
+    for colors in (192, 128, 96, 64, 48, 32, 24, 16, 12, 8):
+        palette = image.quantize(colors=colors, method=Image.Quantize.FASTOCTREE, dither=Image.Dither.NONE)
+        if save_if_fits(palette, compress_level=3) or save_if_fits(palette, compress_level=6):
+            return 0
+    method = Image.Quantize.FASTOCTREE if image.mode == "RGBA" else Image.Quantize.MEDIANCUT
+    for colors in (192, 128, 96, 64, 48, 32, 24, 16, 12, 8):
+        palette = image.quantize(colors=colors, method=method, dither=Image.Dither.NONE)
+        if save_if_fits(palette, optimize=True):
+            return 0
+    # If compression alone fails, keep the aspect ratio, URL and PNG format.
+    # Never change the original or loosen the site-wide budget.
+    for fraction in (0.75, 0.60, 0.50, 0.35, 0.25, 0.125):
+        scaled = image.resize(tuple(max(1, round(d * fraction)) for d in image.size), Image.Resampling.LANCZOS)
+        for colors in (192, 128, 64, 32, 16):
+            palette = scaled.quantize(colors=colors, method=method, dither=Image.Dither.NONE)
+            if save_if_fits(palette, compress_level=6):
+                print(f"::warning::Reduced dimensions of {src.name} to {scaled.width}x{scaled.height} for Pages", flush=True)
                 return 0
-        # Keep the original quality/size fallback for difficult images.
-        method = Image.Quantize.FASTOCTREE if image.mode == "RGBA" else Image.Quantize.MEDIANCUT
-        for colors in (192, 128, 96, 64, 48, 32, 24, 16, 12, 8):
-            palette = image.quantize(colors=colors, method=method, dither=Image.Dither.NONE)
-            if save_if_fits(palette, optimize=True):
-                return 0
-    raise ValueError(f"Cannot optimize {src.name} without changing the original dimensions")
+    return placeholder(src, dest, limit)
 
 def stage(source, output, budget, cache=None):
     if output.exists():

@@ -15,6 +15,7 @@ from category_rules import is_sport
 
 FILE = Path(__file__).resolve().parent.parent / 'news.json'
 FEEDS = {
+    'GO Obrenovac': 'https://obrenovac.rs/feed/',
     'Putevi Srbije': 'https://www.putevi-srbije.rs/index.php/sr/servisne-informacije?format=feed&type=rss',
     'Južne vesti – Hronika': 'https://www.juznevesti.com/hronika/feed/',
     'RTS': 'https://www.rts.rs/vesti/rss.html',
@@ -275,6 +276,60 @@ def road_bulletin(title, link, now):
     }
 
 
+PUBLIC_NOTICE_SOURCE = 'GO Obrenovac'
+PUBLIC_NOTICE_PREFIX = '/vanredna-situacija-u-obrenovcu-'
+# Verified service notices only: no incident details, casualty reports or accusations.
+NOTICE_TYPES = (
+    ('izmena-trasa-autobuskih-linija-', 'Измена траса аутобуских линија', 'Obrenovac: izmenjene trase autobuskih linija'),
+    ('raspored-cisterni-sa-pijacom-vodom-', 'Распоред цистерни са пијаћом водом', 'Obrenovac: objavljen raspored cisterni sa pijaćom vodom'),
+    ('telefon-za-sve-informacije-', 'Телефон за све информације', 'Obrenovac: objavljen kontakt za informacije o vanrednoj situaciji'),
+)
+LOCAL_MONTHS = dict(zip('јан феб мар апр мај јун јул авг сеп окт нов дец'.split(),
+                        'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split()))
+
+
+def official_notice_kind(link):
+    parsed = urlparse(link)
+    if (parsed.scheme != 'https' or parsed.netloc != 'obrenovac.rs'
+            or parsed.query or parsed.fragment or not re.fullmatch(r'/[a-z0-9-]+/', parsed.path)
+            or not parsed.path.startswith(PUBLIC_NOTICE_PREFIX)):
+        return None
+    return next((kind for kind in NOTICE_TYPES if parsed.path.startswith(PUBLIC_NOTICE_PREFIX + kind[0])), None)
+
+
+def official_notice(title, link, rawdate, now):
+    kind = official_notice_kind(link)
+    if not kind or not title.casefold().startswith(('Ванредна ситуација у Обреновцу: ' + kind[1]).casefold()):
+        return None
+    # The municipality's WordPress feed localizes the weekday and month in RFC 822.
+    tail = rawdate.partition(',')[2].strip() if ',' in rawdate else rawdate
+    tail = re.sub(r'[А-Яа-яЉЊЋЂЏљњћђџЈј]+', lambda m: LOCAL_MONTHS.get(m[0].casefold(), m[0]), tail)
+    try:
+        date = email.utils.parsedate_to_datetime(tail)
+    except (TypeError, ValueError):
+        return None
+    if date.tzinfo is None or not now - dt.timedelta(hours=48) <= date <= now + dt.timedelta(minutes=2):
+        return None
+    return {
+        'id': hashlib.sha256(link.encode()).hexdigest()[:20], 'title': kind[2],
+        'summary': '', 'category': 'Hronika', 'region': 'Srbija',
+        'source': PUBLIC_NOTICE_SOURCE, 'source_url': link,
+        'published_at': date.astimezone(dt.timezone.utc).isoformat(timespec='minutes'),
+        'verification_status': 'zvanicno_saopstenje',
+    }
+
+
+def keep_official_notice(item, now):
+    try:
+        kind = official_notice_kind(item.get('source_url', ''))
+        date = dt.datetime.fromisoformat(item['published_at'])
+        return (kind is not None and item.get('title') == kind[2] and item.get('category') == 'Hronika'
+                and item.get('region') == 'Srbija' and item.get('verification_status') == 'zvanicno_saopstenje'
+                and not item.get('summary') and now - dt.timedelta(hours=48) <= date <= now)
+    except (TypeError, ValueError, KeyError, AttributeError):
+        return False
+
+
 def main():
     now = dt.datetime.now(dt.timezone.utc)
     try:
@@ -283,7 +338,8 @@ def main():
         old = []
     items = {
         item['id']: item for item in old
-        if isinstance(item, dict) and item.get('id') and item.get('source') in FEEDS and not hold_news(item, allow_service_chronicle=True)
+        if isinstance(item, dict) and item.get('id') and item.get('source') in FEEDS and item.get('source') != PUBLIC_NOTICE_SOURCE
+        and not hold_news(item, allow_service_chronicle=True)
     }
     cutoff = (now - dt.timedelta(hours=30)).isoformat(timespec='minutes')
     road_items = {
@@ -293,6 +349,8 @@ def main():
         and str(x.get('published_at', '')) >= cutoff
         and re.fullmatch(r'Stanje na državnim putevima: servisni izveštaj u \d{2}:\d{2}', x.get('title', ''))
     }
+    notices = {x['id']: x for x in old if isinstance(x, dict) and x.get('id')
+               and x.get('source') == PUBLIC_NOTICE_SOURCE and keep_official_notice(x, now)}
     success, added = 0, 0
     for source, url in FEEDS.items():
         try:
@@ -317,6 +375,12 @@ def main():
                 link = link.strip()
                 rawdate = get_text(entry, ('pubDate', '{http://www.w3.org/2005/Atom}published', '{http://www.w3.org/2005/Atom}updated'))
                 if not title or not link.startswith('https://') or not urlparse(link).hostname or not rawdate:
+                    continue
+                if source == PUBLIC_NOTICE_SOURCE:
+                    notice = official_notice(title, link, rawdate, now)
+                    if notice:
+                        notices[notice['id']] = notice
+                        count += 1
                     continue
                 if source == ROAD_SOURCE:
                     bulletin = road_bulletin(title, link, now)
@@ -392,6 +456,7 @@ def main():
     
     eligible = [x for x in items.values() if not hold_news(x, allow_service_chronicle=True)]
     print(f'Nova ili reklasifikovana zadržavanja: {len(items) - len(eligible)}.')
+    eligible.extend(notices.values())
     if road_items:
         eligible.append(max(road_items.values(), key=lambda x: x['published_at']))
     sve_vesti = sorted(

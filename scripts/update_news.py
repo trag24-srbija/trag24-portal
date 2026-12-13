@@ -10,7 +10,7 @@ from pathlib import Path
 from urllib.parse import unquote, urlparse
 from zoneinfo import ZoneInfo
 
-from editorial_hold import hold_news
+from editorial_hold import _normalized, hold_news
 from category_rules import is_sport
 
 FILE = Path(__file__).resolve().parent.parent / 'news.json'
@@ -18,6 +18,7 @@ FEEDS = {
     'GO Obrenovac': 'https://obrenovac.rs/feed/',
     'Putevi Srbije': 'https://www.putevi-srbije.rs/index.php/sr/servisne-informacije?format=feed&type=rss',
     'Južne vesti – Hronika': 'https://www.juznevesti.com/hronika/feed/',
+    'RTS – Hronika': 'https://www.rts.rs/vesti/hronika/rss.html',
     'RTS': 'https://www.rts.rs/vesti/rss.html',
     'N1': 'https://n1info.rs/feed/',
     'Danas': 'https://www.danas.rs/feed/',
@@ -330,6 +331,81 @@ def keep_official_notice(item, now):
         return False
 
 
+# Site-only, neutral procedural cards. Never copy a person's name, allegation,
+# incident details or excerpt. Require agreement between headline and RSS lead.
+JUDICIAL_SOURCES = {
+    'RTS – Hronika': ('www.rts.rs', r'/vesti/hronika/[0-9]+/[a-zA-Z0-9_-]+\.html'),
+    'Južne vesti – Hronika': ('www.juznevesti.com', r'/hronika/[a-z0-9-]+/'),
+}
+JUDICIAL_EXCLUDE = re.compile(
+    r'\b(?:malolet\w*|maloljet\w*|devojcic\w*|decak\w*|djecak\w*|djevojcic\w*|deca|dece|dete|beba\w*|'
+    r'uceni\w*|skol\w*|gimnaz\w*|silov\w*|seksual\w*|zlostav\w*|samoub\w*|'
+    r'ubist\w*|ubij\w*|pogin\w*|premin\w*|povredj\w*|ozlijed\w*|'
+    r'zrtv\w*|nasil\w*|pucnj\w*|bomb\w*|eksploz\w*)\b'
+)
+JUDICIAL_RULES = (
+    (r'ukinuta\s+(?:prvostepena\s+)?presuda', r'ukinuo\s+je\s+prvostepenu\s+presudu[^.!?]*[.!?].{0,260}?vratio\s+predmet[^.!?]{0,100}ponovno\s+sudjenje', 'Presude', 'Ukinuta prvostepena presuda; predmet vraćen na ponovno suđenje'),
+    (r'potvrdjena\s+(?:prvostepena\s+)?presuda', r'sud\s+(?:je\s+)?potvrdio\s+(?:prvostepenu\s+)?presudu', 'Presude', 'Sud potvrdio presudu'),
+    (r'(?:produzen|odredjen|ukinut)\s+(?:je\s+)?pritvor', r'(?:produzen|odredjen|ukinut)\s+(?:je\s+)?pritvor|(?:produzio|odredio|ukinuo)\s+(?:je\s+)?pritvor', 'Sud', 'Objavljena odluka suda o pritvoru'),
+    (r'(?:podignuta\s+optuznica|tuzilastvo\s+podiglo\s+optuznicu)', r'podiglo\s+(?:je\s+)?optuznicu|podignuta\s+(?:je\s+)?optuznica', 'Sud', 'Tužilaštvo podiglo optužnicu'),
+    (r'(?:uhapsen\w*|policija\s+uhapsila)', r'uhapsen\w*|uhapsil\w*', 'Hapšenja', 'Policija je, prema izvoru, izvršila hapšenje'),
+)
+JUDICIAL_AUTHORITY = re.compile(r'\b(?:policij\w*|mup|tuzilastv\w*|sud\w*)\b')
+JUDICIAL_UNCERTAIN = re.compile(
+    r'\b(?:navodno|nezvanicno|demant\w*|ako|da li|nije|negativnisu|nece|ne bi|mogao|mogla|moglo|mogli)\b'
+    r'[^.!?]{0,55}\b(?:uhaps\w*|pritvor|presud\w*|optuznic\w*)\b'
+)
+
+
+def judicial_url(source, link):
+    if source not in JUDICIAL_SOURCES:
+        return None
+    host, path = JUDICIAL_SOURCES[source]
+    parsed = urlparse(link)
+    if (parsed.netloc != host or parsed.params or parsed.query or parsed.fragment
+            or not re.fullmatch(path, parsed.path)
+            or parsed.scheme not in ({'http', 'https'} if source == 'RTS – Hronika' else {'https'})):
+        return None
+    return 'https://' + host + parsed.path
+
+
+def judicial_card(source, title, lead, link, date, now):
+    link = judicial_url(source, link)
+    headline, excerpt = (_normalized(re.sub(r'\b(?:nisu|нису)\b', 'negativnisu', value, flags=re.I))
+                         for value in (title, lead))
+    if (not link or '?' in title or re.search(r'\b(?:[1-9]|1[0-7])[- ]godisnj\w*', headline + ' ' + excerpt)
+            or not now - dt.timedelta(hours=72) <= date <= now
+            or not JUDICIAL_AUTHORITY.search(excerpt)
+            or JUDICIAL_EXCLUDE.search(headline + ' ' + excerpt)
+            or JUDICIAL_UNCERTAIN.search(headline + ' ' + excerpt)):
+        return None
+    for pattern, evidence, stage, label in JUDICIAL_RULES:
+        if re.search(r'\b(?:' + pattern + r')\b', headline) and re.search(r'\b(?:' + evidence + r')\b', excerpt):
+            # The source's name and link disambiguate otherwise similar updates.
+            return {'id': hashlib.sha256(link.encode()).hexdigest()[:20],
+                    'title': ('Niš i jug Srbije: ' if source == 'Južne vesti – Hronika' else 'RTS: ') + label,
+                    'summary': '', 'category': 'Hronika', 'region': 'Srbija',
+                    'stage': stage, 'judicial': True, 'source': source, 'source_url': link,
+                    'published_at': date.isoformat(timespec='minutes'), 'verification_status': 'izvor_faza_postupka'}
+    return None
+
+
+def keep_judicial(item, now):
+    try:
+        link = item['source_url']
+        return (item.get('verification_status') == 'izvor_faza_postupka'
+                and judicial_url(item['source'], link) == link
+                and item.get('category') == 'Hronika' and item.get('region') == 'Srbija'
+                and item.get('judicial') is True and not item.get('summary')
+                and item.get('id') == hashlib.sha256(link.encode()).hexdigest()[:20]
+                and any(item.get('stage') == stage and item.get('title') ==
+                        ('Niš i jug Srbije: ' if item['source'] == 'Južne vesti – Hronika' else 'RTS: ') + label
+                        for _, _, stage, label in JUDICIAL_RULES)
+                and now - dt.timedelta(hours=72) <= dt.datetime.fromisoformat(item['published_at']) <= now)
+    except (TypeError, AttributeError, KeyError, ValueError):
+        return False
+
+
 def main():
     now = dt.datetime.now(dt.timezone.utc)
     try:
@@ -351,6 +427,7 @@ def main():
     }
     notices = {x['id']: x for x in old if isinstance(x, dict) and x.get('id')
                and x.get('source') == PUBLIC_NOTICE_SOURCE and keep_official_notice(x, now)}
+    judicial = {x['id']: x for x in old if isinstance(x, dict) and keep_judicial(x, now)}
     success, added = 0, 0
     for source, url in FEEDS.items():
         try:
@@ -373,6 +450,8 @@ def main():
                     atomlink = entry.find('{http://www.w3.org/2005/Atom}link')
                     link = atomlink.get('href', '') if atomlink is not None else ''
                 link = link.strip()
+                if source == 'RTS – Hronika':
+                    link = judicial_url(source, link) or ''
                 rawdate = get_text(entry, ('pubDate', '{http://www.w3.org/2005/Atom}published', '{http://www.w3.org/2005/Atom}updated'))
                 if not title or not link.startswith('https://') or not urlparse(link).hostname or not rawdate:
                     continue
@@ -406,6 +485,18 @@ def main():
                 # Ne prihvataj vremenske oznake daleko u buducnosti.
                 if not now - dt.timedelta(days=3) <= date <= now + dt.timedelta(minutes=2):
                     continue
+                if source in JUDICIAL_SOURCES:
+                    card = judicial_card(source, title, clean(get_text(entry, ('description',))), link, date, now)
+                    if card:
+                        prior = judicial.get(card['id'])
+                        if prior:
+                            card['published_at'] = min(prior['published_at'], card['published_at'])
+                        judicial[card['id']] = card
+                        continue
+                    # Drop formerly retained procedural cards when the same source retracts or alters the lead.
+                    judicial.pop(hashlib.sha256(link.encode()).hexdigest()[:20], None)
+                    if source == 'RTS – Hronika':
+                        continue
                 uid = hashlib.sha256(link.encode()).hexdigest()[:20]
                 if uid in items:
                     continue
@@ -472,16 +563,18 @@ def main():
         if izvor in po_izvorima:
             po_izvorima[izvor].append(vest)
 
-    articles = []
-    odabrani = set()
+    articles = sorted(judicial.values(), key=lambda x: x['published_at'], reverse=True)[:8]
+    odabrani = {x['id'] for x in articles}
+    print(f'Hronika: {len(articles)} neutralnih procesnih kartica.')
 
     for redni_broj in range(30):
         for izvor in FEEDS:
             vesti_izvora = po_izvorima[izvor]
             if redni_broj < len(vesti_izvora):
                 vest = vesti_izvora[redni_broj]
-                articles.append(vest)
-                odabrani.add(vest['id'])
+                if vest['id'] not in odabrani:
+                    articles.append(vest)
+                    odabrani.add(vest['id'])
 
     for vest in sve_vesti:
         if len(articles) >= 300:

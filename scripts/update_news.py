@@ -59,6 +59,7 @@ FEEDS = {
     'Nova ekonomija': 'https://novaekonomija.rs/feed/',
     'SDCafe Smederevo': 'https://sdcafe.rs/feed/',
     'OzonPress Čačak': 'https://www.ozonpress.net/feed/',
+    '013info – Hronika': 'https://013info.rs/pancevo/hronika/feed/',
     '013info Pančevo': 'https://013info.rs/feed/',
     'TV Jasenica': 'https://tvjasenica.rs/feed/',
 }
@@ -351,6 +352,10 @@ def keep_official_notice(item, now):
 JUDICIAL_SOURCES = {
     'RTS – Hronika': ('www.rts.rs', r'/vesti/hronika/[0-9]+/[a-zA-Z0-9_-]+\.html'),
     'Južne vesti – Hronika': ('www.juznevesti.com', r'/hronika/[a-z0-9-]+/'),
+    '013info – Hronika': ('013info.rs', r'/pancevo/hronika/[a-z0-9-]+/'),
+    'B92': ('www.b92.net', r'/info/hronika/[0-9]+/[a-z0-9-]+/vest'),
+    'Telegraf': ('www.telegraf.rs', r'/vesti/hronika/[0-9]+-[a-z0-9-]+'),
+    'Nova.rs': ('nova.rs', r'/vesti/hronika/[a-z0-9-]+/'),
 }
 JUDICIAL_EXCLUDE = re.compile(
     r'\b(?:malolet\w*|maloljet\w*|devojcic\w*|decak\w*|djecak\w*|djevojcic\w*|deca|dece|dete|beba\w*|'
@@ -358,7 +363,10 @@ JUDICIAL_EXCLUDE = re.compile(
     r'ubist\w*|ubij\w*|pogin\w*|premin\w*|povredj\w*|ozlijed\w*|'
     r'zrtv\w*|nasil\w*|pucnj\w*|bomb\w*|eksploz\w*)\b'
 )
+JUDICIAL_PREFIX = {'Južne vesti – Hronika': 'Niš i jug Srbije: ', '013info – Hronika': 'Južni Banat: ', 'RTS – Hronika': 'RTS: '}
+JUDICIAL_ONLY = {'RTS – Hronika', '013info – Hronika'}
 JUDICIAL_RULES = (
+    (r'odredjeno\s+(?:je\s+)?zadrzavanje', r'resenje\s+o\s+zadrzavanj\w*', 'Hapšenja', 'Policija odredila zadržavanje'),
     (r'ukinuta\s+(?:prvostepena\s+)?presuda', r'ukinuo\s+je\s+prvostepenu\s+presudu[^.!?]*[.!?].{0,260}?vratio\s+predmet[^.!?]{0,100}ponovno\s+sudjenje', 'Presude', 'Ukinuta prvostepena presuda; predmet vraćen na ponovno suđenje'),
     (r'potvrdjena\s+(?:prvostepena\s+)?presuda', r'sud\s+(?:je\s+)?potvrdio\s+(?:prvostepenu\s+)?presudu', 'Presude', 'Sud potvrdio presudu'),
     (r'(?:produzen|odredjen|ukinut)\s+(?:je\s+)?pritvor', r'(?:produzen|odredjen|ukinut)\s+(?:je\s+)?pritvor|(?:produzio|odredio|ukinuo)\s+(?:je\s+)?pritvor', 'Sud', 'Objavljena odluka suda o pritvoru'),
@@ -368,7 +376,7 @@ JUDICIAL_RULES = (
 JUDICIAL_AUTHORITY = re.compile(r'\b(?:policij\w*|mup|tuzilastv\w*|sud\w*)\b')
 JUDICIAL_UNCERTAIN = re.compile(
     r'\b(?:navodno|nezvanicno|demant\w*|ako|da li|nije|negativnisu|nece|ne bi|mogao|mogla|moglo|mogli)\b'
-    r'[^.!?]{0,55}\b(?:uhaps\w*|pritvor|presud\w*|optuznic\w*)\b'
+    r'[^.!?]{0,55}\b(?:uhaps\w*|pritvor|presud\w*|optuznic\w*|zadrzavanj\w*)\b'
 )
 
 
@@ -391,6 +399,7 @@ def judicial_card(source, title, lead, link, date, now):
     if (not link or '?' in title or re.search(r'\b(?:[1-9]|1[0-7])[- ]godisnj\w*', headline + ' ' + excerpt)
             or not now - dt.timedelta(hours=72) <= date <= now
             or not JUDICIAL_AUTHORITY.search(excerpt)
+            or (source not in {'Južne vesti – Hronika', '013info – Hronika'} and region(title + ' ' + lead) != 'Srbija')
             or JUDICIAL_EXCLUDE.search(headline + ' ' + excerpt)
             or JUDICIAL_UNCERTAIN.search(headline + ' ' + excerpt)):
         return None
@@ -398,7 +407,7 @@ def judicial_card(source, title, lead, link, date, now):
         if re.search(r'\b(?:' + pattern + r')\b', headline) and re.search(r'\b(?:' + evidence + r')\b', excerpt):
             # The source's name and link disambiguate otherwise similar updates.
             return {'id': hashlib.sha256(link.encode()).hexdigest()[:20],
-                    'title': ('Niš i jug Srbije: ' if source == 'Južne vesti – Hronika' else 'RTS: ') + label,
+                    'title': JUDICIAL_PREFIX.get(source, '') + label,
                     'summary': '', 'category': 'Hronika', 'region': 'Srbija',
                     'stage': stage, 'judicial': True, 'source': source, 'source_url': link,
                     'published_at': date.isoformat(timespec='minutes'), 'verification_status': 'izvor_faza_postupka'}
@@ -414,9 +423,39 @@ def keep_judicial(item, now):
                 and item.get('judicial') is True and not item.get('summary')
                 and item.get('id') == hashlib.sha256(link.encode()).hexdigest()[:20]
                 and any(item.get('stage') == stage and item.get('title') ==
-                        ('Niš i jug Srbije: ' if item['source'] == 'Južne vesti – Hronika' else 'RTS: ') + label
+                        JUDICIAL_PREFIX.get(item['source'], '') + label
                         for _, _, stage, label in JUDICIAL_RULES)
                 and now - dt.timedelta(hours=72) <= dt.datetime.fromisoformat(item['published_at']) <= now)
+    except (TypeError, AttributeError, KeyError, ValueError):
+        return False
+
+
+MOURNING_TITLE = 'U Srbiji počela trodnevna žalost'
+
+
+def mourning_card(source, title, lead, link, date, now):
+    if source != 'B92' or not judicial_url(source, link) or not now - dt.timedelta(hours=36) <= date <= now:
+        return None
+    h, body = _normalized(title), _normalized(lead)
+    if not re.match(r'^pocela\s+trodnevna\s+zalost\b', h) or not re.match(
+            r'^u\s+srbiji\s+danas\s+pocinje\s+trodnevna\s+zalost[, ]+(?:koju\s+je\s+)?proglasila\s+vlada\s+srbije\b', body):
+        return None
+    return {'id': hashlib.sha256(link.encode()).hexdigest()[:20],
+            'title': MOURNING_TITLE, 'summary': '', 'category': 'Hronika',
+            'region': 'Srbija', 'source': source, 'source_url': link,
+            'published_at': date.isoformat(timespec='minutes'),
+            'verification_status': 'izvor_odluka_o_zalosti'}
+
+
+def keep_mourning(item, now):
+    try:
+        link = item['source_url']
+        return (item.get('verification_status') == 'izvor_odluka_o_zalosti'
+                and item.get('source') == 'B92' and item.get('title') == MOURNING_TITLE
+                and item.get('category') == 'Hronika' and item.get('region') == 'Srbija'
+                and not item.get('summary') and judicial_url('B92', link) == link
+                and item.get('id') == hashlib.sha256(link.encode()).hexdigest()[:20]
+                and now - dt.timedelta(hours=36) <= dt.datetime.fromisoformat(item['published_at']) <= now)
     except (TypeError, AttributeError, KeyError, ValueError):
         return False
 
@@ -443,6 +482,7 @@ def main():
     notices = {x['id']: x for x in old if isinstance(x, dict) and x.get('id')
                and x.get('source') == PUBLIC_NOTICE_SOURCE and keep_official_notice(x, now)}
     judicial = {x['id']: x for x in old if isinstance(x, dict) and keep_judicial(x, now)}
+    mourning = {x['id']: x for x in old if isinstance(x, dict) and keep_mourning(x, now)}
     success, added = 0, 0
     for source, url in FEEDS.items():
         try:
@@ -500,6 +540,12 @@ def main():
                 # Ne prihvataj vremenske oznake daleko u buducnosti.
                 if not now - dt.timedelta(days=3) <= date <= now + dt.timedelta(minutes=2):
                     continue
+                if source == 'B92':
+                    decision = mourning_card(source, title, clean(get_text(entry, ('description',))), link, date, now)
+                    if decision:
+                        mourning[decision['id']] = decision
+                        continue
+                    mourning.pop(hashlib.sha256(link.encode()).hexdigest()[:20], None)
                 if source in JUDICIAL_SOURCES:
                     card = judicial_card(source, title, clean(get_text(entry, ('description',))), link, date, now)
                     if card:
@@ -510,7 +556,7 @@ def main():
                         continue
                     # Drop formerly retained procedural cards when the same source retracts or alters the lead.
                     judicial.pop(hashlib.sha256(link.encode()).hexdigest()[:20], None)
-                    if source == 'RTS – Hronika':
+                    if source in JUDICIAL_ONLY:
                         continue
                 uid = hashlib.sha256(link.encode()).hexdigest()[:20]
                 if uid in items:
@@ -578,7 +624,7 @@ def main():
         if izvor in po_izvorima:
             po_izvorima[izvor].append(vest)
 
-    articles = sorted(judicial.values(), key=lambda x: x['published_at'], reverse=True)[:8]
+    articles = sorted([*judicial.values(), *mourning.values()], key=lambda x: x['published_at'], reverse=True)[:24]
     odabrani = {x['id'] for x in articles}
     print(f'Hronika: {len(articles)} neutralnih procesnih kartica.')
 

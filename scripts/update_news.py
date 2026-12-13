@@ -483,6 +483,56 @@ def keep_mourning(item, now):
         return False
 
 
+# Public shelter notices are useful even when a source files them under
+# Društvo. Only publish the service information, never victim details.
+SHELTER_SOURCES = {'RTS', 'Blic', 'N1', 'Euronews Srbija'}
+SHELTER_LINK = {
+    'RTS': r'/vesti/(?:drustvo|hronika)/[0-9]+/[a-z0-9-]+\.html',
+    'Blic': r'/vesti/(?:drustvo|hronika)/[a-z0-9-]+/[a-z0-9]+/?',
+    'N1': r'/vesti/[a-z0-9-]+/?',
+    'Euronews Srbija': r'/srbija/(?:drustvo|aktuelno)/[0-9]+/[a-z0-9-]+/vest/?',
+}
+SHELTER_TITLE = 'Barič: Grad Beograd najavio privremeni smeštaj na Sajmu'
+SHELTER_STATUS = 'izvor_privremeni_smestaj'
+
+
+def shelter_link(source, link):
+    return (source in SHELTER_SOURCES and judicial_url(source, link) == link
+            and bool(re.fullmatch(SHELTER_LINK[source], urlparse(link).path)))
+
+
+def shelter_card(source, title, lead, link, date, now):
+    if not shelter_link(source, link) or not now - dt.timedelta(hours=36) <= date <= now:
+        return None
+    h, body = _normalized(title), _normalized(lead)
+    # Independently require both RSS fields to identify the same official
+    # shelter, rather than infer it from the article URL or tragedy keywords.
+    for text in (h, body):
+        if (not re.search(r'\bbaric\w*\b', text)
+                or not re.search(r'\bbeogradsk\w+\s+saj\w*\b', text)
+                or not re.search(r'\b(?:smest\w*|zbrin\w*|prihvat\w*)\b', text)
+                or re.search(r'\b(?:nece|nije|otkazan\w*|nezvanicno|navodno|demant\w*)\b', text)):
+            return None
+    if '?' in title or not re.search(r'\b(?:sapic\w*|grad\s+beograd|gradonacelnik\w*|grad\s+najavljuje)\b', h + ' ' + body):
+        return None
+    return {'id': hashlib.sha256(link.encode()).hexdigest()[:20], 'title': SHELTER_TITLE,
+            'summary': '', 'category': 'Hronika', 'region': 'Srbija',
+            'source': source, 'source_url': link, 'published_at': date.isoformat(timespec='minutes'),
+            'verification_status': SHELTER_STATUS}
+
+
+def keep_shelter(item, now):
+    try:
+        link = item['source_url']
+        return (item.get('verification_status') == SHELTER_STATUS and item.get('title') == SHELTER_TITLE
+                and item.get('category') == 'Hronika' and item.get('region') == 'Srbija'
+                and not item.get('summary') and shelter_link(item['source'], link)
+                and item.get('id') == hashlib.sha256(link.encode()).hexdigest()[:20]
+                and now - dt.timedelta(hours=36) <= dt.datetime.fromisoformat(item['published_at']) <= now)
+    except (TypeError, AttributeError, KeyError, ValueError):
+        return False
+
+
 def main():
     now = dt.datetime.now(dt.timezone.utc)
     try:
@@ -506,6 +556,7 @@ def main():
                and x.get('source') == PUBLIC_NOTICE_SOURCE and keep_official_notice(x, now)}
     judicial = {x['id']: x for x in old if isinstance(x, dict) and keep_judicial(x, now)}
     mourning = {x['id']: x for x in old if isinstance(x, dict) and keep_mourning(x, now)}
+    shelters = {x['id']: x for x in old if isinstance(x, dict) and keep_shelter(x, now)}
     success, added = 0, 0
     for source, url in FEEDS.items():
         try:
@@ -563,6 +614,15 @@ def main():
                 # Ne prihvataj vremenske oznake daleko u buducnosti.
                 if not now - dt.timedelta(days=3) <= date <= now + dt.timedelta(minutes=2):
                     continue
+                if source in SHELTER_SOURCES:
+                    shelter = shelter_card(source, title, clean(get_text(entry, ('description',))), link, date, now)
+                    if shelter:
+                        prior = shelters.get(shelter['id'])
+                        if prior:
+                            shelter['published_at'] = min(prior['published_at'], shelter['published_at'])
+                        shelters[shelter['id']] = shelter
+                        continue
+                    shelters.pop(hashlib.sha256(link.encode()).hexdigest()[:20], None)
                 if source == 'B92':
                     decision = mourning_card(source, title, clean(get_text(entry, ('description',))), link, date, now)
                     if decision:
@@ -648,7 +708,10 @@ def main():
         if izvor in po_izvorima:
             po_izvorima[izvor].append(vest)
 
-    articles = sorted([*judicial.values(), *mourning.values()], key=lambda x: x['published_at'], reverse=True)[:24]
+    # Multiple media reports about the same official notice make one card.
+    # Prefer the verified public broadcaster's original, when available.
+    preferred_shelter = sorted(shelters.values(), key=lambda x: (x['source'] != 'RTS', x['published_at']))[:1]
+    articles = sorted([*judicial.values(), *mourning.values(), *preferred_shelter], key=lambda x: x['published_at'], reverse=True)[:24]
     odabrani = {x['id'] for x in articles}
     print(f'Hronika: {len(articles)} neutralnih procesnih kartica.')
 

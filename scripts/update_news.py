@@ -411,6 +411,56 @@ def judicial_url(source, link):
     return link
 
 
+# Only publish short public-safety notices from dedicated domestic feeds.
+# Keep the original publication time and URL, without personal details.
+LOCAL_PLACES = ('Pančevu', 'Nišu', 'Beogradu', 'Kragujevcu', 'Novom Sadu',
+                'Smederevu', 'Obrenovcu', 'Velikoj Plani', 'Čačku', 'Leskovcu',
+                'Vranju', 'Subotici', 'Kraljevu', 'Zrenjaninu', 'Užicu', 'Valjevu')
+FIRE_TITLES = {
+    f'Požar u {place}': 'Javna bezbednost' for place in LOCAL_PLACES
+}
+
+
+def fire_notice(source, title, lead, link, date, now):
+    if source not in JUDICIAL_ONLY | {'Južne vesti – Hronika'}:
+        return None
+    url = judicial_section_url(source, link)
+    if not url or not now - dt.timedelta(hours=48) <= date <= now:
+        return None
+    headline = _normalized(title)
+    body = _normalized(lead).split('the post ')[0]
+    if not re.match(r'^(?:ugasen |lokalizovan |izbio )?pozar u ', headline):
+        return None
+    if not re.search(r'\b(?:pozar (?:koji )?(?:je )?izbio|izbio (?:je )?pozar)\b', body):
+        return None
+    report = re.sub(r'\b(?:nema|bez) povredjenih\b', '', headline + ' ' + body)
+    if ('?' in title or JUDICIAL_EXCLUDE.search(report)
+            or re.search(r'\b(?:nije|povred\w*|navodno|vezba\w*|simulacij\w*|strada\w*|smrt\w*|ranjen\w*|sumnj\w*|uhaps\w*)\b', report)):
+        return None
+    places = [place for place in LOCAL_PLACES if re.search(r'\bu ' + _normalized(place) + r'\b', headline)]
+    if len(places) != 1:
+        return None
+    label = 'Požar u ' + places[0]
+    return {'id': hashlib.sha256(url.encode()).hexdigest()[:20],
+            'title': label, 'summary': '', 'category': 'Hronika', 'region': 'Srbija',
+            'stage': FIRE_TITLES[label], 'source': source, 'source_url': url,
+            'published_at': date.isoformat(timespec='minutes'), 'verification_status': 'izvor_pozar'}
+
+
+def keep_fire(item, now):
+    try:
+        url = item['source_url']
+        return (item.get('verification_status') == 'izvor_pozar'
+                and item['source'] in JUDICIAL_ONLY | {'Južne vesti – Hronika'}
+                and judicial_section_url(item['source'], url) == url
+                and item['id'] == hashlib.sha256(url.encode()).hexdigest()[:20]
+                and item['title'] in FIRE_TITLES and not item.get('summary')
+                and item['category'] == 'Hronika' and item['region'] == 'Srbija'
+                and now - dt.timedelta(hours=48) <= dt.datetime.fromisoformat(item['published_at']) <= now)
+    except (TypeError, KeyError, ValueError, AttributeError):
+        return False
+
+
 def judicial_card(source, title, lead, link, date, now):
     in_section = bool(judicial_section_url(source, link) or source_section(link) == 'Hronika')
     link = judicial_url(source, link)
@@ -422,7 +472,9 @@ def judicial_card(source, title, lead, link, date, now):
             or (not in_section and (REALITY.search(title + ' ' + lead)
                 or FICTION_OR_METAPHOR.search(title + ' ' + lead)
                 or not re.search(r'\b(?:policij\w*|mup|tuzilastv\w*|sud|suda|sudu|sudom|sudsko\w*)\b', excerpt)))
-            or (source not in {'Južne vesti – Hronika', '013info – Hronika'} and region(title + ' ' + lead) != 'Srbija')
+            or (source not in {'Južne vesti – Hronika', '013info – Hronika'} and region(title + ' ' + lead) != 'Srbija'
+                and not (in_section and any(re.search(r'\bu ' + _normalized(place) + r'\b', headline)
+                                            for place in LOCAL_PLACES)))
             or JUDICIAL_EXCLUDE.search(headline + ' ' + excerpt)
             or JUDICIAL_UNCERTAIN.search(headline + ' ' + excerpt)):
         return None
@@ -554,6 +606,7 @@ def main():
     }
     notices = {x['id']: x for x in old if isinstance(x, dict) and x.get('id')
                and x.get('source') == PUBLIC_NOTICE_SOURCE and keep_official_notice(x, now)}
+    fires = {x['id']: x for x in old if isinstance(x, dict) and keep_fire(x, now)}
     judicial = {x['id']: x for x in old if isinstance(x, dict) and keep_judicial(x, now)}
     mourning = {x['id']: x for x in old if isinstance(x, dict) and keep_mourning(x, now)}
     shelters = {x['id']: x for x in old if isinstance(x, dict) and keep_shelter(x, now)}
@@ -631,6 +684,15 @@ def main():
                     mourning.pop(hashlib.sha256(link.encode()).hexdigest()[:20], None)
                 if source not in SPORT_ONLY_SOURCES:
                     lead = clean(get_text(entry, ('description', '{http://www.w3.org/2005/Atom}summary')))
+                    fire = fire_notice(source, title, lead, link, date, now)
+                    if fire:
+                        prior = fires.get(fire['id'])
+                        if prior:
+                            fire['published_at'] = min(prior['published_at'], fire['published_at'])
+                        fires[fire['id']] = fire
+                        continue
+                    if source in JUDICIAL_ONLY | {'Južne vesti – Hronika'}:
+                        fires.pop(hashlib.sha256(link.encode()).hexdigest()[:20], None)
                     card = judicial_card(source, title, lead, link, date, now)
                     if card:
                         prior = judicial.get(card['id'])
@@ -641,6 +703,18 @@ def main():
                     # Drop formerly retained procedural cards when the same source retracts or alters the lead.
                     judicial.pop(hashlib.sha256(link.encode()).hexdigest()[:20], None)
                     if source in JUDICIAL_ONLY:
+                        # Apply the same service-news checks as for general feeds.
+                        if not judicial_section_url(source, link):
+                            continue
+                        service = {
+                            'id': hashlib.sha256(link.encode()).hexdigest()[:20],
+                            'title': title, 'summary': '', 'category': 'Hronika', 'region': 'Srbija',
+                            'source': source, 'source_url': link,
+                            'published_at': date.isoformat(timespec='minutes'),
+                            'verification_status': 'preneto_iz_izvora',
+                        }
+                        if not hold_news(service, allow_service_chronicle=True):
+                            items[service['id']] = service
                         continue
                 uid = hashlib.sha256(link.encode()).hexdigest()[:20]
                 if uid in items:
@@ -711,7 +785,7 @@ def main():
     # Multiple media reports about the same official notice make one card.
     # Prefer the verified public broadcaster's original, when available.
     preferred_shelter = sorted(shelters.values(), key=lambda x: (x['source'] != 'RTS', x['published_at']))[:1]
-    articles = sorted([*judicial.values(), *mourning.values(), *preferred_shelter], key=lambda x: x['published_at'], reverse=True)[:24]
+    articles = sorted([*fires.values(), *judicial.values(), *mourning.values(), *preferred_shelter], key=lambda x: x['published_at'], reverse=True)[:24]
     odabrani = {x['id'] for x in articles}
     print(f'Hronika: {len(articles)} neutralnih procesnih kartica.')
 

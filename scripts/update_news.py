@@ -370,6 +370,7 @@ JUDICIAL_RULES = (
     (r'ukinuta\s+(?:prvostepena\s+)?presuda', r'ukinuo\s+je\s+prvostepenu\s+presudu[^.!?]*[.!?].{0,260}?vratio\s+predmet[^.!?]{0,100}ponovno\s+sudjenje', 'Presude', 'Ukinuta prvostepena presuda; predmet vraćen na ponovno suđenje'),
     (r'potvrdjena\s+(?:prvostepena\s+)?presuda', r'sud\s+(?:je\s+)?potvrdio\s+(?:prvostepenu\s+)?presudu', 'Presude', 'Sud potvrdio presudu'),
     (r'(?:produzen|odredjen|ukinut)\s+(?:je\s+)?pritvor', r'(?:produzen|odredjen|ukinut)\s+(?:je\s+)?pritvor|(?:produzio|odredio|ukinuo)\s+(?:je\s+)?pritvor', 'Sud', 'Objavljena odluka suda o pritvoru'),
+    (r'(?:izrecena\s+(?:je\s+)?(?:prvostepena\s+)?presuda|sud\s+izrekao\s+presudu)', r'(?:izrekao\s+(?:je\s+)?(?:prvostepenu\s+)?presudu|izrecena\s+(?:je\s+)?(?:prvostepena\s+)?presuda)', 'Presude', 'Sud izrekao presudu'),
     (r'(?:podignuta\s+optuznica|tuzilastvo\s+podiglo\s+optuznicu)', r'podiglo\s+(?:je\s+)?optuznicu|podignuta\s+(?:je\s+)?optuznica', 'Sud', 'Tužilaštvo podiglo optužnicu'),
     (r'(?:uhapsen\w*|policija\s+uhapsila)', r'uhapsen\w*|uhapsil\w*', 'Hapšenja', 'Policija je, prema izvoru, izvršila hapšenje'),
 )
@@ -380,7 +381,7 @@ JUDICIAL_UNCERTAIN = re.compile(
 )
 
 
-def judicial_url(source, link):
+def judicial_section_url(source, link):
     if source not in JUDICIAL_SOURCES:
         return None
     host, path = JUDICIAL_SOURCES[source]
@@ -392,13 +393,35 @@ def judicial_url(source, link):
     return 'https://' + host + parsed.path
 
 
+def judicial_url(source, link):
+    checked = judicial_section_url(source, link)
+    if checked:
+        return checked
+    if source not in FEEDS or source in SPORT_ONLY_SOURCES | JUDICIAL_ONLY | {PUBLIC_NOTICE_SOURCE, ROAD_SOURCE}:
+        return None
+    configured = (urlparse(FEEDS[source]).hostname or '').removeprefix('www.')
+    parsed = urlparse(link)
+    if (parsed.scheme != 'https' or not configured
+            or parsed.netloc not in {configured, 'www.' + configured}
+            or parsed.query or parsed.params or parsed.fragment
+            or len(parsed.path.strip('/')) < 8
+            or source_section(link) in {'Sport', 'Zabava'}
+            or re.search(r'/(?:sport|sports|zabava|showbiz|estrada|rijaliti|zadruga)(?:/|$)', parsed.path.casefold())):
+        return None
+    return link
+
+
 def judicial_card(source, title, lead, link, date, now):
+    in_section = bool(judicial_section_url(source, link) or source_section(link) == 'Hronika')
     link = judicial_url(source, link)
     headline, excerpt = (_normalized(re.sub(r'\b(?:nisu|нису)\b', 'negativnisu', value, flags=re.I))
                          for value in (title, lead))
     if (not link or '?' in title or re.search(r'\b(?:[1-9]|1[0-7])[- ]godisnj\w*', headline + ' ' + excerpt)
             or not now - dt.timedelta(hours=72) <= date <= now
             or not JUDICIAL_AUTHORITY.search(excerpt)
+            or (not in_section and (REALITY.search(title + ' ' + lead)
+                or FICTION_OR_METAPHOR.search(title + ' ' + lead)
+                or not re.search(r'\b(?:policij\w*|mup|tuzilastv\w*|sud|suda|sudu|sudom|sudsko\w*)\b', excerpt)))
             or (source not in {'Južne vesti – Hronika', '013info – Hronika'} and region(title + ' ' + lead) != 'Srbija')
             or JUDICIAL_EXCLUDE.search(headline + ' ' + excerpt)
             or JUDICIAL_UNCERTAIN.search(headline + ' ' + excerpt)):
@@ -434,7 +457,7 @@ MOURNING_TITLE = 'U Srbiji počela trodnevna žalost'
 
 
 def mourning_card(source, title, lead, link, date, now):
-    if source != 'B92' or not judicial_url(source, link) or not now - dt.timedelta(hours=36) <= date <= now:
+    if source != 'B92' or not judicial_section_url(source, link) or not now - dt.timedelta(hours=36) <= date <= now:
         return None
     h, body = _normalized(title), _normalized(lead)
     if not re.match(r'^pocela\s+trodnevna\s+zalost\b', h) or not re.match(
@@ -453,7 +476,7 @@ def keep_mourning(item, now):
         return (item.get('verification_status') == 'izvor_odluka_o_zalosti'
                 and item.get('source') == 'B92' and item.get('title') == MOURNING_TITLE
                 and item.get('category') == 'Hronika' and item.get('region') == 'Srbija'
-                and not item.get('summary') and judicial_url('B92', link) == link
+                and not item.get('summary') and judicial_section_url('B92', link) == link
                 and item.get('id') == hashlib.sha256(link.encode()).hexdigest()[:20]
                 and now - dt.timedelta(hours=36) <= dt.datetime.fromisoformat(item['published_at']) <= now)
     except (TypeError, AttributeError, KeyError, ValueError):
@@ -546,8 +569,9 @@ def main():
                         mourning[decision['id']] = decision
                         continue
                     mourning.pop(hashlib.sha256(link.encode()).hexdigest()[:20], None)
-                if source in JUDICIAL_SOURCES:
-                    card = judicial_card(source, title, clean(get_text(entry, ('description',))), link, date, now)
+                if source not in SPORT_ONLY_SOURCES:
+                    lead = clean(get_text(entry, ('description', '{http://www.w3.org/2005/Atom}summary')))
+                    card = judicial_card(source, title, lead, link, date, now)
                     if card:
                         prior = judicial.get(card['id'])
                         if prior:

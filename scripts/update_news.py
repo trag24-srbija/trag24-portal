@@ -285,6 +285,18 @@ NOTICE_TYPES = (
     ('raspored-cisterni-sa-pijacom-vodom-', 'Распоред цистерни са пијаћом водом', 'Obrenovac: objavljen raspored cisterni sa pijaćom vodom'),
     ('telefon-za-sve-informacije-', 'Телефон за све информације', 'Obrenovac: objavljen kontakt za informacije o vanrednoj situaciji'),
 )
+# Some official bulletins use a different heading and URL prefix.
+ADDITIONAL_NOTICE_TYPES = (
+    ('/vanredna-situacija-u-obrenovcu-formiran-call-centar-za-pomoc-i-informacije/',
+     'Ванредна ситуација у Обреновцу: формиран цалл центар за помоћ и информације',
+     'Obrenovac: formiran pozivni centar za pomoć i informacije'),
+    ('/obavestenje-staba-za-vanredne-situacije-stroga-zabrana-ulaska-u-evakuisanu-zonu-i-apel-gradjanima/',
+     'Обавештење штаба за ванредне ситуације: Строга забрана уласка у евакуисану зону',
+     'Obrenovac: Štab objavio zabranu ulaska u evakuisanu zonu'),
+    ('/staba-za-vanredne-situacije-normalizacija-snabdevanja-elektricnom-energijom-mesnih-zajednica-',
+     'Ванредна ситуација у Обреновцу: Нормализација снабдевања електричном енергијом',
+     'Obrenovac: Štab objavio stanje snabdevanja strujom'),
+)
 LOCAL_MONTHS = dict(zip('јан феб мар апр мај јун јул авг сеп окт нов дец'.split(),
                         'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split()))
 
@@ -292,15 +304,18 @@ LOCAL_MONTHS = dict(zip('јан феб мар апр мај јун јул авг
 def official_notice_kind(link):
     parsed = urlparse(link)
     if (parsed.scheme != 'https' or parsed.netloc != 'obrenovac.rs'
-            or parsed.query or parsed.fragment or not re.fullmatch(r'/[a-z0-9-]+/', parsed.path)
-            or not parsed.path.startswith(PUBLIC_NOTICE_PREFIX)):
+            or parsed.query or parsed.fragment or not re.fullmatch(r'/[a-z0-9-]+/', parsed.path)):
         return None
-    return next((kind for kind in NOTICE_TYPES if parsed.path.startswith(PUBLIC_NOTICE_PREFIX + kind[0])), None)
+    for kind in ADDITIONAL_NOTICE_TYPES:
+        if parsed.path == kind[0] or (kind[0].endswith('-') and parsed.path.startswith(kind[0])):
+            return kind
+    return next(((PUBLIC_NOTICE_PREFIX + slug, 'Ванредна ситуација у Обреновцу: ' + title, label)
+                 for slug, title, label in NOTICE_TYPES if parsed.path.startswith(PUBLIC_NOTICE_PREFIX + slug)), None)
 
 
 def official_notice(title, link, rawdate, now):
     kind = official_notice_kind(link)
-    if not kind or not title.casefold().startswith(('Ванредна ситуација у Обреновцу: ' + kind[1]).casefold()):
+    if not kind or not title.casefold().startswith(kind[1].casefold()):
         return None
     # The municipality's WordPress feed localizes the weekday and month in RFC 822.
     tail = rawdate.partition(',')[2].strip() if ',' in rawdate else rawdate

@@ -91,25 +91,22 @@ def copy_page_file(args):
             os.replace(temp.name, cached)
         return True
 
-    for colors in (192, 128, 96, 64, 48, 32, 24, 16, 12, 8):
-        palette = image.quantize(colors=colors, method=Image.Quantize.FASTOCTREE, dither=Image.Dither.NONE)
-        if save_if_fits(palette, compress_level=3) or save_if_fits(palette, compress_level=6):
-            return 0
-    method = Image.Quantize.FASTOCTREE if image.mode == "RGBA" else Image.Quantize.MEDIANCUT
-    for colors in (192, 128, 96, 64, 48, 32, 24, 16, 12, 8):
-        palette = image.quantize(colors=colors, method=method, dither=Image.Dither.NONE)
-        if save_if_fits(palette, optimize=True):
-            return 0
-    # If compression alone fails, keep the aspect ratio, URL and PNG format.
-    # Never change the original or loosen the site-wide budget.
-    for fraction in (0.75, 0.60, 0.50, 0.35, 0.25, 0.125):
-        scaled = image.resize(tuple(max(1, round(d * fraction)) for d in image.size), Image.Resampling.LANCZOS)
-        for colors in (192, 128, 64, 32, 16):
-            palette = scaled.quantize(colors=colors, method=method, dither=Image.Dither.NONE)
-            if save_if_fits(palette, compress_level=6):
-                print(f"::warning::Reduced dimensions of {src.name} to {scaled.width}x{scaled.height} for Pages", flush=True)
+    # Bound work on large photos before quantizing. Repeated full-resolution
+    # palette searches can exhaust the build deadline after a cold cache.
+    # Keep the original and the public PNG URL unchanged.
+    original_size = image.size
+    pixel_target = min(650_000, max(240_000, 5 * limit))
+    factor = min(1.0, (pixel_target / (image.width * image.height)) ** 0.5)
+    for fraction in (1.0, 0.75, 0.5, 0.25, 0.125):
+        scale = factor * fraction
+        size = tuple(max(1, round(d * scale)) for d in original_size)
+        scaled = image if size == original_size else image.resize(size, Image.Resampling.BILINEAR)
+        for colors in (192, 64, 24):
+            palette = scaled.quantize(colors=colors, method=Image.Quantize.FASTOCTREE, dither=Image.Dither.NONE)
+            if save_if_fits(palette, compress_level=3):
                 return 0
     return placeholder(src, dest, limit)
+
 
 def stage(source, output, budget, cache=None):
     if output.exists():

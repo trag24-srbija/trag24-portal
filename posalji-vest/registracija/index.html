@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow"><title>Pošalji vest · TRAG 24</title><link rel="stylesheet" href="./pilot.css?v=13"><script type="module" src="./saradnici.js?v=1"></script><link rel="stylesheet" href="./news-card-v13.css"></head>
+<body><header><div class="mast"><a class="brand" href="../">TRAG <b>24</b></a><span class="badge">Saradnici redakcije</span></div></header>
+<main>
+<section class="band"><p class="kicker">TRAG 24 REDAKCIJA</p><h1>Od prijave do uredničkog pregleda</h1><p>Prijave su privatne. Vest najpre čeka urednički pregled.</p></section>
+<p id="message" role="status" aria-live="polite" class="message"></p>
+<noscript>Za prijavu je potreban JavaScript.</noscript>
+<section id="auth" hidden><h2>Prijavi se</h2>
+<form method="post" id="password"><label>Imejl <input name="email" type="email" autocomplete="username" required maxlength="254"></label><label>Lozinka <input name="password" type="password" autocomplete="current-password" required></label><button type="submit">Prijavi se</button></form>
+<details><summary>Prvi put ovde? Napravi nalog</summary>
+<form method="post" id="signup"><label>Imejl <input name="email" type="email" autocomplete="email" required maxlength="254"></label><label>Lozinka <input name="password" type="password" minlength="12" maxlength="72" autocomplete="new-password" required></label><p class="note">Najmanje 12 znakova. Potvrdi imejl pre nego što nastaviš.</p><button type="submit" class="primary">Registruj se</button></form></details>
+<details><summary>Zaboravljena lozinka</summary><form method="post" id="recover"><label>Imejl <input name="email" type="email" autocomplete="email" required maxlength="254"></label><button type="submit">Zatraži obnovu lozinke</button></form></details></section>
+<section id="reset-password" hidden><h2>Postavi novu lozinku</h2><form method="post" id="reset-form"><label>Nova lozinka <input name="password" type="password" minlength="12" maxlength="72" autocomplete="new-password" required></label><button type="submit">Sačuvaj lozinku</button></form></section>
+<section id="profile" hidden><h2>Završi registraciju</h2><p class="note">Telefon, godište i pol ostaju privatni i ne prikazuju se uz vest.</p>
+<form method="post" id="profile-form"><div class="grid">
+<label>Ime i prezime <input name="full_name" autocomplete="name" minlength="2" maxlength="120" required></label>
+<label>Mesto prebivališta <input name="locality" autocomplete="address-level2" minlength="2" maxlength="120" required></label>
+<label>Broj telefona <input name="phone" type="tel" autocomplete="tel" maxlength="30" required></label>
+<label>Godište <input name="birth_year" type="number" inputmode="numeric" min="1900" step="1" required></label>
+<label>Pol <select name="gender" required><option value="">Označi jednu opciju</option><option value="m">Muški</option><option value="z">Ženski</option><option value="drugo">Drugo</option><option value="bez">Ne želim da navedem</option></select></label>
+</div><button type="submit" class="primary">Sačuvaj profil i nastavi</button></form></section>
+<div id="work" hidden><nav aria-label="Redakcija" class="demo-nav"><button type="button" data-view="compose">Pošalji vest</button><button type="button" data-view="mine">Moje prijave</button><button type="button" id="logout">Odjava</button></nav>
+<form id="compose" novalidate hidden><h2 id="compose-title">Pošalji vest</h2><div class="grid">
+<label>Ime autora <input name="author_name" required minlength="2" maxlength="120"></label>
+<label>Rubrika <select name="category" required><option value="">Izaberi rubriku</option><option>Srbija</option><option>Svet</option><option>Analize</option><option>Sport</option><option>Vremenska</option><option>Zabava</option></select></label></div>
+<label>Naslov <input name="title" required minlength="5" maxlength="180"></label>
+<label>Tekst vesti <textarea name="body" required minlength="20" maxlength="12000"></textarea></label>
+<div class="grid"><label>Mesto događaja <input name="place" required minlength="2" maxlength="120"></label>
+<label>Izvor <input name="source" required minlength="3" maxlength="1000"></label></div>
+<label>Kontakt za redakciju <input name="contact" required minlength="3" maxlength="254"></label>
+<p class="note">Kontakt je vidljiv samo autoru i uredniku. Ne unosi tuđe privatne podatke u tekst.</p>
+<label>Fotografija (opciono, do 6 MB) <input type="file" name="image" accept="image/jpeg,image/png,image/webp"></label>
+<label class="label-inline"><input type="checkbox" name="rights"> Imam pravo da dostavim ovu fotografiju.</label>
+<fieldset id="card-tools" class="card-tools">
+<legend>Kako će izgledati objava</legend>
+<p class="note" id="crop-guide">Naslov, rubrika i mesto se menjaju uživo. Izaberi fotografiju i podesi kadar u gornjem delu kartice.</p>
+<div id="compose-preview"></div>
+<div id="crop-controls" hidden>
+<label for="crop-zoom">Zum <output for="crop-zoom" id="crop-zoom-value">100%</output></label>
+<input type="range" id="crop-zoom" min="100" max="300" value="100">
+<label for="crop-x">Položaj levo / desno</label>
+<input type="range" id="crop-x" min="0" max="100" value="50">
+<label for="crop-y">Položaj gore / dole</label>
+<input type="range" id="crop-y" min="0" max="100" value="50">
+<button type="button" id="crop-reset">Vrati kadar na sredinu</button>
+</div>
+<p class="note" id="photo-feedback" role="status" aria-live="polite"></p>
+<p class="note">Redakcija će videti isti kadar. Kartica se ne objavljuje automatski.</p>
+</fieldset>
+<button type="submit" class="primary">Pošalji redakciji</button><button type="button" id="cancel" hidden>Otkaži doradu</button>
+<p id="compose-feedback" class="message" role="status" aria-live="polite" tabindex="-1"></p>
+</form><section id="list" class="list" hidden></section></div>
+<p class="note"><a href="../">Nazad na portal</a></p>
+</main></body></html>

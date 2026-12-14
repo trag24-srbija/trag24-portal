@@ -585,6 +585,87 @@ def keep_shelter(item, now):
         return False
 
 
+
+# Link to domestic public-safety coverage without republishing sensitive
+# headlines, names, casualty counts or claims about responsibility.
+REPORT_PLACES = {
+    'Barič': r'baric(?:a|u|em)?', 'Obrenovac': r'obrenov(?:ac|ca|cu)',
+    'Beograd': r'beograd(?:a|u)?', 'Novi Sad': r'nov(?:i sad|om sadu|og sada)',
+    'Niš': r'nis|u nisu|iz nisa', 'Pančevo': r'pancev[oua]',
+    'Kragujevac': r'kragujev(?:ac|ca|cu)', 'Smederevo': r'smederev[oua]',
+    'Velika Plana': r'velik(?:a plana|oj plani|e plane)',
+    'Čačak': r'cac(?:ak|ku|ka)', 'Kraljevo': r'kraljev[oua]',
+    'Subotica': r'subotic[aei]', 'Leskovac': r'leskov(?:ac|ca|cu)',
+    'Zrenjanin': r'zrenjanin(?:a|u)?', 'Užice': r'uzic[aeu]',
+    'Valjevo': r'valjev[oua]', 'Vranje': r'vranj[eau]',
+    'Novi Pazar': r'nov(?:i pazar|om pazaru|og pazara)',
+}
+REPORT_TOPICS = (
+    (r'dan\w* zalosti', 'Dan žalosti'),
+    (r'stab\w* za vanredne situacije', 'Rad štaba za vanredne situacije'),
+    (r'satelitsk\w* snim\w*', 'Satelitski snimci područja'),
+    (r'evakui\w*|evakuacij\w*', 'Evakuacija stanovništva'),
+    (r'vatrogas\w*', 'Izveštaj o intervenciji vatrogasaca'),
+    (r'pozar\w*', 'Izveštaj o požaru'),
+    (r'sudar\w*|udes|udesa|udesu|saobracajn\w* (?:nezgod|nesrec)\w*', 'Izveštaj o saobraćajnoj nezgodi'),
+    (r'poplav\w*', 'Izveštaj o poplavama'),
+    (r'eksplozij\w*|detonacij\w*', 'Izveštaj o eksploziji'),
+)
+REPORT_SKIP = re.compile(
+    r'\b(?:malolet\w*|maloljet\w*|devojcic\w*|decak\w*|deca|dece|dete|beba\w*|ucenik\w*|'
+    r'silov\w*|seksual\w*|zlostav\w*|samoub\w*|ubist\w*|ubij\w*|osumnjic\w*|uhaps\w*|'
+    r'optuz\w*|sabotaz\w*|diverzij\w*|vezba\w*|simulacij\w*|demant\w*|navodno|'
+    r'godisnjic\w*|nepotvrdjen\w*|nije bilo|nije doslo|nije izbio|lazn\w*)\b'
+)
+
+
+def report_link(source, link):
+    checked = judicial_url(source, link)
+    if checked and (judicial_section_url(source, checked)
+                    or re.search(r'/(?:crna-)?hronika/(?!region/)', urlparse(checked).path)):
+        return checked
+
+
+def report_card(source, title, lead, link, date, now):
+    url = report_link(source, link)
+    if not url or not now - dt.timedelta(hours=48) <= date <= now or '?' in title:
+        return None
+    head, body = _normalized(title), _normalized(lead).split('the post ')[0]
+    if REPORT_SKIP.search(head + ' ' + body):
+        return None
+    for place, pattern in REPORT_PLACES.items():
+        location = r'\b(?:' + pattern + r')\b'
+        if not re.search(location, head) or not re.search(location, body):
+            continue
+        if re.search(r'\b(?:ka|prema|za|put)\s+' + location, head + ' ' + body):
+            continue
+        for topic, label in REPORT_TOPICS:
+            signal = r'\b(?:' + topic + r')\b'
+            if re.search(signal, head) and re.search(signal, body):
+                if label == 'Izveštaj o eksploziji' and 'prvi trenuci' in head and 'ispovest' in body:
+                    label = 'Svedočenje o prvim trenucima posle eksplozije'
+                return {'id': hashlib.sha256(url.encode()).hexdigest()[:20],
+                        'title': place + ': ' + label, 'summary': '', 'category': 'Hronika',
+                        'region': 'Srbija', 'source': source, 'source_url': url,
+                        'published_at': date.isoformat(timespec='minutes'),
+                        'verification_status': 'izvor_javna_bezbednost'}
+
+
+def keep_report(item, now):
+    if not isinstance(item, dict) or item.get('verification_status') != 'izvor_javna_bezbednost':
+        return False
+    try:
+        url = report_link(item['source'], item['source_url'])
+        published = dt.datetime.fromisoformat(item['published_at'])
+        return (url and url == item['source_url'] and item['id'] == hashlib.sha256(url.encode()).hexdigest()[:20]
+                and now - dt.timedelta(hours=48) <= published <= now
+                and item['category'] == 'Hronika' and item['region'] == 'Srbija' and not item.get('summary')
+                and any(item['title'] == place + ': ' + label for place in REPORT_PLACES
+                        for label in [*(name for _, name in REPORT_TOPICS), 'Svedočenje o prvim trenucima posle eksplozije']))
+    except (TypeError, KeyError, ValueError):
+        return False
+
+
 def main():
     now = dt.datetime.now(dt.timezone.utc)
     try:
@@ -593,13 +674,13 @@ def main():
         old = []
     items = {
         item['id']: item for item in old
-        if isinstance(item, dict) and item.get('id') and item.get('source') in FEEDS and item.get('source') != PUBLIC_NOTICE_SOURCE
+        if isinstance(item, dict) and item.get('id') and item.get('source') in FEEDS and item.get('source') not in {PUBLIC_NOTICE_SOURCE, ROAD_SOURCE}
         and not hold_news(item, allow_service_chronicle=True)
     }
     cutoff = (now - dt.timedelta(hours=30)).isoformat(timespec='minutes')
     road_items = {
         x['id']: x for x in old if isinstance(x, dict) and x.get('id')
-        and x.get('source') == ROAD_SOURCE and x.get('category') == 'Hronika'
+        and x.get('source') == ROAD_SOURCE and x.get('category') in {'Društvo', 'Hronika'}
         and x.get('region') == 'Srbija' and road_link(x.get('source_url', ''))
         and str(x.get('published_at', '')) >= cutoff
         and re.fullmatch(r'Stanje na državnim putevima: servisni izveštaj u \d{2}:\d{2}', x.get('title', ''))
@@ -610,6 +691,7 @@ def main():
     judicial = {x['id']: x for x in old if isinstance(x, dict) and keep_judicial(x, now)}
     mourning = {x['id']: x for x in old if isinstance(x, dict) and keep_mourning(x, now)}
     shelters = {x['id']: x for x in old if isinstance(x, dict) and keep_shelter(x, now)}
+    reports = {x['id']: x for x in old if keep_report(x, now)}
     success, added = 0, 0
     for source, url in FEEDS.items():
         try:
@@ -684,6 +766,8 @@ def main():
                     mourning.pop(hashlib.sha256(link.encode()).hexdigest()[:20], None)
                 if source not in SPORT_ONLY_SOURCES:
                     lead = clean(get_text(entry, ('description', '{http://www.w3.org/2005/Atom}summary')))
+                    report_id = hashlib.sha256(link.encode()).hexdigest()[:20]
+                    previous_report = reports.pop(report_id, None)
                     fire = fire_notice(source, title, lead, link, date, now)
                     if fire:
                         prior = fires.get(fire['id'])
@@ -702,6 +786,12 @@ def main():
                         continue
                     # Drop formerly retained procedural cards when the same source retracts or alters the lead.
                     judicial.pop(hashlib.sha256(link.encode()).hexdigest()[:20], None)
+                    report = report_card(source, title, lead, link, date, now)
+                    if report:
+                        if previous_report:
+                            report['published_at'] = min(previous_report['published_at'], report['published_at'])
+                        reports[report_id] = report
+                        continue
                     if source in JUDICIAL_ONLY:
                         # Apply the same service-news checks as for general feeds.
                         if not judicial_section_url(source, link):
@@ -768,7 +858,7 @@ def main():
     print(f'Nova ili reklasifikovana zadržavanja: {len(items) - len(eligible)}.')
     eligible.extend(notices.values())
     if road_items:
-        eligible.append(max(road_items.values(), key=lambda x: x['published_at']))
+        eligible.append(dict(max(road_items.values(), key=lambda x: x['published_at']), category='Društvo'))
     sve_vesti = sorted(
         eligible,
         key=lambda x: x.get('published_at', ''),
@@ -786,8 +876,17 @@ def main():
     # Prefer the verified public broadcaster's original, when available.
     preferred_shelter = sorted(shelters.values(), key=lambda x: (x['source'] != 'RTS', x['published_at']))[:1]
     articles = sorted([*fires.values(), *judicial.values(), *mourning.values(), *preferred_shelter], key=lambda x: x['published_at'], reverse=True)[:24]
+    used = {x['id'] for x in articles + sve_vesti}
+    seen_reports = {x['title'] for x in articles}
+    for report in sorted(reports.values(), key=lambda x: x['published_at'], reverse=True):
+        if report['id'] not in used and report['title'] not in seen_reports:
+            articles.append(report)
+            seen_reports.add(report['title'])
+            if len(articles) >= 36:
+                break
+    print(f'Hronika: {len(reports)} izveštaja o javnoj bezbednosti pre uklanjanja duplikata.')
     odabrani = {x['id'] for x in articles}
-    print(f'Hronika: {len(articles)} neutralnih procesnih kartica.')
+    print(f'Hronika: {len(articles)} izdvojenih kartica.')
 
     for redni_broj in range(30):
         for izvor in FEEDS:

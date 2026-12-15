@@ -156,6 +156,15 @@ def stage(source, output, budget, cache=None):
     total = sum(p.stat().st_size for p in output.rglob("*") if p.is_file())
     if total >= budget:
         raise ValueError(f"Staging size {total:,} is at or above {budget:,} bytes")
+    # Optional reader navigation. Existing feeds, articles and publishing remain the fallback.
+    try:
+        from publish_analysis_archive import publish_archive
+        archive = publish_archive(output, public_rows, budget - total)
+        if archive:
+            total += archive[2]
+            print(f"Analysis archive: {archive[0]} links, {archive[1]} pages.", flush=True)
+    except Exception as exc:
+        print(f"Optional analysis archive skipped: {type(exc).__name__}", flush=True)
     print(f"Staged {len(files)} paths, including {count} generated PNGs ({hits} cache hits); {total:,} bytes.")
 
 if __name__ == "__main__":

@@ -3,8 +3,54 @@
 @media(max-width:480px){.wrap{width:calc(100% - 24px)}main{padding-top:23px}.metric{padding:11px}.metric h3{font-size:.86rem}.delta{font-size:.81rem}}@media(max-width:330px){.figures{grid-template-columns:1fr}}
 .table-box{overflow-x:auto}.table-box:focus-visible{outline:3px solid #c26913}tfoot{font-weight:850}.chart{list-style:none;margin:0;padding:0;display:grid;gap:12px}.chart li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px}.bar{grid-column:1/-1;background:#e9edf3;border-radius:5px;height:11px;overflow:hidden}.bar span{display:block;height:100%;background:#203f65}.body li{margin-bottom:.45em}nav a{display:inline-block;padding:.26rem 0}</style></head><body>
 <header><div class="wrap"><a class="brand" href="./index.html" aria-label="TRAG 24, naslovna">TRAG <b>24</b></a><a class="back" href="./kako-zivimo.html#jos-iz-standarda">Svi tekstovi iz Kompasa</a></div></header>
-<main class="wrap"><article><div class="eyebrow">Originalno · TRAG 24 Kompas</div><h1>Kako da pročitate račun za struju za dva minuta</h1><p class="lead">Račun je veći, ali ne znate da li ste potrošili više? Prvo razdvojte potrošnju, novo zaduženje i iznos za uplatu.</p><p class="meta">Redakcija TRAG 24 · <time datetime="2026-12-10">10. decembar 2026.</time></p>
+<main class="wrap"><article><div class="eyebrow">Originalno · TRAG 24 Kompas</div><h1>Kako da pročitate račun za struju za dva minuta</h1><p class="lead">Račun je veći, ali ne znate da li ste potrošili više? Prvo razdvojte potrošnju, novo zaduženje i iznos za uplatu.</p><p class="meta">Redakcija TRAG 24 · <time datetime="2026-12-10">10. decembar 2026.</time> · Dopunjeno <time datetime="2026-12-15">15. decembra 2026.</time></p>
 <section class="card" aria-labelledby="primer"><h2 id="primer">Jedan račun, tri broja</h2><p class="muted">Ilustrativan primer; nije stvarni račun niti procena cene struje.</p><div class="table-box" tabindex="0" role="region" aria-label="Primer očitavanja računa"><table><thead><tr><th scope="col">Šta tražite</th><th scope="col">Primer</th><th scope="col">Šta znači</th></tr></thead><tbody><tr><th scope="row">Utrošena energija</th><td>330 kWh</td><td>Količina struje za period na računu.</td></tr><tr><th scope="row">Novo zaduženje</th><td>4.200 din</td><td>Iznos za taj obračunski period.</td></tr><tr><th scope="row">Ukupno za uplatu</th><td>5.100 din</td><td>U primeru uključuje i 900 din prethodnog duga.</td></tr></tbody></table></div><p class="takeaway">Kad tražite zašto je ovaj mesec skuplji, poredite novo zaduženje. Kad plaćate, gledajte ukupnu obavezu i rok na računu.</p></section>
+<section class="card" id="uporedi-potrosnju" aria-labelledby="uporedi-potrosnju-naslov">
+<h2 id="uporedi-potrosnju-naslov">Kalkulator: da li stvarno trošite više struje?</h2>
+<p>Sa oba računa prepišite ukupnu potrošnju i broj dana obračuna. Uporedite potrošnju po danu, a ne iznos za uplatu. Podaci se obrađuju samo na uređaju i ne šalju se nikome.</p>
+<form id="kompas-kwh" hidden>
+<style>
+#kompas-kwh .racuni{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:14px}
+#kompas-kwh fieldset{min-width:0;margin:0;padding:12px;border:1px solid #99a4b2;border-radius:8px}
+#kompas-kwh legend{font-weight:750}#kompas-kwh label{display:block;margin:.4rem 0 .8rem}
+#kompas-kwh input{display:block;width:100%;min-height:44px;padding:6px 10px;border:1px solid #99a4b2;border-radius:7px;font:inherit}
+#kompas-kwh input:focus-visible{outline:3px solid #c26913;outline-offset:2px}
+@media(max-width:520px){#kompas-kwh .racuni{grid-template-columns:1fr}}
+</style>
+<div class="racuni">
+<fieldset><legend>Prethodni račun</legend><label>Potrošnja (kWh)<input name="starikwh" type="number" inputmode="decimal" min="0" max="1000000" step="any" required></label><label>Broj dana<input name="staridani" type="number" inputmode="numeric" min="1" max="366" step="1" required></label></fieldset>
+<fieldset><legend>Novi račun</legend><label>Potrošnja (kWh)<input name="novikwh" type="number" inputmode="decimal" min="0" max="1000000" step="any" required></label><label>Broj dana<input name="novidani" type="number" inputmode="numeric" min="1" max="366" step="1" required></label></fieldset>
+</div>
+<button type="submit">Uporedi potrošnju</button>
+<p class="takeaway" id="kompas-kwh-rezultat" role="status" aria-live="polite" aria-atomic="true" hidden></p>
+</form>
+<p class="muted">Bez kalkulatora: podelite kWh sa brojem dana na svakom računu. Ako je rezultat isti, dnevna potrošnja nije porasla. Ovo nije kalkulator cene; tarife, naknade i prethodni dug nisu uračunati.</p>
+<script>
+(() => {
+  const form = document.getElementById('kompas-kwh');
+  const output = document.getElementById('kompas-kwh-rezultat');
+  const format = new Intl.NumberFormat('sr-Latn-RS', {maximumFractionDigits: 2});
+  const fmt = n => format.format(n);
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+    const v = name => form.elements.namedItem(name).valueAsNumber;
+    const prev = v('starikwh') / v('staridani'), now = v('novikwh') / v('novidani');
+    const delta = now - prev;
+    const change = delta === 0 ? 'Dnevna potrošnja je ista.' :
+      'Dnevna potrošnja je ' + (delta > 0 ? 'porasla' : 'pala') +
+      (Math.abs(delta) < .005 ? ' za manje od 0,005' : ' za ' + fmt(Math.abs(delta))) + ' kWh.';
+    const pct = prev > 0 ? (delta / prev * 100) : 0;
+    output.textContent = 'Prethodni: ' + fmt(prev) + ' kWh/dan. Novi: ' + fmt(now) + ' kWh/dan. ' +
+      (pct !== 0 && Math.abs(pct) >= .005 && Number.isFinite(pct)
+        ? change.slice(0,-1) + ' (' + fmt(Math.abs(pct)) + '%).' : change);
+    output.hidden = false;
+  });
+  form.addEventListener('input', () => { output.hidden = true; output.textContent = ''; });
+  form.hidden = false;
+})();
+</script>
+</section>
 <div class="body"><h2>1. Uporedite kilovat-sate po danu</h2><p>Na oba računa pogledajte broj kilovat-sati (kWh) i trajanje obračunskog perioda. Recimo da je prethodni račun pokazao 300 kWh za 30 dana, a ovaj 330 kWh za 33 dana. Oba daju 10 kWh dnevno. Ukupno jeste obračunato više kilovat-sati, ali dnevna potrošnja je ista.</p>
 <h2>2. Proverite odnos više i niže tarife</h2><p>Ako imate dvotarifno brojilo, na poleđini proverite koliko je energije obračunato u višoj, a koliko u nižoj tarifi. Kod slične ukupne potrošnje veći udeo skuplje tarife može da povisi zaduženje. Tarife i zelena, plava i crvena zona nisu isto: u dvotarifnom obračunu količine više i niže tarife raspoređuju se unutar zona.</p>
 <h2>3. Odvojite stari dug ili preplatu</h2><p>Pogledajte prethodno stanje i evidentirane uplate. Iznos za uplatu može biti veći zbog prethodnog duga ili manji zbog preplate. Ako uplata nedostaje ili stanje brojila deluje pogrešno, pripremite račun, dokaz o uplati ako je relevantan i fotografiju očitanja ako osporavate potrošnju. Za prijavu koristite kontakt na računu ili zvanični EPS portal.</p>

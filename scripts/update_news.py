@@ -136,7 +136,20 @@ def source_section(url):
     return None
 
 
+# Service notices are not sports, even if they mention Zvezdara.
+POWER_SERVICE_NOTICE = re.compile(
+    r'^\s*(?:(?:planiran\w*|najavljen\w*|danas|sutra)\s+)?'
+    r'(?:isklju[čc]enj\w*\s+(?:struje|elektri[čc]ne\s+energije)|'
+    r'bez\s+(?:struje|elektri[čc]ne\s+energije)|'
+    r'(?:планиран\w*\s+)?искључењ\w*\s+(?:струје|електричне\s+енергије)|'
+    r'без\s+(?:струје|електричне\s+енергије))\b', re.IGNORECASE
+)
+ZVEZDA_SPORT = re.compile(r'\bzvezd(?!ar)\w*\b')
+
+
 def category_correction(title, url):
+    if POWER_SERVICE_NOTICE.search(title):
+        return 'Društvo'
     label = source_section(url)
     if label:
         return label
@@ -158,7 +171,7 @@ def category(title):
         return 'Vreme'
     if any(w in s for w in ('uhap', 'hapšen', 'hapsen', 'pritvor', 'tužila', 'tuzila', 'policij', 'istrag', 'optuž', 'optuz', 'ubist', 'nesreć', 'nesrec', 'požar', 'pozar', 'sud')):
         return 'Hronika'
-    if any(w in s for w in ('fudbal', 'košark', 'kosark', 'tenis', 'đoković', 'djokovic', 'jokić', 'jokic', 'zvezd', 'partizan', 'utakmic', 'liga šampion', 'olimpij', 'sport')):
+    if ZVEZDA_SPORT.search(s) or any(w in s for w in ('fudbal', 'košark', 'kosark', 'tenis', 'đoković', 'djokovic', 'jokić', 'jokic', 'partizan', 'utakmic', 'liga šampion', 'olimpij', 'sport')):
         return 'Sport'
     if any(w in s for w in ('pevač', 'pevac', 'pevačic', 'muzik', 'film', 'serij', 'koncert', 'estrad', 'glum', 'festival', 'rijaliti')):
         return 'Zabava'

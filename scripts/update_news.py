@@ -474,6 +474,61 @@ def keep_fire(item, now):
         return False
 
 
+# Editorial headlines for the current batch, keyed by source URL hash.
+CHRONICLE_TITLES = {
+    "49ac6acddc0a4dede7ee": "MUP objavio snimak hapšenja 13 osumnjičenih za pranje novca u Lebanu",
+    "b89792f08ebe9981ba36": "Uhapšeno 13 osoba zbog sumnje da su oštetile budžet Lebana za 45 miliona dinara",
+    "0cbf6e00756490c1d271": "Hapšenja zbog sumnje na korupciju i štetu po budžet",
+    "61e1c1a6b2023ab8d722": "Stanovnik Male Moštanice ostao bez doma posle eksplozije u Bariču",
+    "c288fb463e668d798401": "Na jugu Srbije uhapšeno 13 osoba zbog sumnje na pranje novca i zloupotrebu položaja",
+    "45372e49ddd38a3b63b7": "Uhapšeno 15 osoba zbog sumnje na pranje novca u IT sektoru",
+    "0cb92aa28abcb5f6f14e": "Hapšenja u Beogradu zbog sumnje na pranje novca u IT sektoru",
+    "637054be6f6e4cc25284": "Uhapšeno 13 osoba zbog sumnje da su oštetile budžete Lebana i drugih opština",
+    "0e456206d5a31a9a7f47": "Uhapšeno 15 osoba zbog sumnje da su pranjem novca stekle 40 miliona evra",
+    "e68cc9660686c9ad9c5b": "Policija uhapsila 15 osoba",
+    "4fc346f2e154a1c0ef33": "Tužilaštvo sumnja na pranje novca u IT sektoru, uhapšeno 15 osoba",
+    "8d36178029009df59afa": "Hapšenja zbog sumnje na pranje 40 miliona evra",
+    "54fdcd236bc3116c0d1d": "Uhapšeno 15 osumnjičenih za pranje novca u IT sektoru",
+    "4ab7fea14f7ac7c96f86": "Državljanin Srbije uhapšen zbog sumnje na nezakonitu trgovinu akciznom robom",
+    "cf130494247e56f9bf47": "Na jugu Srbije uhapšeno 13 osoba zbog sumnje na zloupotrebu položaja i pranje novca",
+    "fe9bbae6779a62c07468": "Uhapšeno 13 osoba zbog sumnje da su fiktivnim uslugama oštetile lokalne budžete",
+    "a9386241a5884642888b": "Subotica – petoro uhapšeno zbog sumnje na krađu u prodavnici",
+    "a6d521746316077f0545": "Pet osoba iz Subotice uhapšeno zbog sumnje da su opljačkale prodavnicu",
+    "b91d251a0e64b2d452cd": "Petoro iz Subotice uhapšeno zbog sumnje na pljačku prodavnice",
+    "88bc47e0801d15d264c4": "Podignuta optužnica protiv čelnika MSK Kikinda",
+    "dea65ceabbee52cd8bda": "Hapšenje na auto-putu kod Aleksinca zbog sumnje na pljačku",
+    "fab06ba9824e1cb2bbc3": "U Ulcinju uhapšen muškarac po međunarodnoj poternici",
+    "47191e00c788308a631e": "Mladić uhapšen zbog sumnje da je pucao na vrata kluba u Beogradu",
+    "0fe0b5546b00c0123311": "Hapšenje zbog sumnje da je mladić pucao na vrata beogradskog kluba",
+    "5f6cfec31395aafa2eab": "Hapšenje povodom pucnjave u klubu na Starom gradu"
+}
+
+
+def chronicle_title(item, fallback):
+    if item['id'] in CHRONICLE_TITLES:
+        return CHRONICLE_TITLES[item['id']]
+    if item.get('stage') != 'Hapšenja':
+        return fallback
+    slug = item['source_url'].split('?')[0].lower().replace('-', ' ')
+    if re.search(r'\b(?:nije|nisu|demanti|navodno|negira)\b', slug):
+        return fallback
+    for topic, subject in (
+        ('pranje novca|pranja novca', 'pranje novca'),
+        ('trgovinu ljudima|trgovine ljudima', 'trgovinu ljudima'),
+        ('prodaju droge|prodaje droge', 'prodaju droge'),
+        ('nasilje u porodici|nasilja u porodici', 'nasilje u porodici'),
+        ('tesku kradju|teske kradje', 'tešku krađu'),
+        ('kradju|kradje', 'krađu'), ('prevaru|prevare', 'prevaru'),
+        ('korupciju|korupcije', 'korupciju'), ('razbojnistvo|razbojnistva', 'razbojništvo'),
+        ('pokusaj ubistva|pokusaja ubistva', 'pokušaj ubistva'),
+        ('ubistvo|ubistva', 'ubistvo'), ('pljacku|pljacke', 'pljačku'),
+        ('zloupotrebu polozaja|zloupotrebe polozaja', 'zloupotrebu položaja'),
+    ):
+        if re.search(r'\bzbog (?:sumnje na )?(?:' + topic + r')\b', slug):
+            return JUDICIAL_PREFIX.get(item['source'], '') + 'Hapšenje zbog sumnje na ' + subject
+    return fallback
+
+
 def judicial_card(source, title, lead, link, date, now):
     in_section = bool(judicial_section_url(source, link) or source_section(link) == 'Hronika')
     link = judicial_url(source, link)
@@ -510,8 +565,8 @@ def keep_judicial(item, now):
                 and item.get('category') == 'Hronika' and item.get('region') == 'Srbija'
                 and item.get('judicial') is True and not item.get('summary')
                 and item.get('id') == hashlib.sha256(link.encode()).hexdigest()[:20]
-                and any(item.get('stage') == stage and item.get('title') ==
-                        JUDICIAL_PREFIX.get(item['source'], '') + label
+                and any(item.get('stage') == stage and item.get('title') in (JUDICIAL_PREFIX.get(item['source'], '') + label,
+                        chronicle_title(item, JUDICIAL_PREFIX.get(item['source'], '') + label))
                         for _, _, stage, label in JUDICIAL_RULES)
                 and now - dt.timedelta(hours=72) <= dt.datetime.fromisoformat(item['published_at']) <= now)
     except (TypeError, AttributeError, KeyError, ValueError):
@@ -673,7 +728,7 @@ def keep_report(item, now):
         return (url and url == item['source_url'] and item['id'] == hashlib.sha256(url.encode()).hexdigest()[:20]
                 and now - dt.timedelta(hours=48) <= published <= now
                 and item['category'] == 'Hronika' and item['region'] == 'Srbija' and not item.get('summary')
-                and any(item['title'] == place + ': ' + label for place in REPORT_PLACES
+                and any(item['title'] in (place + ': ' + label, CHRONICLE_TITLES.get(item['id'], place + ': ' + label)) for place in REPORT_PLACES
                         for label in [*(name for _, name in REPORT_TOPICS), 'Svedočenje o prvim trenucima posle eksplozije']))
     except (TypeError, KeyError, ValueError):
         return False
@@ -922,6 +977,10 @@ def main():
         key=lambda x: x.get('published_at', ''),
         reverse=True
     )
+
+    for item in articles:
+        if item.get('category') == 'Hronika':
+            item['title'] = chronicle_title(item, item['title'])
 
     FILE.write_text(json.dumps({'updated_at': now.isoformat(), 'articles': articles}, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     print(f'Ukupno dodato {added}; sačuvano {len(articles)} vesti.')

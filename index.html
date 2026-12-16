@@ -1520,4 +1520,29 @@ body {
   }
 }
 </style>
+<style>
+#signature-header .nav a[href="analize.html"],
+#signature-bottom a[href="./analize.html"] {
+  background:linear-gradient(115deg,#e8bb65,#ffebac 54%,#e8b65c) !important;
+  color:#101a2b !important;
+  font-weight:900 !important;
+  box-shadow:inset 0 0 0 1px #c99b49 !important;
+  border-radius:8px !important;
+  white-space:nowrap;
+}
+#signature-header .nav a[href="analize.html"] {
+  height:34px; padding:0 clamp(10px,4vw,24px) !important;
+  font-size:clamp(13px,3.6vw,16px) !important;
+  letter-spacing:.55px !important;
+}
+#signature-bottom a[href="./analize.html"] {
+  margin:3px auto; width:min(100%,128px); min-height:40px;
+}
+#signature-header .nav a[href="analize.html"]:hover,
+#signature-bottom a[href="./analize.html"]:hover {filter:brightness(1.08)}
+@media(max-width:355px){
+  #signature-header .nav .region {padding-inline:6px !important}
+  #signature-bottom a[href="./analize.html"] {font-size:9px;letter-spacing:0}
+}
+</style>
 </body></html>

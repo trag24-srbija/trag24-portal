@@ -476,6 +476,16 @@ def keep_fire(item, now):
 
 # Editorial headlines for the current batch, keyed by source URL hash.
 CHRONICLE_TITLES = {
+    "b7fdd9d5ef1b6ea51256": "Kod Kovina uhapšena dvojica zbog sumnje na krađu goriva iz manastira",
+    "09dbd951fa6b9fc6a6cb": "Provala u manastir u Gaju – nestalo oko 200 litara goriva i alat",
+    "bb86e4559ead133cc5c5": "Policija vratila stvari ukradene iz manastira kod Kovina",
+    "2783cee3bf5032724b3b": "Hapšenje po nalogu Tužilaštva za organizovani kriminal",
+    "45b2d3bbc6d09f97976d": "Gaj – dvojica osumnjičena za krađu goriva i alata iz manastira",
+    "98d6a83ff25eba0caf54": "Saobraćajna nezgoda na putu Čačak–Kraljevo",
+    "77857e931440aa30dc03": "Ugašen požar u fabrici „Prva iskra“ u Bariču",
+    "1efc6bb070ca59beb472": "Dve osobe povređene u dva noćna udesa u Beogradu",
+    "f4929a5aee8de199e401": "Barič posle eksplozije – snimci iz naselja",
+    "01cb540964d0c7329fb7": "Barič – svedočenje o prvim trenucima posle eksplozije",
     "49ac6acddc0a4dede7ee": "MUP objavio snimak hapšenja 13 osumnjičenih za pranje novca u Lebanu",
     "b89792f08ebe9981ba36": "Uhapšeno 13 osoba zbog sumnje da su oštetile budžet Lebana za 45 miliona dinara",
     "0cbf6e00756490c1d271": "Hapšenja zbog sumnje na korupciju i štetu po budžet",
@@ -504,11 +514,37 @@ CHRONICLE_TITLES = {
 }
 
 
-def chronicle_title(item, fallback):
-    if item['id'] in CHRONICLE_TITLES:
-        return CHRONICLE_TITLES[item['id']]
-    if item.get('stage') != 'Hapšenja':
-        return fallback
+# Only use neutral subjects corroborated by both RSS fields. Do not publish
+# names, raw excerpts or allegations inferred solely from URL keywords.
+ARREST_TOPICS = (
+    (r'proval\w*.{0,25}manastir\w*', 'provalu u manastir'),
+    (r'pranj[aeu] novca', 'pranje novca'),
+    (r'trgovin\w+ ljudima', 'trgovinu ljudima'),
+    (r'prodaj\w+ (?:opojne )?droge', 'prodaju droge'),
+    (r'tesk\w+ kradj\w+', 'tešku krađu'),
+    (r'kradj\w*|ukra[lo]\w*', 'krađu'),
+    (r'prevar[aeui]', 'prevaru'),
+    (r'korupcij\w+', 'korupciju'),
+    (r'razbojnistv\w+', 'razbojništvo'),
+    (r'pljack\w+', 'pljačku'),
+    (r'zloupotreb\w+ (?:sluzbenog )?polozaja', 'zloupotrebu položaja'),
+    (r'krijumcarenj\w+', 'krijumčarenje'),
+    (r'falsifikovanj\w+', 'falsifikovanje'),
+    (r'utaj\w+ poreza', 'utaju poreza'),
+)
+
+
+def arrest_context(headline, excerpt):
+    def both(pattern):
+        signal = re.compile(r'\b(?:' + pattern + r')\b')
+        return signal.search(headline) and signal.search(excerpt)
+
+    subject = next((name for pattern, name in ARREST_TOPICS if both(pattern)), '')
+    place = next((name for name in LOCAL_PLACES if both('u ' + _normalized(name))), '')
+    return subject, place
+
+
+def previous_arrest_title(item, fallback):
     slug = item['source_url'].split('?')[0].lower().replace('-', ' ')
     if re.search(r'\b(?:nije|nisu|demanti|navodno|negira)\b', slug):
         return fallback
@@ -527,6 +563,29 @@ def chronicle_title(item, fallback):
         if re.search(r'\bzbog (?:sumnje na )?(?:' + topic + r')\b', slug):
             return JUDICIAL_PREFIX.get(item['source'], '') + 'Hapšenje zbog sumnje na ' + subject
     return fallback
+
+
+def chronicle_title(item, fallback):
+    if item['id'] in CHRONICLE_TITLES:
+        return CHRONICLE_TITLES[item['id']]
+    if item.get('stage') != 'Hapšenja':
+        return fallback
+    if fallback == JUDICIAL_PREFIX.get(item['source'], '') + 'Policija odredila zadržavanje':
+        return fallback
+    subject = item.get('arrest_subject')
+    place = item.get('arrest_place')
+    label = 'Hapšenje'
+    if place in LOCAL_PLACES:
+        label += ' u ' + place
+    if subject and any(subject == name for _, name in ARREST_TOPICS):
+        label += ' zbog sumnje na ' + subject
+    if label == 'Hapšenje':
+        previous = previous_arrest_title(item, '')
+        if previous:
+            return previous
+        published = dt.datetime.fromisoformat(item['published_at']).astimezone(ZoneInfo('Europe/Belgrade'))
+        return f"{item['source']} o hapšenju – {published:%d. %m. u %H:%M}"
+    return label
 
 
 def judicial_card(source, title, lead, link, date, now):
@@ -548,8 +607,14 @@ def judicial_card(source, title, lead, link, date, now):
         return None
     for pattern, evidence, stage, label in JUDICIAL_RULES:
         if re.search(r'\b(?:' + pattern + r')\b', headline) and re.search(r'\b(?:' + evidence + r')\b', excerpt):
-            # The source's name and link disambiguate otherwise similar updates.
-            return {'id': hashlib.sha256(link.encode()).hexdigest()[:20],
+            context = {}
+            if stage == 'Hapšenja' and 'zadržavanje' not in label:
+                subject, place = arrest_context(headline, excerpt)
+                if subject:
+                    context['arrest_subject'] = subject
+                if place:
+                    context['arrest_place'] = place
+            return {**context, 'id': hashlib.sha256(link.encode()).hexdigest()[:20],
                     'title': JUDICIAL_PREFIX.get(source, '') + label,
                     'summary': '', 'category': 'Hronika', 'region': 'Srbija',
                     'stage': stage, 'judicial': True, 'source': source, 'source_url': link,

@@ -476,6 +476,10 @@ def keep_fire(item, now):
 
 # Editorial headlines for the current batch, keyed by source URL hash.
 CHRONICLE_TITLES = {
+    "c3100d16f131a07600bc": "Kod Prijedora uhapšena osoba ranije osuđena za ratni zločin",
+    "928eca79b6a61f70e80a": "Ugašen požar kod hotela Hajat na Novom Beogradu",
+    "93679d291237039e139e": "Hapšenje zbog sumnje na izazivanje požara u lokalu na Voždovcu",
+    "ab4a0d5470bf415ac22a": "U Obrenovcu najavljena sahrana vatrogasca stradalog u Bariču",
     "b7fdd9d5ef1b6ea51256": "Kod Kovina uhapšena dvojica zbog sumnje na krađu goriva iz manastira",
     "09dbd951fa6b9fc6a6cb": "Provala u manastir u Gaju – nestalo oko 200 litara goriva i alat",
     "bb86e4559ead133cc5c5": "Policija vratila stvari ukradene iz manastira kod Kovina",
@@ -517,6 +521,7 @@ CHRONICLE_TITLES = {
 # Only use neutral subjects corroborated by both RSS fields. Do not publish
 # names, raw excerpts or allegations inferred solely from URL keywords.
 ARREST_TOPICS = (
+    (r'izazivanj\w+ pozar\w*', 'izazivanje požara'),
     (r'proval\w*.{0,25}manastir\w*', 'provalu u manastir'),
     (r'pranj[aeu] novca', 'pranje novca'),
     (r'trgovin\w+ ljudima', 'trgovinu ljudima'),
@@ -566,8 +571,10 @@ def previous_arrest_title(item, fallback):
 
 
 def chronicle_title(item, fallback):
-    if item['id'] in CHRONICLE_TITLES:
-        return CHRONICLE_TITLES[item['id']]
+    return CHRONICLE_TITLES.get(item['id']) or automatic_chronicle_title(item, fallback)
+
+
+def automatic_chronicle_title(item, fallback):
     if item.get('stage') != 'Hapšenja':
         return fallback
     if fallback == JUDICIAL_PREFIX.get(item['source'], '') + 'Policija odredila zadržavanje':
@@ -631,6 +638,7 @@ def keep_judicial(item, now):
                 and item.get('judicial') is True and not item.get('summary')
                 and item.get('id') == hashlib.sha256(link.encode()).hexdigest()[:20]
                 and any(item.get('stage') == stage and item.get('title') in (JUDICIAL_PREFIX.get(item['source'], '') + label,
+                        automatic_chronicle_title(item, JUDICIAL_PREFIX.get(item['source'], '') + label),
                         chronicle_title(item, JUDICIAL_PREFIX.get(item['source'], '') + label))
                         for _, _, stage, label in JUDICIAL_RULES)
                 and now - dt.timedelta(hours=72) <= dt.datetime.fromisoformat(item['published_at']) <= now)
@@ -738,8 +746,8 @@ REPORT_TOPICS = (
     (r'stab\w* za vanredne situacije', 'Rad štaba za vanredne situacije'),
     (r'satelitsk\w* snim\w*', 'Satelitski snimci područja'),
     (r'evakui\w*|evakuacij\w*', 'Evakuacija stanovništva'),
-    (r'vatrogas\w*', 'Izveštaj o intervenciji vatrogasaca'),
     (r'pozar\w*', 'Izveštaj o požaru'),
+    (r'vatrogas\w*', 'Izveštaj o intervenciji vatrogasaca'),
     (r'sudar\w*|udes|udesa|udesu|saobracajn\w* (?:nezgod|nesrec)\w*', 'Izveštaj o saobraćajnoj nezgodi'),
     (r'poplav\w*', 'Izveštaj o poplavama'),
     (r'eksplozij\w*|detonacij\w*', 'Izveštaj o eksploziji'),

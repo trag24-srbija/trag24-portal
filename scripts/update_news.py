@@ -522,6 +522,10 @@ CHRONICLE_TITLES = {
 # Only use neutral subjects corroborated by both RSS fields. Do not publish
 # names, raw excerpts or allegations inferred solely from URL keywords.
 ARREST_TOPICS = (
+    (r'primanj\w+ mita|primio mito|primila mito|primili mito', 'primanje mita'),
+    (r'(?:izazv\w*|izazivanj\w+) pozar\w*', 'izazivanje požara'),
+    (r'(?:kradj\w*|krali|ukra[lo]\w*).{0,45}(?:kutij\w*|kas\w*).{0,30}pomoc\w*', 'krađu novca namenjenog humanitarnoj pomoći'),
+    (r'(?:(?:posedovanj\w*|drzanj\w*|pronadj\w*|vrst\w+)\s+(?:opojne )?drog\w*)', 'nedozvoljeno posedovanje droge'),
     (r'izazivanj\w+ pozar\w*', 'izazivanje požara'),
     (r'proval\w*.{0,25}manastir\w*', 'provalu u manastir'),
     (r'pranj[aeu] novca', 'pranje novca'),
@@ -546,7 +550,14 @@ def arrest_context(headline, excerpt):
         return signal.search(headline) and signal.search(excerpt)
 
     subject = next((name for pattern, name in ARREST_TOPICS if both(pattern)), '')
-    place = next((name for name in LOCAL_PLACES if both('u ' + _normalized(name))), '')
+    # A city named as the court's seat or someone's address is not
+    # automatically the arrest location. Require the same location and
+    # explicit arrest wording in both fields before naming a place.
+    def arrest_at(text, place):
+        city = 'u ' + _normalized(place)
+        return re.search(r'\b(?:uhapsen\w*|uhapsila|uhapsili) (?:[a-z]+ ){0,4}' + city + r'\b', text)
+    places = [name for name in LOCAL_PLACES if arrest_at(headline, name) and arrest_at(excerpt, name)]
+    place = places[0] if len(places) == 1 else ''
     return subject, place
 
 
@@ -587,6 +598,7 @@ MONEY_CASE_URLS = {
     'B92': 'https://www.b92.net/info/hronika/294610/odredjen-pritvor-za-13-osumnjicenih-da-su-nezakonito-stekli-40-miliona-evra/vest',
     'Euronews Srbija': 'https://www.euronews.rs/srbija/aktuelno/257058/pritvor-do-30-dana-za-11-osumnjicenih/vest',
     'Espreso': 'https://www.espreso.co.rs/vesti/hronika/1635588/muz-ane-korac-ostaje-iza-resetaka-odredjen-pritvor-za-11-osumnjicenih-zbog-pranja-40-miliona-evra',
+    'Insajder': 'https://insajder.net/prenosimo/visi-sud-u-beogradu-odredio-pritvor-za-13-osumnjicenih-da-su-pranjem-novca-nezakonito-stekli-40-miliona-evra',
 }
 
 
@@ -624,25 +636,19 @@ def group_judicial(cards):
         yield dict(item, title=MONEY_CASE_TITLE, other_sources=list(links.values()))
 
 
-def previous_arrest_title(item, fallback):
-    slug = item['source_url'].split('?')[0].lower().replace('-', ' ')
-    if re.search(r'\b(?:nije|nisu|demanti|navodno|negira)\b', slug):
-        return fallback
-    for topic, subject in (
-        ('pranje novca|pranja novca', 'pranje novca'),
-        ('trgovinu ljudima|trgovine ljudima', 'trgovinu ljudima'),
-        ('prodaju droge|prodaje droge', 'prodaju droge'),
-        ('nasilje u porodici|nasilja u porodici', 'nasilje u porodici'),
-        ('tesku kradju|teske kradje', 'tešku krađu'),
-        ('kradju|kradje', 'krađu'), ('prevaru|prevare', 'prevaru'),
-        ('korupciju|korupcije', 'korupciju'), ('razbojnistvo|razbojnistva', 'razbojništvo'),
-        ('pokusaj ubistva|pokusaja ubistva', 'pokušaj ubistva'),
-        ('ubistvo|ubistva', 'ubistvo'), ('pljacku|pljacke', 'pljačku'),
-        ('zloupotrebu polozaja|zloupotrebe polozaja', 'zloupotrebu položaja'),
-    ):
-        if re.search(r'\bzbog (?:sumnje na )?(?:' + topic + r')\b', slug):
-            return JUDICIAL_PREFIX.get(item['source'], '') + 'Hapšenje zbog sumnje na ' + subject
-    return fallback
+# Verified editorial headlines for already published cards. Only fixed
+# public facts, never details inferred from URL slugs.
+CHRONICLE_TITLES.update({
+    '69cec7d5c9b77e3e1f46': 'U Nišu uhapšen službenik Srbijavoda zbog sumnje na primanje mita',
+    'dc394aaf91d099c5f737': 'U Nišu uhapšen službenik Srbijavoda zbog sumnje na primanje mita',
+    'd6e9971e3270aca0d5e0': 'U Nišu uhapšen službenik Srbijavoda zbog sumnje na primanje mita',
+    '929df1bf90211184aee7': 'Hapšenje zbog sumnje na krađu novca iz kutija za humanitarnu pomoć',
+    'b1d2aaae8a1497e8381a': 'Hapšenje zbog sumnje na izazivanje požara na automobilu u Beogradu',
+    '84a1a890295dfdefc338': 'Uhapšen carinski službenik zbog sumnje na zloupotrebu položaja',
+    '61b1af14a0d55d4036d2': 'N1: Ukinut pritvor i poništena međunarodna poternica za vojnim analitičarem',
+    'b18cc758636877b06016': 'Uhapšeno 13 osoba zbog sumnje na pranje novca',
+    'ed34a73d9801b1fee428': 'Uhapšeno 13 osoba zbog sumnje na pranje novca',
+})
 
 
 def chronicle_title(item, fallback):
@@ -650,30 +656,53 @@ def chronicle_title(item, fallback):
 
 
 def automatic_chronicle_title(item, fallback):
-    if item.get('stage') == 'Sud':
-        if judicial_identity(item)[0] == 'confirmed-case':
-            return MONEY_CASE_TITLE
-        if fallback == JUDICIAL_PREFIX.get(item['source'], '') + DETENTION_GENERIC:
-            return detention_title(item, fallback)
+    if not item.get('judicial'):
         return fallback
-    if item.get('stage') != 'Hapšenja':
-        return fallback
-    if fallback == JUDICIAL_PREFIX.get(item['source'], '') + 'Policija odredila zadržavanje':
-        return fallback
-    subject = item.get('arrest_subject')
-    place = item.get('arrest_place')
-    label = 'Hapšenje'
-    if place in LOCAL_PLACES:
-        label += ' u ' + place
-    if subject and any(subject == name for _, name in ARREST_TOPICS):
-        label += ' zbog sumnje na ' + subject
-    if label == 'Hapšenje':
-        previous = previous_arrest_title(item, '')
-        if previous:
-            return previous
-        published = dt.datetime.fromisoformat(item['published_at']).astimezone(ZoneInfo('Europe/Belgrade'))
-        return f"{item['source']} o hapšenju – {published:%d. %m. u %H:%M}"
-    return label
+    if item.get('stage') == 'Sud' and judicial_identity(item)[0] == 'confirmed-case':
+        return MONEY_CASE_TITLE
+    subject = item.get('arrest_subject') or item.get('detention_subject')
+    subject = subject if any(subject == value for _, value in ARREST_TOPICS) else ''
+    if not subject:
+        return ''
+    base = re.sub(r'^' + re.escape(JUDICIAL_PREFIX.get(item['source'], '')), '', fallback)
+    if item.get('stage') == 'Hapšenja' and base != 'Policija odredila zadržavanje':
+        label = 'Hapšenje'
+        place = item.get('arrest_place')
+        if place in LOCAL_PLACES:
+            label += ' u ' + place
+        return label + ' zbog sumnje na ' + subject
+    if base == DETENTION_GENERIC:
+        return detention_title(item, '') if item.get('detention_action') else ''
+    # Use the same confirmed subject for the procedural update, not a
+    # claim that the person was found guilty of the underlying offence.
+    if base in {'Policija odredila zadržavanje', 'Sud potvrdio presudu',
+                'Sud izrekao presudu', 'Tužilaštvo podiglo optužnicu',
+                'Ukinuta prvostepena presuda; predmet vraćen na ponovno suđenje'}:
+        return base + ' u predmetu koji se odnosi na ' + subject
+    # Stored cards are validated against the base label in keep_judicial.
+    return ''
+
+
+def publishable_judicial(cards):
+    for item in cards:
+        if item['id'] == 'b43b91bca780c1ff35fc':
+            # Source cites birth year 2008 without a birthday. Do not
+            # infer adulthood from a year alone.
+            continue
+        if item['title'] == MONEY_CASE_TITLE and item.get('other_sources'):
+            yield item
+            continue
+        for _, _, stage, base in JUDICIAL_RULES:
+            if stage != item.get('stage'):
+                continue
+            base = JUDICIAL_PREFIX.get(item['source'], '') + base
+            headline = chronicle_title(item, base)
+            if headline and (item['id'] in CHRONICLE_TITLES or item['title'] in (base, headline)):
+                yield dict(item, title=headline)
+                break
+        else:
+            print('Hronika: proceduralna vest bez potvrđenog konteksta, ' + item['id'])
+
 
 
 def judicial_card(source, title, lead, link, date, now):
@@ -696,21 +725,17 @@ def judicial_card(source, title, lead, link, date, now):
     for pattern, evidence, stage, label in JUDICIAL_RULES:
         if re.search(r'\b(?:' + pattern + r')\b', headline) and re.search(r'\b(?:' + evidence + r')\b', excerpt):
             context = {}
-            if stage == 'Hapšenja' and 'zadržavanje' not in label:
-                subject, place = arrest_context(headline, excerpt)
-                if subject:
-                    context['arrest_subject'] = subject
-                if place:
-                    context['arrest_place'] = place
+            subject, place = arrest_context(headline, excerpt)
+            if subject:
+                context['arrest_subject'] = subject
+            if stage == 'Hapšenja' and place:
+                context['arrest_place'] = place
             if label == DETENTION_GENERIC:
                 action = detention_action(headline, excerpt)
                 if action:
                     context['detention_action'] = action
-                    subject, place = arrest_context(headline, excerpt)
                     if subject:
                         context['detention_subject'] = subject
-                    if place:
-                        context['detention_place'] = place
             return {**context, 'id': hashlib.sha256(link.encode()).hexdigest()[:20],
                     'title': JUDICIAL_PREFIX.get(source, '') + label,
                     'summary': '', 'category': 'Hronika', 'region': 'Srbija',
@@ -727,10 +752,12 @@ def keep_judicial(item, now):
                 and item.get('category') == 'Hronika' and item.get('region') == 'Srbija'
                 and item.get('judicial') is True and not item.get('summary')
                 and item.get('id') == hashlib.sha256(link.encode()).hexdigest()[:20]
-                and any(item.get('stage') == stage and item.get('title') in (JUDICIAL_PREFIX.get(item['source'], '') + label,
+                and (item['id'] in CHRONICLE_TITLES or judicial_identity(item)[0] == 'confirmed-case'
+                    or re.fullmatch(r'Hapšenje u .+|.+ o hapšenju – \d{2}\. \d{2}\. u \d{2}:\d{2}', item.get('title', ''))
+                    or any(item.get('stage') == stage and item.get('title') in (JUDICIAL_PREFIX.get(item['source'], '') + label,
                         automatic_chronicle_title(item, JUDICIAL_PREFIX.get(item['source'], '') + label),
                         chronicle_title(item, JUDICIAL_PREFIX.get(item['source'], '') + label))
-                        for _, _, stage, label in JUDICIAL_RULES)
+                        for _, _, stage, label in JUDICIAL_RULES))
                 and now - dt.timedelta(hours=72) <= dt.datetime.fromisoformat(item['published_at']) <= now)
     except (TypeError, AttributeError, KeyError, ValueError):
         return False
@@ -1108,7 +1135,7 @@ def main():
     # Multiple media reports about the same official notice make one card.
     # Prefer the verified public broadcaster's original, when available.
     preferred_shelter = sorted(shelters.values(), key=lambda x: (x['source'] != 'RTS', x['published_at']))[:1]
-    articles = sorted([*fires.values(), *group_judicial(judicial.values()), *mourning.values(), *preferred_shelter], key=lambda x: x['published_at'], reverse=True)[:24]
+    articles = sorted([*fires.values(), *publishable_judicial(group_judicial(judicial.values())), *mourning.values(), *preferred_shelter], key=lambda x: x['published_at'], reverse=True)[:24]
     used = {x['id'] for x in articles + sve_vesti}
     seen_reports = {x['title'] for x in articles}
     for report in sorted(reports.values(), key=lambda x: x['published_at'], reverse=True):
@@ -1144,8 +1171,8 @@ def main():
     )
 
     for item in articles:
-        if item.get('category') == 'Hronika':
-            item['title'] = chronicle_title(item, item['title'])
+        if item.get('category') == 'Hronika' and item['id'] in CHRONICLE_TITLES:
+            item['title'] = CHRONICLE_TITLES[item['id']]
 
     FILE.write_text(json.dumps({'updated_at': now.isoformat(), 'articles': articles}, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     print(f'Ukupno dodato {added}; sačuvano {len(articles)} vesti.')

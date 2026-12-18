@@ -382,7 +382,7 @@ JUDICIAL_RULES = (
     (r'odredjeno\s+(?:je\s+)?zadrzavanje', r'resenje\s+o\s+zadrzavanj\w*', 'Hapšenja', 'Policija odredila zadržavanje'),
     (r'ukinuta\s+(?:prvostepena\s+)?presuda', r'ukinuo\s+je\s+prvostepenu\s+presudu[^.!?]*[.!?].{0,260}?vratio\s+predmet[^.!?]{0,100}ponovno\s+sudjenje', 'Presude', 'Ukinuta prvostepena presuda; predmet vraćen na ponovno suđenje'),
     (r'potvrdjena\s+(?:prvostepena\s+)?presuda', r'sud\s+(?:je\s+)?potvrdio\s+(?:prvostepenu\s+)?presudu', 'Presude', 'Sud potvrdio presudu'),
-    (r'(?:produzen|odredjen|ukinut)\s+(?:je\s+)?pritvor', r'(?:produzen|odredjen|ukinut)\s+(?:je\s+)?pritvor|(?:produzio|odredio|ukinuo)\s+(?:je\s+)?pritvor', 'Sud', 'Objavljena odluka suda o pritvoru'),
+    (r'(?:produzen|odredjen|ukinut|produzio|odredio|ukinuo)\s+(?:je\s+)?pritvor', r'(?:produzen|odredjen|ukinut)\s+(?:je\s+)?pritvor|(?:produzio|odredio|ukinuo)\s+(?:je\s+)?pritvor', 'Sud', 'Objavljena odluka suda o pritvoru'),
     (r'(?:izrecena\s+(?:je\s+)?(?:prvostepena\s+)?presuda|sud\s+izrekao\s+presudu)', r'(?:izrekao\s+(?:je\s+)?(?:prvostepenu\s+)?presudu|izrecena\s+(?:je\s+)?(?:prvostepena\s+)?presuda)', 'Presude', 'Sud izrekao presudu'),
     (r'(?:podignuta\s+optuznica|tuzilastvo\s+podiglo\s+optuznicu)', r'podiglo\s+(?:je\s+)?optuznicu|podignuta\s+(?:je\s+)?optuznica', 'Sud', 'Tužilaštvo podiglo optužnicu'),
     (r'(?:uhapsen\w*|policija\s+uhapsila)', r'uhapsen\w*|uhapsil\w*', 'Hapšenja', 'Policija je, prema izvoru, izvršila hapšenje'),
@@ -476,6 +476,7 @@ def keep_fire(item, now):
 
 # Editorial headlines for the current batch, keyed by source URL hash.
 CHRONICLE_TITLES = {
+    "a469f829b2864d432d6d": "Požar na automobilu u Višnjičkoj ulici u Beogradu",
     "c3100d16f131a07600bc": "Kod Prijedora uhapšena osoba ranije osuđena za ratni zločin",
     "928eca79b6a61f70e80a": "Ugašen požar kod hotela Hajat na Novom Beogradu",
     "93679d291237039e139e": "Hapšenje zbog sumnje na izazivanje požara u lokalu na Voždovcu",
@@ -549,6 +550,80 @@ def arrest_context(headline, excerpt):
     return subject, place
 
 
+DETENTION_GENERIC = 'Objavljena odluka suda o pritvoru'
+DETENTION_ACTIONS = (
+    (r'(?:odredjen|odredio)', 'Određen pritvor'),
+    (r'(?:produzen|produzio)', 'Produžen pritvor'),
+    (r'(?:ukinut|ukinuo)', 'Ukinut pritvor'),
+)
+
+
+def detention_action(headline, excerpt):
+    # When more than one action is mentioned, don't choose one by order.
+    def matches(text):
+        return {label for pattern, label in DETENTION_ACTIONS
+                if re.search(r'\b' + pattern + r'\s+(?:je\s+)?pritvor\b', text)}
+    h, e = matches(headline), matches(excerpt)
+    return next(iter(h)) if len(h) == 1 and h == e else ''
+
+
+def detention_title(item, fallback):
+    label = item.get('detention_action')
+    if not any(label == value for _, value in DETENTION_ACTIONS):
+        return fallback
+    place = item.get('detention_place')
+    subject = item.get('detention_subject')
+    if place in LOCAL_PLACES:
+        label += ' u ' + place
+    if any(subject == value for _, value in ARREST_TOPICS):
+        label += ' u predmetu zbog sumnje na ' + subject
+    return JUDICIAL_PREFIX.get(item['source'], '') + label
+
+
+# Verified same court decision (17 Dec), not a text-similarity heuristic.
+# Sources disagree on the number of people, so omit it from the shared title.
+MONEY_CASE_TITLE = 'Viši sud u Beogradu odredio pritvor u istrazi o pranju novca'
+MONEY_CASE_URLS = {
+    'B92': 'https://www.b92.net/info/hronika/294610/odredjen-pritvor-za-13-osumnjicenih-da-su-nezakonito-stekli-40-miliona-evra/vest',
+    'Euronews Srbija': 'https://www.euronews.rs/srbija/aktuelno/257058/pritvor-do-30-dana-za-11-osumnjicenih/vest',
+    'Espreso': 'https://www.espreso.co.rs/vesti/hronika/1635588/muz-ane-korac-ostaje-iza-resetaka-odredjen-pritvor-za-11-osumnjicenih-zbog-pranja-40-miliona-evra',
+}
+
+
+def judicial_identity(item):
+    url, source = item['source_url'], item['source']
+    path = urlparse(url).path
+    b92 = re.fullmatch(r'/info/(?:hronika|region|politika|drustvo)/(\d+)/[^/]+/vest/?', path) if source == 'B92' else None
+    if (item.get('stage') == 'Sud'
+            and ((b92 and b92[1] == '294610') or MONEY_CASE_URLS.get(source) == url)):
+        return ('confirmed-case', '2026-12-17-money-case-detention')
+    if b92:
+        return ('B92', b92[1])
+    return ('URL', url)
+
+
+def group_judicial(cards):
+    grouped = {}
+    for item in cards:
+        grouped.setdefault(judicial_identity(item), []).append(item)
+    for key, batch in grouped.items():
+        if key[0] != 'confirmed-case':
+            # A source may update a slug without changing the article ID.
+            yield batch[-1]
+            continue
+        # Prefer a verified canonical URL, not a redirecting stale B92 slug.
+        rank = {name: idx for idx, name in enumerate(MONEY_CASE_URLS)}
+        item = min(batch, key=lambda x: (
+            x['source_url'] != MONEY_CASE_URLS[x['source']], rank[x['source']]))
+        links = {entry['name']: entry for entry in item.get('other_sources', [])
+                 if isinstance(entry, dict) and entry.get('name') in MONEY_CASE_URLS
+                 and entry.get('url') == MONEY_CASE_URLS[entry['name']] and entry.get('date')}
+        for x in batch:
+            links[x['source']] = {'name': x['source'], 'url': MONEY_CASE_URLS[x['source']], 'date': x['published_at']}
+        links.pop(item['source'], None)
+        yield dict(item, title=MONEY_CASE_TITLE, other_sources=list(links.values()))
+
+
 def previous_arrest_title(item, fallback):
     slug = item['source_url'].split('?')[0].lower().replace('-', ' ')
     if re.search(r'\b(?:nije|nisu|demanti|navodno|negira)\b', slug):
@@ -575,6 +650,12 @@ def chronicle_title(item, fallback):
 
 
 def automatic_chronicle_title(item, fallback):
+    if item.get('stage') == 'Sud':
+        if judicial_identity(item)[0] == 'confirmed-case':
+            return MONEY_CASE_TITLE
+        if fallback == JUDICIAL_PREFIX.get(item['source'], '') + DETENTION_GENERIC:
+            return detention_title(item, fallback)
+        return fallback
     if item.get('stage') != 'Hapšenja':
         return fallback
     if fallback == JUDICIAL_PREFIX.get(item['source'], '') + 'Policija odredila zadržavanje':
@@ -621,6 +702,15 @@ def judicial_card(source, title, lead, link, date, now):
                     context['arrest_subject'] = subject
                 if place:
                     context['arrest_place'] = place
+            if label == DETENTION_GENERIC:
+                action = detention_action(headline, excerpt)
+                if action:
+                    context['detention_action'] = action
+                    subject, place = arrest_context(headline, excerpt)
+                    if subject:
+                        context['detention_subject'] = subject
+                    if place:
+                        context['detention_place'] = place
             return {**context, 'id': hashlib.sha256(link.encode()).hexdigest()[:20],
                     'title': JUDICIAL_PREFIX.get(source, '') + label,
                     'summary': '', 'category': 'Hronika', 'region': 'Srbija',
@@ -923,6 +1013,8 @@ def main():
                         prior = judicial.get(card['id'])
                         if prior:
                             card['published_at'] = min(prior['published_at'], card['published_at'])
+                            if prior.get('other_sources') and judicial_identity(card)[0] == 'confirmed-case':
+                                card['other_sources'] = prior['other_sources']
                         judicial[card['id']] = card
                         continue
                     # Drop formerly retained procedural cards when the same source retracts or alters the lead.
@@ -1016,7 +1108,7 @@ def main():
     # Multiple media reports about the same official notice make one card.
     # Prefer the verified public broadcaster's original, when available.
     preferred_shelter = sorted(shelters.values(), key=lambda x: (x['source'] != 'RTS', x['published_at']))[:1]
-    articles = sorted([*fires.values(), *judicial.values(), *mourning.values(), *preferred_shelter], key=lambda x: x['published_at'], reverse=True)[:24]
+    articles = sorted([*fires.values(), *group_judicial(judicial.values()), *mourning.values(), *preferred_shelter], key=lambda x: x['published_at'], reverse=True)[:24]
     used = {x['id'] for x in articles + sve_vesti}
     seen_reports = {x['title'] for x in articles}
     for report in sorted(reports.values(), key=lambda x: x['published_at'], reverse=True):

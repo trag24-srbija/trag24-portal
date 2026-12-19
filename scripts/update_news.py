@@ -884,6 +884,77 @@ def report_link(source, link):
         return checked
 
 
+# Editorial corrections for sources already read in full or checked against
+# their own headline and lead. Do not infer facts from URL text.
+CHRONICLE_TITLES.update({
+    '1fba50eab264e92a3b81': 'Dva vozila sudarila se na starom putu Čačak–Kraljevo kod Viljuše',
+    '45a9a124ec5b7b5af790': 'Blic objavio priče o stradalima u eksploziji u Bariču',
+    'c7e04b5266b33c4d3748': 'Dve saobraćajne nezgode u Beogradu tokom noći, ima lakše povređenih',
+    '57073165a1fc59a28736': 'Vozač poginuo nakon što je automobil sleteo s puta kod Subotice',
+    '42e163a4e420b84e3a8e': 'Republički štab održao sednicu o posledicama eksplozije u Bariču',
+    'a9b34fa7fe0cec1ede18': 'Ugašen požar u podzemnoj garaži na Novom Beogradu',
+    'eef4be8a46577718f6ad': 'Satelitski snimci pokazuju štetu na objektima posle eksplozije u Bariču',
+})
+
+# Event and place have already been checked in BOTH source fields. Add a
+# concrete detail only from the lead with narrow, affirmative patterns.
+# Never render the lead, a person's identity, a victim count or a raw title.
+REPORT_DETAILS = {
+    'Izveštaj o saobraćajnoj nezgodi': (
+        (r'poginu\w*|nastrada\w*', 'Vozač poginuo posle sletanja vozila s puta',
+         r'vozac\w*.{0,32}(?:poginu\w*|nastrada\w*)[^.!?]{0,150}slet\w+ (?:sa|s) puta'),
+        (r'slet\w+', 'Vozilo sletelo s puta', r'slet\w+ (?:sa|s) puta'),
+        (r'dve saobracajn\w+', 'Dve saobraćajne nezgode tokom noći', r'tokom noci[^.!?]{0,55}dve saobracajn\w+'),
+        (r'sudar\w*|dva vozila', 'Sudar dva vozila', r'sudaril\w* se dva vozila|sudar dva vozila'),
+        (r'sudar\w*', 'Sudar autobusa i automobila', r'sudar\w* autobusa i automobila'),
+    ),
+    'Izveštaj o požaru': (
+        (r'ugasen\w*', 'Ugašen požar u podzemnoj garaži', r'ugasen\w* (?:je )?pozar u podzemnoj garazi'),
+        (r'ugasen\w*', 'Ugašen požar u fabrici', r'ugasen\w* (?:je )?pozar u fabrici'),
+        (r'pozar\w*|zapalio', 'Izbio požar na automobilu', r'izbio (?:je )?pozar na (?:parkiranom )?automobilu|zapalio se automobil'),
+        (r'pozar\w*', 'Požar u stambenoj zgradi', r'pozar (?:je izbio )?u stambenoj zgradi'),
+        (r'pozar\w*', 'Požar na krovu kuće', r'pozar (?:je izbio )?na krovu kuce'),
+    ),
+    'Izveštaj o eksploziji': (
+        (r'prvoj iskri|prva iskra', 'Objavljene priče o stradalima u eksploziji u fabrici Prva iskra',
+         r'(?:lica,? imena i cele sudbine|porodice,? prijatelji i kolege otkrivaju ko su)'),
+    ),
+    'Rad štaba za vanredne situacije': (
+        (r'eksplozij\w*', 'Štab održao sednicu o posledicama eksplozije', r'odrzao (?:je )?danas sednicu[^.!?]{0,240}nakon eksplozije'),
+    ),
+    'Satelitski snimci područja': (
+        (r'razaranj\w*|ostecenj\w*|objek\w*', 'Satelitski snimci pokazuju štetu na objektima',
+         r'(?:unisteno|osteceno|ostecenja)[^.!?]{0,35}objek\w*|objek\w*[^.!?]{0,35}(?:unisteno|osteceno|ostecenja)'),
+    ),
+    'Evakuacija stanovništva': (
+        (r'evakui\w*|evakuacij\w*', 'Evakuisani stanari zgrade', r'evakuisani (?:su )?stanari zgrade'),
+        (r'evakui\w*|evakuacij\w*', 'Otvoren privremeni smeštaj za evakuisane građane', r'otvoren (?:je )?privremeni smestaj za evakuisane'),
+    ),
+    'Izveštaj o intervenciji vatrogasaca': (
+        (r'vatrogas\w*', 'Vatrogasci izvukli ljude iz poplavljenih objekata', r'vatrogasci (?:su )?izvukli ljude iz poplavljenih'),
+    ),
+    'Izveštaj o poplavama': (
+        (r'poplav\w*', 'Zbog poplave zatvoren put', r'zbog poplav\w* zatvoren (?:je )?put'),
+        (r'poplav\w*', 'Poplavljeni stambeni objekti', r'poplavljeni (?:su )?stambeni objekti'),
+    ),
+    'Dan žalosti': (
+        (r'zalosti', 'Proglašen dan žalosti nakon eksplozije', r'proglas\w*[^.!?]{0,24}dan zalosti[^.!?]{0,120}(?:posle|nakon) eksplozije'),
+    ),
+}
+
+
+def report_detail(label, head, lead):
+    # Avoid turning a question, denial or conditional into a fact.
+    for sentence in re.split(r'[.!?;]', lead):
+        if re.search(r'\b(?:nije|nisu|nece|ne bi|mogao|mogla|moglo|ako|nezvanicno|navodno)\b', sentence):
+            continue
+        for subject, detail, signal in REPORT_DETAILS.get(label, ()):
+            if re.search(r'\b(?:' + subject + r')\b', head) and re.search(r'\b(?:' + signal + r')\b', sentence):
+                return detail
+    return ''
+
+
+
 def report_card(source, title, lead, link, date, now):
     url = report_link(source, link)
     if not url or not now - dt.timedelta(hours=48) <= date <= now or '?' in title:
@@ -900,10 +971,12 @@ def report_card(source, title, lead, link, date, now):
         for topic, label in REPORT_TOPICS:
             signal = r'\b(?:' + topic + r')\b'
             if re.search(signal, head) and re.search(signal, body):
-                if label == 'Izveštaj o eksploziji' and 'prvi trenuci' in head and 'ispovest' in body:
-                    label = 'Svedočenje o prvim trenucima posle eksplozije'
-                return {'id': hashlib.sha256(url.encode()).hexdigest()[:20],
-                        'title': place + ': ' + label, 'summary': '', 'category': 'Hronika',
+                uid = hashlib.sha256(url.encode()).hexdigest()[:20]
+                detail = report_detail(label, head, body)
+                specific = CHRONICLE_TITLES.get(uid) or (f'{place}: {detail}' if detail else '')
+                if not specific:
+                    continue
+                return {'id': uid, 'title': specific, 'summary': '', 'category': 'Hronika',
                         'region': 'Srbija', 'source': source, 'source_url': url,
                         'published_at': date.isoformat(timespec='minutes'),
                         'verification_status': 'izvor_javna_bezbednost'}
@@ -918,8 +991,9 @@ def keep_report(item, now):
         return (url and url == item['source_url'] and item['id'] == hashlib.sha256(url.encode()).hexdigest()[:20]
                 and now - dt.timedelta(hours=48) <= published <= now
                 and item['category'] == 'Hronika' and item['region'] == 'Srbija' and not item.get('summary')
-                and any(item['title'] in (place + ': ' + label, CHRONICLE_TITLES.get(item['id'], place + ': ' + label)) for place in REPORT_PLACES
-                        for label in [*(name for _, name in REPORT_TOPICS), 'Svedočenje o prvim trenucima posle eksplozije']))
+                and (item['id'] in CHRONICLE_TITLES or item['title'] in {
+                    f'{place}: {detail}' for place in REPORT_PLACES
+                    for rules in REPORT_DETAILS.values() for _, detail, _ in rules}))
     except (TypeError, KeyError, ValueError):
         return False
 

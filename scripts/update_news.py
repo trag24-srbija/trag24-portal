@@ -152,7 +152,32 @@ POWER_SERVICE_NOTICE = re.compile(
 ZVEZDA_SPORT = re.compile(r'\bzvezd(?!ar)\w*\b')
 
 
+# A real disaster takes precedence over celebrity keywords and source sections.
+DISASTER_EVENT = re.compile(
+    r'\b(?:eksplozij\w*|detonacij\w*|zemljotres\w*|poplav\w*|pozar\w*)\b'
+)
+DISASTER_HARM = re.compile(
+    r'\b(?:unist\w*|razrus\w*|srusen\w*|izgorel\w*|evakui\w*|evakuacij\w*|'
+    r'pogin\w*|stradal\w*|povredjen\w*|materijaln\w*\s+stet\w*)\b'
+)
+DISASTER_REALITY_CONTEXT = re.compile(
+    r'\b(?:film\w*(?:\s+(?:o|je|koji))?|scen\w*|epizod\w*|fikcij\w*|serij\w*|'
+    r'na\s+snimanj\w*|simulacij\w*|vezb\w*)\b'
+)
+
+
+def disaster_headline(title):
+    normalized = _normalized(title)
+    if re.search(r'\b(?:eksplozij\w*|detonacij\w*)\s+(?:u|kod)\s+baric(?:u|a)?\b', normalized):
+        return True
+    # Require both a real incident term and a specific consequence outside Barič.
+    return bool(DISASTER_EVENT.search(normalized) and DISASTER_HARM.search(normalized)
+                and not DISASTER_REALITY_CONTEXT.search(normalized))
+
+
 def category_correction(title, url):
+    if disaster_headline(title):
+        return 'Hronika'
     if POWER_SERVICE_NOTICE.search(title):
         return 'Društvo'
     label = source_section(url)

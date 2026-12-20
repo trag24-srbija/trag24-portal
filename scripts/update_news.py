@@ -65,6 +65,11 @@ FEEDS = {
 }
 
 
+# Query the publisher's dedicated RSS in addition to the general feed.
+# Keep the same source name and article IDs in both streams.
+CHRONICLE_FEEDS = (('Blic', 'https://www.blic.rs/rss/Vesti/Hronika'),)
+
+
 SPORT_ONLY_SOURCES = {'B92 Sport', 'Mozzart Sport', 'Mondo Sport'}
 
 
@@ -538,6 +543,7 @@ ARREST_TOPICS = (
     (r'razbojnistv\w+', 'razbojništvo'),
     (r'pljack\w+', 'pljačku'),
     (r'zloupotreb\w+ (?:sluzbenog )?polozaja', 'zloupotrebu položaja'),
+    (r'krijumcari[ol]\w* dizel|dovozio dizel[^.!?]{0,85}nelegalno ga prodavao', 'krijumčarenje dizela'),
     (r'krijumcarenj\w+', 'krijumčarenje'),
     (r'falsifikovanj\w+', 'falsifikovanje'),
     (r'utaj\w+ poreza', 'utaju poreza'),
@@ -717,8 +723,11 @@ def judicial_card(source, title, lead, link, date, now):
                 or FICTION_OR_METAPHOR.search(title + ' ' + lead)
                 or not re.search(r'\b(?:policij\w*|mup|tuzilastv\w*|sud|suda|sudu|sudom|sudsko\w*)\b', excerpt)))
             or (source not in {'Južne vesti – Hronika', '013info – Hronika'} and region(title + ' ' + lead) != 'Srbija'
-                and not (in_section and any(re.search(r'\bu ' + _normalized(place) + r'\b', headline)
-                                            for place in LOCAL_PLACES)))
+                and not (in_section and (any(re.search(r'\bu ' + _normalized(place) + r'\b', headline)
+                                             for place in LOCAL_PLACES)
+                    or (source == 'RTS – Hronika'
+                        and re.search(r'\bu srbiji\b', headline)
+                        and re.search(r'\b(?:u srbiji|na teritoriji srbije)\b', excerpt)))))
             or JUDICIAL_EXCLUDE.search(headline + ' ' + excerpt)
             or JUDICIAL_UNCERTAIN.search(headline + ' ' + excerpt)):
         return None
@@ -849,7 +858,7 @@ def keep_shelter(item, now):
 REPORT_PLACES = {
     'Barič': r'baric(?:a|u|em)?', 'Obrenovac': r'obrenov(?:ac|ca|cu)',
     'Beograd': r'beograd(?:a|u)?', 'Novi Sad': r'nov(?:i sad|om sadu|og sada)',
-    'Niš': r'nis|u nisu|iz nisa', 'Pančevo': r'pancev[oua]',
+    'Niš': r'nis(?:a|u)?', 'Pančevo': r'pancev[oua]',
     'Kragujevac': r'kragujev(?:ac|ca|cu)', 'Smederevo': r'smederev[oua]',
     'Velika Plana': r'velik(?:a plana|oj plani|e plane)',
     'Čačak': r'cac(?:ak|ku|ka)', 'Kraljevo': r'kraljev[oua]',
@@ -857,20 +866,22 @@ REPORT_PLACES = {
     'Zrenjanin': r'zrenjanin(?:a|u)?', 'Užice': r'uzic[aeu]',
     'Valjevo': r'valjev[oua]', 'Vranje': r'vranj[eau]',
     'Novi Pazar': r'nov(?:i pazar|om pazaru|og pazara)',
+    'Sremska Mitrovica': r'sremsk(?:a mitrovica|oj mitrovici|e mitrovice)',
 }
 REPORT_TOPICS = (
     (r'dan\w* zalosti', 'Dan žalosti'),
     (r'stab\w* za vanredne situacije', 'Rad štaba za vanredne situacije'),
     (r'satelitsk\w* snim\w*', 'Satelitski snimci područja'),
     (r'evakui\w*|evakuacij\w*', 'Evakuacija stanovništva'),
-    (r'pozar\w*', 'Izveštaj o požaru'),
+    (r'pozar\w*|gorel\w*', 'Izveštaj o požaru'),
+    (r'mup|policij\w*|vanredn\w* situacij\w*', 'Pomoć i zaštita na terenu'),
     (r'vatrogas\w*', 'Izveštaj o intervenciji vatrogasaca'),
     (r'sudar\w*|udes|udesa|udesu|saobracajn\w* (?:nezgod|nesrec)\w*', 'Izveštaj o saobraćajnoj nezgodi'),
     (r'poplav\w*', 'Izveštaj o poplavama'),
     (r'eksplozij\w*|detonacij\w*', 'Izveštaj o eksploziji'),
 )
 REPORT_SKIP = re.compile(
-    r'\b(?:malolet\w*|maloljet\w*|devojcic\w*|decak\w*|deca|dece|dete|beba\w*|ucenik\w*|'
+    r'\b(?:malolet\w*|maloljet\w*|devojcic\w*|decak\w*|deca|dece|dete|beba\w*|uceni[kc]\w*|'
     r'silov\w*|seksual\w*|zlostav\w*|samoub\w*|ubist\w*|ubij\w*|osumnjic\w*|uhaps\w*|'
     r'optuz\w*|sabotaz\w*|diverzij\w*|vezba\w*|simulacij\w*|demant\w*|navodno|'
     r'godisnjic\w*|nepotvrdjen\w*|nije bilo|nije doslo|nije izbio|lazn\w*)\b'
@@ -901,6 +912,8 @@ CHRONICLE_TITLES.update({
 # Never render the lead, a person's identity, a victim count or a raw title.
 REPORT_DETAILS = {
     'Izveštaj o saobraćajnoj nezgodi': (
+        (r'lancan\w* sudar\w*', 'U lančanom sudaru učestvovalo i vatrogasno vozilo',
+         r'(?:saobracajn\w* (?:nesrec|nezgod)\w*)[^.!?]{0,140}ucestvovalo vise vozila[^.!?]{0,30}medju kojima i vatrogasno'),
         (r'poginu\w*|nastrada\w*', 'Vozač poginuo posle sletanja vozila s puta',
          r'vozac\w*.{0,32}(?:poginu\w*|nastrada\w*)[^.!?]{0,150}slet\w+ (?:sa|s) puta'),
         (r'slet\w+', 'Vozilo sletelo s puta', r'slet\w+ (?:sa|s) puta'),
@@ -909,6 +922,8 @@ REPORT_DETAILS = {
         (r'sudar\w*', 'Sudar autobusa i automobila', r'sudar\w* autobusa i automobila'),
     ),
     'Izveštaj o požaru': (
+        (r'goreli magacini', 'Goreli magacini, policija kaže da nema povređenih',
+         r'goreli su magacini|goreli magacini'),
         (r'ugasen\w*', 'Ugašen požar u podzemnoj garaži', r'ugasen\w* (?:je )?pozar u podzemnoj garazi'),
         (r'ugasen\w*', 'Ugašen požar u fabrici', r'ugasen\w* (?:je )?pozar u fabrici'),
         (r'pozar\w*|zapalio', 'Izbio požar na automobilu', r'izbio (?:je )?pozar na (?:parkiranom )?automobilu|zapalio se automobil'),
@@ -937,6 +952,10 @@ REPORT_DETAILS = {
         (r'poplav\w*', 'Zbog poplave zatvoren put', r'zbog poplav\w* zatvoren (?:je )?put'),
         (r'poplav\w*', 'Poplavljeni stambeni objekti', r'poplavljeni (?:su )?stambeni objekti'),
     ),
+    'Pomoć i zaštita na terenu': (
+        (r'mup', 'MUP i Sektor za vanredne situacije štite građane',
+         r'pripadnici ministarstva unutrasnjih poslova nastavljaju aktivnosti[^.!?]{0,230}zastite gradjana[^.!?]{0,210}sektora za vanredne situacije'),
+    ),
     'Dan žalosti': (
         (r'zalosti', 'Proglašen dan žalosti nakon eksplozije', r'proglas\w*[^.!?]{0,24}dan zalosti[^.!?]{0,120}(?:posle|nakon) eksplozije'),
     ),
@@ -946,7 +965,7 @@ REPORT_DETAILS = {
 def report_detail(label, head, lead):
     # Avoid turning a question, denial or conditional into a fact.
     for sentence in re.split(r'[.!?;]', lead):
-        if re.search(r'\b(?:nije|nisu|nece|ne bi|mogao|mogla|moglo|ako|nezvanicno|navodno)\b', sentence):
+        if re.search(r'\b(?:(?<!u )nisu|nije|nece|ne bi|mogao|mogla|moglo|ako|nezvanicno|navodno)\b', sentence):
             continue
         for subject, detail, signal in REPORT_DETAILS.get(label, ()):
             if re.search(r'\b(?:' + subject + r')\b', head) and re.search(r'\b(?:' + signal + r')\b', sentence):
@@ -993,10 +1012,26 @@ def report_card(source, title, lead, link, date, now):
             continue
         for topic, label in REPORT_TOPICS:
             signal = r'\b(?:' + topic + r')\b'
-            if re.search(signal, head) and re.search(signal, body):
+            body_match = re.search(signal, body)
+            if label == 'Pomoć i zaštita na terenu':
+                # Require an attributed service update; don't generalize to other incidents.
+                if place != 'Barič' or not re.search(r'\bpripadnici ministarstva unutrasnjih poslova\b', body):
+                    continue
+                body_match = True
+            if label == 'Izveštaj o požaru' and source == 'Južne vesti – Hronika':
+                # A warehouse fire report is eligible only if police explicitly reported no injuries.
+                if re.search(r'\bgoreli magacini\b', head + ' ' + body) and not (
+                        re.search(r'\bnema povredjenih\b', head)
+                        and re.search(r'\biz policije (?:kazu|navode|saopstavaju) da nema povredjenih\b', body)):
+                    continue
+            if re.search(signal, head) and body_match:
                 uid = hashlib.sha256(url.encode()).hexdigest()[:20]
                 detail = report_detail(label, head, body)
                 specific = CHRONICLE_TITLES.get(uid) or (f'{place}: {detail}' if detail else '')
+                if detail == 'Goreli magacini, policija kaže da nema povređenih' and (source != 'Južne vesti – Hronika' or place != 'Niš'):
+                    continue
+                if detail == 'U lančanom sudaru učestvovalo i vatrogasno vozilo' and source != 'RTS – Hronika':
+                    continue
                 if not specific:
                     continue
                 return {'id': uid, 'title': specific, 'summary': '', 'category': 'Hronika',
@@ -1048,7 +1083,10 @@ def main():
     shelters = {x['id']: x for x in old if isinstance(x, dict) and keep_shelter(x, now)}
     reports = {x['id']: x for x in old if keep_report(x, now)}
     success, added = 0, 0
-    for source, url in FEEDS.items():
+    extra_urls = {url for _, url in CHRONICLE_FEEDS}
+    seen_extra_feed_links = set()
+    handled_chronicle_urls = set()
+    for source, url in (*FEEDS.items(), *CHRONICLE_FEEDS):
         try:
             req = urllib.request.Request(url, headers={
                 'User-Agent': 'Mozilla/5.0 TRAG24News/1.0',
@@ -1073,6 +1111,8 @@ def main():
                     link = judicial_url(source, link) or ''
                 rawdate = get_text(entry, ('pubDate', '{http://www.w3.org/2005/Atom}published', '{http://www.w3.org/2005/Atom}updated'))
                 if not title or not link.startswith('https://') or not urlparse(link).hostname or not rawdate:
+                    continue
+                if url in extra_urls and not report_link(source, link):
                     continue
                 if source == PUBLIC_NOTICE_SOURCE:
                     notice = official_notice(title, link, rawdate, now)
@@ -1104,6 +1144,13 @@ def main():
                 # Ne prihvataj vremenske oznake daleko u buducnosti.
                 if not now - dt.timedelta(days=3) <= date <= now + dt.timedelta(minutes=2):
                     continue
+                if link in handled_chronicle_urls:
+                    continue
+                if url in extra_urls:
+                    if link in seen_extra_feed_links or date < now - dt.timedelta(hours=24):
+                        continue
+                elif source == 'Blic':
+                    seen_extra_feed_links.add(link)
                 if source in SHELTER_SOURCES:
                     shelter = shelter_card(source, title, clean(get_text(entry, ('description',))), link, date, now)
                     if shelter:
@@ -1129,6 +1176,7 @@ def main():
                         if prior:
                             fire['published_at'] = min(prior['published_at'], fire['published_at'])
                         fires[fire['id']] = fire
+                        handled_chronicle_urls.add(link)
                         continue
                     if source in JUDICIAL_ONLY | {'Južne vesti – Hronika'}:
                         fires.pop(hashlib.sha256(link.encode()).hexdigest()[:20], None)
@@ -1140,6 +1188,7 @@ def main():
                             if prior.get('other_sources') and judicial_identity(card)[0] == 'confirmed-case':
                                 card['other_sources'] = prior['other_sources']
                         judicial[card['id']] = card
+                        handled_chronicle_urls.add(link)
                         continue
                     # Drop formerly retained procedural cards when the same source retracts or alters the lead.
                     judicial.pop(hashlib.sha256(link.encode()).hexdigest()[:20], None)
@@ -1148,6 +1197,7 @@ def main():
                         if previous_report:
                             report['published_at'] = min(previous_report['published_at'], report['published_at'])
                         reports[report_id] = report
+                        handled_chronicle_urls.add(link)
                         continue
                     if source in JUDICIAL_ONLY:
                         # Apply the same service-news checks as for general feeds.
@@ -1163,6 +1213,8 @@ def main():
                         if not hold_news(service, allow_service_chronicle=True):
                             items[service['id']] = service
                         continue
+                if url in extra_urls:
+                    continue
                 uid = hashlib.sha256(link.encode()).hexdigest()[:20]
                 if uid in items:
                     continue

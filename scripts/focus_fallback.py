@@ -92,7 +92,7 @@ def make_item(payload, now, existing):
     return {
         "id": uid, "datum": local_day.isoformat(), "objavljeno_u": now.isoformat(),
         "kategorija": "Ekonomija", "region": "Srbija", "status": "objavljeno",
-        "naslov": f"Godišnja stopa inflacije: Srbija {fmt(rs)}%, EU {fmt(eu)}% ({display_period(month)})",
+        "naslov": f"Eurostat: harmonizovana inflacija u Srbiji {fmt(rs)}%, u EU {fmt(eu)}% ({display_period(month)})",
         "autor": "TRAG 24 — automatska obrada zvaničnih podataka",
         "slika": f"slike/{uid}.png",
         "tekst": [

@@ -7,6 +7,7 @@ on:
     branches: [main]
     paths:
       - 'scripts/update_analize.py'
+      - 'scripts/focus_fallback.py'
       - 'scripts/generate_images.py'
       - '.github/workflows/trag24-analize.yml'
   workflow_run:
@@ -50,6 +51,7 @@ jobs:
       - name: Obradi analize
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          TRAG24_FOCUS_FALLBACK: ${{ vars.TRAG24_FOCUS_FALLBACK || '1' }}
         run: python scripts/update_analize.py
 
       - name: Generisi ilustracije

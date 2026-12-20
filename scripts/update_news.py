@@ -955,6 +955,9 @@ def report_detail(label, head, lead):
 
 
 
+OVERNIGHT_FOUR_TITLE = 'Beograd: Hitna pomoć izvestila o četiri saobraćajne nezgode tokom noći'
+
+
 def report_card(source, title, lead, link, date, now):
     url = report_link(source, link)
     if not url or not now - dt.timedelta(hours=48) <= date <= now or '?' in title:
@@ -962,6 +965,26 @@ def report_card(source, title, lead, link, date, now):
     head, body = _normalized(title), _normalized(lead).split('the post ')[0]
     if REPORT_SKIP.search(head + ' ' + body):
         return None
+    # Overnight emergency-service summaries may mention the city only in
+    # the lead and use "udes" or "saobraćajka" in the headline.
+    if (re.search(r'\b(?:udesi?|udesa|saobracajk\w*|saobracajn\w* nezgod\w*)\b', head)
+            and not re.search(r'\b(?:nije|nisu|navodno|nezvanicno|bez udesa)\b', head)):
+        for sentence in re.split(r'[.!?;]', body):
+            if re.search(r'\b(?:nije|nisu|navodno|nezvanicno|ako|moglo|mogla)\b', sentence):
+                continue
+            if not all(re.search(p, sentence) for p in (
+                r'\b(?:u beogradu|na teritoriji beograda)\b', r'\btokom noci\b',
+                r'\bhitn\w* pomoc\w*\b', r'\b(?:recen\w*|saopst\w*|navel\w*|izvestil\w*)\b',
+            )):
+                continue
+            count = re.search(r'\b(?:cetiri|4) (?:odvojen\w* )?saobracajn\w* nezgod\w*\b', sentence)
+            if count and not re.search(r'\b(?:dve|tri|pet|sest|sedam|osam|devet|[235-9]) (?:odvojen\w* )?saobracajn\w* nezgod\w*\b', head):
+                return {'id': hashlib.sha256(url.encode()).hexdigest()[:20],
+                        'title': OVERNIGHT_FOUR_TITLE, 'summary': '', 'category': 'Hronika',
+                        'region': 'Srbija', 'source': source, 'source_url': url,
+                        'published_at': date.isoformat(timespec='minutes'),
+                        'verification_status': 'izvor_javna_bezbednost'}
+
     for place, pattern in REPORT_PLACES.items():
         location = r'\b(?:' + pattern + r')\b'
         if not re.search(location, head) or not re.search(location, body):
@@ -991,7 +1014,7 @@ def keep_report(item, now):
         return (url and url == item['source_url'] and item['id'] == hashlib.sha256(url.encode()).hexdigest()[:20]
                 and now - dt.timedelta(hours=48) <= published <= now
                 and item['category'] == 'Hronika' and item['region'] == 'Srbija' and not item.get('summary')
-                and (item['id'] in CHRONICLE_TITLES or item['title'] in {
+                and (item['id'] in CHRONICLE_TITLES or item['title'] == OVERNIGHT_FOUR_TITLE or item['title'] in {
                     f'{place}: {detail}' for place in REPORT_PLACES
                     for rules in REPORT_DETAILS.values() for _, detail, _ in rules}))
     except (TypeError, KeyError, ValueError):
@@ -1211,11 +1234,19 @@ def main():
     preferred_shelter = sorted(shelters.values(), key=lambda x: (x['source'] != 'RTS', x['published_at']))[:1]
     articles = sorted([*fires.values(), *publishable_judicial(group_judicial(judicial.values())), *mourning.values(), *preferred_shelter], key=lambda x: x['published_at'], reverse=True)[:24]
     used = {x['id'] for x in articles + sve_vesti}
-    seen_reports = {x['title'] for x in articles}
+    def report_key(item):
+        title = item['title']
+        if title == OVERNIGHT_FOUR_TITLE:
+            report_day = dt.datetime.fromisoformat(item['published_at']).astimezone(ZoneInfo('Europe/Belgrade')).date()
+            return title, report_day
+        return title
+
+    seen_reports = {report_key(x) for x in articles}
     for report in sorted(reports.values(), key=lambda x: x['published_at'], reverse=True):
-        if report['id'] not in used and report['title'] not in seen_reports:
+        key = report_key(report)
+        if report['id'] not in used and key not in seen_reports:
             articles.append(report)
-            seen_reports.add(report['title'])
+            seen_reports.add(key)
             if len(articles) >= 36:
                 break
     print(f'Hronika: {len(reports)} izveštaja o javnoj bezbednosti pre uklanjanja duplikata.')

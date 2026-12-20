@@ -15,6 +15,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 from category_rules import is_sport
 from editorial_hold import hold_news, hold_analysis
+import focus_fallback
 
 ROOT = Path(__file__).resolve().parent.parent
 NEWS = ROOT / "news.json"
@@ -326,6 +327,28 @@ Ukupno približno 350 do 550 reči.
         return None
 
 
+def maybe_run_fallback(now, data, analyses):
+    if os.environ.get("TRAG24_FOCUS_FALLBACK") != "1":
+        return
+    try:
+        item = focus_fallback.make_item(focus_fallback.fetch(), now, analyses)
+    except (OSError, ValueError):
+        print("Rezerva U fokusu: zvanični podaci trenutno nisu dostupni.")
+        return
+    if not item or hold_analysis(item):
+        print("Rezerva U fokusu: nema sveže, potpune i nove objave.")
+        return
+    analyses.append(item)
+    data["analize"] = analyses
+    temporary = ANALYSES.with_suffix(".json.fallback.tmp")
+    try:
+        temporary.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        temporary.replace(ANALYSES)
+    finally:
+        temporary.unlink(missing_ok=True)
+    print("Rezerva U fokusu: sačuvan pregled Eurostat podataka.")
+
+
 def main():
     now = datetime.now(timezone.utc)
 
@@ -355,6 +378,10 @@ def main():
         data['analize'] = analyses
         ANALYSES.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     print(f'Zadržane skorašnje analize: {held}.')
+
+    if not API_KEY and os.environ.get("TRAG24_FOCUS_FALLBACK") == "1":
+        maybe_run_fallback(now, data, analyses)
+        return
 
     candidates = []
 
@@ -502,7 +529,9 @@ def main():
             result = ai_analysis(articles)
         except AnalysisApiLimited as exc:
             print(f"::warning::OpenAI API vratio HTTP 429 ({exc}); "
-                  "obrada je zaustavljena do sledećeg ciklusa.")
+                  "AI obrada je zaustavljena do sledećeg ciklusa.")
+            if not published and focus_fallback.BILLING_ERRORS.intersection(str(exc).split("/")):
+                maybe_run_fallback(now, data, analyses)
             break
 
         if not result:

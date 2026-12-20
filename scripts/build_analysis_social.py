@@ -284,6 +284,37 @@ TRAG 24 | <a href="../">Najnovije vesti</a> | <a href="../politika-privatnosti.h
     return page_url
 
 
+def budget_feed(feed, now):
+    """Isolate one current, small, already-cleared item for Make Free."""
+    result = deepcopy(feed)
+    channel = result.find("channel")
+    entries = []
+    timezone = ZoneInfo("Europe/Belgrade")
+    local_day = now.astimezone(timezone).date()
+    for entry in channel.findall("item"):
+        channel.remove(entry)
+        try:
+            stamp = email.utils.parsedate_to_datetime(entry.findtext("pubDate") or "")
+            enclosure = entry.find("enclosure")
+            if enclosure is None:
+                continue
+            size = int(enclosure.get("length", "0"))
+            media = urlsplit(enclosure.get("url", ""))
+            if (not stamp.tzinfo
+                    or not now - dt.timedelta(hours=24) <= stamp <= now
+                    or stamp.astimezone(timezone).date() != local_day
+                    or not 0 < size <= 4_750_000
+                    or media.scheme != "https" or media.netloc != "www.trag24.rs"
+                    or not enclosure.get("type", "").startswith("image/")):
+                continue
+        except (ValueError, TypeError, OverflowError):
+            continue
+        entries.append((stamp, entry))
+    if entries:
+        channel.append(max(entries, key=lambda t: t[0])[1])
+    return result
+
+
 def generate():
     data = json.loads(
         (ROOT / "analize.json").read_text(
@@ -423,7 +454,10 @@ def generate():
             })
             story_channel.append(story_entry)
 
+    now = dt.datetime.now(dt.timezone.utc)
     for filename, feed in (
+        ("analize-free-feed.xml", budget_feed(rss, now)),
+        ("analize-free-story-feed.xml", budget_feed(story_rss, now)),
         ("analize-feed.xml", rss),
         ("analize-story-feed.xml", story_rss),
     ):

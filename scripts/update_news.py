@@ -913,8 +913,18 @@ REPORT_SKIP = re.compile(
 )
 
 
+LOCAL_REPORT_PATHS = {
+    'Blic': r'/vesti/drustvo/[a-z0-9-]+/[a-z0-9]+',
+    'N1': r'/vesti/[a-z0-9-]+/',
+}
+
+
 def report_link(source, link):
     checked = judicial_url(source, link)
+    # Some sources list local public-safety reports under general news.
+    if checked and source in LOCAL_REPORT_PATHS and re.fullmatch(
+            LOCAL_REPORT_PATHS[source], urlparse(checked).path):
+        return checked
     if checked and (judicial_section_url(source, checked)
                     or re.search(r'/(?:crna-)?hronika/(?!region/)', urlparse(checked).path)):
         return checked
@@ -999,6 +1009,34 @@ def report_detail(label, head, lead):
 
 
 
+ROAD_VERGE_FIRE = 'Požar pored auto-puta Beograd–Niš kod Mihajlovca'
+SUBOTICA_ROAD_SIGNS = 'NPS Subotica: Policija utvrdila nepravilnosti u privremenoj signalizaciji na Majšanskom putu'
+LOCAL_REPORT_TITLES = {
+    ROAD_VERGE_FIRE: {'Blic'},
+    SUBOTICA_ROAD_SIGNS: {'N1'},
+}
+
+
+def local_report_title(source, head, body):
+    # Require matching source headline and lead. The slug is not evidence.
+    if re.search(r'\b(?:nije|nisu|stari|arhivsk\w*|ako|moguc\w*)\b', head):
+        return ''
+    route = r'\bbeograd\s*[-–—]\s*nis\b'
+    if (source == 'Blic'
+            and re.search(r'\bpozar\b', head) and re.search(route, head)
+            and re.search(r'\bmihajlovca\b', head)
+            and re.search(r'\bpozar je izbio danas pored (?:auto-)?puta\b', body)
+            and re.search(route, body) and re.search(r'\bmihajlovca\b', body)):
+        return ROAD_VERGE_FIRE
+    if (source == 'N1' and head.startswith('nps subotica:')
+            and all(term in head for term in ('policija utvrdila', 'nepravilnosti', 'majsanskom putu'))
+            and all(term in body for term in ('policija u subotici utvrdila',
+                                               'privremena saobracajna signalizacija', 'majsanskom putu',
+                                               'nije bila postavljena i odrzavana'))):
+        return SUBOTICA_ROAD_SIGNS
+    return ''
+
+
 OVERNIGHT_FOUR_TITLE = 'Beograd: Hitna pomoć izvestila o četiri saobraćajne nezgode tokom noći'
 
 
@@ -1008,6 +1046,16 @@ def report_card(source, title, lead, link, date, now):
         return None
     head, body = _normalized(title), _normalized(lead).split('the post ')[0]
     if REPORT_SKIP.search(head + ' ' + body):
+        return None
+    detail = local_report_title(source, head, body)
+    if detail:
+        return {'id': hashlib.sha256(url.encode()).hexdigest()[:20],
+                'title': detail, 'summary': '', 'category': 'Hronika',
+                'region': 'Srbija', 'source': source, 'source_url': url,
+                'published_at': date.isoformat(timespec='minutes'),
+                'verification_status': 'izvor_javna_bezbednost'}
+    if source in LOCAL_REPORT_PATHS and re.fullmatch(
+            LOCAL_REPORT_PATHS[source], urlparse(url).path):
         return None
     # Overnight emergency-service summaries may mention the city only in
     # the lead and use "udes" or "saobraćajka" in the headline.
@@ -1074,7 +1122,8 @@ def keep_report(item, now):
         return (url and url == item['source_url'] and item['id'] == hashlib.sha256(url.encode()).hexdigest()[:20]
                 and now - dt.timedelta(hours=48) <= published <= now
                 and item['category'] == 'Hronika' and item['region'] == 'Srbija' and not item.get('summary')
-                and (item['id'] in CHRONICLE_TITLES or item['title'] == OVERNIGHT_FOUR_TITLE or item['title'] in {
+                and (item['source'] in LOCAL_REPORT_TITLES.get(item['title'], ())
+                     or item['id'] in CHRONICLE_TITLES or item['title'] == OVERNIGHT_FOUR_TITLE or item['title'] in {
                     f'{place}: {detail}' for place in REPORT_PLACES
                     for rules in REPORT_DETAILS.values() for _, detail, _ in rules}))
     except (TypeError, KeyError, ValueError):
@@ -1310,10 +1359,20 @@ def main():
     # Prefer the verified public broadcaster's original, when available.
     preferred_shelter = sorted(shelters.values(), key=lambda x: (x['source'] != 'RTS', x['published_at']))[:1]
     articles = sorted([*fires.values(), *publishable_judicial(group_judicial(judicial.values())), *mourning.values(), *preferred_shelter], key=lambda x: x['published_at'], reverse=True)[:24]
+    # Prefer a checked report to an unedited card with the same URL.
+    # Suppress both raw copies even when the checked reports group into one.
+    checked_local_ids = {x['id'] for x in reports.values() if x['title'] in LOCAL_REPORT_TITLES}
+    if any(x['id'] == '9a1293b6e682225c06f8' for x in reports.values()):
+        # This exact pair was checked against the publishers' article text.
+        checked_local_ids.add('7fb643e25d1a79f640b8')
+    if checked_local_ids:
+        sve_vesti = [x for x in sve_vesti if x['id'] not in checked_local_ids]
+        for izvor in po_izvorima:
+            po_izvorima[izvor] = [x for x in po_izvorima[izvor] if x['id'] not in checked_local_ids]
     used = {x['id'] for x in articles + sve_vesti}
     def report_key(item):
         title = item['title']
-        if title == OVERNIGHT_FOUR_TITLE:
+        if title in {OVERNIGHT_FOUR_TITLE, ROAD_VERGE_FIRE}:
             report_day = dt.datetime.fromisoformat(item['published_at']).astimezone(ZoneInfo('Europe/Belgrade')).date()
             return title, report_day
         return title

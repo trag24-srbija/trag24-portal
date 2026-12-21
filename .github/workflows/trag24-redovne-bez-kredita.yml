@@ -1,0 +1,58 @@
+name: TRAG 24 - Redovne vesti bez Make kredita
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '11 6,7,10,11,14,15,18,19 * * *'
+concurrency:
+  group: trag24-free-social
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  preview:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest discover -s tests -p test_trag24_free_social.py
+      - run: python3 scripts/trag24_free_social.py
+  send:
+    if: github.event_name == 'schedule' && vars.TRAG24_FREE_SOCIAL_ENABLED == '1'
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pillow==12.0.0
+      - name: Match the scheduled UTC slot to Belgrade
+        id: local
+        env:
+          CRON: ${{ github.event.schedule }}
+        run: |
+          python - <<'PY'
+          import os
+          from datetime import datetime, timezone
+          from zoneinfo import ZoneInfo
+          now = datetime.now(timezone.utc)
+          slot = now.replace(minute=11, second=0, microsecond=0)
+          if now.minute < 11:
+              from datetime import timedelta
+              slot -= timedelta(hours=1)
+          local = slot.astimezone(ZoneInfo("Europe/Belgrade"))
+          if local.date() == now.astimezone(ZoneInfo("Europe/Belgrade")).date() and local.hour in {8,12,16,20}:
+              with open(os.environ["GITHUB_OUTPUT"],"a") as out:
+                  print("slot="+local.strftime("%H:%M"),file=out)
+          PY
+      - if: steps.local.outputs.slot != ''
+        env:
+          LOCAL_SLOT: ${{ steps.local.outputs.slot }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TRAG24_BUFFER_FREE_KEY: ${{ secrets.TRAG24_BUFFER_FREE_KEY }}
+          TRAG24_BUFFER_ORG: ${{ vars.TRAG24_BUFFER_ORG }}
+          TRAG24_BUFFER_FACEBOOK: ${{ vars.TRAG24_BUFFER_FACEBOOK }}
+          TRAG24_BUFFER_INSTAGRAM: ${{ vars.TRAG24_BUFFER_INSTAGRAM }}
+          TRAG24_BUFFER_TIKTOK: ${{ vars.TRAG24_BUFFER_TIKTOK }}
+        run: python scripts/trag24_free_social.py --publish --slot "$LOCAL_SLOT"

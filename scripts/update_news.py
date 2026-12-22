@@ -67,7 +67,12 @@ FEEDS = {
 
 # Query the publisher's dedicated RSS in addition to the general feed.
 # Keep the same source name and article IDs in both streams.
-CHRONICLE_FEEDS = (('Blic', 'https://www.blic.rs/rss/Vesti/Hronika'),)
+CHRONICLE_FEEDS = (
+    ('Blic', 'https://www.blic.rs/rss/Vesti/Hronika'),
+    # Public-safety reports can be filed under Society and rotate out of
+    # the latest-news stream in a few hours. Only checked cards from here.
+    ('Blic', 'https://www.blic.rs/rss/Vesti/Drustvo'),
+)
 
 
 SPORT_ONLY_SOURCES = {'B92 Sport', 'Mozzart Sport', 'Mondo Sport'}
@@ -914,7 +919,7 @@ REPORT_SKIP = re.compile(
 
 
 LOCAL_REPORT_PATHS = {
-    'Blic': r'/vesti/drustvo/[a-z0-9-]+/[a-z0-9]+',
+    'Blic': r'/vesti/(?:drustvo|beograd)/[a-z0-9-]+/[a-z0-9]+',
     'N1': r'/vesti/[a-z0-9-]+/',
 }
 
@@ -1037,6 +1042,62 @@ def local_report_title(source, head, body):
     return ''
 
 
+
+# Safe, concrete material-fire reports, independent of a publisher's rubric.
+# The headline and lead must identify the same city and affected object.
+# Strip only the explicit non-injury wording for this rule; never relax the
+# shared filter for judicial, violent, or otherwise sensitive reports.
+MATERIAL_FIRE_OBJECTS = (
+    (r'vise kamion\w*.{0,100}distributivn\w* centr\w*|distributivn\w* centr\w*[^.!?]{0,100}vise kamion\w*',
+     'Izgorelo više kamiona u distributivnom centru',
+     r'vise kamion\w*\s+(?:je\s+)?izgorelo[^.!?]{0,120}distributivn\w* centr\w*|izgorelo\s+(?:je\s+)?vise kamion\w*[^.!?]{0,120}distributivn\w* centr\w*'),
+    (r'vise kamion\w*', 'U požaru izgorelo više kamiona',
+     r'vise kamion\w*\s+(?:je\s+)?izgorelo|izgorelo\s+(?:je\s+)?vise kamion\w*'),
+    (r'(?:automobil\w*|parkirano vozilo)', 'Požar na automobilu',
+     r'(?:zapalio se|izgoreo je|izgoreo) (?:parkirani )?automobil|pozar (?:je izbio )?na (?:parkiranom )?automobilu'),
+    (r'(?:magacin\w*|skladist\w*)', 'Požar u magacinu',
+     r'pozar (?:je izbio )?u magacinu|izbio (?:je )?pozar u magacinu'),
+    (r'podzemn\w* garaz\w*', 'Požar u podzemnoj garaži',
+     r'pozar (?:je izbio )?u podzemnoj garazi|izbio (?:je )?pozar u podzemnoj garazi'),
+    (r'napusten\w* objek\w*', 'Požar u napuštenom objektu',
+     r'pozar (?:je izbio )?u napustenom objektu|u napustenom objektu[^.!?]{0,75}doslo je do pozara'),
+)
+MATERIAL_FIRE_TITLES = {
+    f'{place}: {detail}' for place in REPORT_PLACES
+    for _, detail, _ in MATERIAL_FIRE_OBJECTS
+}
+MATERIAL_FIRE_NO_INJURY = re.compile(
+    r'\b(?:povredjenih nije bilo|nije bilo povredjenih|nema povredjenih|bez povredjenih)\b'
+)
+MATERIAL_FIRE_RISK = re.compile(
+    r'\b(?:nije|nisu|nece|mogao|mogla|moglo|ako|moguc\w*|nezvanicn\w*|'
+    r'povred\w*|ozlijed\w*|ranjen\w*|pogin\w*|strada\w*|smrt\w*|'
+    r'premin\w*|evaku\w*|eksploz\w*|istrag\w*|sumnj\w*|'
+    r'zrtv\w*|djec\w*|skol\w*|beba\w*|osob\w*|porodic\w*|'
+    r'stari|arhivsk\w*|godisnjic\w*)\b'
+)
+
+
+def material_fire_title(head, body):
+    sanitized = MATERIAL_FIRE_NO_INJURY.sub('', head + ' ' + body)
+    # Nišu transliterates to "nisu", also the negative verb. Only drop
+    # the explicit locative phrase for this risk check.
+    sanitized = re.sub(r'\bu nisu\b', '', sanitized)
+    if REPORT_SKIP.search(sanitized) or MATERIAL_FIRE_RISK.search(sanitized):
+        return ''
+    in_head = [place for place, pattern in REPORT_PLACES.items()
+               if re.search(r'\b(?:' + pattern + r')\b', head)]
+    places = [place for place, pattern in REPORT_PLACES.items()
+              if re.search(r'\b(?:' + pattern + r')\b', body)]
+    if len(places) != 1 or places != in_head:
+        return ''
+    if not re.search(r'\b(?:pozar\w*|izgor\w*|zapalio)\b', head) or not re.search(r'\bpozar\w*\b', body):
+        return ''
+    for subject, detail, lead_signal in MATERIAL_FIRE_OBJECTS:
+        if re.search(r'\b(?:' + subject + r')\b', head) and re.search(r'\b(?:' + lead_signal + r')\b', body):
+            return f'{places[0]}: {detail}'
+    return ''
+
 OVERNIGHT_FOUR_TITLE = 'Beograd: Hitna pomoć izvestila o četiri saobraćajne nezgode tokom noći'
 
 
@@ -1045,6 +1106,13 @@ def report_card(source, title, lead, link, date, now):
     if not url or not now - dt.timedelta(hours=48) <= date <= now or '?' in title:
         return None
     head, body = _normalized(title), _normalized(lead).split('the post ')[0]
+    material = material_fire_title(head, body)
+    if material:
+        return {'id': hashlib.sha256(url.encode()).hexdigest()[:20],
+                'title': material, 'summary': '', 'category': 'Hronika',
+                'region': 'Srbija', 'source': source, 'source_url': url,
+                'published_at': date.isoformat(timespec='minutes'),
+                'verification_status': 'izvor_javna_bezbednost'}
     if REPORT_SKIP.search(head + ' ' + body):
         return None
     detail = local_report_title(source, head, body)
@@ -1123,6 +1191,7 @@ def keep_report(item, now):
                 and now - dt.timedelta(hours=48) <= published <= now
                 and item['category'] == 'Hronika' and item['region'] == 'Srbija' and not item.get('summary')
                 and (item['source'] in LOCAL_REPORT_TITLES.get(item['title'], ())
+                     or item['title'] in MATERIAL_FIRE_TITLES
                      or item['id'] in CHRONICLE_TITLES or item['title'] == OVERNIGHT_FOUR_TITLE or item['title'] in {
                     f'{place}: {detail}' for place in REPORT_PLACES
                     for rules in REPORT_DETAILS.values() for _, detail, _ in rules}))
@@ -1158,7 +1227,6 @@ def main():
     reports = {x['id']: x for x in old if keep_report(x, now)}
     success, added = 0, 0
     extra_urls = {url for _, url in CHRONICLE_FEEDS}
-    seen_extra_feed_links = set()
     handled_chronicle_urls = set()
     for source, url in (*FEEDS.items(), *CHRONICLE_FEEDS):
         try:
@@ -1221,10 +1289,8 @@ def main():
                 if link in handled_chronicle_urls:
                     continue
                 if url in extra_urls:
-                    if link in seen_extra_feed_links or date < now - dt.timedelta(hours=24):
+                    if date < now - dt.timedelta(hours=24):
                         continue
-                elif source == 'Blic':
-                    seen_extra_feed_links.add(link)
                 if source in SHELTER_SOURCES:
                     shelter = shelter_card(source, title, clean(get_text(entry, ('description',))), link, date, now)
                     if shelter:
@@ -1361,7 +1427,7 @@ def main():
     articles = sorted([*fires.values(), *publishable_judicial(group_judicial(judicial.values())), *mourning.values(), *preferred_shelter], key=lambda x: x['published_at'], reverse=True)[:24]
     # Prefer a checked report to an unedited card with the same URL.
     # Suppress both raw copies even when the checked reports group into one.
-    checked_local_ids = {x['id'] for x in reports.values() if x['title'] in LOCAL_REPORT_TITLES}
+    checked_local_ids = {x['id'] for x in reports.values() if x['title'] in LOCAL_REPORT_TITLES or x['title'] in MATERIAL_FIRE_TITLES}
     if any(x['id'] == '9a1293b6e682225c06f8' for x in reports.values()):
         # This exact pair was checked against the publishers' article text.
         checked_local_ids.add('7fb643e25d1a79f640b8')
@@ -1372,6 +1438,8 @@ def main():
     used = {x['id'] for x in articles + sve_vesti}
     def report_key(item):
         title = item['title']
+        if title in MATERIAL_FIRE_TITLES:
+            return title, item['id']
         if title in {OVERNIGHT_FOUR_TITLE, ROAD_VERGE_FIRE}:
             report_day = dt.datetime.fromisoformat(item['published_at']).astimezone(ZoneInfo('Europe/Belgrade')).date()
             return title, report_day

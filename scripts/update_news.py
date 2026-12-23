@@ -1199,6 +1199,34 @@ def keep_report(item, now):
         return False
 
 
+
+PREMATCH_CONTEXT = re.compile(
+    r'\b(?:pred|uoči|uoci|уочи|пред)\s+(?:\w+\s+){0,3}'
+    r'(?:utakmic\w*|meč\w*|mec\w*|duel\w*|derbi\w*|susret\w*|gostovanj\w*|'
+    r'утакмиц\w*|меч\w*|дуел\w*|дерби\w*|сусрет\w*|гостовањ\w*)\b'
+)
+COACH_TERM = re.compile(r'\b(?:trener\w*|selektor\w*|šef stručnog štaba|тренер\w*|селектор\w*|шеф стручног штаба)\b')
+COACH_STATEMENT = re.compile(
+    r'\b(?:izjav\w*|rekao|rekla|poruč\w*|govorio|govorila|oglasio|oglasila|konferencij\w*|'
+    r'изјав\w*|рекао|рекла|поруч\w*|говорио|говорила|огласио|огласила|конференциј\w*)\b'
+)
+NOT_PREMATCH = re.compile(
+    r'\b(?:uživo|uzivo|уживо|transfer\w*|трансфер\w*|'
+    r'(?:posle|nakon|после|након)\s+(?:meč\w*|mec\w*|utakmic\w*|derbi\w*|меч\w*|утакмиц\w*|дерби\w*))\b'
+)
+
+
+def sports_insider(title, lead):
+    headline = title.casefold()
+    if NOT_PREMATCH.search(headline):
+        return False
+    preview = f'{headline}. {lead[:500].casefold()}'
+    return bool(PREMATCH_CONTEXT.search(preview)
+                and COACH_TERM.search(preview)
+                and COACH_STATEMENT.search(preview))
+
+
+
 def main():
     now = dt.datetime.now(dt.timezone.utc)
     try:
@@ -1356,18 +1384,25 @@ def main():
                 if url in extra_urls:
                     continue
                 uid = hashlib.sha256(link.encode()).hexdigest()[:20]
+                sport = is_sport(title, [link], source)
                 if uid in items:
-                    continue
-                items[uid] = {
-                    'id': uid, 'title': title[:220],
-                    'summary': '',
-                    'category': 'Sport' if is_sport(title, [link], source) else category(title), 'region': region(title),
-                    'source': source, 'source_url': link,
-                    'published_at': date.isoformat(timespec='minutes'),
-                    'verification_status': 'preneto_iz_izvora',
-                }
-                added += 1
-                count += 1
+                    entry_record = items[uid]
+                else:
+                    entry_record = {
+                        'id': uid, 'title': title[:220],
+                        'summary': '',
+                        'category': 'Sport' if sport else category(title), 'region': region(title),
+                        'source': source, 'source_url': link,
+                        'published_at': date.isoformat(timespec='minutes'),
+                        'verification_status': 'preneto_iz_izvora',
+                    }
+                    items[uid] = entry_record
+                    added += 1
+                    count += 1
+                if sport:
+                    sport_lead = clean(get_text(entry, ('description', '{http://www.w3.org/2005/Atom}summary')))
+                    entry_record['sports_insider'] = sports_insider(title, sport_lead)
+
             print(f'{source}: učitano ({mode}), dodato {count}')
         except (OSError, ValueError, ET.ParseError) as exc:
             print(f'{source}: greška: {exc}')

@@ -1,0 +1,45 @@
+name: TRAG 24 - Sportski insajder
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/update_sports_insider.py'
+      - '.github/workflows/trag24-sportski-insajder.yml'
+  schedule:
+    - cron: '4,34 * * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: trag24-sportski-insajder
+  cancel-in-progress: false
+
+jobs:
+  najave:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Preuzmi i proveri najave
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: python scripts/update_sports_insider.py
+      - name: Sačuvaj nove i dopunjene najave
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add sportski-insajder.json sportski-insajder.xml
+          if ! git diff --cached --quiet; then
+            git commit -m "TRAG 24: osveži fudbalske najave"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi

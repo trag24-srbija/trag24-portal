@@ -1,15 +1,543 @@
 {
-  "updated_at": "2026-12-23T12:17:51.614424+00:00",
+  "updated_at": "2026-12-23T12:32:30.292920+00:00",
   "articles": [
     {
-      "id": "66bca09eb3374d71cb97",
-      "title": "\"Vidim da govorimo o tajnim željama\": Šoškić otkrio dosad nepoznate detalje, jednog čoveka poštuje kao nikog i žali što ga nije sreo ranije",
+      "id": "d17e404b32afdca4483c",
+      "title": "Ministarstvo naložilo energetskim kompanijama pojačane mere nadzora",
+      "summary": "",
+      "category": "Politika",
+      "region": "Neodređeno",
+      "source": "Mašina",
+      "source_url": "https://www.masina.rs/ministarstvo-nalozilo-energetskim-kompanijama-pojacane-mere-nadzora/",
+      "published_at": "2026-12-23T12:31+00:00",
+      "verification_status": "preneto_iz_izvora"
+    },
+    {
+      "id": "7a4f86cfc4e1ba424884",
+      "title": "Šoškić i Tadić pre četiri godine osvojili 1,67 odsto, pa se uvukli među decu: Žuti se vratili na velika vrata",
+      "summary": "",
+      "category": "Društvo",
+      "region": "Neodređeno",
+      "source": "Informer",
+      "source_url": "https://informer.rs/politika/vesti/1181081/dejan-soskic-boris-tadic",
+      "published_at": "2026-12-23T12:30+00:00",
+      "verification_status": "preneto_iz_izvora"
+    },
+    {
+      "id": "5a1edd15375e161a5bdb",
+      "title": "Navike koje uništavaju kožu dok spavate: Jednu pravite svako veče, a niste ni svesni koliko šteti licu",
+      "summary": "",
+      "category": "Društvo",
+      "region": "Srbija",
+      "source": "Informer",
+      "source_url": "https://informer.rs/magazin/moda-i-lepota/1180993/koza-lice-nega-zima",
+      "published_at": "2026-12-23T12:30+00:00",
+      "verification_status": "preneto_iz_izvora"
+    },
+    {
+      "id": "6a491284ead20bdd4780",
+      "title": "CRTA o predsedničkoj kampanji: Drastično drugačija od prethodnih",
+      "summary": "",
+      "category": "Društvo",
+      "region": "Neodređeno",
+      "source": "Danas",
+      "source_url": "https://www.danas.rs/vesti/politika/izbori26/crta-izvestaj-kampanja-predsednicki-izbori-2026/",
+      "published_at": "2026-12-23T12:29+00:00",
+      "verification_status": "preneto_iz_izvora"
+    },
+    {
+      "id": "38afefa1621cfc6d9a23",
+      "title": "Imovinska karta Ilije Srdanovića: Tri plate, stan, dve garaže, livada i šuma",
+      "summary": "",
+      "category": "Ekonomija",
+      "region": "Neodređeno",
+      "source": "Republika",
+      "source_url": "https://www.republika.rs/vesti/politika/790309/ilija-srdanovic-imovinska-karta-plata",
+      "published_at": "2026-12-23T12:29+00:00",
+      "verification_status": "preneto_iz_izvora"
+    },
+    {
+      "id": "b9d6dde54cfed255f28c",
+      "title": "Muž naše pevačice sa kamionima punim pomoći stigao u Barič, počela obnova kuća: Grli ljude na ivici suza",
+      "summary": "",
+      "category": "Zabava",
+      "region": "Neodređeno",
+      "source": "Telegraf",
+      "source_url": "https://www.telegraf.rs/jetset/vesti-jetset/4456889-muz-nase-pevacice-sa-kamionima-punim-pomoci-stigao-u-baric-pocela-obnova-kuca-grli-ljude-na-ivici-suza",
+      "published_at": "2026-12-23T12:28+00:00",
+      "verification_status": "preneto_iz_izvora"
+    },
+    {
+      "id": "0963679f21009dd276d8",
+      "title": "Чупић: Србија рачуна на експертску помоћ УНДП-а у борби против корупције",
+      "summary": "",
+      "category": "Društvo",
+      "region": "Neodređeno",
+      "source": "Politika",
+      "source_url": "https://www.politika.rs/scc/clanak/813890/cupic-srbija-racuna-na-ekspertsku-pomoc-undp-a-u-borbi-protiv-korupcije",
+      "published_at": "2026-12-23T12:28+00:00",
+      "verification_status": "preneto_iz_izvora"
+    },
+    {
+      "id": "7d20847e31b395d7ac69",
+      "title": "Objavljen prvi trejler za \"The Legend of Zelda\": legenda koja je obeležila generacije stiže na veliko platno",
+      "summary": "",
+      "category": "Ekonomija",
+      "region": "Neodređeno",
+      "source": "Telegraf",
+      "source_url": "https://www.telegraf.rs/pop-i-kultura/film-tv/4456879-objavljen-prvi-trejler-za-the-legend-of-zelda-legenda-koja-je-obelezila-generacije-stize-na-veliko-platno",
+      "published_at": "2026-12-23T12:28+00:00",
+      "verification_status": "preneto_iz_izvora"
+    },
+    {
+      "id": "af067b3496b0855965a9",
+      "title": "Klint Istvud je filmom \"Devojka od milion dolara\" pokazao da snaga nije isključivo muška osobina",
+      "summary": "",
+      "category": "Zabava",
+      "region": "Neodređeno",
+      "source": "Telegraf",
+      "source_url": "https://ona.telegraf.rs/budi-jaka/4456914-klint-istvud-je-filmom-devojka-od-milion-dolara-pokazao-da-snaga-nije-iskljucivo-muska-osobina",
+      "published_at": "2026-12-23T12:28+00:00",
+      "verification_status": "preneto_iz_izvora"
+    },
+    {
+      "id": "8742886d31035fb0a531",
+      "title": "Tema jutra: Ko će voditi vladu Srbije?",
+      "summary": "",
+      "category": "Društvo",
+      "region": "Srbija",
+      "source": "N1",
+      "source_url": "https://n1info.rs/video/novi-dan/tema-jutra-ko-ce-voditi-vladu-srbije/",
+      "published_at": "2026-12-23T12:27+00:00",
+      "verification_status": "preneto_iz_izvora"
+    },
+    {
+      "id": "0f1e0681cd3e98d15564",
+      "title": "Brat Sterlinga Brauna je nestao posle zabrinjavajuće poruke: Ovaj snimak se sada masovno deli VIDEO",
+      "summary": "",
+      "category": "Sport",
+      "region": "Neodređeno",
+      "source": "Nova.rs",
+      "source_url": "https://nova.rs/sport/kosarka/brat-sterlinga-brauna-je-nestao-posle-zabrinjavajuce-poruke-ovaj-snimak-se-sada-masovno-deli/",
+      "published_at": "2026-12-23T12:27+00:00",
+      "verification_status": "preneto_iz_izvora"
+    },
+    {
+      "id": "ddb29327daffb8fc5d29",
+      "title": "Rada Manojlović ide na PZE sa dreg grupom Harem Girls? Uveliko spremaju pesmu, oglasila se i pevačica",
+      "summary": "",
+      "category": "Zabava",
+      "region": "Srbija",
+      "source": "Nova.rs",
+      "source_url": "https://nova.rs/zabava/showbiz/rada-manojlovic-ide-na-pze-sa-dreg-grupom-harem-girls-uveliko-spremaju-pesmu-oglasila-se-i-pevacica/",
+      "published_at": "2026-12-23T12:27+00:00",
+      "verification_status": "preneto_iz_izvora"
+    },
+    {
+      "id": "bf5ec307a6202f225a31",
+      "title": "Русија наставља увоз бензина и у јануару",
+      "summary": "",
+      "category": "Društvo",
+      "region": "Neodređeno",
+      "source": "Politika",
+      "source_url": "https://www.politika.rs/scc/clanak/813906/rusija-nastavlja-uvoz-benzina-i-u-januaru",
+      "published_at": "2026-12-23T12:27+00:00",
+      "verification_status": "preneto_iz_izvora"
+    },
+    {
+      "id": "e0921a9d02a6a3a74544",
+      "title": "U bivšoj Jugoslaviji važili za privredno čudo: Kako se Gornji Milanovac izdigao iz tranzicije i postao \"srpski Frankfurt\"",
+      "summary": "",
+      "category": "Ekonomija",
+      "region": "Neodređeno",
+      "source": "Blic",
+      "source_url": "https://www.blic.rs/biznis/privreda/kako-je-gornji-milanovac-postao-srpski-frankfurt/qfnpgtq",
+      "published_at": "2026-12-23T12:26+00:00",
+      "verification_status": "preneto_iz_izvora"
+    },
+    {
+      "id": "4840a35984e7a9dd0b66",
+      "title": "\"MI SMO MNOGO JAČI I PUTIN TO ZNA\": Rute podigao prašinu novom izjavom",
+      "summary": "",
+      "category": "Društvo",
+      "region": "Svet",
+      "source": "Novosti",
+      "source_url": "https://www.novosti.rs/planeta/svet/1683489/mark-rute-nato-rusija-vladimir-putin-najnovije-vesti",
+      "published_at": "2026-12-23T12:26+00:00",
+      "verification_status": "preneto_iz_izvora"
+    },
+    {
+      "id": "a0830186acebe49b5561",
+      "title": "Isplivala godišnja zarada Zdravka Čolića: Od cifre će vam se zavrteti u glavi, u pitanju su milioni",
+      "summary": "",
+      "category": "Društvo",
+      "region": "Neodređeno",
+      "source": "Mondo",
+      "source_url": "https://mondo.rs/Zabava/Zvezde-i-tracevi/a2330636/godisnja-zarada-zdravka-colica-zgrnuo-milione.html",
+      "published_at": "2026-12-23T12:26+00:00",
+      "verification_status": "preneto_iz_izvora"
+    },
+    {
+      "id": "dd83bf38b0f93c24f421",
+      "title": "OVA ŽENA NE ODUSTAJE: Preživela je pakao, 9 operacija i borbu sa rakom, sad najavljuje novi povratak",
       "summary": "",
       "category": "Sport",
       "region": "Svet",
-      "source": "Nova.rs",
-      "source_url": "https://nova.rs/sport/kosarka/dejan-oki-mandatar-vlada-srbije-najnovije-vesti/",
-      "published_at": "2026-12-23T12:16+00:00",
+      "source": "Novosti",
+      "source_url": "https://www.novosti.rs/sport/ostali-sportovi/1683490/ova-zena-odustaje-prezivela-pakao-9-operacija-borbu-rakom-sad-najavljuje-novi-povratak",
+      "published_at": "2026-12-23T12:26+00:00",
+      "verification_status": "preneto_iz_izvora"
+    },
+    {
+      "id": "98f71ab9fc4b1b425a61",
+      "title": "Studenti u blokadi traže od Saveta REM-a da objavi imena kandidata za direktora",
+      "summary": "",
+      "category": "Društvo",
+      "region": "Srbija",
+      "source": "Telegraf",
+      "source_url": "https://www.telegraf.rs/4456967-studenti-u-blokadi-traze-od-saveta-rem-a-da-objavi-imena-kandidata-za-direktora",
+      "published_at": "2026-12-23T12:26+00:00",
+      "verification_status": "preneto_iz_izvora"
+    },
+    {
+      "id": "a16d880254a751f8256c",
+      "title": "OVDE SUZANA MANČIĆ ŽIVI SA SVOJIM PARTNEROM BIZNISMENOM U ATINI: Pokazala deo ljubavnog gnezda: Ispozirala pored jelke u uskoj haljini",
+      "summary": "",
+      "category": "Društvo",
+      "region": "Neodređeno",
+      "source": "Kurir",
+      "source_url": "https://www.kurir.rs/stars/10200500/suzana-mancic-otkrila-svoj-dom-u-atini",
+      "published_at": "2026-12-23T12:25+00:00",
+      "verification_status": "preneto_iz_izvora"
+    },
+    {
+      "id": "bd35590fbf817a04c944",
+      "title": "TRADICIJA DUGA 32 GODINE OVE GODINE BIĆE PREKINUTA! Zvezda odlučila da se na poseban način solidariše sa ljudima iz Bariča!",
+      "summary": "",
+      "category": "Sport",
+      "region": "Srbija",
+      "source": "Kurir",
+      "source_url": "https://www.kurir.rs/sport/ostali-sportovi/10200498/sd-crvena-zvezda-promovisala-kalendar-za-2027-godinu",
+      "published_at": "2026-12-23T12:25+00:00",
+      "verification_status": "preneto_iz_izvora"
+    },
+    {
+      "id": "86766bd8b83834dec0aa",
+      "title": "KREMLj: Božićno primirje u Ukrajini moguće, ali Kijev mora da ispuni jedan uslov",
+      "summary": "",
+      "category": "Društvo",
+      "region": "Neodređeno",
+      "source": "Novosti",
+      "source_url": "https://www.novosti.rs/planeta/svet/1683477/kremlj-bozicno-primirje-ukrajini-moguce-ali-kijev-mora-ispuni-jedan-uslov",
+      "published_at": "2026-12-23T12:25+00:00",
+      "verification_status": "preneto_iz_izvora"
+    },
+    {
+      "id": "4da6918bce0138e61a05",
+      "title": "OVAJ SRBIN JE NAJVEĆA LEGENDA U HRVATSKOJ: Splićani ga slave kao heroja, a malo ko zna ko je zapravo on!",
+      "summary": "",
+      "category": "Sport",
+      "region": "Svet",
+      "source": "Novosti",
+      "source_url": "https://www.novosti.rs/sport/fudbal/1683492/ovaj-srbin-najveca-legenda-hrvatskoj-splicani-slave-kao-heroja-malo-zna-zapravo",
+      "published_at": "2026-12-23T12:25+00:00",
+      "verification_status": "preneto_iz_izvora"
+    },
+    {
+      "id": "e224404402f5f2de2b18",
+      "title": "Rojters: Pred Šoškićem veliki izazovi, jedan od malobrojnih koji ima i podršku studenata i političko iskustvo",
+      "summary": "",
+      "category": "Politika",
+      "region": "Neodređeno",
+      "source": "N1",
+      "source_url": "https://n1info.rs/biznis/rojters-pred-soskicem-veliki-izazovi-jedan-od-malobrojnih-koji-ima-i-podrsku-studenata-i-politicko-iskustvo/",
+      "published_at": "2026-12-23T12:24+00:00",
+      "verification_status": "preneto_iz_izvora"
+    },
+    {
+      "id": "fe86f4473062a556597e",
+      "title": "Komgrad iz Bačke Topole kupuje mašinu za interventno pakovanje vode za piće u kesice",
+      "summary": "",
+      "category": "Društvo",
+      "region": "Neodređeno",
+      "source": "Danas",
+      "source_url": "https://www.danas.rs/vesti/ekonomija/komgrad-iz-backe-topole-kupuje-masinu-za-interventno-pakovanje-vode-za-pice-u-kesice/",
+      "published_at": "2026-12-23T12:24+00:00",
+      "verification_status": "preneto_iz_izvora"
+    },
+    {
+      "id": "e5a9c94a694eab324e35",
+      "title": "Srpska voditeljka opljačkana u Španiji: Hitno se oglasila, pa opisala scenu ispred policijske stanice (FOTO)",
+      "summary": "",
+      "category": "Zabava",
+      "region": "Svet",
+      "source": "Republika",
+      "source_url": "https://www.republika.rs/zabava/estrada/790307/teodora-miljkovic-kradja-barselona-dokumenta",
+      "published_at": "2026-12-23T12:24+00:00",
+      "verification_status": "preneto_iz_izvora"
+    },
+    {
+      "id": "da5b1a6a92a7c4fa875b",
+      "title": "DIRLJIVI PRIZORI IZ DOMA SIMEUNOVIĆA: Ćerka Jovana ukrala svu pažnju, uživa i pevuši uz mamine kavere (VIDEO)",
+      "summary": "",
+      "category": "Društvo",
+      "region": "Neodređeno",
+      "source": "Kurir",
+      "source_url": "https://www.kurir.rs/stars/10200496/zorana-simeunovic-pokazala-dirljive-trenutke-iz-svog-doma",
+      "published_at": "2026-12-23T12:24+00:00",
+      "verification_status": "preneto_iz_izvora"
+    },
+    {
+      "id": "b1b6c25b3384fc1dbe50",
+      "title": "Квинси Промес осуђен збирно на осам и по година затвора",
+      "summary": "",
+      "category": "Društvo",
+      "region": "Neodređeno",
+      "source": "Politika",
+      "source_url": "https://www.politika.rs/scc/clanak/813905/kvinsi-promes-osuden-zbirno-na-osam-i-po-godina-zatvora",
+      "published_at": "2026-12-23T12:24+00:00",
+      "verification_status": "preneto_iz_izvora"
+    },
+    {
+      "id": "0a13128060528d036ff6",
+      "title": "Kemiš ponovo u centru pažnje: Evo da li se pojavio na snimanju nakon zdravstvenih problema",
+      "summary": "",
+      "category": "Društvo",
+      "region": "Neodređeno",
+      "source": "Informer",
+      "source_url": "https://informer.rs/dzet-set/estrada/1181079/miroljub-arandjelovic-kemis-bolest-oporavak",
+      "published_at": "2026-12-23T12:24+00:00",
+      "verification_status": "preneto_iz_izvora"
+    },
+    {
+      "id": "8a40a18b081ef8b880a4",
+      "title": "Zimski praznici u CineStaru i Concept Cinema od 24.12.2026.",
+      "summary": "",
+      "category": "Društvo",
+      "region": "Neodređeno",
+      "source": "Nedeljnik",
+      "source_url": "https://www.nedeljnik.rs/zimski-praznici-u-cinestaru-i-concept-cinema-od-24-12-2026/",
+      "published_at": "2026-12-23T12:23+00:00",
+      "verification_status": "preneto_iz_izvora"
+    },
+    {
+      "id": "73bfcaecc217eaccc0a1",
+      "title": "Na pola smo puta – publika odgledala tri od šest takmičarskih predstava",
+      "summary": "",
+      "category": "Društvo",
+      "region": "Neodređeno",
+      "source": "SDCafe Smederevo",
+      "source_url": "https://sdcafe.rs/na-pola-smo-puta-publika-odgledala-tri-od-sest-takmicarskih-predstava/",
+      "published_at": "2026-12-23T12:23+00:00",
+      "verification_status": "preneto_iz_izvora"
+    },
+    {
+      "id": "dcae2b8b0f8a6d5520be",
+      "title": "\"MALENA, HOĆEŠ KOD MENE?\" Isplivala prepiska Slobe Vasića sa nepoznatom ženom pre razvoda, pevač odmah reagovao: Ako možete da...",
+      "summary": "",
+      "category": "Zabava",
+      "region": "Svet",
+      "source": "Kurir",
+      "source_url": "https://www.kurir.rs/stars/10200492/isplivale-poruke-slobe-vasica-i-nepoznate-devojke",
+      "published_at": "2026-12-23T12:23+00:00",
+      "verification_status": "preneto_iz_izvora"
+    },
+    {
+      "id": "64dd8d0afef6a3755b44",
+      "title": "\"Preduzećemo sve što je neophodno da zaštitimo Kubu\": Kina oštro upozorila Ameriku",
+      "summary": "",
+      "category": "Društvo",
+      "region": "Svet",
+      "source": "Telegraf",
+      "source_url": "https://www.telegraf.rs/vesti/svet/4456228-preduzecemo-sve-sto-je-neophodno-da-zastitimo-kubu-kina-ostro-upozorila-ameriku",
+      "published_at": "2026-12-23T12:23+00:00",
+      "verification_status": "preneto_iz_izvora"
+    },
+    {
+      "id": "26b9abdd031db002db15",
+      "title": "Kanavaru dosta Uzbekistana: \"Hoću kući\"",
+      "summary": "",
+      "category": "Sport",
+      "region": "Neodređeno",
+      "source": "B92 Sport",
+      "source_url": "https://www.b92.net/sport/fudbal/vesti/296041/fabio-kanavaro-zeli-da-napusti-uzbekistan-i-vrati-se-u-italiju/vest",
+      "published_at": "2026-12-23T12:22+00:00",
+      "verification_status": "preneto_iz_izvora"
+    },
+    {
+      "id": "23c9570f17dca371116d",
+      "title": "Pad na Volstritu povukao azijska tržišta, cene nafte u padu: Evo zašto investitori čekaju odluku FED-a",
+      "summary": "",
+      "category": "Ekonomija",
+      "region": "Svet",
+      "source": "Blic",
+      "source_url": "https://www.blic.rs/biznis/vesti/azijska-trzista-mesovita-cene-nafte-u-padu/54fd3dh",
+      "published_at": "2026-12-23T12:22+00:00",
+      "verification_status": "preneto_iz_izvora"
+    },
+    {
+      "id": "e4f6fb21d90d5ee8576e",
+      "title": "Opasno usijanje u Aziji, zbog izmene bezbednosnih dokumenata stigla žestoka pretnja: \"Pretvaraju se u ratnu državu!\"",
+      "summary": "",
+      "category": "Društvo",
+      "region": "Svet",
+      "source": "Blic",
+      "source_url": "https://www.blic.rs/vesti/svet/severna-koreja-japan-bi-mogao-da-postane-meta-ako-nastavi-vojno-jacanje/16c8v2z",
+      "published_at": "2026-12-23T12:22+00:00",
+      "verification_status": "preneto_iz_izvora"
+    },
+    {
+      "id": "dc24c2097303e07487af",
+      "title": "Udarna objava lidera opozicije! Vučić sa Anom Brnabić i Vesnom Vidović: Vratićemo slobodu u Srbiju (VIDEO)",
+      "summary": "",
+      "category": "Politika",
+      "region": "Srbija",
+      "source": "Informer",
+      "source_url": "https://informer.rs/politika/vesti/1181078/aleksandar-vucic-ana-brnabic-vesna-vidovic",
+      "published_at": "2026-12-23T12:22+00:00",
+      "verification_status": "preneto_iz_izvora"
+    },
+    {
+      "id": "0247c60a6606cf0b3e77",
+      "title": "Mirko Poledica o glasanju za mandatara: „Prvi put posle dugo vremena osetio istinsku slobodu da izrazim svoj stav, bez pritiska, bez kalkulacija i bez razmišljanja“",
+      "summary": "",
+      "category": "Sport",
+      "region": "Srbija",
+      "source": "Danas",
+      "source_url": "https://www.danas.rs/sport/mirko-poledica-o-glasanju-za-mandatara-prvi-put-posle-dugo-vremena-osetio-istinsku-slobodu-da-izrazim-svoj-stav-bez-pritiska-bez-kalkulacija-i-bez-razmisljanja/",
+      "published_at": "2026-12-23T12:21+00:00",
+      "verification_status": "preneto_iz_izvora"
+    },
+    {
+      "id": "eea4e77c88d5fa462468",
+      "title": "Marta Kos: Promene u Srbiji šansa za EU, ali članice neće tolerisati bliske odnose sa Rusijom",
+      "summary": "",
+      "category": "Društvo",
+      "region": "Neodređeno",
+      "source": "Republika",
+      "source_url": "https://www.republika.rs/vesti/politika/790306/marta-kos-srbija-eu-rusija-kosovo",
+      "published_at": "2026-12-23T12:21+00:00",
+      "verification_status": "preneto_iz_izvora"
+    },
+    {
+      "id": "8e835ac3982bef1f0923",
+      "title": "HTEO SAM DA BUDEM KOŠARKAŠ, ALI NISAM IMAO SREĆE DA SRETNEM DUŠKA! Susret Dejana Šoškića sa Vujoševićem o kom se i danas priča: Ne želim da propustim priliku...",
+      "summary": "",
+      "category": "Sport",
+      "region": "Neodređeno",
+      "source": "Kurir",
+      "source_url": "https://www.kurir.rs/sport/kosarka/10200490/dejan-soskic-i-dusko-vujosevic-snimak-iz-proslosti",
+      "published_at": "2026-12-23T12:21+00:00",
+      "verification_status": "preneto_iz_izvora"
+    },
+    {
+      "id": "10d12051697ff5b37bd7",
+      "title": "KURTI SE HVALI SVOJIM UTICAJEM U SRBIJI! Među uspesima vlade naveo i ujedinjenje albanskih stranaka, kao i dva mandata u Narodnoj Skupštini",
+      "summary": "",
+      "category": "Politika",
+      "region": "Srbija",
+      "source": "Kurir",
+      "source_url": "https://www.kurir.rs/vesti/politika/10200485/kurti-se-hvali-uticajem-u-srbiji-medju-uspesima-vlade-naveo-i-dva-mandata-u-skupstini-srbije",
+      "published_at": "2026-12-23T12:21+00:00",
+      "verification_status": "preneto_iz_izvora"
+    },
+    {
+      "id": "5f0a26303ffc7f08038e",
+      "title": "Čupić se sastao sa stalnim predstavnikom Programa Ujedinjenih nacija za razvoj FOTO",
+      "summary": "",
+      "category": "Društvo",
+      "region": "Neodređeno",
+      "source": "B92",
+      "source_url": "https://www.b92.net/info/politika/296074/cupic-se-sastao-sa-stalnim-predstavnikom-programa-ujedinjenih-nacija-za-razvoj-foto/vest",
+      "published_at": "2026-12-23T12:20+00:00",
+      "verification_status": "preneto_iz_izvora"
+    },
+    {
+      "id": "03462bbc8df02f0b7bd3",
+      "title": "Nemačka opština uzela zemlju bračnom paru: Sve o pravu preče kupovine i šta to znači za kupce",
+      "summary": "",
+      "category": "Društvo",
+      "region": "Svet",
+      "source": "Blic",
+      "source_url": "https://www.blic.rs/biznis/nekretnine/nemacka-opstina-uzela-zemljiste-bracnom-paru/g0z8wdn",
+      "published_at": "2026-12-23T12:20+00:00",
+      "verification_status": "preneto_iz_izvora"
+    },
+    {
+      "id": "ea10b019699fd3eb111f",
+      "title": "Oglasio se Jovo Bakić nakon izbora Šoškića za mandatara",
+      "summary": "",
+      "category": "Politika",
+      "region": "Neodređeno",
+      "source": "Telegraf",
+      "source_url": "https://www.telegraf.rs/4456953-oglasio-se-jovo-bakic-nakon-izbora-soskica-za-mandatara",
+      "published_at": "2026-12-23T12:20+00:00",
+      "verification_status": "preneto_iz_izvora"
+    },
+    {
+      "id": "c9f0ff5fdef319f83811",
+      "title": "KAKAV JE STUDENT BIO DEJAN ŠOŠKIĆ? Poznato koliki prosek je imao, diplomirao sa 22 godine: On i njegov otac na Ekonomskom fakultetu ostali upamćeni po ovome",
+      "summary": "",
+      "category": "Ekonomija",
+      "region": "Svet",
+      "source": "Kurir",
+      "source_url": "https://www.kurir.rs/vesti/politika/10200441/kakav-je-student-bio-dejan-soskic",
+      "published_at": "2026-12-23T12:20+00:00",
+      "verification_status": "preneto_iz_izvora"
+    },
+    {
+      "id": "2bb71a0ad8af4e6f345f",
+      "title": "Magični \"supermesec\" izlazi večeras: Nebo sprema spektakl kakav nije viđen od 2018. godine, evo i u koje vreme",
+      "summary": "",
+      "category": "Društvo",
+      "region": "Srbija",
+      "source": "Mondo",
+      "source_url": "https://mondo.rs/Magazin/Stil/a2330445/veceras-izlazi-magicni-supermesec-koji-nije-vidjen-od-2018.html",
+      "published_at": "2026-12-23T12:19+00:00",
+      "verification_status": "preneto_iz_izvora"
+    },
+    {
+      "id": "9db2a933e64f4be4ac72",
+      "title": "Шошкићева имовинска карта: месечна примања од 332.300 динара, три аутомобила и две викендице",
+      "summary": "",
+      "category": "Društvo",
+      "region": "Neodređeno",
+      "source": "Politika",
+      "source_url": "https://www.politika.rs/scc/clanak/813904/soskiceva-imovinska-karta-mesecna-primanja-od-332-300-dinara-tri-automobila-i-dve-vikendice",
+      "published_at": "2026-12-23T12:19+00:00",
+      "verification_status": "preneto_iz_izvora"
+    },
+    {
+      "id": "81343de47099070f5674",
+      "title": "Srbija ugovorila dva prijateljska meča: Orlovi protiv dve reprezentacije iz komšiluka pred borbu za EURO",
+      "summary": "",
+      "category": "Sport",
+      "region": "Srbija",
+      "source": "Telegraf",
+      "source_url": "https://www.telegraf.rs/sport/fudbal/4456961-srbija-ugovorila-dva-prijateljska-meca-orlovi-protiv-dve-reprezentacije-iz-komsiluka-pred-borbu-za-euro",
+      "published_at": "2026-12-23T12:19+00:00",
+      "verification_status": "preneto_iz_izvora"
+    },
+    {
+      "id": "6b2ed909c90d19be0e66",
+      "title": "Баро најавио долазак истражитеља у Србију",
+      "summary": "",
+      "category": "Društvo",
+      "region": "Neodređeno",
+      "source": "Politika",
+      "source_url": "https://www.politika.rs/scc/clanak/813903/baro-najavio-dolazak-istrazitelja-u-srbiju",
+      "published_at": "2026-12-23T12:18+00:00",
+      "verification_status": "preneto_iz_izvora"
+    },
+    {
+      "id": "fce08864a405d98d41de",
+      "title": "OGLASIO SE VUČIĆ: Vratićemo slobodu u Srbiju i ponosno je dočekati (VIDEO)",
+      "summary": "",
+      "category": "Društvo",
+      "region": "Srbija",
+      "source": "Kurir",
+      "source_url": "https://www.kurir.rs/vesti/politika/10200480/vucic-vraticemo-slobodu-u-srbiju",
+      "published_at": "2026-12-23T12:18+00:00",
       "verification_status": "preneto_iz_izvora"
     },
     {
@@ -24,14 +552,25 @@
       "verification_status": "preneto_iz_izvora"
     },
     {
-      "id": "ec533d62a68cd5633404",
-      "title": "Odbor za prava deteta: U predizbornoj kampanji 43 slučaja političke zloupotrebe dece u medijima, 637 na mrežama",
+      "id": "66bca09eb3374d71cb97",
+      "title": "\"Vidim da govorimo o tajnim željama\": Šoškić otkrio dosad nepoznate detalje, jednog čoveka poštuje kao nikog i žali što ga nije sreo ranije",
       "summary": "",
-      "category": "Politika",
-      "region": "Neodređeno",
-      "source": "N1",
-      "source_url": "https://n1info.rs/vesti/odbor-za-prava-deteta-u-predizbornoj-kampanji-43-slucaja-politicke-zloupotrebe-dece-u-medijima-637-na-mrezama/",
-      "published_at": "2026-12-23T12:15+00:00",
+      "category": "Sport",
+      "region": "Svet",
+      "source": "Nova.rs",
+      "source_url": "https://nova.rs/sport/kosarka/dejan-oki-mandatar-vlada-srbije-najnovije-vesti/",
+      "published_at": "2026-12-23T12:16+00:00",
+      "verification_status": "preneto_iz_izvora"
+    },
+    {
+      "id": "0e55e5ae1dd30023224f",
+      "title": "\"Vidim da govorimo o tajnim željama\": Šoškić otkrio dosad nepoznate detalje, jednog čoveka poštuje kao nikog i žali što ga nije sreo ranije",
+      "summary": "",
+      "category": "Sport",
+      "region": "Svet",
+      "source": "Nova.rs",
+      "source_url": "https://nova.rs/sport/kosarka/dejan-soskic-mandatar-vlada-srbije-najnovije-vesti/",
+      "published_at": "2026-12-23T12:16+00:00",
       "verification_status": "preneto_iz_izvora"
     },
     {
@@ -46,13 +585,35 @@
       "verification_status": "preneto_iz_izvora"
     },
     {
-      "id": "6f8bd44453fd2072efca",
-      "title": "Ćubasti lešinar dezinfikuje noge i plaši neprijatelje na tako odvratan način koji nije za naslov",
+      "id": "ec533d62a68cd5633404",
+      "title": "Odbor za prava deteta: U predizbornoj kampanji 43 slučaja političke zloupotrebe dece u medijima, 637 na mrežama",
+      "summary": "",
+      "category": "Politika",
+      "region": "Neodređeno",
+      "source": "N1",
+      "source_url": "https://n1info.rs/vesti/odbor-za-prava-deteta-u-predizbornoj-kampanji-43-slucaja-politicke-zloupotrebe-dece-u-medijima-637-na-mrezama/",
+      "published_at": "2026-12-23T12:15+00:00",
+      "verification_status": "preneto_iz_izvora"
+    },
+    {
+      "id": "ad1f0b5e2148181e1843",
+      "title": "JOVANA PAJIĆ POKAZALA BEBU! Oglasila se iz porodilišta, njen brat ljubi sina: \"Već te volim više nego što umem da objasnim\" (FOTO)",
       "summary": "",
       "category": "Društvo",
       "region": "Neodređeno",
-      "source": "Telegraf",
-      "source_url": "https://ljubimci.telegraf.rs/vesti-i-dogadjaji/svet-ljubimci/4428312-cubasti-lesinar-bljuje-kiselinu-na-udaljenost-do-tri-metra-i-dezinfikuje-noge-na-posebno-odvratan-nacin",
+      "source": "Blic",
+      "source_url": "https://www.blic.rs/zabava/jovana-pajic-pokazala-bebu-objavila-sliku-iz-porodilista-njen-brat-ljubi-sina/bmpylp2",
+      "published_at": "2026-12-23T12:15+00:00",
+      "verification_status": "preneto_iz_izvora"
+    },
+    {
+      "id": "451b2b40ee54cf568df5",
+      "title": "„Živi bili pa videli“: Kako je jedan komentar pre 14 godina predvideo da će Šoškić biti premijer",
+      "summary": "",
+      "category": "Društvo",
+      "region": "Srbija",
+      "source": "Nedeljnik",
+      "source_url": "https://www.nedeljnik.rs/zivi-bili-pa-videli-kako-je-jedan-komentar-pre-14-godina-predvideo-da-ce-soskic-biti-premijer/",
       "published_at": "2026-12-23T12:14+00:00",
       "verification_status": "preneto_iz_izvora"
     },
@@ -68,69 +629,14 @@
       "verification_status": "preneto_iz_izvora"
     },
     {
-      "id": "451b2b40ee54cf568df5",
-      "title": "„Živi bili pa videli“: Kako je jedan komentar pre 14 godina predvideo da će Šoškić biti premijer",
-      "summary": "",
-      "category": "Društvo",
-      "region": "Srbija",
-      "source": "Nedeljnik",
-      "source_url": "https://www.nedeljnik.rs/zivi-bili-pa-videli-kako-je-jedan-komentar-pre-14-godina-predvideo-da-ce-soskic-biti-premijer/",
-      "published_at": "2026-12-23T12:14+00:00",
-      "verification_status": "preneto_iz_izvora"
-    },
-    {
-      "id": "0355eada752df8a9b7aa",
-      "title": "Banca Intesa pristupila EU–KfW programu i obezbedila 30 miliona evra za privredu Srbije",
-      "summary": "",
-      "category": "Ekonomija",
-      "region": "Srbija",
-      "source": "Danas",
-      "source_url": "https://www.danas.rs/vesti/ekonomija/banca-intesa-pristupila-eu-kfw-programu-i-obezbedila-30-miliona-evra-za-privredu-srbije/",
-      "published_at": "2026-12-23T12:13+00:00",
-      "verification_status": "preneto_iz_izvora"
-    },
-    {
-      "id": "bf26bd926009696ff733",
-      "title": "Oglasila se ćerka Klinta Istvuda nakon smrti slavnog oca",
-      "summary": "",
-      "category": "Društvo",
-      "region": "Neodređeno",
-      "source": "Kurir",
-      "source_url": "https://www.kurir.rs/zabava/pop-kultura/10200149/oglasila-se-cerka-klinta-istvuda-nakon-smrti-slavnog-oca",
-      "published_at": "2026-12-23T12:13+00:00",
-      "verification_status": "preneto_iz_izvora"
-    },
-    {
-      "id": "1bc4679beabb4b28a971",
-      "title": "Руте: Ми смо много јачи и Путин то зна",
-      "summary": "",
-      "category": "Društvo",
-      "region": "Neodređeno",
-      "source": "Politika",
-      "source_url": "https://www.politika.rs/scc/clanak/813902/rute-mi-smo-mnogo-jaci-i-putin-to-zna",
-      "published_at": "2026-12-23T12:13+00:00",
-      "verification_status": "preneto_iz_izvora"
-    },
-    {
-      "id": "79773f0bc9aee8ce7dcf",
-      "title": "Dua Lipa iznenadila goste paba: Sa suprugom ušetala i zapevala lokalni hit, atmosfera bila čarobna",
+      "id": "6f8bd44453fd2072efca",
+      "title": "Ćubasti lešinar dezinfikuje noge i plaši neprijatelje na tako odvratan način koji nije za naslov",
       "summary": "",
       "category": "Društvo",
       "region": "Neodređeno",
       "source": "Telegraf",
-      "source_url": "https://ona.telegraf.rs/ona-price/4456891-dua-lipa-iznenadila-goste-paba-sa-suprugom-usetala-i-zapevala-lokalni-hit-atmosfera-bila-carobna",
-      "published_at": "2026-12-23T12:13+00:00",
-      "verification_status": "preneto_iz_izvora"
-    },
-    {
-      "id": "eb5a2404d15ba231e467",
-      "title": "Nova presuda šokirala fudbalski svet: Evo koliko robije je dobio bivši reprezentativac Holandije zbog tone droge i napada nožem",
-      "summary": "",
-      "category": "Sport",
-      "region": "Neodređeno",
-      "source": "Novosti",
-      "source_url": "https://www.novosti.rs/sport/fudbal/1683485/nova-presuda-sokirala-fudbalski-svet-evo-koliko-robije-dobio-bivsi-reprezentativac-holandije-zbog-tone-droge-napada-nozem",
-      "published_at": "2026-12-23T12:13+00:00",
+      "source_url": "https://ljubimci.telegraf.rs/vesti-i-dogadjaji/svet-ljubimci/4428312-cubasti-lesinar-bljuje-kiselinu-na-udaljenost-do-tri-metra-i-dezinfikuje-noge-na-posebno-odvratan-nacin",
+      "published_at": "2026-12-23T12:14+00:00",
       "verification_status": "preneto_iz_izvora"
     },
     {
@@ -141,17 +647,6 @@
       "region": "Neodređeno",
       "source": "Vreme",
       "source_url": "https://vreme.com/vesti/rumunski-diplomata-kosmin-dobran-delegacija-eu/",
-      "published_at": "2026-12-23T12:13+00:00",
-      "verification_status": "preneto_iz_izvora"
-    },
-    {
-      "id": "7d4d936d135f1bcb0b48",
-      "title": "Nešto za poklon: Peto izdanje knjige „Sve ono što jesmo“ Aleksandra Misojčića",
-      "summary": "",
-      "category": "Društvo",
-      "region": "Neodređeno",
-      "source": "Nedeljnik",
-      "source_url": "https://www.nedeljnik.rs/nesto-za-poklon-peto-izdanje-knjige-sve-ono-sto-jesmo-aleksandra-misojcica/",
       "published_at": "2026-12-23T12:13+00:00",
       "verification_status": "preneto_iz_izvora"
     },
@@ -167,6 +662,50 @@
       "verification_status": "preneto_iz_izvora"
     },
     {
+      "id": "7d4d936d135f1bcb0b48",
+      "title": "Nešto za poklon: Peto izdanje knjige „Sve ono što jesmo“ Aleksandra Misojčića",
+      "summary": "",
+      "category": "Društvo",
+      "region": "Neodređeno",
+      "source": "Nedeljnik",
+      "source_url": "https://www.nedeljnik.rs/nesto-za-poklon-peto-izdanje-knjige-sve-ono-sto-jesmo-aleksandra-misojcica/",
+      "published_at": "2026-12-23T12:13+00:00",
+      "verification_status": "preneto_iz_izvora"
+    },
+    {
+      "id": "0355eada752df8a9b7aa",
+      "title": "Banca Intesa pristupila EU–KfW programu i obezbedila 30 miliona evra za privredu Srbije",
+      "summary": "",
+      "category": "Ekonomija",
+      "region": "Srbija",
+      "source": "Danas",
+      "source_url": "https://www.danas.rs/vesti/ekonomija/banca-intesa-pristupila-eu-kfw-programu-i-obezbedila-30-miliona-evra-za-privredu-srbije/",
+      "published_at": "2026-12-23T12:13+00:00",
+      "verification_status": "preneto_iz_izvora"
+    },
+    {
+      "id": "eb5a2404d15ba231e467",
+      "title": "Nova presuda šokirala fudbalski svet: Evo koliko robije je dobio bivši reprezentativac Holandije zbog tone droge i napada nožem",
+      "summary": "",
+      "category": "Sport",
+      "region": "Neodređeno",
+      "source": "Novosti",
+      "source_url": "https://www.novosti.rs/sport/fudbal/1683485/nova-presuda-sokirala-fudbalski-svet-evo-koliko-robije-dobio-bivsi-reprezentativac-holandije-zbog-tone-droge-napada-nozem",
+      "published_at": "2026-12-23T12:13+00:00",
+      "verification_status": "preneto_iz_izvora"
+    },
+    {
+      "id": "1bc4679beabb4b28a971",
+      "title": "Руте: Ми смо много јачи и Путин то зна",
+      "summary": "",
+      "category": "Društvo",
+      "region": "Neodređeno",
+      "source": "Politika",
+      "source_url": "https://www.politika.rs/scc/clanak/813902/rute-mi-smo-mnogo-jaci-i-putin-to-zna",
+      "published_at": "2026-12-23T12:13+00:00",
+      "verification_status": "preneto_iz_izvora"
+    },
+    {
       "id": "c36c1e1f8771af22170c",
       "title": "\"Važno je da solidarnost ne izgubi na snazi\": \"Umetnici za Barič\" večeras u klubu Dvorištance: Sav prihod od prodaje radova i pića ide porodicama pogođenim tragedijom",
       "summary": "",
@@ -175,17 +714,6 @@
       "source": "Nova.rs",
       "source_url": "https://nova.rs/vesti/drustvo/vazno-je-da-solidarnost-ne-izgubi-na-snazi-umetnici-za-baric-veceras-u-klubu-dvoristance-sav-prihod-od-prodaje-radova-i-pica-ide-porodicama-pogodjenim-tragedijom/",
       "published_at": "2026-12-23T12:12+00:00",
-      "verification_status": "preneto_iz_izvora"
-    },
-    {
-      "id": "602d8c550542eab4905c",
-      "title": "Ovo tenis nije video - Suspendovan na 7 godina",
-      "summary": "",
-      "category": "Sport",
-      "region": "Neodređeno",
-      "source": "Informer",
-      "source_url": "https://informer.rs/sport/tenis/1181076/akira-santilan-suspenzija-doping",
-      "published_at": "2026-12-23T12:11+00:00",
       "verification_status": "preneto_iz_izvora"
     },
     {
@@ -200,25 +728,14 @@
       "verification_status": "preneto_iz_izvora"
     },
     {
-      "id": "b429ddcc85d9981becad",
-      "title": "Budući premijer Šoškić želeo da bude košarkaš, pomenuo Vujoševića: \"Nisam imao sreće da ga sretnem u mladosti\"",
+      "id": "602d8c550542eab4905c",
+      "title": "Ovo tenis nije video - Suspendovan na 7 godina",
       "summary": "",
       "category": "Sport",
-      "region": "Srbija",
-      "source": "Telegraf",
-      "source_url": "https://www.telegraf.rs/sport/kosarka/4456950-buduci-premijer-soskic-zeleo-da-bude-kosarkas-pomenuo-vujosevica-nisam-imao-srece-da-ga-sretnem-u-mladosti",
+      "region": "Neodređeno",
+      "source": "Informer",
+      "source_url": "https://informer.rs/sport/tenis/1181076/akira-santilan-suspenzija-doping",
       "published_at": "2026-12-23T12:11+00:00",
-      "verification_status": "preneto_iz_izvora"
-    },
-    {
-      "id": "69b780cff71ace6573e7",
-      "title": "\"MI SMO MNOGO JAČI I PUTIN TO ZNA!\" Generalni sekretar NATO kaže da Rusija verovatno neće izvršiti otvoreni napad na teritoriju zemalja Alijanse (FOTO)",
-      "summary": "",
-      "category": "Društvo",
-      "region": "Svet",
-      "source": "Kurir",
-      "source_url": "https://www.kurir.rs/planeta/10200472/rute-kaze-da-je-nato-mnogo-jaci-od-rusije-i-da-putin-to-zna",
-      "published_at": "2026-12-23T12:10+00:00",
       "verification_status": "preneto_iz_izvora"
     },
     {
@@ -233,24 +750,13 @@
       "verification_status": "preneto_iz_izvora"
     },
     {
-      "id": "79f45963db689994150c",
-      "title": "Film The Legend of Zelda dobio prvi trejler: Nintendo oživeo najpoznatnije trenutke iz serijala",
+      "id": "1146a2ae88912f58063d",
+      "title": "Zvanično: Orlovi u junu protiv Makedonije i Bugarske u Beogradu",
       "summary": "",
-      "category": "Zabava",
+      "category": "Sport",
       "region": "Neodređeno",
-      "source": "Telegraf",
-      "source_url": "https://www.telegraf.rs/hi-tech/video-igre/4456887-film-the-legend-of-zelda-dobio-prvi-trejler-nintendo-oziveo-najpoznatnije-trenutke-iz-serijala",
-      "published_at": "2026-12-23T12:10+00:00",
-      "verification_status": "preneto_iz_izvora"
-    },
-    {
-      "id": "bef36c1b56fbf2fc4746",
-      "title": "Čupić se sastao sa stalnim predstavnikom Programa Ujedinjenih nacija za razvoj",
-      "summary": "",
-      "category": "Društvo",
-      "region": "Neodređeno",
-      "source": "Blic",
-      "source_url": "https://www.blic.rs/vesti/politika/cupic-se-sastao-sa-stalnim-predstavnikom-programa-ujedinjenih-nacija-za-razvoj/vzbtr4b",
+      "source": "Mozzart Sport",
+      "source_url": "https://www.mozzartsport.com/fudbal/vesti/zvanicno-orlovi-u-junu-protiv-makedonije-i-bugarske-u-beogradu/562026",
       "published_at": "2026-12-23T12:09+00:00",
       "verification_status": "preneto_iz_izvora"
     },
@@ -262,6 +768,17 @@
       "region": "Neodređeno",
       "source": "Danas",
       "source_url": "https://www.danas.rs/kultura/zimski-raspust-u-bioskopu/",
+      "published_at": "2026-12-23T12:09+00:00",
+      "verification_status": "preneto_iz_izvora"
+    },
+    {
+      "id": "bef36c1b56fbf2fc4746",
+      "title": "Čupić se sastao sa stalnim predstavnikom Programa Ujedinjenih nacija za razvoj",
+      "summary": "",
+      "category": "Društvo",
+      "region": "Neodređeno",
+      "source": "Blic",
+      "source_url": "https://www.blic.rs/vesti/politika/cupic-se-sastao-sa-stalnim-predstavnikom-programa-ujedinjenih-nacija-za-razvoj/vzbtr4b",
       "published_at": "2026-12-23T12:09+00:00",
       "verification_status": "preneto_iz_izvora"
     },
@@ -284,17 +801,6 @@
       "region": "Neodređeno",
       "source": "Nova ekonomija",
       "source_url": "https://novaekonomija.rs/vesti-iz-zemlje/zaposleni-predlazu-resenja-za-probleme-u-hitnoj-pomoci-neki-pacijenti-cekaju-do-100-minuta-na-upucivanje-ekipe",
-      "published_at": "2026-12-23T12:08+00:00",
-      "verification_status": "preneto_iz_izvora"
-    },
-    {
-      "id": "9833d2f85bae7aae3759",
-      "title": "OPŠTINA OBRENOVAC: Predloženo rešenje da se bolje organizuje saobraćaj, ovo je plan",
-      "summary": "",
-      "category": "Društvo",
-      "region": "Neodređeno",
-      "source": "Kurir",
-      "source_url": "https://www.kurir.rs/vesti/beograd/10200471/predlog-za-bolju-organizaciju-saobracaja-u-baricu-i-obrenovcu",
       "published_at": "2026-12-23T12:08+00:00",
       "verification_status": "preneto_iz_izvora"
     },
@@ -343,17 +849,6 @@
       "verification_status": "preneto_iz_izvora"
     },
     {
-      "id": "79930112379428394226",
-      "title": "BIVŠI CRNOGORSKI MINISTAR OPLEO PO SRBIJI - ŽESTOK NAPAD NA NOVU VLAST Udario na Šoškića, pa pozvao BiH, Crnu Goru i tzv. Kosovo da se udruže",
-      "summary": "",
-      "category": "Politika",
-      "region": "Srbija",
-      "source": "Kurir",
-      "source_url": "https://www.kurir.rs/vesti/politika/10200468/bivsi-ministar-spoljnih-poslova-crne-gore-izneo-optuzbe-na-racun-srbije",
-      "published_at": "2026-12-23T12:07+00:00",
-      "verification_status": "preneto_iz_izvora"
-    },
-    {
       "id": "d1380dccb49ffe1e3761",
       "title": "Francuski vojnici ušli u Ukrajinu! Čitavom misijom komanduje general, vlasti iz Pariza potvrdile sve",
       "summary": "",
@@ -372,28 +867,6 @@
       "region": "Neodređeno",
       "source": "Blic",
       "source_url": "https://www.blic.rs/zabava/voditeljka-izdaje-luksuznu-kucu-na-avali-ima-ogroman-bazen-i-video-nadzor/4ylw9p7",
-      "published_at": "2026-12-23T12:06+00:00",
-      "verification_status": "preneto_iz_izvora"
-    },
-    {
-      "id": "e5598c4260caf45557e9",
-      "title": "\"RODIO SE SIN\" Marija Šerifović se oglasila iz porodilišta, sa njom i Jovana! Veliko slavlje u porodici Pajić",
-      "summary": "",
-      "category": "Društvo",
-      "region": "Neodređeno",
-      "source": "Kurir",
-      "source_url": "https://www.kurir.rs/stars/10200465/marija-serifovic-objavila-radosnu-vest-iz-porodilista",
-      "published_at": "2026-12-23T12:06+00:00",
-      "verification_status": "preneto_iz_izvora"
-    },
-    {
-      "id": "b3187bc45fd98b6cd8af",
-      "title": "SRBIJA PROTIV KOMŠIJA PRED POČETAK KVALIFIKACIJA! Zakazane dve utakmice Orlova, evo kada i gde će igrati!",
-      "summary": "",
-      "category": "Sport",
-      "region": "Srbija",
-      "source": "Kurir",
-      "source_url": "https://www.kurir.rs/sport/fudbal/10200459/srbija-protiv-komsija-pred-pocetak-kvalifikacija-za-euro",
       "published_at": "2026-12-23T12:06+00:00",
       "verification_status": "preneto_iz_izvora"
     },
@@ -508,13 +981,13 @@
       "verification_status": "preneto_iz_izvora"
     },
     {
-      "id": "beb44c14380556be11a4",
-      "title": "Сазнајемо: Андрија Мандић напушта извршну власт у Црној Гори",
+      "id": "96b281d5bd799d92c71e",
+      "title": "Buč Kesidi, KOIKOI, Marko Nastić i brojni drugi izvođači na Komuna Winter Festivalu",
       "summary": "",
-      "category": "Društvo",
+      "category": "Zabava",
       "region": "Neodređeno",
-      "source": "Politika",
-      "source_url": "https://www.politika.rs/scc/clanak/813899/saznajemo-andrija-mandic-napusta-izvrsnu-vlast-u-crnoj-gori",
+      "source": "Nedeljnik",
+      "source_url": "https://www.nedeljnik.rs/buc-kesidi-koikoi-marko-nastic-i-brojni-drugi-izvodjaci-na-komuna-winter-festivalu/",
       "published_at": "2026-12-23T12:00+00:00",
       "verification_status": "preneto_iz_izvora"
     },
@@ -530,28 +1003,6 @@
       "verification_status": "preneto_iz_izvora"
     },
     {
-      "id": "62faca8ab109edbc294b",
-      "title": "Usijao se telefon Hitne pomoći u ovom gradu: Evo šta je najviše mučilo građane",
-      "summary": "",
-      "category": "Društvo",
-      "region": "Neodređeno",
-      "source": "Informer",
-      "source_url": "https://informer.rs/drustvo/srbija/1181038/hitna-pomoc-kragujevac-intervencije",
-      "published_at": "2026-12-23T12:00+00:00",
-      "verification_status": "preneto_iz_izvora"
-    },
-    {
-      "id": "96b281d5bd799d92c71e",
-      "title": "Buč Kesidi, KOIKOI, Marko Nastić i brojni drugi izvođači na Komuna Winter Festivalu",
-      "summary": "",
-      "category": "Zabava",
-      "region": "Neodređeno",
-      "source": "Nedeljnik",
-      "source_url": "https://www.nedeljnik.rs/buc-kesidi-koikoi-marko-nastic-i-brojni-drugi-izvodjaci-na-komuna-winter-festivalu/",
-      "published_at": "2026-12-23T12:00+00:00",
-      "verification_status": "preneto_iz_izvora"
-    },
-    {
       "id": "6bfe45ad207e9f9b9f4c",
       "title": "Corax za 23. decembar 2026. /Iz arhive Danasa/",
       "summary": "",
@@ -563,24 +1014,35 @@
       "verification_status": "preneto_iz_izvora"
     },
     {
-      "id": "19a31663c1a000a2a776",
-      "title": "CECA ŠARIĆ O TUČI SA NAOMI KEMBEL: Sve se desilo u Monaku, pored njih bio Ronaldo: Jel ti znaš ko sam ja?",
+      "id": "beb44c14380556be11a4",
+      "title": "Сазнајемо: Андрија Мандић напушта извршну власт у Црној Гори",
       "summary": "",
       "category": "Društvo",
       "region": "Neodređeno",
-      "source": "Kurir",
-      "source_url": "https://www.kurir.rs/stars/10200456/incident-u-monaku-ceca-i-naomi-kembel",
+      "source": "Politika",
+      "source_url": "https://www.politika.rs/scc/clanak/813899/saznajemo-andrija-mandic-napusta-izvrsnu-vlast-u-crnoj-gori",
       "published_at": "2026-12-23T12:00+00:00",
       "verification_status": "preneto_iz_izvora"
     },
     {
-      "id": "f0707376930618b9e938",
-      "title": "Poslednje javno pojavljivanje Klinta Istvuda na događaju posvećenom zaštiti prirode",
+      "id": "62faca8ab109edbc294b",
+      "title": "Usijao se telefon Hitne pomoći u ovom gradu: Evo šta je najviše mučilo građane",
       "summary": "",
       "category": "Društvo",
       "region": "Neodređeno",
-      "source": "Telegraf",
-      "source_url": "https://www.telegraf.rs/pop-i-kultura/film-tv/4456895-poslednje-javno-pojavljivanje-klinta-istvuda-na-dogadjaju-posvecenom-zastiti-prirode",
+      "source": "Informer",
+      "source_url": "https://informer.rs/drustvo/srbija/1181038/hitna-pomoc-kragujevac-intervencije",
+      "published_at": "2026-12-23T12:00+00:00",
+      "verification_status": "preneto_iz_izvora"
+    },
+    {
+      "id": "2658b987d6d51b74980c",
+      "title": "Iliju Srdanovića pitali da li će biti Ministar zdravlja: Evo šta je odgovorio",
+      "summary": "",
+      "category": "Politika",
+      "region": "Neodređeno",
+      "source": "Espreso",
+      "source_url": "https://www.espreso.co.rs/vesti/politika/1636406/iliju-srdanovica-pitali-da-li-ce-biti-ministar-zdravlja",
       "published_at": "2026-12-23T11:59+00:00",
       "verification_status": "preneto_iz_izvora"
     },
@@ -607,39 +1069,6 @@
       "verification_status": "preneto_iz_izvora"
     },
     {
-      "id": "3455a2ea2195565e306b",
-      "title": "Evropa uložila 3 milijarde u robote u 2026, želi da parira SAD i Kini: Stižu AI humanoidi i u nemačke fabrike",
-      "summary": "",
-      "category": "Ekonomija",
-      "region": "Svet",
-      "source": "Blic",
-      "source_url": "https://www.blic.rs/biznis/vesti/evropa-ulozila-3-milijarde-u-robote-u-2026/ymsc9mj",
-      "published_at": "2026-12-23T11:58+00:00",
-      "verification_status": "preneto_iz_izvora"
-    },
-    {
-      "id": "0b5e00c09cbf5b27b064",
-      "title": "Viktorija ima celijakiju od 27. godine: Porodica je prilagodila božićnu večeru i oduševila hiljade ljudi",
-      "summary": "",
-      "category": "Društvo",
-      "region": "Neodređeno",
-      "source": "Telegraf",
-      "source_url": "https://ona.telegraf.rs/fitnes-i-zdravlje/4456876-viktorija-ima-celijakiju-od-27-godine-porodica-je-prilagodila-bozicnu-veceru-i-odusevila-hiljade-ljudi",
-      "published_at": "2026-12-23T11:58+00:00",
-      "verification_status": "preneto_iz_izvora"
-    },
-    {
-      "id": "7c90251ed78e6bf63ce7",
-      "title": "Od festivala do depozitnog sistema: Šta nas iskustva iz Srbije uče o budućnosti reciklaže?",
-      "summary": "",
-      "category": "Zabava",
-      "region": "Srbija",
-      "source": "Danas",
-      "source_url": "https://www.danas.rs/vesti/drustvo/od-festivala-do-depozitnog-sistema-sta-nas-iskustva-iz-srbije-uce-o-buducnosti-reciklaze/",
-      "published_at": "2026-12-23T11:58+00:00",
-      "verification_status": "preneto_iz_izvora"
-    },
-    {
       "id": "f375fa3696707263cb11",
       "title": "Evropska komisija: Ukoliko Srbija odluči da nastavi svoj put ka EU, biće ključno da se uskladi sa geopolitičkim pozicijama Unije",
       "summary": "",
@@ -648,28 +1077,6 @@
       "source": "N1",
       "source_url": "https://n1info.rs/vesti/evropska-komisija-ukoliko-srbija-odluci-da-nastavi-svoj-put-ka-eu-bice-kljucno-da-se-uskladi-sa-geopolitickim-pozicijama-unije/",
       "published_at": "2026-12-23T11:57+00:00",
-      "verification_status": "preneto_iz_izvora"
-    },
-    {
-      "id": "7d6791c455fdc5b26646",
-      "title": "IMOVINSKA KARTA ILIJE SRDANOVIĆA: Prima tri plate - evo šta sve poseduje od nepokretnosti",
-      "summary": "",
-      "category": "Ekonomija",
-      "region": "Neodređeno",
-      "source": "Novosti",
-      "source_url": "https://www.novosti.rs/vesti/politika/1683480/imovinska-karta-ilije-srdanovica-prima-tri-plate-evo-sta-sve-poseduje-nepokretnosti",
-      "published_at": "2026-12-23T11:57+00:00",
-      "verification_status": "preneto_iz_izvora"
-    },
-    {
-      "id": "f61b7e7780abb45be8b2",
-      "title": "Nagrada \"Nebojša Popović\" kolektivu Nezavisnog filmskog centra Filmart",
-      "summary": "",
-      "category": "Zabava",
-      "region": "Neodređeno",
-      "source": "Nova.rs",
-      "source_url": "https://nova.rs/kultura/nagrada-nebojsa-popovic-kolektivu-nezavisnog-filmskog-centra-filmart/",
-      "published_at": "2026-12-23T11:56+00:00",
       "verification_status": "preneto_iz_izvora"
     },
     {
@@ -684,13 +1091,13 @@
       "verification_status": "preneto_iz_izvora"
     },
     {
-      "id": "cddf0aaca7709bca1825",
-      "title": "HOROR VESTI - NESTAO BRAT STERLINGA BRAUNA: \"Molim vas sve da se pomolite za Šenona, on nije dobro...\"",
+      "id": "f61b7e7780abb45be8b2",
+      "title": "Nagrada \"Nebojša Popović\" kolektivu Nezavisnog filmskog centra Filmart",
       "summary": "",
-      "category": "Sport",
+      "category": "Zabava",
       "region": "Neodređeno",
-      "source": "Kurir",
-      "source_url": "https://www.kurir.rs/sport/kosarka/10200451/nestao-brat-sterlinga-brauna",
+      "source": "Nova.rs",
+      "source_url": "https://nova.rs/kultura/nagrada-nebojsa-popovic-kolektivu-nezavisnog-filmskog-centra-filmart/",
       "published_at": "2026-12-23T11:56+00:00",
       "verification_status": "preneto_iz_izvora"
     },
@@ -717,25 +1124,14 @@
       "verification_status": "preneto_iz_izvora"
     },
     {
-      "id": "27f6f5cd6146e20b12d0",
-      "title": "Трамп одао почаст Клинту Иствуду снимком његовог сатиричног обраћања Обами",
+      "id": "083a17ff7ed2a1b164de",
+      "title": "Zemljotres pogodio Bosnu i Hercegovinu! Osetio se i u Hrvatskoj",
       "summary": "",
       "category": "Društvo",
-      "region": "Neodređeno",
-      "source": "Politika",
-      "source_url": "https://www.politika.rs/scc/clanak/813898/tramp-odao-pocast-klintu-istvudu-snimkom-njegovog-satiricnog-obracanja-obami",
-      "published_at": "2026-12-23T11:55+00:00",
-      "verification_status": "preneto_iz_izvora"
-    },
-    {
-      "id": "0cbc987dc584bb76565f",
-      "title": "Nastavnik napao učenika u Pančevu",
-      "summary": "",
-      "category": "Društvo",
-      "region": "Srbija",
-      "source": "Danas",
-      "source_url": "https://www.danas.rs/vesti/drustvo/nastavnik-napao-ucenika-u-pancevu/",
-      "published_at": "2026-12-23T11:55+00:00",
+      "region": "Svet",
+      "source": "Espreso",
+      "source_url": "https://www.espreso.co.rs/svet/bosna/1636407/zemljotres-pogodio-bosnu-i-hercegovinu",
+      "published_at": "2026-12-23T11:54+00:00",
       "verification_status": "preneto_iz_izvora"
     },
     {
@@ -747,28 +1143,6 @@
       "source": "B92",
       "source_url": "https://www.b92.net/info/politika/296065/vucic-objavio-video-sa-sapicevom-zamenicom-vesnom-vidovic-tvrde-da-ce-grad-nastaviti-da-funkcionise-video/vest",
       "published_at": "2026-12-23T11:54+00:00",
-      "verification_status": "preneto_iz_izvora"
-    },
-    {
-      "id": "75b3dcab1c2cc717996b",
-      "title": "Poznat datum zahlađenja: Sneg stiže u Srbiju, zabeleće se i gradovi",
-      "summary": "",
-      "category": "Vreme",
-      "region": "Srbija",
-      "source": "Telegraf",
-      "source_url": "https://www.telegraf.rs/vesti/srbija/4456839-poznat-datum-zahladjenja-sneg-stize-u-srbiju-zabelece-se-i-gradovi",
-      "published_at": "2026-12-23T11:54+00:00",
-      "verification_status": "preneto_iz_izvora"
-    },
-    {
-      "id": "41ba31449907c69623a8",
-      "title": "Србија у јуну игра против Северне Македоније и Бугарске",
-      "summary": "",
-      "category": "Sport",
-      "region": "Neodređeno",
-      "source": "Politika",
-      "source_url": "https://www.politika.rs/scc/clanak/813897/sport/srbija-u-junu-igra-protiv-severne-makedonije-i-bugarske",
-      "published_at": "2026-12-23T11:53+00:00",
       "verification_status": "preneto_iz_izvora"
     },
     {
@@ -794,61 +1168,6 @@
       "verification_status": "preneto_iz_izvora"
     },
     {
-      "id": "2f847795d6139590118f",
-      "title": "NOVI SUKOB NA POMOLU?! Pakistanski avioni zasuli bombama provinciju Paktika: Poginulo 12 civila, uglavnom žena i dece",
-      "summary": "",
-      "category": "Društvo",
-      "region": "Neodređeno",
-      "source": "Blic",
-      "source_url": "https://www.blic.rs/vesti/svet/u-pakistanskim-vazdusnim-napadima-na-avganistan-poginulo-12-civilauglavnom-zena-i/6lnl7kk",
-      "published_at": "2026-12-23T11:53+00:00",
-      "verification_status": "preneto_iz_izvora"
-    },
-    {
-      "id": "e716e2d4135684b5ad0b",
-      "title": "\"RODIO SE SIN MALI GOSPODIN\" Marija Šerifović i Jovana Pajić podelile srećne vesti o prinovi, pevačicin brat ne skida osmeh: \"Pajići volim vas\"",
-      "summary": "",
-      "category": "Zabava",
-      "region": "Neodređeno",
-      "source": "Blic",
-      "source_url": "https://www.blic.rs/zabava/rodio-se-sin-marija-serifovic-i-jovana-pajic-podelile-srecne-vesti/xg89lke",
-      "published_at": "2026-12-23T11:53+00:00",
-      "verification_status": "preneto_iz_izvora"
-    },
-    {
-      "id": "500ff9c25763d1c36538",
-      "title": "Promene u APR: Nove šifre delatnosti od 1. januara",
-      "summary": "",
-      "category": "Društvo",
-      "region": "Neodređeno",
-      "source": "Danas",
-      "source_url": "https://www.danas.rs/vesti/ekonomija/nove-sifre-delatnosti/",
-      "published_at": "2026-12-23T11:53+00:00",
-      "verification_status": "preneto_iz_izvora"
-    },
-    {
-      "id": "c5a012262cf228a50ac4",
-      "title": "Beograd bruji o slavlju Jovane Tipšin: Isplivali snimci sa gala žurke - Slavljenica izgledala kao milion dolara",
-      "summary": "",
-      "category": "Društvo",
-      "region": "Srbija",
-      "source": "Informer",
-      "source_url": "https://informer.rs/dzet-set/estrada/1181068/jovana-tipsin-rodjendan-slavlje",
-      "published_at": "2026-12-23T11:52+00:00",
-      "verification_status": "preneto_iz_izvora"
-    },
-    {
-      "id": "e6e35cb2b3c62d913017",
-      "title": "Додељено 467 уговора родитељима неговатељима широм Србије",
-      "summary": "",
-      "category": "Društvo",
-      "region": "Neodređeno",
-      "source": "Politika",
-      "source_url": "https://www.politika.rs/scc/clanak/813896/dodeljeno-467-ugovora-roditeljima-negovateljima-sirom-srbije",
-      "published_at": "2026-12-23T11:52+00:00",
-      "verification_status": "preneto_iz_izvora"
-    },
-    {
       "id": "e69248ed338e43e3bcb8",
       "title": "Mirko Poledica objasnio kako je izabran mandatar: \"Niko me nije zvao da lobira\"",
       "summary": "",
@@ -856,6 +1175,17 @@
       "region": "Neodređeno",
       "source": "Mondo Sport",
       "source_url": "https://mondo.rs/Sport/Fudbal/a2330612/mirko-poledica-o-izboru-mandatara-vlade-srbije.html",
+      "published_at": "2026-12-23T11:51+00:00",
+      "verification_status": "preneto_iz_izvora"
+    },
+    {
+      "id": "53d92d84744faa1384ce",
+      "title": "SNS JE UPRAVO OVDE IZGUBIO VLAST!",
+      "summary": "",
+      "category": "Društvo",
+      "region": "Srbija",
+      "source": "Espreso",
+      "source_url": "https://www.espreso.co.rs/vesti/politika/1636405/sns-je-upravo-ovde-izgubio-vlast",
       "published_at": "2026-12-23T11:51+00:00",
       "verification_status": "preneto_iz_izvora"
     },
@@ -882,25 +1212,14 @@
       "verification_status": "preneto_iz_izvora"
     },
     {
-      "id": "7d280373f5865f28a268",
-      "title": "Odbor za prava deteta formirao Radnu grupu za inicijative, peticije i predloge",
+      "id": "71081955d2f371fb0718",
+      "title": "ISPLIVALE ŠOK TVRDNJE O DUGOVIMA DALILE DRAGOJEVIĆ! Stigle PRETNJE od ove žene \"TEČE TI KAMATA, ČEKAMO TE U SRBIJI\"",
       "summary": "",
       "category": "Društvo",
-      "region": "Neodređeno",
-      "source": "Blic",
-      "source_url": "https://www.blic.rs/vesti/drustvo/odbor-za-prava-deteta-formirao-radnu-grupu-za-inicijative-peticije-i-predloge/y8mggzm",
-      "published_at": "2026-12-23T11:51+00:00",
-      "verification_status": "preneto_iz_izvora"
-    },
-    {
-      "id": "83e6d32bb88e1deae17d",
-      "title": "\"Kad se penzionišem, biću debeli gad, ne interesuje me dijeta\": UFC borac jedva čeka kraj karijere zbog hrane",
-      "summary": "",
-      "category": "Sport",
       "region": "Srbija",
-      "source": "Telegraf",
-      "source_url": "https://www.telegraf.rs/sport/fight-club/4456931-kad-se-penzionisem-bicu-debeli-gad-ne-interesuje-me-dijeta-ufc-borac-jedva-ceka-kraj-karijere-zbog-hrane",
-      "published_at": "2026-12-23T11:51+00:00",
+      "source": "Espreso",
+      "source_url": "https://www.espreso.co.rs/showbiz/zvezde/1636404/vesna-rivas-iznela-sve-o-dalilinom-zivotu",
+      "published_at": "2026-12-23T11:50+00:00",
       "verification_status": "preneto_iz_izvora"
     },
     {
@@ -926,39 +1245,6 @@
       "verification_status": "preneto_iz_izvora"
     },
     {
-      "id": "bcdd728d1cf429156712",
-      "title": "OVO JE NAJMANjA FUDBALSKA LIGA NA SVETU! Dva kluba, jedan stadion i isti derbi svakog vikenda (VIDEO)",
-      "summary": "",
-      "category": "Sport",
-      "region": "Neodređeno",
-      "source": "Novosti",
-      "source_url": "https://www.novosti.rs/sport/fudbal/1683473/ovo-najmanja-fudbalska-liga-svetu-dva-kluba-jedan-stadion-isti-derbi-svakog-vikenda-video",
-      "published_at": "2026-12-23T11:49+00:00",
-      "verification_status": "preneto_iz_izvora"
-    },
-    {
-      "id": "6b484621d9be8cac2b78",
-      "title": "Recikleri demantuju ministarku Pavkov: Nismo bili u radnoj grupi za izmenu zakon jer ste nas ignorisali, a na podsticaje nemamo pravo",
-      "summary": "",
-      "category": "Politika",
-      "region": "Neodređeno",
-      "source": "N1",
-      "source_url": "https://n1info.rs/zeleni-kutak/recikleri-demantuju-ministarku-pavkov-nismo-bili-u-radnoj-grupi-za-izmenu-zakon-jer-ste-nas-ignorisali-a-na-podsticaje-nemamo-pravo/",
-      "published_at": "2026-12-23T11:49+00:00",
-      "verification_status": "preneto_iz_izvora"
-    },
-    {
-      "id": "b4ea3db25b08f9c67ebc",
-      "title": "Novi stanovnici zoo-vrta u Budimpešti: Mladunci ugroženog persijskog leoparda (FOTO)",
-      "summary": "",
-      "category": "Društvo",
-      "region": "Neodređeno",
-      "source": "N1",
-      "source_url": "https://n1info.rs/magazin/lifestyle/najsladji-noviteti-u-budimpesti-zoo-prvi-put-pokazao-mladunce-persijskog-leoparda/",
-      "published_at": "2026-12-23T11:49+00:00",
-      "verification_status": "preneto_iz_izvora"
-    },
-    {
       "id": "b566a18a134b20e4f225",
       "title": "Našu voditeljku opljačkali u Barseloni: Ostala bez pasoša i telefona, sad uspela da se oglasi javno (Foto)",
       "summary": "",
@@ -967,28 +1253,6 @@
       "source": "Mondo",
       "source_url": "https://mondo.rs/Zabava/Zvezde-i-tracevi/a2330609/nasu-voditeljku-opljackali-u-barseloni-ostala-bez-svega.html",
       "published_at": "2026-12-23T11:48+00:00",
-      "verification_status": "preneto_iz_izvora"
-    },
-    {
-      "id": "8aa3c30fe70e1c779c5a",
-      "title": "\"Die Antwoord\" nastupa u Beogradu: Južnoafrička rep-rejv senzacija se vraća u Srbiju posle 11 godina",
-      "summary": "",
-      "category": "Društvo",
-      "region": "Srbija",
-      "source": "Blic",
-      "source_url": "https://www.blic.rs/kultura/die-antwoord-dolaze-u-luku-beograd-prvi-koncert-u-srbiji-posle-11-godina/tz9j6y3",
-      "published_at": "2026-12-23T11:48+00:00",
-      "verification_status": "preneto_iz_izvora"
-    },
-    {
-      "id": "4c4b3773513154137b9f",
-      "title": "Marta Kos: Veze Srbije s Rusijom ostaju prepreka",
-      "summary": "",
-      "category": "Društvo",
-      "region": "Neodređeno",
-      "source": "Nova.rs",
-      "source_url": "https://nova.rs/vesti/politika/marta-kos-veze-srbije-s-rusijom-ostaju-prepreka/",
-      "published_at": "2026-12-23T11:47+00:00",
       "verification_status": "preneto_iz_izvora"
     },
     {
@@ -1003,13 +1267,24 @@
       "verification_status": "preneto_iz_izvora"
     },
     {
-      "id": "68d8c333104602e07d7e",
-      "title": "Udarna poruka iz Amerike! Novinarka iz Bele kuće oštro o izboru Šoškića za mandatara",
+      "id": "4c4b3773513154137b9f",
+      "title": "Marta Kos: Veze Srbije s Rusijom ostaju prepreka",
       "summary": "",
-      "category": "Politika",
+      "category": "Društvo",
       "region": "Neodređeno",
-      "source": "Informer",
-      "source_url": "https://informer.rs/politika/vesti/1181070/amerika-ksenija-pavlovic-mekatir-dejan-soskic",
+      "source": "Nova.rs",
+      "source_url": "https://nova.rs/vesti/politika/marta-kos-veze-srbije-s-rusijom-ostaju-prepreka/",
+      "published_at": "2026-12-23T11:47+00:00",
+      "verification_status": "preneto_iz_izvora"
+    },
+    {
+      "id": "78fcb1963297de584029",
+      "title": "OTIŠAO PO MIŠIĆE, A PROBUDIO SE SA JAKIM \"TROJKAMA\" Kad je anestezija popustila dobio NERVNI SLOM, a hirurg... FOTO",
+      "summary": "",
+      "category": "Društvo",
+      "region": "Neodređeno",
+      "source": "Espreso",
+      "source_url": "https://www.espreso.co.rs/svet/planeta/1636395/otisao-po-misice-pa-se-probudio-sa-zenskim-grudima",
       "published_at": "2026-12-23T11:46+00:00",
       "verification_status": "preneto_iz_izvora"
     },
@@ -1025,6 +1300,17 @@
       "verification_status": "preneto_iz_izvora"
     },
     {
+      "id": "fb5d0abb0291365e34f7",
+      "title": "\"Nisu to bezuspešni pokušaji balansiranja, već realnost\" Šoškić o odnosu Srbije prema Rusiji, EU, Kini i SAD",
+      "summary": "",
+      "category": "Društvo",
+      "region": "Neodređeno",
+      "source": "Espreso",
+      "source_url": "https://www.espreso.co.rs/vesti/politika/1636402/soskic-o-odnosu-srbije-prema-rusiji-eu-kini-i-sad",
+      "published_at": "2026-12-23T11:45+00:00",
+      "verification_status": "preneto_iz_izvora"
+    },
+    {
       "id": "a448811c67c42735f748",
       "title": "Neko je još 2012. godine \"predvideo\" da će Dejan Šoškić postati premijer Srbije: Pronašli smo komentar star 14 godina",
       "summary": "",
@@ -1033,50 +1319,6 @@
       "source": "Nova.rs",
       "source_url": "https://nova.rs/magazin/prica-se/neko-je-jos-2012-godine-predvideo-da-ce-dejan-soskic-postati-premijer-srbije-pronasli-smo-komentar-star-14-godina/",
       "published_at": "2026-12-23T11:45+00:00",
-      "verification_status": "preneto_iz_izvora"
-    },
-    {
-      "id": "de57c8ecb6c096c5246c",
-      "title": "\"Ova faca, na setu u Zadruzi, sve dok joj čitaju šta po ugovoru sa Telekomom treba da dostavi, tako dobro i slikovito sumira propast Karleuše. Svirajte kraj.\"",
-      "summary": "",
-      "category": "Zabava",
-      "region": "Neodređeno",
-      "source": "Nova.rs",
-      "source_url": "https://nova.rs/zabava/showbiz/ova-faca-na-setu-u-zadruzi-sve-dok-joj-citaju-sta-po-ugovoru-sa-telekomom-treba-da-dostavi-tako-dobro-i-slikovito-sumira-propast-karleuse-svirajte-kraj/",
-      "published_at": "2026-12-23T11:45+00:00",
-      "verification_status": "preneto_iz_izvora"
-    },
-    {
-      "id": "2687176bc2028ff064ee",
-      "title": "Нова НБА франшиза: Лас Вегас улази у такмичење од 2029. године",
-      "summary": "",
-      "category": "Sport",
-      "region": "Neodređeno",
-      "source": "Politika",
-      "source_url": "https://www.politika.rs/scc/clanak/813894/sport/kosarka/nova-nba-fransiza-las-vegas-ulazi-u-takmicenje-od-2029-godine",
-      "published_at": "2026-12-23T11:45+00:00",
-      "verification_status": "preneto_iz_izvora"
-    },
-    {
-      "id": "2e4766e44bbe4c8285a4",
-      "title": "FSS zakazao dve utakmice za jun",
-      "summary": "",
-      "category": "Sport",
-      "region": "Svet",
-      "source": "Informer",
-      "source_url": "https://informer.rs/sport/fudbal/1181072/srbija-severna-makedonija-bugarska",
-      "published_at": "2026-12-23T11:45+00:00",
-      "verification_status": "preneto_iz_izvora"
-    },
-    {
-      "id": "7032da20e2e25089c8a4",
-      "title": "SNS izgubila vlast u Ivanjici: Očekuje se formiranje Privremenog organa i raspisivanje vanrednih lokalnih izbora",
-      "summary": "",
-      "category": "Politika",
-      "region": "Neodređeno",
-      "source": "Nova.rs",
-      "source_url": "https://nova.rs/vesti/politika/sns-izgubila-vlast-u-ivanjici-ocekuje-se-formiranje-privremenog-organa-i-raspisivanje-vanrednih-lokalnih-izbora/",
-      "published_at": "2026-12-23T11:44+00:00",
       "verification_status": "preneto_iz_izvora"
     },
     {
@@ -1102,17 +1344,6 @@
       "verification_status": "preneto_iz_izvora"
     },
     {
-      "id": "e60b6822620cffc868f5",
-      "title": "NOVI SAD `96: Klint Istvud snimao po Srbiji, kupao se na Štrandu i sunčao golišav na Petrovaradinu (Foto)",
-      "summary": "",
-      "category": "Društvo",
-      "region": "Neodređeno",
-      "source": "Novosti",
-      "source_url": "https://www.novosti.rs/scena/poznati/1683445/novi-sad-96-klint-istvud-snimao-srbiji-kupao-strandu-suncao-golisav-petrovaradinu-foto",
-      "published_at": "2026-12-23T11:42+00:00",
-      "verification_status": "preneto_iz_izvora"
-    },
-    {
       "id": "d4350e9ca23408ae0f16",
       "title": "Pala vlast u Ivanjici, još dva odbornika SNS podnela ostavke",
       "summary": "",
@@ -1120,17 +1351,6 @@
       "region": "Srbija",
       "source": "OzonPress Čačak",
       "source_url": "https://www.ozonpress.net/politika/pala-vlast-u-ivanjici-jos-dva-odbornika-sns-podnela-ostavke/",
-      "published_at": "2026-12-23T11:41+00:00",
-      "verification_status": "preneto_iz_izvora"
-    },
-    {
-      "id": "053ca802bebfe5a7bae3",
-      "title": "ZEMLjOTRES U KOMŠILUKU: Evo gde je bio epicentar - \"Tresli se sto i prozori!\"",
-      "summary": "",
-      "category": "Društvo",
-      "region": "Neodređeno",
-      "source": "Novosti",
-      "source_url": "https://www.novosti.rs/planeta/region/1683469/zemljotres-komsiluku-evo-gde-bio-epicentar-tresli-sto-prozori",
       "published_at": "2026-12-23T11:41+00:00",
       "verification_status": "preneto_iz_izvora"
     },
@@ -1201,17 +1421,6 @@
       "verification_status": "preneto_iz_izvora"
     },
     {
-      "id": "e74f08bea0cdb8455ac7",
-      "title": "Srbija zakazala dve prijateljske utakmice za jun 2027",
-      "summary": "",
-      "category": "Sport",
-      "region": "Neodređeno",
-      "source": "Nova.rs",
-      "source_url": "https://nova.rs/sport/fudbal/srbija-zakazala-dve-prijateljske-utakmice-za-jun-2027/",
-      "published_at": "2026-12-23T11:38+00:00",
-      "verification_status": "preneto_iz_izvora"
-    },
-    {
       "id": "550031833080bc28c1ee",
       "title": "Karić čestitao Šoškiću: \"Ne sumnjam da ćete učiniti sve da okupite najstručnije i najčasnije ljude\"",
       "summary": "",
@@ -1245,6 +1454,17 @@
       "verification_status": "preneto_iz_izvora"
     },
     {
+      "id": "a473abe4994ef4135d3f",
+      "title": "Zvezda zakazala prvi test u Turskoj: Rijera dobio ozbiljnog rivala, možda kao najava za žreb LK?",
+      "summary": "",
+      "category": "Sport",
+      "region": "Neodređeno",
+      "source": "Espreso",
+      "source_url": "https://www.espreso.co.rs/sport/fudbal/1636403/zvezda-zakazala-prvi-test-u-turskoj-rijera-dobio-ozbiljnog-rivala-mozda-kao-najava-za-zreb-lk",
+      "published_at": "2026-12-23T11:37+00:00",
+      "verification_status": "preneto_iz_izvora"
+    },
+    {
       "id": "35fab1d011763e576ce9",
       "title": "Novac „Pčelice“ za prečišćivače vazduha u vrtićima otišao na pomoć zaposlenima, najavljuju ih za narednu godinu",
       "summary": "",
@@ -1252,17 +1472,6 @@
       "region": "Neodređeno",
       "source": "Južne vesti",
       "source_url": "https://www.juznevesti.com/drustvo/novac-pcelice-za-preciscivace-vazduha-u-vrticima-otisao-na-pomoc-zaposlenima-najavljuju-ih-za-narednu-godinu/",
-      "published_at": "2026-12-23T11:36+00:00",
-      "verification_status": "preneto_iz_izvora"
-    },
-    {
-      "id": "c0b740516043a85b8413",
-      "title": "Rumunski diplomata Kosmin Dobran novi ambasador EU u Srbiji",
-      "summary": "",
-      "category": "Društvo",
-      "region": "Neodređeno",
-      "source": "Espreso",
-      "source_url": "https://www.espreso.co.rs/vesti/politika/1636400/rumunski-diplomata-kosmin-dobran-novi-ambasador-eu-u-srbiji",
       "published_at": "2026-12-23T11:36+00:00",
       "verification_status": "preneto_iz_izvora"
     },
@@ -1278,14 +1487,14 @@
       "verification_status": "preneto_iz_izvora"
     },
     {
-      "id": "0663bd2f16fddf2a804b",
-      "title": "Udarno iz Kijeva! Dignut u vazduh automobil visokog oficira: Apsolutni šok u Ukrajini, od ovog udarca će se teško oporaviti",
+      "id": "86819b424a3b42932ded",
+      "title": "Da li su strane službe upozorile VBA i BIA na mogućnost diverzije u „Prvoj iskri“?",
       "summary": "",
       "category": "Društvo",
-      "region": "Svet",
-      "source": "Informer",
-      "source_url": "https://informer.rs/planeta/vesti/1181063/eksplodirao-automobil-gur-igor-iscenko",
-      "published_at": "2026-12-23T11:36+00:00",
+      "region": "Neodređeno",
+      "source": "Vreme",
+      "source_url": "https://vreme.com/vesti/baric-prva-iskra-prelevic-dragas-bezbednosne-sluzbe-istraga/",
+      "published_at": "2026-12-23T11:35+00:00",
       "verification_status": "preneto_iz_izvora"
     },
     {
@@ -1300,28 +1509,6 @@
       "verification_status": "preneto_iz_izvora"
     },
     {
-      "id": "86819b424a3b42932ded",
-      "title": "Da li su strane službe upozorile VBA i BIA na mogućnost diverzije u „Prvoj iskri“?",
-      "summary": "",
-      "category": "Društvo",
-      "region": "Neodređeno",
-      "source": "Vreme",
-      "source_url": "https://vreme.com/vesti/baric-prva-iskra-prelevic-dragas-bezbednosne-sluzbe-istraga/",
-      "published_at": "2026-12-23T11:35+00:00",
-      "verification_status": "preneto_iz_izvora"
-    },
-    {
-      "id": "e871d2a76413663559e9",
-      "title": "Просечна старост становништва Србије порасла на 44,2 године",
-      "summary": "",
-      "category": "Društvo",
-      "region": "Neodređeno",
-      "source": "Politika",
-      "source_url": "https://www.politika.rs/scc/clanak/813893/prosecna-starost-stanovnistva-srbije-porasla-na-44-2-godine",
-      "published_at": "2026-12-23T11:35+00:00",
-      "verification_status": "preneto_iz_izvora"
-    },
-    {
       "id": "e75e57974a27e4a005cf",
       "title": "Vulin: Pozivanje NATO istražitelja priprema za raskid Srbije sa Rusijom",
       "summary": "",
@@ -1330,17 +1517,6 @@
       "source": "Euronews Srbija",
       "source_url": "https://www.euronews.rs/srbija/politika/257823/vulin-poziv-nato-za-baric-je-odricanje-od-suvereniteta/vest",
       "published_at": "2026-12-23T11:34+00:00",
-      "verification_status": "preneto_iz_izvora"
-    },
-    {
-      "id": "94b3f80471bcff2dade0",
-      "title": "\"Imaćemo mudrog, duhovitog i odvažnog eksperta na čelu države!\" Bubnjević o izboru Šoškića za mandatara",
-      "summary": "",
-      "category": "Politika",
-      "region": "Neodređeno",
-      "source": "Espreso",
-      "source_url": "https://www.espreso.co.rs/vesti/politika/1636398/slobodan-bubnjevic-o-izboru-soskica-za-mandatara",
-      "published_at": "2026-12-23T11:32+00:00",
       "verification_status": "preneto_iz_izvora"
     },
     {
@@ -1388,17 +1564,6 @@
       "verification_status": "preneto_iz_izvora"
     },
     {
-      "id": "88229a8d861ffc24dace",
-      "title": "Ova Božićna torta je čista fantazija: Prepuna oraha i čokolade, svaki minut pripreme se vraća na tanjiru",
-      "summary": "",
-      "category": "Društvo",
-      "region": "Neodređeno",
-      "source": "Espreso",
-      "source_url": "https://www.espreso.co.rs/lifestyle/zivot/1636396/starinski-recept-za-bozicnu-tortu",
-      "published_at": "2026-12-23T11:29+00:00",
-      "verification_status": "preneto_iz_izvora"
-    },
-    {
       "id": "a6864e2f69f5446890f7",
       "title": "Arnautović i Kostov najbolji strelci Crvene zvezde",
       "summary": "",
@@ -1410,39 +1575,6 @@
       "verification_status": "preneto_iz_izvora"
     },
     {
-      "id": "87db17596ad5f02bdbc3",
-      "title": "\"Nije to balansiranje, nego realnost\": Dejan Šoškić o odnosu Srbije prema Rusiji, EU, Kini i SAD",
-      "summary": "",
-      "category": "Društvo",
-      "region": "Neodređeno",
-      "source": "Mondo",
-      "source_url": "https://mondo.rs/Info/Politika/a2330585/dejan-soskic-o-geopolitickom-statusu-srbije.html",
-      "published_at": "2026-12-23T11:27+00:00",
-      "verification_status": "preneto_iz_izvora"
-    },
-    {
-      "id": "387329d0b1925933f2e8",
-      "title": "Zorica i Kemiš se posvađali na snimanju: Harmonikaš nakon toga napustio scenu Pinkovih Zvezda",
-      "summary": "",
-      "category": "Sport",
-      "region": "Srbija",
-      "source": "Mondo",
-      "source_url": "https://mondo.rs/Zabava/Zvezde-i-tracevi/a2330579/kemis-i-zorica-se-posvadjali-na-snimanju-pinkovih-zvezda.html",
-      "published_at": "2026-12-23T11:26+00:00",
-      "verification_status": "preneto_iz_izvora"
-    },
-    {
-      "id": "cc7e50c4a7f5cd9b5e8a",
-      "title": "Saša Ilić uskoro dobija nov posao? Ako se kockice poklope - ponovo će morati da vadi kestenje iz vatre!",
-      "summary": "",
-      "category": "Sport",
-      "region": "Neodređeno",
-      "source": "Espreso",
-      "source_url": "https://www.espreso.co.rs/sport/fudbal/1636397/sasa-ilic-uskoro-dobija-nov-posao-ako-se-kockice-poklope-ponovo-ce-morati-da-vadi-kestenje-iz-vatre",
-      "published_at": "2026-12-23T11:25+00:00",
-      "verification_status": "preneto_iz_izvora"
-    },
-    {
       "id": "843860c76200e58f8bd3",
       "title": "Sačekaćemo mi na sneg, još VIDEO",
       "summary": "",
@@ -1451,28 +1583,6 @@
       "source": "B92",
       "source_url": "https://www.b92.net/info/drustvo/296040/meteorolog-nema-snega-za-novu-godinu/vest",
       "published_at": "2026-12-23T11:25+00:00",
-      "verification_status": "preneto_iz_izvora"
-    },
-    {
-      "id": "d864c623cb4bc9a86a1f",
-      "title": "Kina udarila Ameriku tamo gde najviše boli: Sprema se zabrana koja bi mogla da parališe svetsku industriju!",
-      "summary": "",
-      "category": "Društvo",
-      "region": "Neodređeno",
-      "source": "Espreso",
-      "source_url": "https://www.espreso.co.rs/svet/planeta/1636394/kina-razmatra-zabranu-izvoza-retkih-zemnih-metala-zbog-americkog-zakona-o-cipovima",
-      "published_at": "2026-12-23T11:24+00:00",
-      "verification_status": "preneto_iz_izvora"
-    },
-    {
-      "id": "493153623a24fa26ca4d",
-      "title": "Poznato šta od imovine poseduje Miloš Vučević: Prijavio dva stana i garažu, evo i koliku platu prima",
-      "summary": "",
-      "category": "Ekonomija",
-      "region": "Svet",
-      "source": "Espreso",
-      "source_url": "https://www.espreso.co.rs/vesti/politika/1636393/imovina-i-plata-milosa-vucevica",
-      "published_at": "2026-12-23T11:23+00:00",
       "verification_status": "preneto_iz_izvora"
     },
     {
@@ -1553,17 +1663,6 @@
       "verification_status": "preneto_iz_izvora"
     },
     {
-      "id": "7430807198e57a624c8d",
-      "title": "ZGODNA CRNKA POSTALA NOVO LICE RTS-A! U senku bacila i poznate dame, šokiraće vas koliko puta je RAĐALA",
-      "summary": "",
-      "category": "Društvo",
-      "region": "Srbija",
-      "source": "Espreso",
-      "source_url": "https://www.espreso.co.rs/showbiz/zvezde/1636391/biljana-djajic-vodi-ovo-je-srbija",
-      "published_at": "2026-12-23T11:14+00:00",
-      "verification_status": "preneto_iz_izvora"
-    },
-    {
       "id": "464709ffc6b8842a4eea",
       "title": "Bejrut je blokiran, ponovo; Hezbolah izašao na ulice FOTO/VIDEO",
       "summary": "",
@@ -1583,17 +1682,6 @@
       "source": "Nedeljnik",
       "source_url": "https://www.nedeljnik.rs/lg-poziva-fanove-da-otkriju-caroliju-harija-potera-i-kamena-mudrosti/",
       "published_at": "2026-12-23T11:12+00:00",
-      "verification_status": "preneto_iz_izvora"
-    },
-    {
-      "id": "68d049c58cc8cab390eb",
-      "title": "Program 24.Beogradskog festivala igre",
-      "summary": "",
-      "category": "Zabava",
-      "region": "Srbija",
-      "source": "Nedeljnik",
-      "source_url": "https://www.nedeljnik.rs/program-24-beogradskog-festivala-igre/",
-      "published_at": "2026-12-23T11:11+00:00",
       "verification_status": "preneto_iz_izvora"
     },
     {
@@ -1627,17 +1715,6 @@
       "source": "Insajder",
       "source_url": "https://insajder.net/teme/pregled-cena-goriva-u-srbiji-tokom-godine-koliko-sada-kosta-pun-rezervoar-u-odnosu-na-januar",
       "published_at": "2026-12-23T11:06+00:00",
-      "verification_status": "preneto_iz_izvora"
-    },
-    {
-      "id": "7631ab860040fe0fea12",
-      "title": "Haos u Crnoj Gori; Specijalci redom hapse",
-      "summary": "",
-      "category": "Društvo",
-      "region": "Neodređeno",
-      "source": "B92",
-      "source_url": "https://www.b92.net/info/region/296046/haos-u-crnoj-gori-specijalci-redom-hapse/vest",
-      "published_at": "2026-12-23T11:05+00:00",
       "verification_status": "preneto_iz_izvora"
     },
     {
@@ -1696,17 +1773,6 @@
       "verification_status": "preneto_iz_izvora"
     },
     {
-      "id": "f3a641dfd1137a0b139f",
-      "title": "Putin najavio velike promene za Srbiju - evo o čemu se radi",
-      "summary": "",
-      "category": "Društvo",
-      "region": "Neodređeno",
-      "source": "Republika",
-      "source_url": "https://www.republika.rs/biznis/vesti/790293/vladimir-putin-trgovina-srbija",
-      "published_at": "2026-12-23T10:56+00:00",
-      "verification_status": "preneto_iz_izvora"
-    },
-    {
       "id": "acca87c6222526ab08b8",
       "title": "Prevoz đaka: Kako je skrojen tender od 30 miliona dinara i šta će biti na novom od 150 miliona?",
       "summary": "",
@@ -1714,17 +1780,6 @@
       "region": "Srbija",
       "source": "OzonPress Čačak",
       "source_url": "https://www.ozonpress.net/ekonomija/prevoz-djaka-kako-je-skrojen-tender-od-30-miliona-dinara-i-sta-ce-biti-na-novom-od-150-miliona/",
-      "published_at": "2026-12-23T10:55+00:00",
-      "verification_status": "preneto_iz_izvora"
-    },
-    {
-      "id": "734c98c76aea81632dc6",
-      "title": "Ovako izgleda plenum: Studenti ETF objavili fotku sa glasanja za mandatara (FOTO)",
-      "summary": "",
-      "category": "Društvo",
-      "region": "Neodređeno",
-      "source": "Republika",
-      "source_url": "https://www.republika.rs/vesti/politika/790292/kako-izgleda-studentski-plenum",
       "published_at": "2026-12-23T10:55+00:00",
       "verification_status": "preneto_iz_izvora"
     },
@@ -1770,39 +1825,6 @@
       "source": "Euronews Srbija",
       "source_url": "https://www.euronews.rs/srbija/drustvo/257824/obrenovac-voda-ispravna-cisterne-u-naseljima/vest",
       "published_at": "2026-12-23T10:50+00:00",
-      "verification_status": "preneto_iz_izvora"
-    },
-    {
-      "id": "8de89d0ec3428f9da47e",
-      "title": "Pobuna u Korintijansu: Igrači odbili da treniraju zbog kašnjenja zarada",
-      "summary": "",
-      "category": "Sport",
-      "region": "Neodređeno",
-      "source": "Mozzart Sport",
-      "source_url": "https://www.mozzartsport.com/fudbal/vesti/pobuna-u-korintijansu-igraci-odbili-da-treniraju-zbog-kasnjenja-zarada/562018",
-      "published_at": "2026-12-23T10:50+00:00",
-      "verification_status": "preneto_iz_izvora"
-    },
-    {
-      "id": "233ab963aa6a86d2ed0c",
-      "title": "Za koga je navijao Klint Istvud?",
-      "summary": "",
-      "category": "Sport",
-      "region": "Neodređeno",
-      "source": "B92 Sport",
-      "source_url": "https://www.b92.net/sport/svet-sporta/aktuelno/296022/klint-istvud-bio-je-veliki-zaljubljenik-u-sport/vest",
-      "published_at": "2026-12-23T10:46+00:00",
-      "verification_status": "preneto_iz_izvora"
-    },
-    {
-      "id": "5243ee3d862dc7255104",
-      "title": "Saičić o izborima, regionu, Bariču i Kosovu i Metohiji: Nikad nećemo priznati nezavisnost",
-      "summary": "",
-      "category": "Politika",
-      "region": "Srbija",
-      "source": "Republika",
-      "source_url": "https://www.republika.rs/vesti/politika/790291/radomir-saicic-intervju-predsednicki-izbori",
-      "published_at": "2026-12-23T10:43+00:00",
       "verification_status": "preneto_iz_izvora"
     },
     {
@@ -2535,17 +2557,6 @@
       "verification_status": "preneto_iz_izvora"
     },
     {
-      "id": "16c146e346f34d0ce62e",
-      "title": "Dejan Šoškić kandidat za mandatara",
-      "summary": "",
-      "category": "Društvo",
-      "region": "Neodređeno",
-      "source": "Mašina",
-      "source_url": "https://www.masina.rs/dejan-soskic-kandidat-za-mandatara/",
-      "published_at": "2026-12-23T03:06+00:00",
-      "verification_status": "preneto_iz_izvora"
-    },
-    {
       "id": "c7d805f3f522b0c3624a",
       "title": "Dejan Šoškić za mandatara",
       "summary": "",
@@ -3019,17 +3030,6 @@
       "source": "SDCafe Smederevo",
       "source_url": "https://sdcafe.rs/zasedao-stab-za-vanredne-situacije-u-lapovo-otislo-2-000-tona-otpada/",
       "published_at": "2026-12-21T15:22+00:00",
-      "verification_status": "preneto_iz_izvora"
-    },
-    {
-      "id": "d66bf268809b4574ca22",
-      "title": "Dođite, podržite: U toku tradicionalni humanitarni bazar u Gimnaziji",
-      "summary": "",
-      "category": "Društvo",
-      "region": "Svet",
-      "source": "SDCafe Smederevo",
-      "source_url": "https://sdcafe.rs/dodjite-podrzite-u-toku-tradicionalni-humanitarni-bazar-u-gimnaziji/",
-      "published_at": "2026-12-21T12:02+00:00",
       "verification_status": "preneto_iz_izvora"
     },
     {

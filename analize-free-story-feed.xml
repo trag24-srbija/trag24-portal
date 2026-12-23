@@ -1,9 +1,18 @@
 <?xml version='1.0' encoding='utf-8'?>
-<rss version="2.0">
+<rss xmlns:media="http://search.yahoo.com/mrss/" version="2.0">
   <channel>
     <title>TRAG 24 - Analize Story</title>
     <link>https://www.trag24.rs/analize.html</link>
     <description>Vertikalne kartice analiza TRAG 24</description>
     <language>sr-RS</language>
+    <item>
+      <title>Jovanov: SNS neće podržati Dejana Šoškića za mandatara Vlade Srbije</title>
+      <link>https://www.trag24.rs/analiza/ai-17e1b94278123b8f.html</link>
+      <guid isPermaLink="false">ai-17e1b94278123b8f</guid>
+      <description>Milenko Jovanov, zamenik šefa poslaničke grupe 'Aleksandar Vučić – Srbija pobeđuje', izjavio je da ta grupacija neće podržati Dejana Šoškića, mandatara Studentske liste za sastav Vlade Srbije.</description>
+      <media:content url="https://www.trag24.rs/slike/ai-17e1b94278123b8f-story.png?v=fe46c25e6150" medium="image" />
+      <enclosure url="https://www.trag24.rs/slike/ai-17e1b94278123b8f-story.png?v=fe46c25e6150" type="image/png" length="1926471" />
+      <pubDate>Wed, 23 Dec 2026 17:07:06 +0000</pubDate>
+    </item>
   </channel>
 </rss>

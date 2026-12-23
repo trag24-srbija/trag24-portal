@@ -9,6 +9,7 @@ import unicodedata
 import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from urllib.error import HTTPError
 from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
@@ -110,9 +111,10 @@ Return {"matches":[]} if evidence is insufficient."""
     body = {
         "model": "gpt-4.1-mini",
         "instructions": prompt,
-        "input": json.dumps({"now": now.isoformat(), "sources": source_text}, ensure_ascii=False),
+        "input": "Return the required JSON object. Source records follow.\n" + json.dumps({"now": now.isoformat(), "sources": source_text}, ensure_ascii=False),
         "text": {"format": {"type": "json_object"}},
         "max_output_tokens": 3200,
+        "store": False,
     }
     request = Request("https://api.openai.com/v1/responses",
                       data=json.dumps(body).encode(),
@@ -253,6 +255,15 @@ def main():
                     continue
                 if item:
                     matches[item["id"]] = merge(matches.get(item["id"]), item)
+        except HTTPError as error:
+            detail = ""
+            try:
+                fields = json.load(error).get("error", {})
+                detail = str(fields.get("param") or fields.get("code") or fields.get("type") or "")
+            except (ValueError, OSError, AttributeError):
+                pass
+            detail = re.sub(r"[^a-zA-Z0-9_.-]", "", detail)[:80]
+            raise SystemExit(f"AI obrada nije završena (HTTP {error.code}, {detail}).")
         except (OSError, ValueError, KeyError, TypeError, StopIteration) as error:
             print(f"AI obrada nije završena: {error}")
             raise SystemExit(1)

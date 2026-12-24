@@ -130,9 +130,37 @@ def parse_fixtures(payload, now):
     return fixtures
 
 
+def cached_fixtures(now):
+    """Read only the compact, attributed schedule supplied by TRAG's authorized free account."""
+    try:
+        cache = json.loads((ROOT / "sportski-prognoze.json").read_text(encoding="utf-8"))["fixture_schedule"]
+        generated = timestamp(cache["generated_at"])
+        if (cache["version"] != 1 or cache["source"] != "Football data provided by the Football-Data.org API"
+                or not now - dt.timedelta(hours=3) <= generated <= now):
+            return None
+        validated = {}
+        for f in cache["fixtures"]:
+            kickoff = timestamp(f["kickoff"])
+            if type(f["id"]) is not int or f["league"] not in DATA_LEAGUES or not now < kickoff <= now + WINDOW:
+                continue
+            if not all(isinstance(f[k], str) and 0 < len(f[k]) <= 75 for k in ("home", "away")):
+                continue
+            if not all(isinstance(f[k], list) and 0 < len(f[k]) <= 4 and all(
+                isinstance(a, str) and 0 < len(a) <= 75 for a in f[k]
+            ) for k in ("home_keys", "away_keys")):
+                continue
+            if team_key(f["home"]) not in f["home_keys"] or team_key(f["away"]) not in f["away_keys"]:
+                continue
+            validated[f["id"]] = {k: f[k] for k in ("id", "league", "kickoff", "home", "away", "home_keys", "away_keys")}
+        print("Sportski insajder: potvrđeni besplatni raspored:", len(validated), "utakmica.")
+        return validated
+    except (OSError, ValueError, TypeError, KeyError, AttributeError):
+        return None
+
+
 def fetch_fixtures(now, token):
     if not token:
-        return None
+        return cached_fixtures(now)
     # One request for the whole date window, not one per club or league.
     url = ("https://api.football-data.org/v4/matches?dateFrom=" + now.date().isoformat()
            + "&dateTo=" + (now + WINDOW + dt.timedelta(days=1)).date().isoformat())
@@ -140,7 +168,7 @@ def fetch_fixtures(now, token):
         return parse_fixtures(download(url, token), now)
     except (OSError, ValueError, TypeError, KeyError, AttributeError) as error:
         print("Sportski insajder: raspored trenutno nedostupan:", type(error).__name__)
-        return None
+        return cached_fixtures(now)
 
 
 def mentions_team(text, aliases):

@@ -33,11 +33,17 @@ jobs:
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: python scripts/update_sports_insider.py
+      - name: Izračunaj TRAG 24 prognozu (bez dodatne AI obrade)
+        continue-on-error: true
+        env:
+          FOOTBALL_DATA_API_KEY: ${{ secrets.FOOTBALL_DATA_API_KEY }}
+        run: python scripts/sports_forecast.py
       - name: Sačuvaj nove i dopunjene najave
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add sportski-insajder.json sportski-insajder.xml
+          if [ -f sportski-prognoze.json ]; then git add sportski-prognoze.json; fi
           if ! git diff --cached --quiet; then
             git commit -m "TRAG 24: osveži fudbalske najave"
             git pull --rebase origin main

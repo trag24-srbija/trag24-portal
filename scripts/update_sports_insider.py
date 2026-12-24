@@ -342,7 +342,14 @@ def reconcile(matches, item, fixtures):
     """Keep an existing public identity for the same confirmed fixture."""
     provider = item.get("fixture_id")
     if provider is None:
-        return item
+        # An API outage must not create a second card for a known match.
+        found = [m for m in matches.values() if m["league"] == item["league"]
+                 and team_key(m["home"]) == team_key(item["home"])
+                 and team_key(m["away"]) == team_key(item["away"])
+                 and timestamp(m["kickoff"]) == timestamp(item["kickoff"])]
+        if len(found) == 1:
+            return dict(item, id=found[0]["id"], home=found[0]["home"], away=found[0]["away"])
+        return None if len(found) > 1 else item
     f = (fixtures or {}).get(provider)
     if not f:
         return item

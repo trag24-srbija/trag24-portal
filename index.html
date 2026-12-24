@@ -186,6 +186,11 @@ if ('serviceWorker' in navigator) {
   .insider-brief h4 { font-size: .95rem; margin: 12px 0 4px; }
   .insider-brief p { margin: 0 0 8px; }
   .insider-brief a { font-size: .8rem; text-decoration: underline; }
+  .insider-forecast { margin: 14px 0 6px; padding: 12px 14px; color: #101a2b; border: 1px solid #b18b3e; border-radius: 10px; background: linear-gradient(115deg,#e8bb65,#ffebac 54%,#e8b65c); }
+  .insider-forecast h4 { margin: 0 0 4px; letter-spacing: .04em; }
+  .insider-forecast-score { display: block; font-size: 26px; font-weight: 900; line-height: 1.3; }
+  .insider-forecast p { margin: 4px 0; }
+  .insider-forecast a { color: #101a2b; }
   .insider-brief .insider-interpretation { border-top: 1px solid #b49a5c; padding-top: 6px; }
   #sports-insider-description { margin: 0 0 14px; color: #46546b; font-size: .92rem; }
 </style>
@@ -909,7 +914,7 @@ function sportsInsiderFeed(now = Date.now()) {
       source_url: sourceUrl,
       published_at: match.published_at,
       match_sources: match.sources,
-      match_details: {statements, information, analysis: match.analysis || null},
+      match_details: {statements, information, analysis: match.analysis || null, forecast: match.forecast || null},
     };
   });
 }
@@ -980,6 +985,44 @@ function addInsiderBrief(card, detail, sources) {
     }
     box.append(h, p);
   }
+  const forecast = detail.forecast;
+  const panel = document.createElement('section');
+  panel.className = 'insider-forecast';
+  const forecastTitle = document.createElement('h4');
+  forecastTitle.textContent = '◆ TRAG 24 PROGNOZA';
+  panel.append(forecastTitle);
+  const valid = forecast && forecast.version === 'TRAG-24-1.0' &&
+    Array.isArray(forecast.score) && forecast.score.length === 2 &&
+    forecast.score.every(n => Number.isInteger(n) && n >= 0 && n <= 12) &&
+    Array.isArray(forecast.expected_goals) && forecast.expected_goals.length === 2 &&
+    forecast.expected_goals.every(n => Number.isFinite(n) && n >= 0 && n <= 20) &&
+    typeof forecast.data_through === 'string' &&
+    Date.now() - Date.parse(forecast.data_through) <= 14 * 86400000 &&
+    Date.parse(forecast.data_through) <= Date.now() &&
+    typeof forecast.source_url === 'string' &&
+    /^https:\/\/(www\.football-data\.org\/|github\.com\/openfootball\/football\.json\/blob\/master\/)/.test(forecast.source_url);
+  const info = document.createElement('p');
+  if (valid) {
+    const result = document.createElement('strong');
+    result.className = 'insider-forecast-score';
+    result.textContent = forecast.score.join(' : ');
+    const details = document.createElement('p');
+    details.textContent = 'Očekivani golovi: ' + forecast.expected_goals.map(n => n.toFixed(2).replace('.', ',')).join(' : ') + '. Model: 45% učinak na domaćem/gostujućem terenu, 35% poslednjih pet utakmica, 20% proseci lige.';
+    const s = document.createElement('p');
+    s.textContent = 'Podaci do ' + forecast.data_through + ' · ';
+    const source = document.createElement('a');
+    source.href = forecast.source_url;
+    source.target = '_blank';
+    source.rel = 'noopener noreferrer';
+    source.textContent = forecast.source;
+    s.append(source);
+    info.textContent = 'Statistička procena, ne siguran rezultat. Izjave trenera i izostanci daju dodatni kontekst iznad, bez izmišljanja njihovog brojčanog uticaja.';
+    panel.append(result, details, s, info);
+  } else {
+    info.textContent = 'Prognoza još nije dostupna: potreban je dovoljan broj svežih, proverljivih rezultata. Izjave i analiza iznad ostaju dostupne.';
+    panel.append(info);
+  }
+  box.append(panel);
   card.append(box);
 }
 

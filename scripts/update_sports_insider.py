@@ -22,9 +22,9 @@ FEED = ROOT / "sportski-insajder.xml"
 BASE = "https://www.trag24.rs/"
 UTC = dt.timezone.utc
 LOCAL = ZoneInfo("Europe/Belgrade")
-WINDOW = dt.timedelta(hours=48)
+WINDOW = dt.timedelta(hours=96)
 AI_RECHECK = dt.timedelta(hours=4)
-SCHEMA_VERSION = 2
+SCHEMA_VERSION = 3
 INFO_LABELS = {"injury": "Povrede i izostanci", "lineup_expected": "Očekivani sastav",
                "lineup_confirmed": "Potvrđeni sastav", "tactics": "Taktička najava",
                "club": "Atmosfera u klubu"}
@@ -267,7 +267,7 @@ def merge(current, incoming):
     for detail in incoming.get("information", []):
         extra[(detail["kind"], norm(detail["subject"]), detail["evidence_id"])] = detail
     updated["information"] = sorted(extra.values(),
-        key=lambda x: x["source_published_at"], reverse=True)[:16]
+        key=lambda x: x.get("source_published_at", x.get("source_published_date", "")), reverse=True)[:16]
     if incoming.get("analysis"):
         updated["analysis"] = incoming["analysis"]
     if not current.get("statements") and incoming.get("statements"):
@@ -325,7 +325,7 @@ def main():
                 records.append(batch[n])
     print(f"Sportski insajder: {len(records)} RSS kandidata iz {sum(bool(batch) for batch in batches)} izvora.")
     key = os.getenv("OPENAI_API_KEY")
-    # Revisit unchanged feeds periodically as matches enter the 48-hour window.
+    # Revisit unchanged feeds periodically as matches enter the 96-hour window.
     # Any changed source record triggers normal processing on the next cycle.
     fingerprint = hashlib.sha256(json.dumps({"schema": SCHEMA_VERSION, "records": records}, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
     try:

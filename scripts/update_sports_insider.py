@@ -15,6 +15,7 @@ from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 
 from update_news import clean, parse_entries
+from sports_social_card import render_card
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "sportski-insajder.json"
@@ -291,6 +292,13 @@ def render_feed(rows, now):
     for row in rows:
         if not now < timestamp(row["kickoff"]) <= now + WINDOW:
             continue
+        # Never send the generic portal logo on social networks.
+        # If rendering fails, the match remains on the website, not in social RSS.
+        try:
+            image_path, image_size = render_card(row, ROOT)
+        except (OSError, ValueError, KeyError) as error:
+            print("Sportski insajder: slika nije spremna za", row["id"], type(error).__name__)
+            continue
         item = ET.SubElement(channel, "item")
         ET.SubElement(item, "guid", isPermaLink="false").text = row["id"]
         ET.SubElement(item, "title").text = row["title"]
@@ -303,8 +311,8 @@ def render_feed(rows, now):
         ET.SubElement(item, "pubDate").text = email.utils.format_datetime(timestamp(row["published_at"]))
         ET.SubElement(item, "category").text = row["league"]
         ET.SubElement(item, "kickoff").text = row["kickoff"]
-        ET.SubElement(item, "enclosure", url=BASE + "share.jpg", type="image/jpeg",
-                      length=str((ROOT / "share.jpg").stat().st_size))
+        ET.SubElement(item, "enclosure", url=BASE + image_path, type="image/jpeg",
+                      length=str(image_size))
     ET.indent(rss)
     return ET.tostring(rss, encoding="unicode", xml_declaration=True) + "\n"
 

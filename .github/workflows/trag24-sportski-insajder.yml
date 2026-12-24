@@ -34,6 +34,7 @@ jobs:
       - name: Preuzmi i proveri najave
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          FOOTBALL_DATA_API_KEY: ${{ secrets.FOOTBALL_DATA_API_KEY }}
         run: python scripts/update_sports_insider.py
       - name: Izračunaj TRAG 24 prognozu (bez dodatne AI obrade)
         continue-on-error: true

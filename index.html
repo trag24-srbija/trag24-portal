@@ -170,7 +170,19 @@ if ('serviceWorker' in navigator) {
   .insider-sources { padding: 8px 14px 12px; font-size: .85rem; }
   .insider-sources a { display: inline-block; margin: 8px 10px 0 0; }
   .insider-brief { padding: 8px 14px 12px; font-size: .88rem; line-height: 1.5; overflow-wrap: anywhere; }
-  .insider-brief summary { cursor: pointer; font-weight: 800; }
+  .insider-brief > summary {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    width: 100%; min-height: 48px; padding: 12px 16px; margin: 4px 0 8px;
+    background: linear-gradient(115deg,#e8bb65,#ffebac 54%,#e8b65c);
+    border: 1px solid #b18b3e; border-radius: 8px; box-shadow: 0 2px 5px #101a2b30;
+    color: #101a2b; cursor: pointer; font: 900 clamp(16px,4.2vw,19px)/1.2 system-ui,sans-serif;
+    list-style: none;
+  }
+  .insider-brief > summary::-webkit-details-marker { display: none; }
+  .insider-brief > summary::after { content: '▾'; font-size: 23px; line-height: 1; flex: none; }
+  .insider-brief[open] > summary::after { content: '▴'; }
+  .insider-brief > summary:focus-visible { outline: 2px solid #ac2034; outline-offset: 2px; }
+  @media (hover:hover) { .insider-brief > summary:hover { filter: brightness(1.07); } }
   .insider-brief h4 { font-size: .95rem; margin: 12px 0 4px; }
   .insider-brief p { margin: 0 0 8px; }
   .insider-brief a { font-size: .8rem; text-decoration: underline; }

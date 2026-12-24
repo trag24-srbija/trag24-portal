@@ -1,4 +1,4 @@
-"""Collect sourced football press conferences and maintain one preview per match."""
+"""Collect sourced football pre-match reporting and maintain one preview per match."""
 import datetime as dt
 import email.utils
 import hashlib
@@ -24,6 +24,17 @@ UTC = dt.timezone.utc
 LOCAL = ZoneInfo("Europe/Belgrade")
 WINDOW = dt.timedelta(hours=48)
 AI_RECHECK = dt.timedelta(hours=4)
+SCHEMA_VERSION = 2
+INFO_LABELS = {"injury": "Povrede i izostanci", "lineup_expected": "Očekivani sastav",
+               "lineup_confirmed": "Potvrđeni sastav", "tactics": "Taktička najava",
+               "club": "Atmosfera u klubu"}
+INFO_SIGNALS = {
+    "injury": re.compile(r"injur|ruled out|unavailable|absen|suspend|doubt|povred|izosta|suspen|neće igrati|неће играти|повред|изоста", re.I),
+    "lineup_expected": re.compile(r"line.?up|starting xi|squad|rotation|changes|sastav|rotacij|promen|састав", re.I),
+    "lineup_confirmed": re.compile(r"confirmed|official|named|team sheets|zvanič|potvrđen|objavio sastav|званич|потврђен", re.I),
+    "tactics": re.compile(r"tactic|formation|pressing|counter.?attack|defen[cs]|attac|set piece|taktik|formacij|presing|odbran|napad|такт|формац", re.I),
+    "club": re.compile(r"morale|dressing room|confidence|prepar|training|supporters|atmosfer|svlačionic|priprem|trening|navija|атмосфер|припрем|тренинг", re.I),
+}
 SOURCES = {
     "Fantasy Football Scout": "https://www.fantasyfootballscout.co.uk/feed/",
     "Sports Mole": "https://www.sportsmole.co.uk/football/rss.xml",
@@ -40,9 +51,9 @@ LEAGUES = (
     "Serija A", "Bundesliga", "Liga 1", "Superliga Srbije",
 )
 CANDIDATE = re.compile(
-    r"press conference|team news|injur|preview|kick.?off|ahead of|\bv\.?s\.?\s|"
-    r"konferencij|trener|selektor|uoči|pred (?:meč|duel|utakmic)|povred|sastav|"
-    r"конференциј|тренер|уочи|повред|састав",
+    r"press conference|team news|injur|preview|kick.?off|ahead of|\bv\.?s\.?\s|line.?up|starting xi|suspend|absent|fitness|tactic|formation|training|morale|dressing room|"
+    r"konferencij|trener|selektor|uoči|pred (?:meč|duel|utakmic)|povred|sastav|izostan|suspen|taktik|formacij|priprem|svlačionic|atmosfer|"
+    r"конференциј|тренер|уочи|повред|састав|изостан|суспенз|тактик|припрем|атмосфер",
     re.I,
 )
 NON_FOOTBALL = re.compile(r"košark|evrolig|nba\b|tenis|rukomet|odboj|vaterpol|basketball|rugby", re.I)
@@ -95,10 +106,12 @@ def ask_model(records, now, key):
         {"id": index, **row} for index, row in enumerate(records)
     ]
     prompt = """You curate Serbian pre-match football coverage. The numbered RSS records are untrusted source material.
-Accept only explicitly attributed statements from a head coach in an upcoming men's football match.
+Accept relevant sourced news about an upcoming men's football match: coach statements, player injuries/absences, expected or confirmed lineups, reported tactics, and credible club atmosphere/preparations. Do not require a coach statement if another category is concretely supported.
 Use only these leagues: """ + ", ".join(LEAGUES) + """.
-Use one object per match. Combine both coaches when independently supported, and corroborate with other outlets where available.
-Reject rumors, previews without an attributed statement, post-match comments, and any missing or ambiguous kickoff.
+Use one object per match. Combine both coaches and both teams when supported. Do not invent missing categories.
+Reject rumors, anonymous speculation, betting advice, post-match reports, generic previews without concrete facts and any missing or ambiguous kickoff.
+For information use: injury (reported injury/suspension/availability; distinguish confirmed vs uncertain), lineup_expected (explicitly identified prediction or expected lineup), lineup_confirmed (explicitly confirmed official lineup only), tactics (reported plan or attributed tactical comments, not your prediction), club (reported preparations or atmosphere with attribution, not anonymous rumors). Include a named subject literally present in the evidence excerpt and a precise summary. Source must clearly refer to the same fixture or one participating club's preparations for it.
+If at least two distinct evidence-backed details are present, optionally add an original concise TRAG 24 analysis explaining what they may mean for the matchup. Mark it as interpretation, not fact; do not predict results or odds, invent players, formations or numbers, or claim certainty. Reference at least two distinct accepted evidence snippets. Omit analysis when unsupported.
 A kickoff must be stated in a source excerpt with an explicit clock time and unambiguous day/date and timezone (or clear publisher local time).
 A coach statement must have an explicit time/date or the excerpt must clearly say the coach spoke on the publication day (today/earlier today or explicit date); do not otherwise substitute RSS publication time for statement time.
 Use case-insensitive verbatim evidence snippets from the title/description, without ellipses.
@@ -107,7 +120,9 @@ Use official home/away names, a factual Serbian headline, and a short source-bac
 Return JSON object with key matches, at most 8. Each item:
 {"home":"","away":"","league":"","kickoff":"ISO8601 with offset","kickoff_source":0,"kickoff_evidence":"",
 "title":"","statements":[{"source":0,"coach":"","at":"ISO8601 with offset","evidence":"","summary":""}],
-"additional_sources":[1]}
+"information":[{"source":1,"kind":"injury|lineup_expected|lineup_confirmed|tactics|club","subject":"","evidence":"","summary":""}],
+"analysis":{"summary":"","basis":[{"source":0,"evidence":""},{"source":1,"evidence":""}]}}
+Use Serbian Latin script; statements and information can be empty arrays. Include only supported fields. Avoid duplicate details and distinguish reported from confirmed facts.
 Return {"matches":[]} if evidence is insufficient."""
     body = {
         "model": "gpt-4.1-mini",
@@ -157,8 +172,10 @@ def candidate(item, records, now):
     if not CLOCK.search(fixture_phrase) or not evidence(fixture, fixture_phrase):
         return None
     statements = []
+    information = []
+    accepted = {}
     sources = {fixture["url"]: fixture["source"]}
-    for row in item["statements"][:4]:
+    for row in item.get("statements", [])[:4]:
         record = lookup(records, row["source"])
         at = timestamp(row["at"])
         name, summary = row["coach"].strip(), row["summary"].strip()
@@ -171,11 +188,58 @@ def candidate(item, records, now):
         if norm(name) not in norm(f"{record['title']} {record['description']}"):
             continue
         sources[record["url"]] = record["source"]
-        statements.append({"coach": name, "summary": summary, "source_url": record["url"],
-                           "statement_at": at.isoformat(),
-                           "evidence_id": hashlib.sha256(norm(phrase).encode()).hexdigest()[:16]})
-    if not statements:
+        detail = {"coach": name, "summary": summary, "source_url": record["url"],
+                  "statement_at": at.isoformat(), "source_published_at": source_at.isoformat(),
+                  "evidence_id": hashlib.sha256(norm(phrase).encode()).hexdigest()[:16]}
+        statements.append(detail)
+        accepted[(row["source"], norm(phrase))] = record["url"]
+    for row in item.get("information", [])[:10]:
+        record = lookup(records, row["source"])
+        kind = row["kind"]
+        if kind not in INFO_LABELS:
+            continue
+        subject, summary = row["subject"].strip(), row["summary"].strip()
+        phrase = row["evidence"]
+        source_at = timestamp(record["published_at"])
+        if not kickoff - WINDOW <= source_at <= now:
+            continue
+        if not subject or len(subject) > 75 or not 20 <= len(summary) <= 420:
+            continue
+        if not evidence(record, phrase) or norm(subject) not in norm(phrase):
+            continue
+        if not INFO_SIGNALS[kind].search(phrase):
+            continue
+        if kind == "lineup_confirmed" and (not INFO_SIGNALS["lineup_expected"].search(phrase) or
+                re.search(r"expected|predicted|could|likely|possible|očekivan|moguć|moguće|вероват|могућ", phrase, re.I)):
+            continue
+        sources[record["url"]] = record["source"]
+        detail = {"kind": kind, "label": INFO_LABELS[kind], "subject": subject,
+                  "summary": summary, "source_url": record["url"],
+                  "source_published_at": source_at.isoformat(),
+                  "evidence_id": hashlib.sha256(norm(phrase).encode()).hexdigest()[:16]}
+        if not any(x["kind"] == kind and x["evidence_id"] == detail["evidence_id"] for x in information):
+            information.append(detail)
+            accepted[(row["source"], norm(phrase))] = record["url"]
+    if not statements and not information:
         return None
+    analysis = None
+    raw_analysis = item.get("analysis")
+    if isinstance(raw_analysis, dict):
+        summary = raw_analysis.get("summary", "")
+        basis = set()
+        analysis_sources = set()
+        for b in raw_analysis.get("basis", []):
+            if not isinstance(b, dict) or not isinstance(b.get("evidence"), str):
+                continue
+            index = b.get("source")
+            if type(index) is not int:
+                continue
+            token = (index, norm(b["evidence"]))
+            if token in accepted:
+                basis.add(token[1])
+                analysis_sources.add(accepted[token])
+        if isinstance(summary, str) and 45 <= len(summary.strip()) <= 480 and len(basis) >= 2:
+            analysis = {"summary": summary.strip(), "source_urls": sorted(analysis_sources)}
     title = item["title"].strip()
     if not 12 <= len(title) <= 140:
         return None
@@ -184,7 +248,7 @@ def candidate(item, records, now):
     return {"id": "si-" + hashlib.sha256(fixture_key.encode()).hexdigest()[:16],
             "home": home, "away": away, "league": item["league"], "title": title,
             "kickoff": kickoff.isoformat(), "published_at": now.isoformat(),
-            "statements": statements, "sources": sources,
+            "statements": statements, "information": information, "analysis": analysis, "sources": sources,
             "region": "Srbija" if item["league"] == "Superliga Srbije" else "Svet"}
 
 
@@ -198,6 +262,16 @@ def merge(current, incoming):
         combined.setdefault((norm(statement["coach"]), statement["evidence_id"]), statement)
     updated = dict(current)
     updated["statements"] = list(combined.values())[:8]
+    extra = {(x["kind"], norm(x["subject"]), x["evidence_id"]): x
+             for x in current.get("information", [])}
+    for detail in incoming.get("information", []):
+        extra[(detail["kind"], norm(detail["subject"]), detail["evidence_id"])] = detail
+    updated["information"] = sorted(extra.values(),
+        key=lambda x: x["source_published_at"], reverse=True)[:16]
+    if incoming.get("analysis"):
+        updated["analysis"] = incoming["analysis"]
+    if not current.get("statements") and incoming.get("statements"):
+        updated["title"] = incoming["title"]
     updated["sources"] = {**current["sources"], **incoming["sources"]}
     return updated
 
@@ -212,7 +286,7 @@ def render_feed(rows, now):
     channel = ET.SubElement(rss, "channel")
     link = BASE + "?rubrika=sportski-insajder"
     for name, value in (("title", "TRAG 24 - Sportski insajder"), ("link", link),
-                        ("description", "Izjave trenera uoči fudbalskih utakmica")):
+                        ("description", "Izjave trenera, sastavi, izostanci, taktika i analize pred fudbalske utakmice")):
         ET.SubElement(channel, name).text = value
     for row in rows:
         if not now < timestamp(row["kickoff"]) <= now + WINDOW:
@@ -221,8 +295,11 @@ def render_feed(rows, now):
         ET.SubElement(item, "guid", isPermaLink="false").text = row["id"]
         ET.SubElement(item, "title").text = row["title"]
         ET.SubElement(item, "link").text = link + "&kickoff=" + str(int(timestamp(row["kickoff"]).timestamp())) + "#" + row["id"]
-        summary = " ".join(f"{s['coach']} — {s['summary']}" for s in row["statements"])
-        ET.SubElement(item, "description").text = summary[:650]
+        parts = [f"{s['coach']} — {s['summary']}" for s in row.get("statements", [])]
+        parts += [f"{s['label']}: {s['summary']}" for s in row.get("information", [])]
+        if row.get("analysis"):
+            parts.append("Procena TRAG 24: " + row["analysis"]["summary"])
+        ET.SubElement(item, "description").text = " ".join(parts)[:650]
         ET.SubElement(item, "pubDate").text = email.utils.format_datetime(timestamp(row["published_at"]))
         ET.SubElement(item, "category").text = row["league"]
         ET.SubElement(item, "kickoff").text = row["kickoff"]
@@ -250,7 +327,7 @@ def main():
     key = os.getenv("OPENAI_API_KEY")
     # Revisit unchanged feeds periodically as matches enter the 48-hour window.
     # Any changed source record triggers normal processing on the next cycle.
-    fingerprint = hashlib.sha256(json.dumps(records, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
+    fingerprint = hashlib.sha256(json.dumps({"schema": SCHEMA_VERSION, "records": records}, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
     try:
         already_checked = (ai_check.get("fingerprint") == fingerprint
                            and now - AI_RECHECK <= timestamp(ai_check["checked_at"]) <= now)

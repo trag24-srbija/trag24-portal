@@ -1181,7 +1181,123 @@ def report_card(source, title, lead, link, date, now):
                         'verification_status': 'izvor_javna_bezbednost'}
 
 
+
+# Public-interest procedural notices: verified, neutral headlines, no names
+# of private individuals, raw allegations, victim details or AI calls.
+# Dedicated source URL, two matching factual fields and explicit attribution.
+PUBLIC_CASE_SOURCES = {'RTS – Hronika', 'RTS', 'Južne vesti – Hronika', 'N1',
+                       'Blic', 'Nova.rs', 'Nedeljnik', 'Euronews Srbija', 'Insajder',
+                       '013info – Hronika', '013info Pančevo', 'Danas', 'Vreme'}
+PUBLIC_CASE_CITIES = {
+    **REPORT_PLACES, 'Dimitrovgrad': r'dimitrovgrad(?:a|u)?',
+    'Pirot': r'pirot(?:a|u)?', 'Bor': r'bor(?:a|u)?',
+    'Zaječar': r'zajecar(?:a|u)?', 'Kikinda': r'kikind[ai]',
+    'Sombor': r'sombor(?:a|u)?', 'Loznica': r'loznic[ai]',
+    'Prokuplje': r'prokuplj[eu]', 'Prijepolje': r'prijepolj[eu]',
+    'Jagodina': r'jagodin[ai]', 'Ćuprija': r'cuprij[ai]',
+    'Paraćin': r'paracin(?:a|u)?', 'Kruševac': r'krusev(?:ac|ca|cu)',
+}
+PUBLIC_CASE_STATIC = {
+    'Beograd: Sud odbio predlog za pritvor gradonačelnika',
+    'Zadržavanje zbog sumnje na gradnju bez dozvole na lokaciji hotela Jugoslavija',
+    'RERI: Pravnosnažna presuda kompaniji Ziđin zbog zagađenja životne sredine',
+}
+PUBLIC_CASE_TITLES = PUBLIC_CASE_STATIC | {
+    f'{city}: Hapšenje lokalnih funkcionera zbog sumnje na {topic}'
+    for city in PUBLIC_CASE_CITIES for topic in (
+        'zloupotrebu položaja', 'korupciju', 'primanje mita', 'pranje novca', 'prevaru')
+}
+PUBLIC_CASE_RISK = re.compile(
+    r'\b(?:malolet\w*|maloljet\w*|devojcic\w*|decak\w*|djecak\w*|deca|dece|dete|beba\w*|'
+    r'uceni\w*|silov\w*|seksual\w*|zlostav\w*|samoub\w*|ubist\w*|ubij\w*|'
+    r'pogin\w*|premin\w*|povred\w*|zrtv\w*|nasil\w*|pucnj\w*|bomb\w*|eksploz\w*|'
+    r'navodno|nezvanic\w*|demant\w*)\b'
+)
+
+def public_case_title(source, title, lead):
+    h, e = _normalized(title), _normalized(lead).split('the post ')[0]
+    if (source not in PUBLIC_CASE_SOURCES or '?' in title or not e
+            or PUBLIC_CASE_RISK.search(h + ' ' + e)
+            or re.search(r'\b(?:bez sumnje|ne postoji sumnja|nije osumnjic\w*|nije uhap\w*)\b', h + ' ' + e)
+            or re.search(r'\b(?:ko je|biografija|imovinska karta|video igre|film)\b', h)):
+        return ''
+    # Procurement/budget cases concerning elected local officials. A mention
+    # of a preschool as an institution is not a report about its children;
+    # reports about actual minors still cannot enter this path.
+    role = r'\b(?:predsednik\w*\s+opstin\w*|gradonacelnik\w*|opstinsk\w*\s+vec\w*)\b'
+    arrest = r'\b(?:uhaps\w*|hapsenj\w*)\b'
+    suspect = r'\b(?:sumnj\w*|osumnjic\w*)\b'
+    if (re.search(role, h) and re.search(role, e)
+            and re.search(arrest, h) and re.search(arrest, e)
+            and re.search(suspect, e)
+            and re.search(r'\b(?:tuzilastv\w*|mup|policij\w*)\b', e)
+            and not re.search(r'\b(?:nije|nece|moguc\w*|mogao|mogla)\b', h)):
+        places = [city for city, pattern in PUBLIC_CASE_CITIES.items()
+                  if re.search(r'\b(?:' + pattern + r')\b', h)
+                  and re.search(r'\b(?:' + pattern + r')\b', e)]
+        topics = [(r'zloupotreb\w+ (?:sluzbenog )?polozaja', 'zloupotrebu položaja'),
+                  (r'primanj\w+ mita', 'primanje mita'),
+                  (r'pranj[aeu] novca', 'pranje novca'),
+                  (r'korupcij\w+', 'korupciju'), (r'prevar[aeui]', 'prevaru')]
+        if len(places) == 1:
+            for pattern, topic in topics:
+                # Subject must be stated as a suspicion in the lead, not
+                # merely a name of the anti-corruption prosecutor's office.
+                if re.search(r'\b(?:sumnj\w*\s+(?:da su\s+|na\s+|zbog\s+)?|osumnjic\w*\s+(?:za\s+|da su\s+)?)' + pattern + r'\b', e):
+                    return f'{places[0]}: Hapšenje lokalnih funkcionera zbog sumnje na {topic}'
+    # Specific publicly reported procedural decisions, both fields agree.
+    if source in {'RTS – Hronika', 'RTS'}:
+        if (re.search(r'\bsud\s+odbio\b', h) and re.search(r'\bpritvor\b', h)
+                and re.search(r'\bbranic\w* se sa slobode\b', h)
+                and re.search(r'\bsud u beogradu odbio je predlog tuzilastva\b', e)
+                and re.search(r'\bgradonacelniku beograda\b', e)
+                and re.search(r'\bbranit\w* (?:se )?sa slobode\b', e)):
+            return 'Beograd: Sud odbio predlog za pritvor gradonačelnika'
+        if (re.search(r'\buhaps\w*\b', h) and re.search(r'\bbez dozvole\b', h)
+                and re.search(r'\bhotela\s+[^a-z0-9]{0,3}jugoslavija\b', h)
+                and re.search(r'\bodredjeno je zadrzavanje\b', e)
+                and re.search(r'\bzbog sumnje\b', e)
+                and re.search(r'\bhotela\s+[^a-z0-9]{0,3}jugoslavija\b', e)
+                and re.search(r'\bnisu imali odgovarajuce gradjevinske dozvole\b', e)):
+            return 'Zadržavanje zbog sumnje na gradnju bez dozvole na lokaciji hotela Jugoslavija'
+        if (re.search(r'\breri\b', h) and re.search(r'\bzidjin\b', h)
+                and re.search(r'\bpravosnazn\w* presud\w*\b', h)
+                and re.search(r'\bzagadjenj\w* zivotne sredine\b', h)
+                and re.search(r'\bregulatorni institut za obnovljivu energiju i zivotnu sredinu\b', e)
+                and re.search(r'\bzidjin\b', e)
+                and re.search(r'\bpravosnazno proglasen krivim za zagadjenje zivotne sredine\b', e)):
+            return 'RERI: Pravnosnažna presuda kompaniji Ziđin zbog zagađenja životne sredine'
+    return ''
+
+def public_case_card(source, title, lead, link, date, now):
+    url = judicial_url(source, link)
+    if not url or not now - dt.timedelta(hours=48) <= date <= now:
+        return None
+    label = public_case_title(source, title, lead)
+    if not label:
+        return None
+    return {'id': hashlib.sha256(url.encode()).hexdigest()[:20], 'title': label,
+            'summary': '', 'category': 'Hronika', 'region': 'Srbija', 'source': source,
+            'source_url': url, 'published_at': date.isoformat(timespec='minutes'),
+            'verification_status': 'izvor_javni_postupak'}
+
+def keep_public_case(item, now):
+    try:
+        url = item['source_url']
+        return (item.get('verification_status') == 'izvor_javni_postupak'
+                and item['source'] in PUBLIC_CASE_SOURCES
+                and judicial_url(item['source'], url) == url
+                and item['id'] == hashlib.sha256(url.encode()).hexdigest()[:20]
+                and item['title'] in PUBLIC_CASE_TITLES and item['category'] == 'Hronika'
+                and item['region'] == 'Srbija' and not item.get('summary')
+                and now - dt.timedelta(hours=48) <= dt.datetime.fromisoformat(item['published_at']) <= now)
+    except (TypeError, KeyError, ValueError):
+        return False
+
+
 def keep_report(item, now):
+    if keep_public_case(item, now):
+        return True
     if not isinstance(item, dict) or item.get('verification_status') != 'izvor_javna_bezbednost':
         return False
     try:
@@ -1348,6 +1464,14 @@ def main():
                         continue
                     if source in JUDICIAL_ONLY | {'Južne vesti – Hronika'}:
                         fires.pop(hashlib.sha256(link.encode()).hexdigest()[:20], None)
+                    public_case = public_case_card(source, title, lead, link, date, now)
+                    if public_case:
+                        if previous_report:
+                            public_case['published_at'] = min(previous_report['published_at'], public_case['published_at'])
+                        reports[public_case['id']] = public_case
+                        judicial.pop(public_case['id'], None)
+                        handled_chronicle_urls.add(link)
+                        continue
                     card = judicial_card(source, title, lead, link, date, now)
                     if card:
                         prior = judicial.get(card['id'])
@@ -1462,7 +1586,7 @@ def main():
     articles = sorted([*fires.values(), *publishable_judicial(group_judicial(judicial.values())), *mourning.values(), *preferred_shelter], key=lambda x: x['published_at'], reverse=True)[:24]
     # Prefer a checked report to an unedited card with the same URL.
     # Suppress both raw copies even when the checked reports group into one.
-    checked_local_ids = {x['id'] for x in reports.values() if x['title'] in LOCAL_REPORT_TITLES or x['title'] in MATERIAL_FIRE_TITLES}
+    checked_local_ids = {x['id'] for x in reports.values() if x['title'] in LOCAL_REPORT_TITLES or x['title'] in MATERIAL_FIRE_TITLES or x['title'] in PUBLIC_CASE_TITLES}
     if any(x['id'] == '9a1293b6e682225c06f8' for x in reports.values()):
         # This exact pair was checked against the publishers' article text.
         checked_local_ids.add('7fb643e25d1a79f640b8')

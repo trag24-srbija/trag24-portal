@@ -138,8 +138,22 @@ if ('serviceWorker' in navigator) {
 @media(min-width:700px){.std-premium{padding:0 14px 8px}.std-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}.std-list li[data-lead]{grid-column:1/-1}.std-list li>a{font-size:14px}}
 @media(hover:hover){.std-premium a:hover .std-title,.std-premium .std-all:hover{text-decoration:underline;text-underline-offset:3px}}
 </style><style id="chronicle-archive-cards">#hronika-arhiva{scroll-margin-top:180px}.chronicle-other-sources{font-size:11px;margin:0 0 5px}.chronicle-other-sources summary{cursor:pointer}.chronicle-other-sources a{display:block;color:inherit;min-height:32px;padding:6px 0}</style><style id="kompas-permanent-covers">.std-cover{display:block;position:relative;overflow:hidden;width:100%;aspect-ratio:1.75;background:#172b40;border-bottom:1px solid #d3b47750}.std-cover .std-photo{width:100%;height:100%;aspect-ratio:auto;object-fit:cover;object-position:50% 50%;border:0}.std-visual-label{position:absolute;right:5px;bottom:5px;background:#0b1727ed;color:#fff;padding:2px 4px;border-radius:3px;font:600 9px/1.1 system-ui,sans-serif;white-space:nowrap}</style><style>
-  #categories .sports-insider-tab { grid-column: 1 / -1; color: #101d30; border-color: #b49a5c; }
-  #categories .sports-insider-tab.active { background: #101d30; color: #fff; }
+  #categories .sports-insider-tab {
+    grid-column: 1 / -1;
+    background: linear-gradient(115deg,#e8bb65,#ffebac 54%,#e8b65c) !important;
+    color: #101a2b !important;
+    font-weight: 900 !important;
+    border: 1px solid #c99b49 !important;
+    border-radius: 8px !important;
+    box-shadow: inset 0 0 0 1px #c99b49;
+  }
+  #categories .sports-insider-tab.active {
+    background: linear-gradient(115deg,#e8bb65,#ffebac 54%,#e8b65c) !important;
+    color: #101a2b !important;
+    border-color: #9a752d !important;
+    box-shadow: inset 0 0 0 2px #9a752d;
+  }
+  @media (hover:hover) { #categories .sports-insider-tab:hover { filter: brightness(1.08); } }
   .insider-sources { padding: 8px 14px 12px; font-size: .85rem; }
   .insider-sources a { display: inline-block; margin: 8px 10px 0 0; }
   .insider-brief { padding: 8px 14px 12px; font-size: .88rem; line-height: 1.5; overflow-wrap: anywhere; }

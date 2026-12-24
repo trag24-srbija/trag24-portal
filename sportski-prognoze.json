@@ -156,5 +156,148 @@
         "generated_at": "2026-12-24T08:13:32+00:00"
       }
     }
+  },
+  "fixture_schedule": {
+    "version": 1,
+    "source": "Football data provided by the Football-Data.org API",
+    "generated_at": "2026-12-24T20:41:00+00:00",
+    "fixtures": [
+      {
+        "id": 560702,
+        "league": "Premijer liga",
+        "kickoff": "2026-12-26T12:30:00+00:00",
+        "home": "Aston Villa",
+        "away": "Leeds United",
+        "home_keys": [
+          "aston villa"
+        ],
+        "away_keys": [
+          "leeds united"
+        ]
+      },
+      {
+        "id": 560705,
+        "league": "Premijer liga",
+        "kickoff": "2026-12-26T15:00:00+00:00",
+        "home": "Everton",
+        "away": "Sunderland",
+        "home_keys": [
+          "everton"
+        ],
+        "away_keys": [
+          "sunderland"
+        ]
+      },
+      {
+        "id": 560708,
+        "league": "Premijer liga",
+        "kickoff": "2026-12-26T15:00:00+00:00",
+        "home": "Fulham",
+        "away": "Brighton Hove",
+        "home_keys": [
+          "fulham"
+        ],
+        "away_keys": [
+          "brighton hove",
+          "brighton hove albion"
+        ]
+      },
+      {
+        "id": 560709,
+        "league": "Premijer liga",
+        "kickoff": "2026-12-26T15:00:00+00:00",
+        "home": "Tottenham",
+        "away": "Bournemouth",
+        "home_keys": [
+          "tottenham",
+          "tottenham hotspur"
+        ],
+        "away_keys": [
+          "bournemouth"
+        ]
+      },
+      {
+        "id": 560711,
+        "league": "Premijer liga",
+        "kickoff": "2026-12-26T15:00:00+00:00",
+        "home": "Ipswich Town",
+        "away": "Brentford",
+        "home_keys": [
+          "ipswich town"
+        ],
+        "away_keys": [
+          "brentford"
+        ]
+      },
+      {
+        "id": 560710,
+        "league": "Premijer liga",
+        "kickoff": "2026-12-26T17:30:00+00:00",
+        "home": "Hull City",
+        "away": "Liverpool",
+        "home_keys": [
+          "hull city"
+        ],
+        "away_keys": [
+          "liverpool"
+        ]
+      },
+      {
+        "id": 560707,
+        "league": "Premijer liga",
+        "kickoff": "2026-12-26T20:00:00+00:00",
+        "home": "Newcastle",
+        "away": "Man City",
+        "home_keys": [
+          "newcastle",
+          "newcastle united"
+        ],
+        "away_keys": [
+          "man city",
+          "manchester city"
+        ]
+      },
+      {
+        "id": 560706,
+        "league": "Premijer liga",
+        "kickoff": "2026-12-27T14:00:00+00:00",
+        "home": "Coventry City",
+        "away": "Chelsea",
+        "home_keys": [
+          "coventry city"
+        ],
+        "away_keys": [
+          "chelsea"
+        ]
+      },
+      {
+        "id": 560703,
+        "league": "Premijer liga",
+        "kickoff": "2026-12-27T16:30:00+00:00",
+        "home": "Man United",
+        "away": "Nottingham",
+        "home_keys": [
+          "man united",
+          "manchester united"
+        ],
+        "away_keys": [
+          "nottingham",
+          "nottingham forest"
+        ]
+      },
+      {
+        "id": 560704,
+        "league": "Premijer liga",
+        "kickoff": "2026-12-27T19:00:00+00:00",
+        "home": "Crystal Palace",
+        "away": "Arsenal",
+        "home_keys": [
+          "crystal palace"
+        ],
+        "away_keys": [
+          "arsenal"
+        ]
+      }
+    ]
   }
 }

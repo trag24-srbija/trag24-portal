@@ -142,6 +142,12 @@ if ('serviceWorker' in navigator) {
   #categories .sports-insider-tab.active { background: #101d30; color: #fff; }
   .insider-sources { padding: 8px 14px 12px; font-size: .85rem; }
   .insider-sources a { display: inline-block; margin: 8px 10px 0 0; }
+  .insider-brief { padding: 8px 14px 12px; font-size: .88rem; line-height: 1.5; overflow-wrap: anywhere; }
+  .insider-brief summary { cursor: pointer; font-weight: 800; }
+  .insider-brief h4 { font-size: .95rem; margin: 12px 0 4px; }
+  .insider-brief p { margin: 0 0 8px; }
+  .insider-brief a { font-size: .8rem; text-decoration: underline; }
+  .insider-brief .insider-interpretation { border-top: 1px solid #b49a5c; padding-top: 6px; }
   #sports-insider-description { margin: 0 0 14px; color: #46546b; font-size: .92rem; }
 </style>
 </head><body>
@@ -684,7 +690,7 @@ body {
 <style>
 #pocetna-pomoc-baric{margin:0 0 1rem;border-radius:14px;overflow:hidden;background:#101d30;color:#fff;border:1px solid #ad8e54}#pocetna-pomoc-baric[hidden]{display:none}.pocetna-pomoc-grid{display:grid;grid-template-columns:minmax(0,250px) 1fr;align-items:center}#pocetna-pomoc-baric :is(a,button):focus-visible{outline:3px solid #ebcb8a;outline-offset:2px}.pocetna-pomoc-slika{display:block;max-width:100%}#pocetna-pomoc-baric img{display:block;width:100%;height:auto}.pocetna-pomoc-tekst{padding:20px}#pocetna-pomoc-baric h2{margin:6px 0;font-size:clamp(1.35rem,4vw,2.3rem);line-height:1.12}#pocetna-pomoc-baric p{margin:0 0 13px}.pocetna-pomoc-oznaka{font-size:.74rem;font-weight:800;text-transform:uppercase;letter-spacing:.09em;color:#ebcb8a}.pocetna-pomoc-akcije{display:flex;align-items:center;flex-wrap:wrap;gap:12px}.pocetna-pomoc-link{display:inline-flex;align-items:center;min-height:44px;font-weight:800;text-decoration:underline;color:#ebcb8a}.pocetna-pomoc-podeli{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 12px;border:1px solid #ebcb8a;border-radius:9px;background:transparent;color:#fff;font:inherit;font-weight:750;cursor:pointer}.pocetna-pomoc-podeli[hidden]{display:none}.pocetna-pomoc-status{display:block;font-size:.875rem;margin-top:8px}.pocetna-pomoc-status:empty{display:none}@media(max-width:540px){.pocetna-pomoc-grid{grid-template-columns:minmax(0,1fr)}.pocetna-pomoc-slika{width:min(100%,330px);justify-self:center}.pocetna-pomoc-tekst{padding:14px 16px}}
 </style>
-<main class="container main"><div class="intro"><div><div class="eyebrow">NAJNOVIJE INFORMACIJE</div><h1 id="heading">Vesti iz Srbije</h1></div><div class="note">Pregled najnovijih objava uz jasno označene izvore.</div></div><nav aria-label="Rubrike" class="category-nav" id="categories"></nav><div class="tools"><h2 id="listTitle">Najnovije vesti</h2><input aria-label="Pretraži vesti" id="search" placeholder="Pretraži vesti…" type="search"/></div><p id="sports-insider-description" hidden>Izjave trenera, taktika i informacije o sastavu za fudbalske utakmice u narednih 48 sati.</p><aside id="original-stories" class="std-premium" aria-labelledby="original-title">
+<main class="container main"><div class="intro"><div><div class="eyebrow">NAJNOVIJE INFORMACIJE</div><h1 id="heading">Vesti iz Srbije</h1></div><div class="note">Pregled najnovijih objava uz jasno označene izvore.</div></div><nav aria-label="Rubrike" class="category-nav" id="categories"></nav><div class="tools"><h2 id="listTitle">Najnovije vesti</h2><input aria-label="Pretraži vesti" id="search" placeholder="Pretraži vesti…" type="search"/></div><p id="sports-insider-description" hidden>Izjave trenera, povrede i izostanci, očekivani i potvrđeni sastavi, taktika, atmosfera u klubovima i analiza TRAG 24 za utakmice u narednih 48 sati.</p><aside id="original-stories" class="std-premium" aria-labelledby="original-title">
   <div class="std-top"><div class="std-edition"><span class="std-diamond" aria-hidden="true"></span><h2 id="original-title">TRAG 24 Kompas<span class="std-byline">Da znaš na čemu si.</span></h2></div></div>
   <a id="kompas-novi-vodic" href="./kompas-cena-po-kilogramu.html" style="display:block;margin:0 0 12px;padding:12px 14px;border:1px solid #e9cb8a80;border-radius:12px;background:#273954;color:#fff;text-decoration:none;line-height:1.35"><small style="display:block;color:#f3d99a;font-weight:800;letter-spacing:.07em">NOVO U KOMPASU · KALKULATOR</small><strong>Koje je pakovanje stvarno jeftinije? <span aria-hidden="true">→</span></strong></a>
   <ul class="std-list"><li data-topics="Ekonomija,Društvo" data-highlight="true"><a href="./standard-racun-za-struju.html"><span class="std-cover"><img class="std-art std-photo" src="./assets/kompas/struja-384.webp" srcset="./assets/kompas/struja-384.webp 384w, ./assets/kompas/struja.webp 764w" sizes="(max-width: 759px) 45vw, 260px" width="764" height="508" alt="" decoding="async"><span class="std-visual-label">AI ilustracija</span></span><span class="std-copy"><span class="std-kicker">VODIČ</span><span class="std-title">Kako da pročitate račun za struju</span></span><span class="std-more">Opširnije<svg class="std-arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M3 8h9m-4-4 4 4-4 4"/></svg></span></a></li><li data-topics="Ekonomija" data-highlight="true"><a href="./standard-pijacna-korpa.html"><span class="std-cover"><img class="std-art std-photo" src="./assets/kompas/pijaca-384.webp" srcset="./assets/kompas/pijaca-384.webp 384w, ./assets/kompas/pijaca.webp 764w" sizes="(max-width: 759px) 45vw, 260px" width="764" height="508" alt="" decoding="async"><span class="std-visual-label">AI ilustracija</span></span><span class="std-copy"><span class="std-kicker">PIJAČNE CENE</span><span class="std-title">Ista pijačna korpa u tri grada</span></span><span class="std-more">Opširnije<svg class="std-arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M3 8h9m-4-4 4 4-4 4"/></svg></span></a></li><li data-topics="Društvo,Ekonomija" data-highlight="true"><a href="./kako-zivimo.html"><span class="std-cover"><img class="std-art std-photo" src="./assets/kompas/posao-384.webp" srcset="./assets/kompas/posao-384.webp 384w, ./assets/kompas/posao.webp 764w" sizes="(max-width: 759px) 45vw, 260px" width="764" height="508" alt="" decoding="async"><span class="std-visual-label">AI ilustracija</span></span><span class="std-copy"><span class="std-kicker">TRŽIŠTE RADA</span><span class="std-title">Nezaposlenost je pala, a zaposlenih je manje. Kako?</span></span><span class="std-more">Opširnije<svg class="std-arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M3 8h9m-4-4 4 4-4 4"/></svg></span></a></li><li data-topics="Ekonomija" data-highlight="true"><a href="./standard-plate-i-cene.html"><span class="std-cover"><img class="std-art std-photo" src="./assets/kompas/plate-384.webp" srcset="./assets/kompas/plate-384.webp 384w, ./assets/kompas/plate.webp 764w" sizes="(max-width: 759px) 45vw, 260px" width="764" height="508" alt="" decoding="async"><span class="std-visual-label">AI ilustracija</span></span><span class="std-copy"><span class="std-kicker">PLATE I CENE</span><span class="std-title">Da li su plate pretekle cene u Srbiji?</span></span><span class="std-more">Opširnije<svg class="std-arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M3 8h9m-4-4 4 4-4 4"/></svg></span></a></li><li data-topics="Ekonomija" hidden><a href="./standard-kucni-budzet.html"><svg class="std-art" viewBox="0 0 240 100" width="240" height="100" aria-hidden="true" focusable="false"><path fill="#1b3043" d="M0 0h240v100H0z"/><path fill="#304557" d="M0 92 153 0h87v100H0z"/><rect x="87" y="31" width="65" height="44" rx="7" fill="#e0c48c"/><rect x="128" y="47" width="30" height="17" rx="4" fill="#344a60"/><circle cx="135" cy="55.5" r="2" fill="#f2e5c7"/><path d="M15 19h22m-11-11v22m177 51h22m-11-11v22" fill="none" stroke="#e5c68b" opacity=".28"/><circle cx="26" cy="19" r="8" fill="none" stroke="#e5c68b" opacity=".25"/></svg><span class="std-copy"><span class="std-kicker">KUĆNI BUDŽET</span><span class="std-title">Kućni budžet: gde odlazi razlika?</span></span><span class="std-more">Opširnije<svg class="std-arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M3 8h9m-4-4 4 4-4 4"/></svg></span></a></li></ul>
@@ -850,17 +856,21 @@ function sportsInsiderFeed(now = Date.now()) {
     return kickoff > now && kickoff - now <= 48 * 60 * 60 * 1000;
   }).map(match => {
     const [sourceUrl, sourceName] = Object.entries(match.sources)[0];
-    const statements = match.statements.map(s => s.coach + ' — ' + s.summary).join(' ');
+    const statements = Array.isArray(match.statements) ? match.statements : [];
+    const information = Array.isArray(match.information) ? match.information : [];
+    const lead = statements.length ? statements[0].coach + ' — ' + statements[0].summary :
+      information.length ? information[0].label + ': ' + information[0].summary : '';
     return {
       id: match.id,
       category: 'Sport',
       title: match.title,
       summary: match.league + ' · ' + match.home + ' – ' + match.away + ' · ' +
-        new Intl.DateTimeFormat('sr-RS', {timeZone: 'Europe/Belgrade', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit'}).format(new Date(match.kickoff)) + '. ' + statements,
+        new Intl.DateTimeFormat('sr-RS', {timeZone: 'Europe/Belgrade', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit'}).format(new Date(match.kickoff)) + '. ' + lead,
       source: sourceName,
       source_url: sourceUrl,
       published_at: match.published_at,
       match_sources: match.sources,
+      match_details: {statements, information, analysis: match.analysis || null},
     };
   });
 }
@@ -872,7 +882,8 @@ async function loadSportsInsider() {
     const data = await response.json();
     if (!Array.isArray(data.matches)) throw new Error('Format');
     insiderMatches = data.matches.filter(match => match && typeof match.title === 'string' &&
-      Array.isArray(match.statements) && match.statements.length && match.sources &&
+      ((Array.isArray(match.statements) && match.statements.length) ||
+       (Array.isArray(match.information) && match.information.length)) && match.sources &&
       Object.keys(match.sources).length && Object.keys(match.sources).every(url => /^https:\/\//.test(url)));
     insiderLoadError = false;
   } catch (error) {
@@ -880,6 +891,57 @@ async function loadSportsInsider() {
     console.error(error);
   }
   if (active === sportsInsiderCategory) render();
+}
+
+function addInsiderBrief(card, detail, sources) {
+  const box = document.createElement('details');
+  box.className = 'insider-brief';
+  const toggle = document.createElement('summary');
+  toggle.textContent = 'Detalji pred meč';
+  box.append(toggle);
+  const groups = [
+    ['Izjave trenera', detail.statements],
+    ['Povrede i izostanci', detail.information.filter(s => s.kind === 'injury')],
+    ['Očekivani sastavi', detail.information.filter(s => s.kind === 'lineup_expected')],
+    ['Potvrđeni sastavi', detail.information.filter(s => s.kind === 'lineup_confirmed')],
+    ['Taktičke najave', detail.information.filter(s => s.kind === 'tactics')],
+    ['Atmosfera u klubovima', detail.information.filter(s => s.kind === 'club')]
+  ];
+  function linkFor(url) {
+    if (!Object.prototype.hasOwnProperty.call(sources, url) || !/^https:\/\//.test(url)) return null;
+    const link = document.createElement('a');
+    link.href = url;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.textContent = sources[url];
+    return link;
+  }
+  for (const [name, entries] of groups) {
+    if (!entries.length) continue;
+    const h = document.createElement('h4');
+    h.textContent = name;
+    box.append(h);
+    for (const item of entries) {
+      const p = document.createElement('p');
+      p.textContent = (item.coach ? item.coach + ' — ' : '') + item.summary;
+      const source = linkFor(item.source_url);
+      if (source) { p.append(document.createTextNode(' · '), source); }
+      box.append(p);
+    }
+  }
+  if (detail.analysis && typeof detail.analysis.summary === 'string') {
+    const h = document.createElement('h4');
+    h.className = 'insider-interpretation';
+    h.textContent = 'Analiza TRAG 24 (procena, ne potvrđena činjenica)';
+    const p = document.createElement('p');
+    p.textContent = detail.analysis.summary;
+    for (const url of detail.analysis.source_urls || []) {
+      const source = linkFor(url);
+      if (source) p.append(document.createTextNode(' · '), source);
+    }
+    box.append(h, p);
+  }
+  card.append(box);
 }
 
 function addInsiderSources(card, sources) {
@@ -900,7 +962,7 @@ function addInsiderSources(card, sources) {
 }
 
 function buildCategories(){const n=$('categories');n.replaceChildren();for(const c of cats){const b=document.createElement('button');b.textContent=c==='Sve'?'Sve vesti':c;b.classList.toggle('active',active===c);b.classList.toggle('sports-insider-tab',c===sportsInsiderCategory);b.setAttribute('aria-pressed',String(active===c));b.onclick=()=>{if(c==='Vreme'){window.location.href='./vreme.html';return}active=c;for(const [i,button] of [...n.children].entries()){const selected=cats[i]===active;button.classList.toggle('active',selected);button.setAttribute('aria-pressed',String(selected))}render();if(getComputedStyle(n).position==='sticky'){const pinnedTop=parseFloat(getComputedStyle(n).top)||0;const results=$('listTitle').closest('.tools');const gap=pinnedTop+n.offsetHeight;if(n.getBoundingClientRect().top<=pinnedTop+1&&results.getBoundingClientRect().top<gap){window.scrollTo({top:window.scrollY+results.getBoundingClientRect().top-gap-8,behavior:'instant'})}}};n.append(b)}}document.querySelectorAll('.region').forEach(b=>b.onclick=()=>{region=b.dataset.region;active='Sve';document.querySelectorAll('.region').forEach(x=>x.classList.toggle('active',x===b));$('heading').textContent=region==='Srbija'?'Vesti iz Srbije':'Vesti iz sveta';buildCategories();render()});$('search').addEventListener('input',render);
-function render(){const q=$('search').value.trim().toLocaleLowerCase('sr');renderOriginalStories(region,active,q);$('listTitle').textContent=active==='Sve'?'Najnovije vesti':active;const insider=active===sportsInsiderCategory;$('sports-insider-description').hidden=!insider;const pool=insider?sportsInsiderFeed():active==='Hronika'?chronicleFeed(items):items;const arr=pool.filter(x=>(insider||newsRegion(x)===region)&&(insider||active==='Sve'||normCat(x.category)===active)&&[x.title,x.summary||''].join(' ').toLocaleLowerCase('sr').includes(q));const feed=$('feed');feed.replaceChildren();$('featured').hidden=true;$('count').textContent=arr.length+' objava';let firstArchived=true;arr.forEach((item,index)=>{const card=story(insider?{...item,category:sportsInsiderCategory}:item,index===0);if(insider){card.id=item.id;addInsiderSources(card,item.match_sources);}if(item.archived&&firstArchived){card.id='hronika-arhiva';firstArchived=false}feed.append(card)});$('status').style.display=arr.length?'none':'block';$('status').textContent=insider?(insiderLoadError?'Najave trenutno nisu dostupne.':'Trenutno nema potvrđenih najava za narednih 48 sati.'):items.length?'Nema vesti za izabranu rubriku ili pretragu.':'Trenutno nema dostupnih vesti.'}
+function render(){const q=$('search').value.trim().toLocaleLowerCase('sr');renderOriginalStories(region,active,q);$('listTitle').textContent=active==='Sve'?'Najnovije vesti':active;const insider=active===sportsInsiderCategory;$('sports-insider-description').hidden=!insider;const pool=insider?sportsInsiderFeed():active==='Hronika'?chronicleFeed(items):items;const arr=pool.filter(x=>(insider||newsRegion(x)===region)&&(insider||active==='Sve'||normCat(x.category)===active)&&[x.title,x.summary||''].join(' ').toLocaleLowerCase('sr').includes(q));const feed=$('feed');feed.replaceChildren();$('featured').hidden=true;$('count').textContent=arr.length+' objava';let firstArchived=true;arr.forEach((item,index)=>{const card=story(insider?{...item,category:sportsInsiderCategory}:item,index===0);if(insider){card.id=item.id;addInsiderBrief(card,item.match_details,item.match_sources);addInsiderSources(card,item.match_sources);}if(item.archived&&firstArchived){card.id='hronika-arhiva';firstArchived=false}feed.append(card)});$('status').style.display=arr.length?'none':'block';$('status').textContent=insider?(insiderLoadError?'Najave trenutno nisu dostupne.':'Trenutno nema potvrđenih najava za narednih 48 sati.'):items.length?'Nema vesti za izabranu rubriku ili pretragu.':'Trenutno nema dostupnih vesti.'}
 async function load(){try{const r=await fetch('./news.json',{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);const data=await r.json();if(!Array.isArray(data.articles))throw Error('Format');items=data.articles.filter(x=>x&&typeof x.title==='string'&&typeof x.category==='string'&&typeof x.source_url==='string'&&/^https:\/\//.test(x.source_url));render()}catch(e){if(active===sportsInsiderCategory){render();return;}$('status').textContent='Vesti trenutno nisu dostupne. Pokušajte ponovo kasnije.';console.error(e)}}buildCategories();render();load();loadSportsInsider().then(()=>{if(location.hash&&active===sportsInsiderCategory)document.getElementById(location.hash.slice(1))?.scrollIntoView();});setInterval(loadSportsInsider,30*60*1000);
 </script>
 

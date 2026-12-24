@@ -16,6 +16,7 @@ from zoneinfo import ZoneInfo
 
 from update_news import clean, parse_entries
 from sports_social_card import render_card
+from sports_forecast import LEAGUES as DATA_LEAGUES, api_team, key as team_key, download
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "sportski-insajder.json"
@@ -25,7 +26,9 @@ UTC = dt.timezone.utc
 LOCAL = ZoneInfo("Europe/Belgrade")
 WINDOW = dt.timedelta(hours=96)
 AI_RECHECK = dt.timedelta(hours=4)
-SCHEMA_VERSION = 3
+SCHEMA_VERSION = 4
+# Keep the existing model-call frequency and input limit. One free fixture request per cycle.
+MAX_RECORDS = 45
 INFO_LABELS = {"injury": "Povrede i izostanci", "lineup_expected": "Očekivani sastav",
                "lineup_confirmed": "Potvrđeni sastav", "tactics": "Taktička najava",
                "club": "Atmosfera u klubu"}
@@ -37,6 +40,8 @@ INFO_SIGNALS = {
     "club": re.compile(r"morale|dressing room|confidence|prepar|training|supporters|atmosfer|svlačionic|priprem|trening|navija|атмосфер|припрем|тренинг", re.I),
 }
 SOURCES = {
+    "Aston Villa FC": "https://www.avfc.co.uk/rss.xml",
+    "Everton FC": "https://www.evertonfc.com/rss.xml",
     "Fantasy Football Scout": "https://www.fantasyfootballscout.co.uk/feed/",
     "Sports Mole": "https://www.sportsmole.co.uk/football/rss.xml",
     "Sky Sports": "https://www.skysports.com/rss/11095",
@@ -102,7 +107,62 @@ def fetch_source(pair, now):
     return records
 
 
-def ask_model(records, now, key):
+def parse_fixtures(payload, now):
+    codes = {v[0]: league for league, v in DATA_LEAGUES.items()}
+    fixtures = {}
+    for raw in payload.get("matches", []):
+        try:
+            league = codes.get(raw["competition"]["code"])
+            kickoff = timestamp(raw["utcDate"])
+            if not league or raw["status"] != "TIMED" or not now < kickoff <= now + WINDOW:
+                continue
+            if type(raw["id"]) is not int:
+                continue
+            home, away = raw["homeTeam"], raw["awayTeam"]
+            fixtures[raw["id"]] = {
+                "id": raw["id"], "league": league, "kickoff": kickoff.isoformat(),
+                "home": home.get("shortName") or home["name"],
+                "away": away.get("shortName") or away["name"],
+                "home_keys": sorted(api_team(home)), "away_keys": sorted(api_team(away)),
+            }
+        except (KeyError, TypeError, ValueError, AttributeError):
+            continue
+    return fixtures
+
+
+def fetch_fixtures(now, token):
+    if not token:
+        return None
+    # One request for the whole date window, not one per club or league.
+    url = ("https://api.football-data.org/v4/matches?dateFrom=" + now.date().isoformat()
+           + "&dateTo=" + (now + WINDOW + dt.timedelta(days=1)).date().isoformat())
+    try:
+        return parse_fixtures(download(url, token), now)
+    except (OSError, ValueError, TypeError, KeyError, AttributeError) as error:
+        print("Sportski insajder: raspored trenutno nedostupan:", type(error).__name__)
+        return None
+
+
+def mentions_team(text, aliases):
+    text = " " + team_key(text) + " "
+    return any(" " + name + " " in text for name in aliases if len(name) >= 4)
+
+
+def record_fixture_ids(record, fixtures):
+    if fixtures is None:
+        return []
+    # Both teams must occur in the same source record, not just in the model answer.
+    # Title or early lead/fixture widget identifies the actual matchup. Later
+    # mentions of previous opponents must not attach their unrelated next fixture.
+    title = record["title"]
+    lead = title + " " + record["description"][:140]
+    def matches(text):
+        return [f["id"] for f in fixtures.values()
+                if mentions_team(text, f["home_keys"]) and mentions_team(text, f["away_keys"])]
+    return matches(title) or matches(lead)
+
+
+def ask_model(records, now, key, fixtures=None):
     source_text = [
         {"id": index, **row} for index, row in enumerate(records)
     ]
@@ -110,16 +170,16 @@ def ask_model(records, now, key):
 Accept relevant sourced news about an upcoming men's football match: coach statements, player injuries/absences, expected or confirmed lineups, reported tactics, and credible club atmosphere/preparations. Do not require a coach statement if another category is concretely supported.
 Use only these leagues: """ + ", ".join(LEAGUES) + """.
 Use one object per match. Combine both coaches and both teams when supported. Do not invent missing categories.
-Reject rumors, anonymous speculation, betting advice, post-match reports, generic previews without concrete facts and any missing or ambiguous kickoff.
+Reject rumors, anonymous speculation, betting advice, post-match reports and generic previews without concrete facts. For supported fixtures use the verified fixture schedule supplied separately; reject ambiguous matchup or missing evidence.
 For information use: injury (reported injury/suspension/availability; distinguish confirmed vs uncertain), lineup_expected (explicitly identified prediction or expected lineup), lineup_confirmed (explicitly confirmed official lineup only), tactics (reported plan or attributed tactical comments, not your prediction), club (reported preparations or atmosphere with attribution, not anonymous rumors). Include a named subject literally present in the evidence excerpt and a precise summary. Source must clearly refer to the same fixture or one participating club's preparations for it.
 If at least two distinct evidence-backed details are present, optionally add an original concise TRAG 24 analysis explaining what they may mean for the matchup. Mark it as interpretation, not fact; do not predict results or odds, invent players, formations or numbers, or claim certainty. Reference at least two distinct accepted evidence snippets. Omit analysis when unsupported.
-A kickoff must be stated in a source excerpt with an explicit clock time and unambiguous day/date and timezone (or clear publisher local time).
+When a record has exactly one fixture_id, select that fixture_id, copy its home, away, league and kickoff exactly from the verified fixtures list, and use only records that reference that same single fixture. The schedule is evidence ONLY for kickoff, never for injury, lineup or quotes. For a league not in the verified schedule or if the API is unavailable, use the existing strict source-clock approach; an explicit clock, day/date and time zone must be in the source excerpt. Never select a fixture based solely on a single team or on generic reporting.
 A coach statement must have an explicit time/date or the excerpt must clearly say the coach spoke on the publication day (today/earlier today or explicit date); do not otherwise substitute RSS publication time for statement time.
 Use case-insensitive verbatim evidence snippets from the title/description, without ellipses.
 Translate and paraphrase statements in Serbian Latin script without quotation marks. Do not add predictions or facts absent from evidence.
 Use official home/away names, a factual Serbian headline, and a short source-backed Serbian summary for each coach.
 Return JSON object with key matches, at most 8. Each item:
-{"home":"","away":"","league":"","kickoff":"ISO8601 with offset","kickoff_source":0,"kickoff_evidence":"",
+{"fixture_id":null,"home":"","away":"","league":"","kickoff":"ISO8601 with offset","kickoff_source":0,"kickoff_evidence":"",
 "title":"","statements":[{"source":0,"coach":"","at":"ISO8601 with offset","evidence":"","summary":""}],
 "information":[{"source":1,"kind":"injury|lineup_expected|lineup_confirmed|tactics|club","subject":"","evidence":"","summary":""}],
 "analysis":{"summary":"","basis":[{"source":0,"evidence":""},{"source":1,"evidence":""}]}}
@@ -128,7 +188,7 @@ Return {"matches":[]} if evidence is insufficient."""
     body = {
         "model": "gpt-4.1-mini",
         "instructions": prompt,
-        "input": "Return the required JSON object. Source records follow.\n" + json.dumps({"now": now.isoformat(), "sources": source_text}, ensure_ascii=False),
+        "input": "Return the required JSON object. Source records follow.\n" + json.dumps({"now": now.isoformat(), "verified_fixtures": [{k:v for k,v in f.items() if k not in ("home_keys","away_keys")} for f in (fixtures or {}).values() if any(f["id"] in r.get("fixture_ids", []) for r in records)], "sources": source_text}, ensure_ascii=False),
         "text": {"format": {"type": "json_object"}},
         "max_output_tokens": 3200,
         "store": False,
@@ -159,7 +219,7 @@ def lookup(records, index):
     return records[index]
 
 
-def candidate(item, records, now):
+def candidate(item, records, now, fixtures=None):
     kickoff = timestamp(item["kickoff"])
     if not now < kickoff <= now + WINDOW or item["league"] not in LEAGUES:
         return None
@@ -168,16 +228,31 @@ def candidate(item, records, now):
         return None
     if len(home) > 75 or len(away) > 75:
         return None
-    fixture = lookup(records, item["kickoff_source"])
-    fixture_phrase = item["kickoff_evidence"]
-    if not CLOCK.search(fixture_phrase) or not evidence(fixture, fixture_phrase):
-        return None
+    provider_id = item.get("fixture_id")
+    verified = None
+    if fixtures is not None and item["league"] in DATA_LEAGUES:
+        if type(provider_id) is not int or provider_id not in fixtures:
+            return None
+        verified = fixtures[provider_id]
+        if (verified["league"] != item["league"] or timestamp(verified["kickoff"]) != kickoff
+                or team_key(home) not in verified["home_keys"] or team_key(away) not in verified["away_keys"]):
+            return None
+        sources = {"https://www.football-data.org/": "Football data provided by the Football-Data.org API"}
+    else:
+        if provider_id is not None:
+            return None
+        fixture = lookup(records, item["kickoff_source"])
+        fixture_phrase = item["kickoff_evidence"]
+        if not CLOCK.search(fixture_phrase) or not evidence(fixture, fixture_phrase):
+            return None
+        sources = {fixture["url"]: fixture["source"]}
     statements = []
     information = []
     accepted = {}
-    sources = {fixture["url"]: fixture["source"]}
     for row in item.get("statements", [])[:4]:
         record = lookup(records, row["source"])
+        if verified and record_fixture_ids(record, fixtures) != [provider_id]:
+            continue
         at = timestamp(row["at"])
         name, summary = row["coach"].strip(), row["summary"].strip()
         phrase = row["evidence"]
@@ -196,6 +271,8 @@ def candidate(item, records, now):
         accepted[(row["source"], norm(phrase))] = record["url"]
     for row in item.get("information", [])[:10]:
         record = lookup(records, row["source"])
+        if verified and record_fixture_ids(record, fixtures) != [provider_id]:
+            continue
         kind = row["kind"]
         if kind not in INFO_LABELS:
             continue
@@ -246,33 +323,99 @@ def candidate(item, records, now):
         return None
     fixture_key = "|".join((norm(item["league"]), kickoff.astimezone(LOCAL).date().isoformat(),
                             *sorted((norm(home), norm(away)))))
+    # Prefer provider identities for new fixtures; existing public IDs are reconciled before merge.
+    if verified:
+        fixture_key = "football-data|" + str(provider_id)
     return {"id": "si-" + hashlib.sha256(fixture_key.encode()).hexdigest()[:16],
+            **({"fixture_id": provider_id} if verified else {}),
             "home": home, "away": away, "league": item["league"], "title": title,
             "kickoff": kickoff.isoformat(), "published_at": now.isoformat(),
             "statements": statements, "information": information, "analysis": analysis, "sources": sources,
             "region": "Srbija" if item["league"] == "Superliga Srbije" else "Svet"}
 
 
+def detail_time(row):
+    return row.get("source_published_at", row.get("source_published_date", ""))
+
+
+def reconcile(matches, item, fixtures):
+    """Keep an existing public identity for the same confirmed fixture."""
+    provider = item.get("fixture_id")
+    if provider is None:
+        # An API outage must not create a second card for a known match.
+        found = [m for m in matches.values() if m["league"] == item["league"]
+                 and team_key(m["home"]) == team_key(item["home"])
+                 and team_key(m["away"]) == team_key(item["away"])
+                 and timestamp(m["kickoff"]) == timestamp(item["kickoff"])]
+        if len(found) == 1:
+            return dict(item, id=found[0]["id"], home=found[0]["home"], away=found[0]["away"])
+        return None if len(found) > 1 else item
+    f = (fixtures or {}).get(provider)
+    if not f:
+        return item
+    found = [m for m in matches.values() if m.get("fixture_id") == provider or
+             (m.get("fixture_id") is None and m["league"] == f["league"]
+              and team_key(m["home"]) in f["home_keys"] and team_key(m["away"]) in f["away_keys"]
+              and timestamp(m["kickoff"]) == timestamp(f["kickoff"]))]
+    if len(found) == 1:
+        item = dict(item, id=found[0]["id"], home=found[0]["home"], away=found[0]["away"])
+    elif len(found) > 1:
+        return None
+    return item
+
+
+def social_description(row):
+    parts = [f"{s['coach']} — {s['summary']}" for s in row.get("statements", [])]
+    parts += [f"{s['label']}: {s['summary']}" for s in row.get("information", [])]
+    if row.get("analysis"):
+        parts.append("Procena TRAG 24: " + row["analysis"]["summary"])
+    return " ".join(parts)[:650]
+
+
 def merge(current, incoming):
     if current is None:
         return incoming
-    # Keep the original publication timestamp and update the same card.
-    combined = {(norm(x["coach"]), x.get("evidence_id", norm(x["summary"]))): x
-                for x in current["statements"]}
-    for statement in incoming["statements"]:
-        combined.setdefault((norm(statement["coach"]), statement["evidence_id"]), statement)
+    # Same RSS GUID and original publication; newest verified fact is a separate website field.
     updated = dict(current)
-    updated["statements"] = list(combined.values())[:8]
+    # Old social items must retain their original content and GUID.
+    updated.setdefault("social_description", social_description(current))
+    if incoming.get("fixture_id") is not None:
+        updated["fixture_id"] = incoming["fixture_id"]
+    if incoming["kickoff"] != current["kickoff"]:
+        # Only a stable provider ID can establish that a changed time is the same match.
+        if current.get("fixture_id") is None or current["fixture_id"] != incoming.get("fixture_id"):
+            return current
+        updated["kickoff"] = incoming["kickoff"]
+        updated.pop("forecast", None)
+    old_details = current.get("statements", []) + current.get("information", [])
+    old_latest = max((detail_time(x) for x in old_details), default="")
+    added = []
+    combined = {(norm(x["coach"]), x.get("evidence_id", norm(x["summary"]))): x
+                for x in current.get("statements", [])}
+    for statement in incoming["statements"]:
+        k = (norm(statement["coach"]), statement["evidence_id"])
+        if k not in combined:
+            added.append(statement)
+            combined[k] = statement
+    updated["statements"] = sorted(combined.values(), key=detail_time, reverse=True)[:8]
     extra = {(x["kind"], norm(x["subject"]), x["evidence_id"]): x
              for x in current.get("information", [])}
     for detail in incoming.get("information", []):
-        extra[(detail["kind"], norm(detail["subject"]), detail["evidence_id"])] = detail
-    updated["information"] = sorted(extra.values(),
-        key=lambda x: x.get("source_published_at", x.get("source_published_date", "")), reverse=True)[:16]
-    if incoming.get("analysis"):
-        updated["analysis"] = incoming["analysis"]
-    if not current.get("statements") and incoming.get("statements"):
-        updated["title"] = incoming["title"]
+        k = (detail["kind"], norm(detail["subject"]), detail["evidence_id"])
+        if k not in extra:
+            added.append(detail)
+            extra[k] = detail
+    updated["information"] = sorted(extra.values(), key=detail_time, reverse=True)[:16]
+    fresh = [x for x in added if detail_time(x) > old_latest]
+    if fresh:
+        newest = max(fresh, key=detail_time)
+        updated["updated_at"] = incoming["published_at"]
+        updated["latest_update"] = {
+            "title": incoming["title"], "summary": newest["summary"],
+            "source_url": newest["source_url"], "source_published_at": detail_time(newest)
+        }
+        if incoming.get("analysis"):
+            updated["analysis"] = incoming["analysis"]
     updated["sources"] = {**current["sources"], **incoming["sources"]}
     return updated
 
@@ -303,11 +446,7 @@ def render_feed(rows, now):
         ET.SubElement(item, "guid", isPermaLink="false").text = row["id"]
         ET.SubElement(item, "title").text = row["title"]
         ET.SubElement(item, "link").text = link + "&kickoff=" + str(int(timestamp(row["kickoff"]).timestamp())) + "#" + row["id"]
-        parts = [f"{s['coach']} — {s['summary']}" for s in row.get("statements", [])]
-        parts += [f"{s['label']}: {s['summary']}" for s in row.get("information", [])]
-        if row.get("analysis"):
-            parts.append("Procena TRAG 24: " + row["analysis"]["summary"])
-        ET.SubElement(item, "description").text = " ".join(parts)[:650]
+        ET.SubElement(item, "description").text = row.get("social_description", social_description(row))
         ET.SubElement(item, "pubDate").text = email.utils.format_datetime(timestamp(row["published_at"]))
         ET.SubElement(item, "category").text = row["league"]
         ET.SubElement(item, "kickoff").text = row["kickoff"]
@@ -325,17 +464,23 @@ def main():
     matches = {x["id"]: x for x in old if timestamp(x["kickoff"]) >= now - dt.timedelta(days=14)}
     with ThreadPoolExecutor(max_workers=5) as pool:
         batches = list(pool.map(lambda source: fetch_source(source, now), SOURCES.items()))
+    fixtures = fetch_fixtures(now, os.getenv("FOOTBALL_DATA_API_KEY"))
     records = []
     # Preserve candidates from multiple publishers in the same bounded batch.
     for n in range(5):
         for batch in batches:
             if len(batch) > n:
-                records.append(batch[n])
+                record = batch[n]
+                record["fixture_ids"] = record_fixture_ids(record, fixtures)
+                records.append(record)
+    # Prioritize exact fixture matches without increasing the historical 45-record AI budget.
+    records.sort(key=lambda r: (len(r["fixture_ids"]) != 1,))
+    records = records[:MAX_RECORDS]
     print(f"Sportski insajder: {len(records)} RSS kandidata iz {sum(bool(batch) for batch in batches)} izvora.")
     key = os.getenv("OPENAI_API_KEY")
     # Revisit unchanged feeds periodically as matches enter the 96-hour window.
     # Any changed source record triggers normal processing on the next cycle.
-    fingerprint = hashlib.sha256(json.dumps({"schema": SCHEMA_VERSION, "records": records}, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
+    fingerprint = hashlib.sha256(json.dumps({"schema": SCHEMA_VERSION, "records": records, "fixtures": fixtures}, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
     try:
         already_checked = (ai_check.get("fingerprint") == fingerprint
                            and now - AI_RECHECK <= timestamp(ai_check["checked_at"]) <= now)
@@ -345,14 +490,16 @@ def main():
         print("Isti RSS kandidati; bez dodatnog AI poziva.")
     elif records and key:
         try:
-            proposed = ask_model(records, now, key)
+            proposed = ask_model(records, now, key, fixtures)
             for raw in proposed[:8]:
                 try:
-                    item = candidate(raw, records, now)
+                    item = candidate(raw, records, now, fixtures)
                 except (ValueError, KeyError, TypeError, AttributeError):
                     continue
                 if item:
-                    matches[item["id"]] = merge(matches.get(item["id"]), item)
+                    item = reconcile(matches, item, fixtures)
+                    if item:
+                        matches[item["id"]] = merge(matches.get(item["id"]), item)
             ai_check = {"fingerprint": fingerprint, "checked_at": now.isoformat()}
         except HTTPError as error:
             detail = ""

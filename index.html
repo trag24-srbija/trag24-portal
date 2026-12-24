@@ -909,24 +909,27 @@ function sportsInsiderFeed(now = Date.now()) {
     const kickoff = Date.parse(match.kickoff);
     return kickoff > now && kickoff - now <= 96 * 60 * 60 * 1000;
   }).map(match => {
-    const [sourceUrl, sourceName] = Object.entries(match.sources)[0];
+    const recent = match.latest_update && match.updated_at && match.sources[match.latest_update.source_url] ? match.latest_update : null;
+    const [sourceUrl, sourceName] = recent ? [recent.source_url,match.sources[recent.source_url]] : Object.entries(match.sources).find(([url]) => url !== 'https://www.football-data.org/') || Object.entries(match.sources)[0];
     const statements = Array.isArray(match.statements) ? match.statements : [];
     const information = Array.isArray(match.information) ? match.information : [];
-    const lead = statements.length ? statements[0].coach + ' — ' + statements[0].summary :
+    const lead = recent ? 'Ažurirano ' + formatDate(match.updated_at) + ': ' + recent.summary :
+      statements.length ? statements[0].coach + ' — ' + statements[0].summary :
       information.length ? information[0].label + ': ' + information[0].summary : '';
     return {
       id: match.id,
       category: 'Sport',
-      title: match.title,
+      title: recent ? recent.title : match.title,
       summary: match.league + ' · ' + match.home + ' – ' + match.away + ' · ' +
         new Intl.DateTimeFormat('sr-RS', {timeZone: 'Europe/Belgrade', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit'}).format(new Date(match.kickoff)) + '. ' + lead,
       source: sourceName,
       source_url: sourceUrl,
       published_at: match.published_at,
+      updated_at: recent ? match.updated_at : null,
       match_sources: match.sources,
       match_details: {statements, information, analysis: match.analysis || null, forecast: sportsForecastFor(match)},
     };
-  });
+  }).sort((a,b)=>Date.parse(b.updated_at || b.published_at)-Date.parse(a.updated_at || a.published_at));
 }
 
 async function loadSportsInsider() {

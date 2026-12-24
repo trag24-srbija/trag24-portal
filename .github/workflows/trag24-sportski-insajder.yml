@@ -6,6 +6,7 @@ on:
     branches: [main]
     paths:
       - 'scripts/update_sports_insider.py'
+      - 'scripts/sports_social_card.py'
       - '.github/workflows/trag24-sportski-insajder.yml'
   schedule:
     - cron: '4,34 * * * *'
@@ -29,6 +30,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - run: python -m pip install 'Pillow==12.1.1'
       - name: Preuzmi i proveri najave
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
@@ -43,6 +45,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add sportski-insajder.json sportski-insajder.xml
+          if [ -d assets/sportski-insajder ]; then git add assets/sportski-insajder; fi
           if [ -f sportski-prognoze.json ]; then git add sportski-prognoze.json; fi
           if ! git diff --cached --quiet; then
             git commit -m "TRAG 24: osveži fudbalske najave"

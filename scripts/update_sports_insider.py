@@ -23,6 +23,7 @@ BASE = "https://www.trag24.rs/"
 UTC = dt.timezone.utc
 LOCAL = ZoneInfo("Europe/Belgrade")
 WINDOW = dt.timedelta(hours=48)
+AI_RECHECK = dt.timedelta(hours=4)
 SOURCES = {
     "Fantasy Football Scout": "https://www.fantasyfootballscout.co.uk/feed/",
     "Sports Mole": "https://www.sportsmole.co.uk/football/rss.xml",
@@ -219,7 +220,7 @@ def render_feed(rows, now):
         item = ET.SubElement(channel, "item")
         ET.SubElement(item, "guid", isPermaLink="false").text = row["id"]
         ET.SubElement(item, "title").text = row["title"]
-        ET.SubElement(item, "link").text = link + "#" + row["id"]
+        ET.SubElement(item, "link").text = link + "&kickoff=" + str(int(timestamp(row["kickoff"]).timestamp())) + "#" + row["id"]
         summary = " ".join(f"{s['coach']} — {s['summary']}" for s in row["statements"])
         ET.SubElement(item, "description").text = summary[:650]
         ET.SubElement(item, "pubDate").text = email.utils.format_datetime(timestamp(row["published_at"]))
@@ -233,7 +234,9 @@ def render_feed(rows, now):
 
 def main():
     now = dt.datetime.now(UTC).replace(microsecond=0)
-    old = json.loads(DATA.read_text(encoding="utf-8"))["matches"] if DATA.is_file() else []
+    previous = json.loads(DATA.read_text(encoding="utf-8")) if DATA.is_file() else {"matches": []}
+    old = previous["matches"]
+    ai_check = previous.get("ai_check", {})
     matches = {x["id"]: x for x in old if timestamp(x["kickoff"]) >= now - dt.timedelta(days=14)}
     with ThreadPoolExecutor(max_workers=5) as pool:
         batches = list(pool.map(lambda source: fetch_source(source, now), SOURCES.items()))
@@ -245,7 +248,17 @@ def main():
                 records.append(batch[n])
     print(f"Sportski insajder: {len(records)} RSS kandidata iz {sum(bool(batch) for batch in batches)} izvora.")
     key = os.getenv("OPENAI_API_KEY")
-    if records and key:
+    # Revisit unchanged feeds periodically as matches enter the 48-hour window.
+    # Any changed source record triggers normal processing on the next cycle.
+    fingerprint = hashlib.sha256(json.dumps(records, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
+    try:
+        already_checked = (ai_check.get("fingerprint") == fingerprint
+                           and now - AI_RECHECK <= timestamp(ai_check["checked_at"]) <= now)
+    except (KeyError, ValueError, TypeError):
+        already_checked = False
+    if records and already_checked:
+        print("Isti RSS kandidati; bez dodatnog AI poziva.")
+    elif records and key:
         try:
             proposed = ask_model(records, now, key)
             for raw in proposed[:8]:
@@ -255,6 +268,7 @@ def main():
                     continue
                 if item:
                     matches[item["id"]] = merge(matches.get(item["id"]), item)
+            ai_check = {"fingerprint": fingerprint, "checked_at": now.isoformat()}
         except HTTPError as error:
             detail = ""
             try:
@@ -270,7 +284,7 @@ def main():
     elif records:
         raise SystemExit("Nedostaje OPENAI_API_KEY.")
     rows = sorted(matches.values(), key=lambda row: row["published_at"], reverse=True)
-    save(DATA, json.dumps({"matches": rows}, ensure_ascii=False, indent=2) + "\n")
+    save(DATA, json.dumps({"matches": rows, "ai_check": ai_check}, ensure_ascii=False, indent=2) + "\n")
     save(FEED, render_feed(rows, now))
     print(f"Aktivne najave: {sum(now < timestamp(x['kickoff']) <= now + WINDOW for x in rows)}")
 

@@ -893,6 +893,16 @@ function story(x,featured){const el=document.createElement('article');el.classNa
 
 let insiderMatches = [];
 let insiderLoadError = false;
+let insiderForecastArchive = {};
+
+function sportsForecastFor(match) {
+  const stored = Object.prototype.hasOwnProperty.call(insiderForecastArchive, match.id) ? insiderForecastArchive[match.id] : null;
+  const archived = stored && stored.kickoff === match.kickoff && stored.home === match.home && stored.away === match.away ? stored.last_forecast : null;
+  const direct = match.forecast || null;
+  if (archived && (!direct || Date.parse(archived.generated_at) >= Date.parse(direct.generated_at))) return archived;
+  return direct;
+}
+
 
 function sportsInsiderFeed(now = Date.now()) {
   return insiderMatches.filter(match => {
@@ -914,7 +924,7 @@ function sportsInsiderFeed(now = Date.now()) {
       source_url: sourceUrl,
       published_at: match.published_at,
       match_sources: match.sources,
-      match_details: {statements, information, analysis: match.analysis || null, forecast: match.forecast || null},
+      match_details: {statements, information, analysis: match.analysis || null, forecast: sportsForecastFor(match)},
     };
   });
 }
@@ -930,6 +940,15 @@ async function loadSportsInsider() {
        (Array.isArray(match.information) && match.information.length)) && match.sources &&
       Object.keys(match.sources).length && Object.keys(match.sources).every(url => /^https:\/\//.test(url)));
     insiderLoadError = false;
+    try {
+      const archiveResponse = await fetch('./sportski-prognoze.json', {cache: 'no-store'});
+      if (archiveResponse.ok) {
+        const archive = await archiveResponse.json();
+        if (archive.matches && typeof archive.matches === 'object' && !Array.isArray(archive.matches)) insiderForecastArchive = archive.matches;
+      }
+    } catch (archiveError) {
+      console.warn('Prognoza trenutno nedostupna.', archiveError);
+    }
   } catch (error) {
     insiderLoadError = !insiderMatches.length;
     console.error(error);

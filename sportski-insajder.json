@@ -22,6 +22,15 @@
         {
           "kind": "injury",
           "label": "Povrede i izostanci",
+          "subject": "Victor Lindelöf",
+          "summary": "Viktor Lindelef, Amadu Onana i Leon Gorecka neće igrati protiv Lidsa zbog povreda. Žoao Gomeš je suspendovan.",
+          "source_url": "https://avfc.co.uk/news/2026/december/24/prematch-team-news-for-leeds-encounter/",
+          "source_published_at": "2026-12-24T13:30:00+00:00",
+          "evidence_id": "b702ff4e42d89787"
+        },
+        {
+          "kind": "injury",
+          "label": "Povrede i izostanci",
           "subject": "Ethan Ampadu",
           "summary": "Kapiten Lidsa propustiće meč zbog suspenzije nakon petog žutog kartona.",
           "source_url": "https://www.leedsunited.com/en/news/daniel-farke-reveals-fresh-injury-doubts-along-with-possible-good-news-for-aston-villa-clash",
@@ -55,10 +64,21 @@
       },
       "sources": {
         "https://www.leedsunited.com/en/news/daniel-farke-reveals-fresh-injury-doubts-along-with-possible-good-news-for-aston-villa-clash": "Leeds United",
-        "https://www.premierleague.com/en/news/4713230": "Premier League – raspored"
+        "https://www.premierleague.com/en/news/4713230": "Premier League – raspored",
+        "https://www.football-data.org/": "Football data provided by the Football-Data.org API",
+        "https://avfc.co.uk/news/2026/december/24/prematch-team-news-for-leeds-encounter/": "Aston Villa FC"
       },
       "region": "Svet",
-      "editorial_verified": true
+      "editorial_verified": true,
+      "social_description": "Daniel Farke — Farke kaže da je odsustvo kapitena veliki problem i da Lids mora da pronađe druga rešenja za subotnji meč. Povrede i izostanci: Kapiten Lidsa propustiće meč zbog suspenzije nakon petog žutog kartona. Povrede i izostanci: Farke ih smatra vrlo neizvesnim za nastup; njihovo odsustvo još nije konačno potvrđeno. Atmosfera u klubu: Okafor se vratio timskom treningu; odluka o ulasku u sastav zavisi od reakcije na opterećenje. Procena TRAG 24: Lidsu je već sigurno uskraćen kapiten, dok su još dvojica igrača neizvesna. Zato će odluka o raspoloživom sastavu biti posebno važna za plan igre protiv Aston Vile.",
+      "fixture_id": 560702,
+      "updated_at": "2026-12-24T20:30:29+00:00",
+      "latest_update": {
+        "title": "Aston Vila – Lids: Emeri potvrdio izostanak Lindelefa, Onane i Gorecke",
+        "summary": "Viktor Lindelef, Amadu Onana i Leon Gorecka neće igrati protiv Lidsa zbog povreda. Žoao Gomeš je suspendovan.",
+        "source_url": "https://avfc.co.uk/news/2026/december/24/prematch-team-news-for-leeds-encounter/",
+        "source_published_at": "2026-12-24T13:30:00+00:00"
+      }
     },
     {
       "id": "si-9858ea7486541e4e",

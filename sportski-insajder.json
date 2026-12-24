@@ -1,5 +1,181 @@
 {
-  "matches": [],
+  "matches": [
+    {
+      "id": "si-a89132b4fea6ea2c",
+      "home": "Aston Villa",
+      "away": "Leeds United",
+      "league": "Premijer liga",
+      "title": "Aston Vila – Lids: Ampadu suspendovan, još dvojica pod znakom pitanja",
+      "kickoff": "2026-12-26T12:30:00+00:00",
+      "published_at": "2026-12-24T07:17:28+00:00",
+      "statements": [
+        {
+          "coach": "Daniel Farke",
+          "summary": "Farke kaže da je odsustvo kapitena veliki problem i da Lids mora da pronađe druga rešenja za subotnji meč.",
+          "source_url": "https://www.leedsunited.com/en/news/daniel-farke-reveals-fresh-injury-doubts-along-with-possible-good-news-for-aston-villa-clash",
+          "statement_date": "2026-12-23",
+          "source_published_date": "2026-12-23",
+          "evidence_id": "89ca69b6f9fd35ce"
+        }
+      ],
+      "information": [
+        {
+          "kind": "injury",
+          "label": "Povrede i izostanci",
+          "subject": "Ethan Ampadu",
+          "summary": "Kapiten Lidsa propustiće meč zbog suspenzije nakon petog žutog kartona.",
+          "source_url": "https://www.leedsunited.com/en/news/daniel-farke-reveals-fresh-injury-doubts-along-with-possible-good-news-for-aston-villa-clash",
+          "source_published_date": "2026-12-23",
+          "evidence_id": "3301a40c057344e0"
+        },
+        {
+          "kind": "injury",
+          "label": "Povrede i izostanci",
+          "subject": "Gabriel Gudmundsson i Anton Stach",
+          "summary": "Farke ih smatra vrlo neizvesnim za nastup; njihovo odsustvo još nije konačno potvrđeno.",
+          "source_url": "https://www.leedsunited.com/en/news/daniel-farke-reveals-fresh-injury-doubts-along-with-possible-good-news-for-aston-villa-clash",
+          "source_published_date": "2026-12-23",
+          "evidence_id": "a39f43a7fe66e477"
+        },
+        {
+          "kind": "club",
+          "label": "Atmosfera u klubu",
+          "subject": "Noah Okafor",
+          "summary": "Okafor se vratio timskom treningu; odluka o ulasku u sastav zavisi od reakcije na opterećenje.",
+          "source_url": "https://www.leedsunited.com/en/news/daniel-farke-reveals-fresh-injury-doubts-along-with-possible-good-news-for-aston-villa-clash",
+          "source_published_date": "2026-12-23",
+          "evidence_id": "89577eb298ca89bd"
+        }
+      ],
+      "analysis": {
+        "summary": "Lidsu je već sigurno uskraćen kapiten, dok su još dvojica igrača neizvesna. Zato će odluka o raspoloživom sastavu biti posebno važna za plan igre protiv Aston Vile.",
+        "source_urls": [
+          "https://www.leedsunited.com/en/news/daniel-farke-reveals-fresh-injury-doubts-along-with-possible-good-news-for-aston-villa-clash"
+        ]
+      },
+      "sources": {
+        "https://www.leedsunited.com/en/news/daniel-farke-reveals-fresh-injury-doubts-along-with-possible-good-news-for-aston-villa-clash": "Leeds United",
+        "https://www.premierleague.com/en/news/4713230": "Premier League – raspored"
+      },
+      "region": "Svet",
+      "editorial_verified": true
+    },
+    {
+      "id": "si-9858ea7486541e4e",
+      "home": "Hull City",
+      "away": "Liverpool",
+      "league": "Premijer liga",
+      "title": "Hal – Liverpul: Iraola upozorava na brze tranzicije domaćina",
+      "kickoff": "2026-12-26T17:30:00+00:00",
+      "published_at": "2026-12-24T07:17:28+00:00",
+      "statements": [
+        {
+          "coach": "Andoni Iraola",
+          "summary": "Iraola upozorava da je Hal posebno opasan kada brzo prelazi iz odbrane u napad i da Liverpul mora da bude efikasan i oprezan kada izgubi loptu.",
+          "source_url": "https://www.liverpoolfc.com/news/andoni-iraola-press-conference-hull-city-premier-league",
+          "statement_date": "2026-12-23",
+          "source_published_date": "2026-12-23",
+          "evidence_id": "10aadf55493f5f24"
+        }
+      ],
+      "information": [
+        {
+          "kind": "tactics",
+          "label": "Taktička najava",
+          "subject": "Liverpool",
+          "summary": "Iraola naglašava potrebu za dobrim pozicioniranjem i kontrolom trenutaka nakon izgubljene lopte.",
+          "source_url": "https://www.liverpoolfc.com/news/andoni-iraola-press-conference-hull-city-premier-league",
+          "source_published_date": "2026-12-23",
+          "evidence_id": "099c9ae15698ec35"
+        },
+        {
+          "kind": "injury",
+          "label": "Povrede i izostanci",
+          "subject": "Ronald Araujo",
+          "summary": "Araujo neće igrati protiv Hala zbog suspenzije nakon petog žutog kartona.",
+          "source_url": "https://www.liverpoolfc.com/news/liverpools-injury-list-suspensions-and-availability",
+          "source_published_date": "2026-12-23",
+          "evidence_id": "d78db17075f1a08f"
+        },
+        {
+          "kind": "injury",
+          "label": "Povrede i izostanci",
+          "subject": "Virgil van Dijk",
+          "summary": "Van Dajkov nastup ostaje neizvestan nakon problema sa kolenom i izostanka sa treninga.",
+          "source_url": "https://www.reuters.com/sports/soccer/liverpools-van-dijk-doubtful-hull-clash-amid-defensive-absences-2026-12-23/",
+          "source_published_date": "2026-12-23",
+          "evidence_id": "463bcc6462991a27"
+        }
+      ],
+      "analysis": {
+        "summary": "Kombinacija suspenzije jednog defanzivca i neizvesnog statusa drugog povećava značaj discipline prilikom gubitka lopte. To je procena zasnovana na upozorenju trenera o tranzicijama Hala.",
+        "source_urls": [
+          "https://www.liverpoolfc.com/news/andoni-iraola-press-conference-hull-city-premier-league",
+          "https://www.liverpoolfc.com/news/liverpools-injury-list-suspensions-and-availability",
+          "https://www.reuters.com/sports/soccer/liverpools-van-dijk-doubtful-hull-clash-amid-defensive-absences-2026-12-23/"
+        ]
+      },
+      "sources": {
+        "https://www.liverpoolfc.com/news/andoni-iraola-press-conference-hull-city-premier-league": "Liverpool FC",
+        "https://www.premierleague.com/en/news/4713230": "Premier League – raspored",
+        "https://www.liverpoolfc.com/news/liverpools-injury-list-suspensions-and-availability": "Liverpool FC – pregled izostanaka",
+        "https://www.reuters.com/sports/soccer/liverpools-van-dijk-doubtful-hull-clash-amid-defensive-absences-2026-12-23/": "Reuters"
+      },
+      "region": "Svet",
+      "editorial_verified": true
+    },
+    {
+      "id": "si-0407faa3f71e38e0",
+      "home": "Newcastle United",
+      "away": "Manchester City",
+      "league": "Premijer liga",
+      "title": "Njukasl – Mančester Siti: Kovačić ne igra, Mareska očekuje težak meč",
+      "kickoff": "2026-12-26T20:00:00+00:00",
+      "published_at": "2026-12-24T07:17:28+00:00",
+      "statements": [
+        {
+          "coach": "Enzo Maresca",
+          "summary": "Mareska očekuje zahtevan meč zbog dobre forme Njukasla i ističe da ekipa u napornom prazničnom rasporedu treba da se usredsredi na narednu utakmicu.",
+          "source_url": "https://beta.mancity.com/news/mens/newcastle-united-v-manchester-city-enzo-maresca-injury-update-and-team-news-63933620",
+          "statement_date": "2026-12-23",
+          "source_published_date": "2026-12-23",
+          "evidence_id": "a26461ceb28f3eb1"
+        }
+      ],
+      "information": [
+        {
+          "kind": "injury",
+          "label": "Povrede i izostanci",
+          "subject": "Mateo Kovačić",
+          "summary": "Kovačić još ne trenira sa ekipom; prema Mareski neće igrati tokom prazničnog rasporeda.",
+          "source_url": "https://beta.mancity.com/news/mens/newcastle-united-v-manchester-city-enzo-maresca-injury-update-and-team-news-63933620",
+          "source_published_date": "2026-12-23",
+          "evidence_id": "d44e615e7814a24a"
+        },
+        {
+          "kind": "club",
+          "label": "Atmosfera u klubu",
+          "subject": "Manchester City",
+          "summary": "Mareska je rekao da je ekipi omogućio odmor tokom nedelje pred gust raspored utakmica.",
+          "source_url": "https://beta.mancity.com/news/mens/newcastle-united-v-manchester-city-enzo-maresca-injury-update-and-team-news-63933620",
+          "source_published_date": "2026-12-23",
+          "evidence_id": "3f87c94e89c7d505"
+        }
+      ],
+      "analysis": {
+        "summary": "Izostanak Kovačića znači manje izbora u veznom redu, dok zgusnut raspored pojačava važnost oporavka. Očekivani početni sastav još nije potvrđen.",
+        "source_urls": [
+          "https://beta.mancity.com/news/mens/newcastle-united-v-manchester-city-enzo-maresca-injury-update-and-team-news-63933620"
+        ]
+      },
+      "sources": {
+        "https://beta.mancity.com/news/mens/newcastle-united-v-manchester-city-enzo-maresca-injury-update-and-team-news-63933620": "Manchester City",
+        "https://www.premierleague.com/en/news/4713230": "Premier League – raspored"
+      },
+      "region": "Svet",
+      "editorial_verified": true
+    }
+  ],
   "ai_check": {
     "fingerprint": "90a0029520307a1b9babd34adaf7696201e722bf632b1b5c3e29127f165fe52d",
     "checked_at": "2026-12-24T07:13:15+00:00"

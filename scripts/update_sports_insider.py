@@ -25,6 +25,7 @@ BASE = "https://www.trag24.rs/"
 UTC = dt.timezone.utc
 LOCAL = ZoneInfo("Europe/Belgrade")
 WINDOW = dt.timedelta(hours=96)
+OFFICIAL_EVIDENCE_WINDOW = dt.timedelta(days=5)
 AI_RECHECK = dt.timedelta(hours=4)
 SCHEMA_VERSION = 5
 # Keep the existing model-call frequency and input limit. One free fixture request per cycle.
@@ -69,7 +70,7 @@ CANDIDATE = re.compile(
     r"конференциј|тренер|уочи|повред|састав|изостан|суспенз|тактик|припрем|атмосфер",
     re.I,
 )
-NON_FOOTBALL = re.compile(r"košark|evrolig|nba\b|tenis|rukomet|odboj|vaterpol|basketball|rugby|\b(?:women|wsl|academy|under[- ]?(?:18|21|23)|u18|u21|u23)\b", re.I)
+NON_FOOTBALL = re.compile(r"košark|evrolig|nba\b|tenis|rukomet|odboj|vaterpol|basketball|rugby|\b(?:women|wsl|academy|under[- ]?(?:18|21|23)|u18|u21|u23|youth)\b", re.I)
 CLOCK = re.compile(r"\b(?:[01]?\d|2[0-3])[:.]\d{2}\b|\b\d{1,2}(?::\d{2})?\s*[ap]\.?m\.?\b", re.I)
 
 
@@ -93,7 +94,7 @@ def fetch_source(pair, now):
     name, url = pair
     records = []
     try:
-        entries, _ = parse_entries(read(url))
+        entries, _ = parse_entries(read(url, timeout=18 if name in OFFICIAL_SOURCES else 10))
         for item in entries:
             title = clean(item.findtext("title", ""))
             description = clean(item.findtext("description", ""))
@@ -107,7 +108,8 @@ def fetch_source(pair, now):
             signal = f"{title} {description[:600]}"
             if not now - WINDOW <= date <= now or not CANDIDATE.search(signal) or NON_FOOTBALL.search(title):
                 continue
-            records.append({"source": name, "title": title, "description": description[:1400],
+            description = official_rss_excerpt(name, link, title, description)
+            records.append({"source": name, "title": title, "description": description,
                             "url": link, "published_at": date.isoformat()})
     except (OSError, ValueError, ET.ParseError) as error:
         print(f"{name}: {error}")
@@ -209,9 +211,14 @@ def record_fixture_ids(record, fixtures):
     # mentions of previous opponents must not attach their unrelated next fixture.
     title = record["title"]
     lead = title + " " + record["description"][:140]
+    official_key = team_key(record["source"]) if official_club(record["source"], record["url"]) else None
+    nicknames = {"nottingham forest": ("forest",), "crystal palace": ("palace",)}
+    def aliases(keys):
+        # Club-specific nickname is allowed only on that club's verified domain.
+        return list(keys) + list(nicknames.get(official_key, ())) if official_key in keys else keys
     def matches(text):
         return [f["id"] for f in fixtures.values()
-                if mentions_team(text, f["home_keys"]) and mentions_team(text, f["away_keys"])]
+                if mentions_team(text, aliases(f["home_keys"])) and mentions_team(text, aliases(f["away_keys"]))]
     return matches(title) or matches(lead)
 
 
@@ -373,7 +380,8 @@ def candidate(item, records, now, fixtures=None):
         subject, summary = row["subject"].strip(), row["summary"].strip()
         phrase = row["evidence"]
         source_at = timestamp(record["published_at"])
-        if not kickoff - WINDOW <= source_at <= now:
+        evidence_window = OFFICIAL_EVIDENCE_WINDOW if verified and official_club(record["source"], record["url"]) else WINDOW
+        if not max(kickoff - evidence_window, now - WINDOW) <= source_at <= now:
             continue
         if not subject or len(subject) > 75 or not 20 <= len(summary) <= 420:
             continue
@@ -428,7 +436,7 @@ def candidate(item, records, now, fixtures=None):
             "region": "Srbija" if item["league"] == "Superliga Srbije" else "Svet"}
 
 
-# Only explicit suspension declarations from checked official club RSS feeds.
+# Explicit current absences from checked official club RSS and linked match previews.
 # These are not inferred from player mentions and do not need a model call.
 CLUB_DOMAINS = {
     "Aston Villa FC": {"avfc.co.uk"},
@@ -441,12 +449,59 @@ CLUB_DOMAINS = {
     "Hull City FC": {"wearehullcity.co.uk"},
     "Sunderland AFC": {"safc.com"},
 }
+def official_club(source, url):
+    host = (urlsplit(url).hostname or "").removeprefix("www.")
+    return urlsplit(url).scheme == "https" and host in CLUB_DOMAINS.get(source, set())
+
+
+def official_rss_excerpt(source, url, title, description):
+    """Keep the match-identifying lead and a later team-news section in full-text club RSS."""
+    if official_club(source, url) and re.search(r"preview|team news|fitness update|pre-match", title, re.I):
+        hit = re.search(r"\bteam news\b", description, re.I)
+        if hit and hit.start() >= 800:
+            return description[:800] + " " + description[hit.start():hit.start() + 599]
+    return description[:1400]
+
+
+def enrich_official_short_reports(records, fixtures):
+    """Read at most two official first-team team-news pages with short RSS leads."""
+    extra = 0
+    out = []
+    for record in records:
+        if (extra < 2 and record["source"] == "Crystal Palace FC"
+                and official_club(record["source"], record["url"])
+                and urlsplit(record["url"]).path.startswith("/news/first-team/")
+                and re.search(r"^team news:", record["title"], re.I)
+                and len(record["description"]) < 400
+                and len(record.get("fixture_ids", ())) == 1):
+            extra += 1
+            try:
+                page = read(record["url"], timeout=18).decode("utf-8", errors="replace")
+                parts = [clean(x) for x in re.findall(r"<p\b[^>]*>(.*?)</p>", page, re.I | re.S)]
+                parts = [p for p in parts if 20 <= len(p) <= 600 and not NON_FOOTBALL.search(p)
+                         and INFO_SIGNALS["injury"].search(p) and p not in record["description"]]
+                if parts:
+                    record = dict(record, description=(record["description"] + " " + " ".join(parts))[:1400])
+            except (OSError, ValueError):
+                pass
+        out.append(record)
+    return out
+
+
 # A literal personal name (two to four components, uppercase initials) and
-# an unconditional, complete confirmation of suspension.
+# an unconditional, complete confirmation of unavailability.
 NAME = r"[A-ZÀ-ÖØ-Þ][^\W\d_]+(?:[-’'][A-ZÀ-ÖØ-Þa-zà-öø-ÿ][^\W\d_]+)?(?:\s+[A-ZÀ-ÖØ-Þ][^\W\d_]+(?:[-’'][A-ZÀ-ÖØ-Þa-zà-öø-ÿ][^\W\d_]+)?){1,3}"
 OFFICIAL_SUSPENSIONS = [
     re.compile(r"\b(?P<name>" + NAME + r")\s+will miss\b[^.!?]{4,150}\bdue to (?:a )?suspension(?=[.!?])"),
     re.compile(r"\bwith (?P<name>" + NAME + r")\s+unavailable through suspension(?=[;.!?])"),
+]
+
+
+OFFICIAL_INJURIES = [
+    # The precise match is established independently before extracting the sentence.
+    (re.compile(r"\bThe game comes too soon for (?P<name>" + NAME + r"), although [^.!?]{5,150}\binjury(?=[.!?])"), False),
+    (re.compile(r"\b(?P<name>" + NAME + r") suffered (?:an|a) injury[^.!?]{5,180}\b(?:won['’]t|will not) feature against (?P<opponent>[A-Z][A-Za-z .-]{2,60})(?=[.!?])"), True),
+    (re.compile(r"\b(?P<name>" + NAME + r") is out for (?P<opponent>[A-Z][A-Za-z .-]{2,60}),[^.!?]{5,120}\binjury(?=[.!?])"), True),
 ]
 
 
@@ -455,9 +510,7 @@ def verified_official_absences(records, fixtures, now):
         return []
     rows = []
     for index, record in enumerate(records):
-        domains = CLUB_DOMAINS.get(record["source"])
-        host = (urlsplit(record["url"]).hostname or "").removeprefix("www.")
-        if not domains or host not in domains:
+        if not official_club(record["source"], record["url"]):
             continue
         ids = record_fixture_ids(record, fixtures)
         if len(ids) != 1 or record.get("fixture_ids") != ids:
@@ -467,21 +520,30 @@ def verified_official_absences(records, fixtures, now):
             continue
         # Source article must be a current, named pre-match report, not a
         # retrospective, youth or women's report or a rumor.
-        combined = record["description"][:1000]
+        combined = record["description"][:1400]
         if NON_FOOTBALL.search(record["title"]) or not re.search(
                 r"team news|fitness update|preview|pre-match", record["title"], re.I):
             continue
-        for pattern in OFFICIAL_SUSPENSIONS:
+        patterns = [(p, "suspenzije", False) for p in OFFICIAL_SUSPENSIONS]
+        patterns += [(p, "povrede", opponent) for p, opponent in OFFICIAL_INJURIES]
+        for pattern, cause, check_opponent in patterns:
             for hit in pattern.finditer(combined):
                 matched = hit.group()
                 name = hit.group("name")
-                if re.search(r"\b(?:if|could|might|may|would|reported|rumou?r|alleged|potential)\b", matched, re.I):
+                # "could return" later does not negate "game comes too soon".
+                uncertain = matched.split(", although", 1)[0] if cause == "povrede" else matched
+                if re.search(r"\b(?:if|could|might|may|would|reported|rumou?r|alleged|potential)\b", uncertain, re.I):
                     continue
-                summary = f"{name} neće biti na raspolaganju zbog suspenzije, prema zvaničnoj objavi kluba."
+                if check_opponent:
+                    own = team_key(record["source"])
+                    opponents = fixture["away_keys"] if own in fixture["home_keys"] else fixture["home_keys"]
+                    if team_key(hit.group("opponent")) not in opponents:
+                        continue
+                summary = f"{name} neće biti na raspolaganju zbog {cause}, prema zvaničnoj objavi kluba."
                 raw = {"fixture_id": fixture["id"], "home": fixture["home"],
                        "away": fixture["away"], "league": fixture["league"],
                        "kickoff": fixture["kickoff"],
-                       "title": f"{fixture['home']} – {fixture['away']}: {name} neće igrati zbog suspenzije",
+                       "title": f"{fixture['home']} – {fixture['away']}: {name} neće igrati zbog {cause}",
                        "statements": [], "information": [{"source": index,
                            "kind": "injury", "subject": name, "summary": summary,
                            "evidence": matched}]}
@@ -631,6 +693,7 @@ def main():
                                and team_key(m["home"]) in f["home_keys"] and team_key(m["away"]) in f["away_keys"])
                                for m in matches.values())}
     records = select_records(batches, fixtures, existing_fixture_ids)
+    records = enrich_official_short_reports(records, fixtures)
     verified = verified_official_absences(records, fixtures, now)
     seeded = 0
     for item in verified:

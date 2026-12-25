@@ -1,6 +1,98 @@
 {
   "matches": [
     {
+      "id": "si-74656ffef2014f4a",
+      "fixture_id": 560706,
+      "home": "Coventry City",
+      "away": "Chelsea",
+      "league": "Premijer liga",
+      "title": "Chelsea u gostima kod Coventryja bez Reece Jamesa i Levi Colwilla; Alonso daje izjave",
+      "kickoff": "2026-12-27T14:00:00+00:00",
+      "published_at": "2026-12-25T10:00:42+00:00",
+      "statements": [
+        {
+          "coach": "Xabi Alonso",
+          "summary": "Xabi Alonso je dao najnovije informacije o povredama Joao Pedra, Reece Jamesa i Jorrela Hatea pred utakmicu sa Coventryjem.",
+          "source_url": "https://www.sportsmole.co.uk/football/chelsea/injury-news/news/alonso-provides-pedro-james-hato-injury-updates-ahead-of-coventry-trip_611692.html",
+          "statement_at": "2026-12-23T14:27:17+00:00",
+          "source_published_at": "2026-12-23T14:27:17+00:00",
+          "evidence_id": "6811a07f06e9140f"
+        }
+      ],
+      "information": [
+        {
+          "kind": "injury",
+          "label": "Povrede i izostanci",
+          "subject": "Chelsea",
+          "summary": "Chelsea ima povređene Joao Pedra, Reece Jamesa i Jorrela Hatea.",
+          "source_url": "https://www.sportsmole.co.uk/football/chelsea/injury-news/news/alonso-provides-pedro-james-hato-injury-updates-ahead-of-coventry-trip_611692.html",
+          "source_published_at": "2026-12-23T14:27:17+00:00",
+          "evidence_id": "6811a07f06e9140f"
+        }
+      ],
+      "analysis": null,
+      "sources": {
+        "https://www.football-data.org/": "Football data provided by the Football-Data.org API",
+        "https://www.sportsmole.co.uk/football/chelsea/injury-news/news/alonso-provides-pedro-james-hato-injury-updates-ahead-of-coventry-trip_611692.html": "Sports Mole"
+      },
+      "region": "Svet"
+    },
+    {
+      "id": "si-4a82dbd7cef8e998",
+      "fixture_id": 560709,
+      "home": "Tottenham",
+      "away": "Bournemouth",
+      "league": "Premijer liga",
+      "title": "Bournemouth bez novih povreda protiv Tottenham, Rose očekuje vrhunsku utakmicu",
+      "kickoff": "2026-12-26T15:00:00+00:00",
+      "published_at": "2026-12-25T10:00:42+00:00",
+      "statements": [],
+      "information": [
+        {
+          "kind": "club",
+          "label": "Atmosfera u klubu",
+          "subject": "AFC Bournemouth",
+          "summary": "AFC Bournemouth su nastavili rad tokom praznika i pripremaju se intenzivno za utakmicu protiv Tottenham Hotspura.",
+          "source_url": "https://www.afcb.co.uk/news/2026/december/24/training-gallery--squad-on-the-grass-before-spurs-test/",
+          "source_published_at": "2026-12-24T09:30:00+00:00",
+          "evidence_id": "4964295df9c8da8e"
+        }
+      ],
+      "analysis": null,
+      "sources": {
+        "https://www.football-data.org/": "Football data provided by the Football-Data.org API",
+        "https://www.afcb.co.uk/news/2026/december/24/training-gallery--squad-on-the-grass-before-spurs-test/": "AFC Bournemouth"
+      },
+      "region": "Svet"
+    },
+    {
+      "id": "si-b1fd4cac33ffe7f4",
+      "fixture_id": 560708,
+      "home": "Fulham",
+      "away": "Brighton Hove",
+      "league": "Premijer liga",
+      "title": "Fulham dobija dupli zdravstveni podsticaj pred Brighton; Arbeloa daje najave",
+      "kickoff": "2026-12-26T15:00:00+00:00",
+      "published_at": "2026-12-25T10:00:42+00:00",
+      "statements": [
+        {
+          "coach": "Alvaro Arbeloa",
+          "summary": "Alvaro Arbeloa je dao najnovije informacije o stanju povređenih Emile Smith Rowea i Huga Larssona pred meč sa Brightonom.",
+          "source_url": "https://www.sportsmole.co.uk/football/fulham/injury-news/news/fulham-to-receive-double-injury-boost-for-brighton-clash_611765.html",
+          "statement_at": "2026-12-24T17:56:00+00:00",
+          "source_published_at": "2026-12-24T17:56:00+00:00",
+          "evidence_id": "3a09895522b08987"
+        }
+      ],
+      "information": [],
+      "analysis": null,
+      "sources": {
+        "https://www.football-data.org/": "Football data provided by the Football-Data.org API",
+        "https://www.sportsmole.co.uk/football/fulham/injury-news/news/fulham-to-receive-double-injury-boost-for-brighton-clash_611765.html": "Sports Mole"
+      },
+      "region": "Svet"
+    },
+    {
       "id": "si-67272e6f811bd36d",
       "fixture_id": 560705,
       "home": "Everton",
@@ -26,7 +118,8 @@
         "https://www.football-data.org/": "Football data provided by the Football-Data.org API",
         "https://www.evertonfc.com/news/2026/december/24/garner-misses-out-as-everton-team-news-revealed-for-sunderland-clash/": "Everton FC"
       },
-      "region": "Svet"
+      "region": "Svet",
+      "social_description": "Povrede i izostanci: James Garner neće biti na raspolaganju zbog suspenzije, prema zvaničnoj objavi kluba."
     },
     {
       "id": "si-87ec691b9ac9bb66",
@@ -54,7 +147,8 @@
         "https://www.football-data.org/": "Football data provided by the Football-Data.org API",
         "https://www.brentfordfc.com/en/news/first-team-ipswich-town-v-brentford-team-news-caoimhin-kelleher-hakon-valdimarsson": "Brentford FC"
       },
-      "region": "Svet"
+      "region": "Svet",
+      "social_description": "Povrede i izostanci: Caoimhín Kelleher neće biti na raspolaganju zbog suspenzije, prema zvaničnoj objavi kluba."
     },
     {
       "id": "si-a89132b4fea6ea2c",
@@ -270,7 +364,7 @@
     }
   ],
   "ai_check": {
-    "fingerprint": "2c3e8650d6d9c92322dbc1721c6541af2a13fea5f4f400c232cc5cf6487ce006",
-    "checked_at": "2026-12-25T05:34:23+00:00"
+    "fingerprint": "1e37242de57af672a0b5871d3a795213b614e0f43d0e5a11b0243625878aef68",
+    "checked_at": "2026-12-25T10:00:42+00:00"
   }
 }

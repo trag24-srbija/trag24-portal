@@ -1,0 +1,184 @@
+name: TRAG 24 - REDOVNI REELS FB IG
+
+on:
+  pull_request:
+    paths:
+      - 'scripts/prepare_supplemental_reel.py'
+      - 'scripts/test_supplemental_reel.py'
+      - '.github/workflows/trag24-redovni-reels.yml'
+  workflow_dispatch:
+    inputs:
+      program:
+        description: 'Termin privatne probe (ne objavljuje se)'
+        type: choice
+        default: '00'
+        options: ['00', '02', '04', '06', '12', '18']
+      date:
+        description: 'YYYY-MM-DD (prazno = danas)'
+        type: string
+        required: false
+        default: ''
+  schedule:
+    - cron: '0 0,2,4,6,12,18 * * *'
+      timezone: 'Europe/Belgrade'
+    - cron: '15 0,2,4,6,12,18 * * *'
+      timezone: 'Europe/Belgrade'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: trag24-redovni-reels
+  cancel-in-progress: false
+
+jobs:
+  test:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: 'pip install --only-binary=:all: pillow imageio-ffmpeg==0.6.0'
+      - name: Privatna provera pravila, dizajna i video-formata
+        run: python scripts/test_supplemental_reel.py --render
+
+  redovni-reel:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: write
+    env:
+      TZ: Europe/Belgrade
+    steps:
+      - name: Proveri termin i spreči ponavljanje
+        id: slot
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MANUAL_PROGRAM: ${{ inputs.program }}
+          MANUAL_DATE: ${{ inputs.date }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ "$GITHUB_EVENT_NAME" = "schedule" ]; then
+            PROGRAM=$(date +%H)
+            DATE=$(date +%F)
+            case "$PROGRAM" in 00|02|04|06|12|18) ;; *) echo "Izvan redovnih termina."; exit 0;; esac
+            if [ $((10#$(date +%M))) -gt 32 ]; then echo "Termin istekao."; exit 0; fi
+            TAG="standard-reel-$PROGRAM-$DATE"
+            HTTP_CODE=$(curl -sS --max-time 15 -o /dev/null -w '%{http_code}' \
+                -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' \
+                "https://api.github.com/repos/$GITHUB_REPOSITORY/releases/tags/$TAG")
+            case "$HTTP_CODE" in
+              200) echo "Izdanje već postoji; nema ponovne objave."; exit 0;;
+              404) ;;
+              *) echo "::error::Ne mogu pouzdano proveriti prethodnu objavu (HTTP $HTTP_CODE)."; exit 1;;
+            esac
+            AUTO=true
+          else
+            PROGRAM="$MANUAL_PROGRAM"
+            DATE="${MANUAL_DATE:-$(date +%F)}"
+            AUTO=false
+          fi
+          case "$PROGRAM" in 00|02|04|06|12|18) ;; *) echo "::error::Nevažeći termin."; exit 1;; esac
+          echo "PROGRAM=$PROGRAM" >> "$GITHUB_ENV"
+          echo "DATE=$DATE" >> "$GITHUB_ENV"
+          echo "AUTO=$AUTO" >> "$GITHUB_ENV"
+          echo "TAG=standard-reel-$PROGRAM-$DATE" >> "$GITHUB_ENV"
+          echo "ready=true" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        if: steps.slot.outputs.ready == 'true'
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        if: steps.slot.outputs.ready == 'true'
+        with:
+          python-version: '3.12'
+      - run: 'pip install --only-binary=:all: pillow imageio-ffmpeg==0.6.0'
+        if: steps.slot.outputs.ready == 'true'
+      - name: Izaberi novu objavljenu vest i napravi naslovnicu
+        id: title
+        if: steps.slot.outputs.ready == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python scripts/prepare_supplemental_reel.py --program "$PROGRAM" --date "$DATE"
+          IMAGE="program_output/TRAG24-$PROGRAM-$DATE.png"
+          if [ -s "$IMAGE" ] && [ -s program_output/standard-manifest.json ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+            echo "image=$IMAGE" >> "$GITHUB_OUTPUT"
+          else
+            echo "Nema nove podobne vesti; bez lažne, stare ili duplirane objave."
+          fi
+      - name: Napravi redovni 15s Reel bez naratora
+        id: video
+        if: steps.title.outputs.ready == 'true'
+        run: |
+          set -euo pipefail
+          IMAGE="${{ steps.title.outputs.image }}"
+          VIDEO="${IMAGE%.png}.mp4"
+          python scripts/render_premium_short_video.py --image "$IMAGE" --output "$VIDEO"
+          APPROVAL=()
+          if [ "$AUTO" = true ]; then APPROVAL=(--approved); fi
+          python scripts/prepare_supplemental_reel.py --program "$PROGRAM" --date "$DATE" \
+             --video "$VIDEO" --github-run-id "$GITHUB_RUN_ID" "${APPROVAL[@]}"
+          echo "video=$VIDEO" >> "$GITHUB_OUTPUT"
+      - name: Sačuvaj test ili novu emisiju za pregled
+        if: steps.title.outputs.ready == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: TRAG24-STANDARD-${{ env.PROGRAM }}
+          retention-days: 3
+          path: |
+            ${{ steps.title.outputs.image }}
+            ${{ steps.video.outputs.video }}
+            program_output/standard-manifest.json
+            program_output/standard-make.json
+      - name: Objavi samo novo zakazano izdanje u GitHub Releases
+        if: steps.title.outputs.ready == 'true' && env.AUTO == 'true'
+        id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if [ "$DATE" != "$(date +%F)" ] || [ "$PROGRAM" != "$(date +%H)" ] || [ $((10#$(date +%M))) -gt 45 ]; then
+            echo "Termin istekao; ne objavljujem zakasnelu emisiju."
+            exit 0
+          fi
+          gh release create "$TAG" "${{ steps.title.outputs.image }}" "${{ steps.video.outputs.video }}" \
+            program_output/standard-manifest.json --draft --target "$GITHUB_SHA" \
+            --title "TRAG 24 - REDOVNE VESTI $PROGRAM:00 - $DATE" --notes "Nova redovna vest za FB i IG." --latest=false
+          gh release edit "$TAG" --draft=false --latest=false
+          test "$(gh release view "$TAG" --json isDraft --jq '.isDraft')" = false
+          echo "ready=true" >> "$GITHUB_OUTPUT"
+      - name: Pošalji Facebook/Instagram (bez TikToka)
+        if: steps.release.outputs.ready == 'true'
+        env:
+          FB_HOOK: ${{ secrets.MAKE_REELS_TEST_WEBHOOK_URL }}
+          IG_HOOK: ${{ secrets.MAKE_INSTAGRAM_REELS_WEBHOOK_URL }}
+        run: |
+          set -euo pipefail
+          PACKET=program_output/standard-make.json
+          jq -e '.mode=="PRODUCTION" and .publish_enabled and (.posts|length==1) and
+                 (.posts[0].destinations|keys)==["facebook","instagram"]' "$PACKET" >/dev/null
+          FAILED=0
+          send_to_make() {
+            local name=$1 hook=$2 code
+            if [ -z "$hook" ]; then echo "::error::$name Make nije povezan."; FAILED=1; return; fi
+            if code=$(curl --silent --show-error --max-time 30 --retry 0 \
+              -X POST -H 'Content-Type: application/json' --data-binary @"$PACKET" \
+              -o /dev/null -w '%{http_code}' "$hook"); then
+              case "$code" in
+                200|201|202) echo "$name Make prihvatio paket (HTTP $code); javna dostava nije potvrđena."; return;;
+              esac
+            fi
+            echo "::error::$name Make nije potvrdio prijem (HTTP ${code:-000})."
+            FAILED=1
+          }
+          send_to_make Facebook "$FB_HOOK"
+          send_to_make Instagram "$IG_HOOK"
+          exit "$FAILED"

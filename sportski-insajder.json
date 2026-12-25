@@ -78,7 +78,7 @@
       "statements": [
         {
           "coach": "Xabi Alonso",
-          "summary": "Xabi Alonso je dao najnovije informacije o povredama Joao Pedra, Reece Jamesa i Jorrela Hatea pred utakmicu sa Coventryjem.",
+          "summary": "Alonso će odluku o tome da li je João Pedro spreman da počne meč doneti sa stručnim štabom u subotu; James i Hato se očekuju tek posle praznika.",
           "source_url": "https://www.sportsmole.co.uk/football/chelsea/injury-news/news/alonso-provides-pedro-james-hato-injury-updates-ahead-of-coventry-trip_611692.html",
           "statement_at": "2026-12-23T14:27:17+00:00",
           "source_published_at": "2026-12-23T14:27:17+00:00",
@@ -90,18 +90,46 @@
           "kind": "injury",
           "label": "Povrede i izostanci",
           "subject": "Chelsea",
-          "summary": "Chelsea ima povređene Joao Pedra, Reece Jamesa i Jorrela Hatea.",
-          "source_url": "https://www.sportsmole.co.uk/football/chelsea/injury-news/news/alonso-provides-pedro-james-hato-injury-updates-ahead-of-coventry-trip_611692.html",
-          "source_published_at": "2026-12-23T14:27:17+00:00",
-          "evidence_id": "6811a07f06e9140f"
+          "summary": "Reece James i Jorrel Hato neće biti na raspolaganju; njihov povratak očekuje se nakon prazničnih utakmica.",
+          "source_url": "https://www.chelseafc.com/en/news/article/xabi-alonso-confirms-chelsea-team-news-for-coventry",
+          "source_published_at": "2026-12-23T14:10:00+00:00",
+          "evidence_id": "editorial-chelsea-20261223-injury"
+        },
+        {
+          "kind": "injury",
+          "label": "Povrede i izostanci",
+          "subject": "Chelsea",
+          "summary": "João Pedro vratio se u sastav protiv Aston Vile; odluka o tome da li će biti starter protiv Coventryja još nije doneta.",
+          "source_url": "https://www.chelseafc.com/en/news/article/xabi-alonso-confirms-chelsea-team-news-for-coventry",
+          "source_published_at": "2026-12-23T14:10:00+00:00",
+          "evidence_id": "editorial-chelsea-20261223-pedro"
+        },
+        {
+          "kind": "injury",
+          "label": "Povrede i izostanci",
+          "subject": "Chelsea",
+          "summary": "Levi Colwill odrađuje suspenziju od jedne utakmice zbog petog žutog kartona.",
+          "source_url": "https://www.chelseafc.com/en/news/article/chelsea-vs-coventry-key-statistics-and-facts",
+          "source_published_at": "2026-12-24T08:00:11.689+00:00",
+          "evidence_id": "editorial-chelsea-20261224-suspension"
         }
       ],
       "analysis": null,
       "sources": {
         "https://www.football-data.org/": "Football data provided by the Football-Data.org API",
-        "https://www.sportsmole.co.uk/football/chelsea/injury-news/news/alonso-provides-pedro-james-hato-injury-updates-ahead-of-coventry-trip_611692.html": "Sports Mole"
+        "https://www.sportsmole.co.uk/football/chelsea/injury-news/news/alonso-provides-pedro-james-hato-injury-updates-ahead-of-coventry-trip_611692.html": "Sports Mole",
+        "https://www.chelseafc.com/en/news/article/xabi-alonso-confirms-chelsea-team-news-for-coventry": "Chelsea FC",
+        "https://www.chelseafc.com/en/news/article/chelsea-vs-coventry-key-statistics-and-facts": "Chelsea FC"
       },
-      "region": "Svet"
+      "region": "Svet",
+      "social_description": "Xabi Alonso — Xabi Alonso je dao najnovije informacije o povredama Joao Pedra, Reece Jamesa i Jorrela Hatea pred utakmicu sa Coventryjem. Povrede i izostanci: Chelsea ima povređene Joao Pedra, Reece Jamesa i Jorrela Hatea.",
+      "updated_at": "2026-12-25T18:02:36.201Z",
+      "latest_update": {
+        "title": "Koventri – Čelsi: Colwill suspendovan, James i Hato izostaju; Pedro neizvestan za start",
+        "summary": "Colwill je suspendovan na jednu utakmicu. James i Hato su van tima, a odluka o startu João Pedra tek predstoji.",
+        "source_url": "https://www.chelseafc.com/en/news/article/chelsea-vs-coventry-key-statistics-and-facts",
+        "source_published_at": "2026-12-24T08:00:11.689+00:00"
+      }
     },
     {
       "id": "si-4a82dbd7cef8e998",
@@ -115,6 +143,24 @@
       "statements": [],
       "information": [
         {
+          "kind": "injury",
+          "label": "Povrede i izostanci",
+          "subject": "AFC Bournemouth",
+          "summary": "Alex Tóth i Juanlu Sánchez i dalje izostaju; prema zvaničnoj najavi Totenhema, Bornmut nema novih problema sa povredama.",
+          "source_url": "https://www.tottenhamhotspur.com/news/1272201/spurs-vs-afc-bournemouth-how-to-watch-team-news-kit-colours-key-information",
+          "source_published_at": "2026-12-24T19:50:00+00:00",
+          "evidence_id": "editorial-bournemouth-20261224-status"
+        },
+        {
+          "kind": "injury",
+          "label": "Povrede i izostanci",
+          "subject": "Tottenham",
+          "summary": "Luca Williams-Barnett je dostupan za izbor, a Savio, Tosin Adarabioyo, Mykhailo Mudryk, Xavi Simons i Wilson Odobert ostaju van tima.",
+          "source_url": "https://www.tottenhamhotspur.com/news/1272201/spurs-vs-afc-bournemouth-how-to-watch-team-news-kit-colours-key-information",
+          "source_published_at": "2026-12-24T19:50:00+00:00",
+          "evidence_id": "editorial-spurs-20261224-status"
+        },
+        {
           "kind": "club",
           "label": "Atmosfera u klubu",
           "subject": "AFC Bournemouth",
@@ -127,9 +173,19 @@
       "analysis": null,
       "sources": {
         "https://www.football-data.org/": "Football data provided by the Football-Data.org API",
-        "https://www.afcb.co.uk/news/2026/december/24/training-gallery--squad-on-the-grass-before-spurs-test/": "AFC Bournemouth"
+        "https://www.afcb.co.uk/news/2026/december/24/training-gallery--squad-on-the-grass-before-spurs-test/": "AFC Bournemouth",
+        "https://www.tottenhamhotspur.com/news/1272201/spurs-vs-afc-bournemouth-how-to-watch-team-news-kit-colours-key-information": "Tottenham Hotspur",
+        "https://www.premierleague.com/en/news/4803829/watch-rose-confirms-no-fresh-injury-concerns-for-bournemouth": "Premier League"
       },
-      "region": "Svet"
+      "region": "Svet",
+      "social_description": "Atmosfera u klubu: AFC Bournemouth su nastavili rad tokom praznika i pripremaju se intenzivno za utakmicu protiv Tottenham Hotspura.",
+      "updated_at": "2026-12-25T18:02:36.201Z",
+      "latest_update": {
+        "title": "Totenhem – Bornmut: gosti bez novih povreda, Tóth i Sánchez i dalje van tima",
+        "summary": "Zvanična najava Totenhema potvrđuje da Bornmut nema novih povreda, dok Alex Tóth i Juanlu Sánchez i dalje izostaju.",
+        "source_url": "https://www.tottenhamhotspur.com/news/1272201/spurs-vs-afc-bournemouth-how-to-watch-team-news-kit-colours-key-information",
+        "source_published_at": "2026-12-24T19:50:00+00:00"
+      }
     },
     {
       "id": "si-b1fd4cac33ffe7f4",
@@ -143,20 +199,38 @@
       "statements": [
         {
           "coach": "Alvaro Arbeloa",
-          "summary": "Alvaro Arbeloa je dao najnovije informacije o stanju povređenih Emile Smith Rowea i Huga Larssona pred meč sa Brightonom.",
+          "summary": "Arbeloa kaže da su Emile Smith Rowe i Hugo Larsson ponovo trenirali sa ekipom i da bi mogli da budu dostupni za meč; njihov nastup još nije potvrđen.",
           "source_url": "https://www.sportsmole.co.uk/football/fulham/injury-news/news/fulham-to-receive-double-injury-boost-for-brighton-clash_611765.html",
           "statement_at": "2026-12-24T17:56:00+00:00",
           "source_published_at": "2026-12-24T17:56:00+00:00",
           "evidence_id": "3a09895522b08987"
         }
       ],
-      "information": [],
+      "information": [
+        {
+          "kind": "injury",
+          "label": "Povrede i izostanci",
+          "subject": "Fulham",
+          "summary": "Antonee Robinson i Shea Charles su suspendovani. Oscar Bobb, Josh King, Ryan Sessegnon i Benjamin Lecomte izostaju zbog povreda, prema izveštaju Sports Mole.",
+          "source_url": "https://www.sportsmole.co.uk/football/fulham/injury-news/news/fulham-to-receive-double-injury-boost-for-brighton-clash_611765.html",
+          "source_published_at": "2026-12-24T17:56:00+00:00",
+          "evidence_id": "editorial-fulham-20261224-status"
+        }
+      ],
       "analysis": null,
       "sources": {
         "https://www.football-data.org/": "Football data provided by the Football-Data.org API",
         "https://www.sportsmole.co.uk/football/fulham/injury-news/news/fulham-to-receive-double-injury-boost-for-brighton-clash_611765.html": "Sports Mole"
       },
-      "region": "Svet"
+      "region": "Svet",
+      "social_description": "Alvaro Arbeloa — Alvaro Arbeloa je dao najnovije informacije o stanju povređenih Emile Smith Rowea i Huga Larssona pred meč sa Brightonom.",
+      "updated_at": "2026-12-25T18:02:36.201Z",
+      "latest_update": {
+        "title": "Fulam – Brajton: moguć povratak Smit Roua i Larsona, dvojica suspendovana",
+        "summary": "Arbeloa očekuje da bi Smith Rowe i Larsson mogli biti na raspolaganju, dok su Robinson i Charles suspendovani.",
+        "source_url": "https://www.sportsmole.co.uk/football/fulham/injury-news/news/fulham-to-receive-double-injury-boost-for-brighton-clash_611765.html",
+        "source_published_at": "2026-12-24T17:56:00+00:00"
+      }
     },
     {
       "id": "si-67272e6f811bd36d",

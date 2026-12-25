@@ -1184,7 +1184,7 @@
   "fixture_schedule": {
     "version": 1,
     "source": "Football data provided by the Football-Data.org API",
-    "generated_at": "2026-12-25T17:30:15.529745+00:00",
+    "generated_at": "2026-12-25T19:30:24.249599+00:00",
     "fixtures": [
       {
         "id": 560702,
@@ -1320,6 +1320,34 @@
         ],
         "away_keys": [
           "arsenal"
+        ]
+      },
+      {
+        "id": 560716,
+        "league": "Premijer liga",
+        "kickoff": "2026-12-29T19:30:00+00:00",
+        "home": "Hull City",
+        "away": "Leeds United",
+        "home_keys": [
+          "hull city"
+        ],
+        "away_keys": [
+          "leeds united"
+        ]
+      },
+      {
+        "id": 560719,
+        "league": "Premijer liga",
+        "kickoff": "2026-12-29T19:30:00+00:00",
+        "home": "Tottenham",
+        "away": "Brighton Hove",
+        "home_keys": [
+          "tottenham",
+          "tottenham hotspur"
+        ],
+        "away_keys": [
+          "brighton hove",
+          "brighton hove albion"
         ]
       }
     ]

@@ -1,6 +1,62 @@
 {
   "matches": [
     {
+      "id": "si-67272e6f811bd36d",
+      "fixture_id": 560705,
+      "home": "Everton",
+      "away": "Sunderland",
+      "league": "Premijer liga",
+      "title": "Everton – Sunderland: James Garner neće igrati zbog suspenzije",
+      "kickoff": "2026-12-26T15:00:00+00:00",
+      "published_at": "2026-12-25T05:38:56+00:00",
+      "statements": [],
+      "information": [
+        {
+          "kind": "injury",
+          "label": "Povrede i izostanci",
+          "subject": "James Garner",
+          "summary": "James Garner neće biti na raspolaganju zbog suspenzije, prema zvaničnoj objavi kluba.",
+          "source_url": "https://www.evertonfc.com/news/2026/december/24/garner-misses-out-as-everton-team-news-revealed-for-sunderland-clash/",
+          "source_published_at": "2026-12-24T09:45:00+00:00",
+          "evidence_id": "1f05e604825f74c8"
+        }
+      ],
+      "analysis": null,
+      "sources": {
+        "https://www.football-data.org/": "Football data provided by the Football-Data.org API",
+        "https://www.evertonfc.com/news/2026/december/24/garner-misses-out-as-everton-team-news-revealed-for-sunderland-clash/": "Everton FC"
+      },
+      "region": "Svet"
+    },
+    {
+      "id": "si-87ec691b9ac9bb66",
+      "fixture_id": 560711,
+      "home": "Ipswich Town",
+      "away": "Brentford",
+      "league": "Premijer liga",
+      "title": "Ipswich Town – Brentford: Caoimhín Kelleher neće igrati zbog suspenzije",
+      "kickoff": "2026-12-26T15:00:00+00:00",
+      "published_at": "2026-12-25T05:38:56+00:00",
+      "statements": [],
+      "information": [
+        {
+          "kind": "injury",
+          "label": "Povrede i izostanci",
+          "subject": "Caoimhín Kelleher",
+          "summary": "Caoimhín Kelleher neće biti na raspolaganju zbog suspenzije, prema zvaničnoj objavi kluba.",
+          "source_url": "https://www.brentfordfc.com/en/news/first-team-ipswich-town-v-brentford-team-news-caoimhin-kelleher-hakon-valdimarsson",
+          "source_published_at": "2026-12-23T14:30:00+00:00",
+          "evidence_id": "740f1fd996fde4a1"
+        }
+      ],
+      "analysis": null,
+      "sources": {
+        "https://www.football-data.org/": "Football data provided by the Football-Data.org API",
+        "https://www.brentfordfc.com/en/news/first-team-ipswich-town-v-brentford-team-news-caoimhin-kelleher-hakon-valdimarsson": "Brentford FC"
+      },
+      "region": "Svet"
+    },
+    {
       "id": "si-a89132b4fea6ea2c",
       "home": "Aston Villa",
       "away": "Leeds United",

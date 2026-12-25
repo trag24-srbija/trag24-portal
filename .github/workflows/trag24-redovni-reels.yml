@@ -41,7 +41,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install --only-binary=:all: pillow imageio-ffmpeg==0.6.0
+      - run: 'pip install --only-binary=:all: pillow imageio-ffmpeg==0.6.0'
       - name: Privatna provera pravila, dizajna i video-formata
         run: python scripts/test_supplemental_reel.py --render
 
@@ -97,7 +97,7 @@ jobs:
         if: steps.slot.outputs.ready == 'true'
         with:
           python-version: '3.12'
-      - run: pip install --only-binary=:all: pillow imageio-ffmpeg==0.6.0
+      - run: 'pip install --only-binary=:all: pillow imageio-ffmpeg==0.6.0'
         if: steps.slot.outputs.ready == 'true'
       - name: Izaberi novu objavljenu vest i napravi naslovnicu
         id: title

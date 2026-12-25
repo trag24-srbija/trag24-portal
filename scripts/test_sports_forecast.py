@@ -30,6 +30,24 @@ class Tests(unittest.TestCase):
         p=estimate(rows,m,NOW)
         rows[-1]["score"]=(20,20)
         self.assertEqual(estimate(rows,m,NOW),p)
+    def test_descriptive_context(self):
+        rows,m=sample()
+        c=forecast_context(rows,m,NOW)
+        self.assertEqual(c["scope"],"same_competition_current_season")
+        self.assertEqual(c["home"]["played"],12)
+        self.assertEqual(c["home"]["points_per_game"],3.0)
+        self.assertEqual(c["home"]["last_five"],["P"]*5)
+        self.assertEqual(c["head_to_head_count"],0)
+        self.assertIsNone(c["last_head_to_head"])
+        self.assertIsNone(forecast_context(rows,m,stamp(m["kickoff"])))
+    def test_context_reverse_venue_and_future(self):
+        rows,m=sample()
+        rows.append({"at":NOW-dt.timedelta(days=15),"home":{"away"},"away":{"home"},"score":(2,1)})
+        before=forecast_context(rows,m,NOW)
+        self.assertEqual(before["head_to_head_count"],1)
+        self.assertEqual(before["last_head_to_head"]["score"],[1,2])
+        rows.append({"at":NOW+dt.timedelta(hours=3),"home":{"home"},"away":{"away"},"score":(12,0)})
+        self.assertEqual(forecast_context(rows,m,NOW),before)
     def test_unknown_fixture(self):
         rows,m=sample()
         m["away"]="Wrong FC"

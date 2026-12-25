@@ -1016,7 +1016,9 @@ def report_detail(label, head, lead):
 
 ROAD_VERGE_FIRE = 'Požar pored auto-puta Beograd–Niš kod Mihajlovca'
 SUBOTICA_ROAD_SIGNS = 'NPS Subotica: Policija utvrdila nepravilnosti u privremenoj signalizaciji na Majšanskom putu'
+SAJKAS_ACCIDENT = 'Saobraćajna nezgoda na putu između Šajkaša i Budisave'
 LOCAL_REPORT_TITLES = {
+    SAJKAS_ACCIDENT: {'Blic'},
     ROAD_VERGE_FIRE: {'Blic'},
     SUBOTICA_ROAD_SIGNS: {'N1'},
 }
@@ -1026,6 +1028,15 @@ def local_report_title(source, head, body):
     # Require matching source headline and lead. The slug is not evidence.
     if re.search(r'\b(?:nije|nisu|stari|arhivsk\w*|ako|moguc\w*)\b', head):
         return ''
+    # The two settlements agree in the headline and the lead; do not infer
+    # the cause, severity of injury or responsibility.
+    if (source == 'Blic'
+            and re.search(r'\bsaobracajn\w* nesrec\w*\b', head)
+            and re.search(r'\bizmedju sajkasa i budisave\b', head)
+            and re.search(r'\bsaobracajna nesreca dogodila se\b', body)
+            and re.search(r'\bna putu izmedju sajkasa i budisave\b', body)
+            and not re.search(r'\b(?:nije|nisu|moguc\w*|mozda|nezvanic\w*)\b', body)):
+        return SAJKAS_ACCIDENT
     route = r'\bbeograd\s*[-–—]\s*nis\b'
     if (source == 'Blic'
             and re.search(r'\bpozar\b', head) and re.search(route, head)
@@ -1198,11 +1209,19 @@ PUBLIC_CASE_CITIES = {
     'Paraćin': r'paracin(?:a|u)?', 'Kruševac': r'krusev(?:ac|ca|cu)',
 }
 PUBLIC_CASE_STATIC = {
+    'Beograd: Najavljeno izricanje presude u postupku zbog sumnje na pranje novca',
+    'Novi Sad: Vrhovni sud odbio zahteve odbrane u predmetu pada nadstrešnice',
     'Beograd: Sud odbio predlog za pritvor gradonačelnika',
     'Zadržavanje zbog sumnje na gradnju bez dozvole na lokaciji hotela Jugoslavija',
     'RERI: Pravnosnažna presuda kompaniji Ziđin zbog zagađenja životne sredine',
 }
 PUBLIC_CASE_TITLES = PUBLIC_CASE_STATIC | {
+    f'{city}: Nastavljeno suđenje bivšem gradonačelniku, svedočio aktuelni gradonačelnik'
+    for city in PUBLIC_CASE_CITIES
+} | {
+    f'{city}: Nastavljeno suđenje bivšoj gradonačelnici, svedočio aktuelni gradonačelnik'
+    for city in PUBLIC_CASE_CITIES
+} | {
     f'{city}: Hapšenje lokalnih funkcionera zbog sumnje na {topic}'
     for city in PUBLIC_CASE_CITIES for topic in (
         'zloupotrebu položaja', 'korupciju', 'primanje mita', 'pranje novca', 'prevaru')
@@ -1216,11 +1235,50 @@ PUBLIC_CASE_RISK = re.compile(
 
 def public_case_title(source, title, lead):
     h, e = _normalized(title), _normalized(lead).split('the post ')[0]
-    if (source not in PUBLIC_CASE_SOURCES or '?' in title or not e
+    if (source not in PUBLIC_CASE_SOURCES or not e
             or PUBLIC_CASE_RISK.search(h + ' ' + e)
             or re.search(r'\b(?:bez sumnje|ne postoji sumnja|nije osumnjic\w*|nije uhap\w*)\b', h + ' ' + e)
             or re.search(r'\b(?:ko je|biografija|imovinska karta|video igre|film)\b', h)):
         return ''
+    # A procedural announcement can be reported without asserting a verdict.
+    # The only permitted rhetorical question is a publisher's prefix before
+    # a declarative same-day headline, corroborated by an explicit court lead.
+    scheduled_h = h.split('?')[-1].strip()
+    if (source == 'Blic'
+            and (title.count('?') <= 1)
+            and re.search(r'\bdanas pada odluka o sudbini\b', scheduled_h)
+            and 'novac' in h
+            and re.search(r'^pred specijalnim sudom u beogradu danas je planirano izricanje presude\b', e)
+            and re.search(r'\bu postupku koji se vodi zbog sumnje na pranje novca\b', e)
+            and not re.search(r'\b(?:otkaz\w*|odloz\w*|nije|moguc\w*|mozda)\b', e)):
+        return 'Beograd: Najavljeno izricanje presude u postupku zbog sumnje na pranje novca'
+    if '?' in title:
+        return ''
+    # Public-office trials: report the procedural stage, not guilt or allegations.
+    if source in {'RTS – Hronika', 'RTS', 'Južne vesti – Hronika', 'N1'}:
+        if (re.search(r'\bnastavljen\w* sudjenj\w*\b', h)
+                and re.search(r'\bsvedoc\w*\b', h)
+                and re.search(r'\b(?:aktueln\w*|sadasnj\w*) gradonacelnik\w*\b', h)
+                and re.search(r'\bnastavljen\w* (?:je )?(?:danas )?sudjenj\w*\b', e)
+                and re.search(r'\b(?:bivs\w*|nekadasnj\w*) gradonacelni[ck]\w*\b', e)
+                and re.search(r'\bvis\w* sud\w*\b', e)
+                and re.search(r'\b(?:aktueln\w*|sadasnj\w*) gradonacelnik\w*\b', e)
+                and not re.search(r'\b(?:otkaz\w*|odloz\w*|nije|moguc\w*|mozda)\b', h)):
+            cities = [city for city, pattern in PUBLIC_CASE_CITIES.items()
+                      if re.search(r'\b(?:' + pattern + r')\b', h)
+                      and re.search(r'\b(?:' + pattern + r')\b', e)]
+            if len(cities) == 1:
+                female = re.search(r'\b(?:bivs\w*|nekadasnj\w*) gradonacelnic\w*\b', e)
+                role = 'bivšoj gradonačelnici' if female else 'bivšem gradonačelniku'
+                return f'{cities[0]}: Nastavljeno suđenje {role}, svedočio aktuelni gradonačelnik'
+        if (source in {'RTS – Hronika', 'RTS'}
+                and re.search(r'\bvrhovni sud odbio zahteve branilaca\b', h)
+                and re.search(r'\bnadstresnica\b', h)
+                and re.search(r'\bvrhovni sud je odbio kao neosnovane zahteve za zastitu zakonitosti branilaca\b', e)
+                and re.search(r'\bapelacionog suda u novom sadu\b', e)
+                and re.search(r'\bpada nadstresnice zeleznicke stanice\b', e)
+                and not re.search(r'\b(?:nije|moguc\w*|mozda)\b', h)):
+            return 'Novi Sad: Vrhovni sud odbio zahteve odbrane u predmetu pada nadstrešnice'
     # Procurement/budget cases concerning elected local officials. A mention
     # of a preschool as an institution is not a report about its children;
     # reports about actual minors still cannot enter this path.

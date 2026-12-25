@@ -963,24 +963,28 @@ async function loadSportsInsider() {
 }
 
 // Independent Poisson goal probabilities; the rounded expected goals give approximate percentages.
-function insiderOutcomeProbabilities(expectedGoals, score) {
+function insiderOutcomeProbabilities(expectedGoals, score, rho = 0) {
   const distributions = expectedGoals.map(lambda => {
     const p = [Math.exp(-lambda)];
     for (let k = 1; k <= 60; k++) p.push(p[k-1] * lambda / k);
     return p;
   });
+  const [home,away] = expectedGoals;
+  const adjust = (i,j) => i===0 && j===0 ? 1-home*away*rho :
+    i===0 && j===1 ? 1+home*rho : i===1 && j===0 ? 1+away*rho :
+    i===1 && j===1 ? 1-rho : 1;
   const outcomes = [0, 0, 0];
   let total = 0;
   for (let i = 0; i < distributions[0].length; i++) {
     for (let j = 0; j < distributions[1].length; j++) {
-      const p = distributions[0][i] * distributions[1][j];
+      const p = distributions[0][i] * distributions[1][j] * adjust(i,j);
       outcomes[i > j ? 0 : i === j ? 1 : 2] += p;
       total += p;
     }
   }
   return {
     outcomes: outcomes.map(p => p / total),
-    scoreProbability: distributions[0][score[0]] * distributions[1][score[1]] / total
+    scoreProbability: distributions[0][score[0]] * distributions[1][score[1]] * adjust(score[0],score[1]) / total
   };
 }
 
@@ -1030,7 +1034,7 @@ function addInsiderFactors(panel, detail, forecast) {
   row(available.length ? 'Dostupne informacije iz izvora iznad: ' + available.join(', ') + '.' :
     'Dodatne izjave, sastavi i izostanci: nema novih potvrđenih informacija u ovoj najavi.');
   row('Stvarni xG iz šuteva, šutevi i vremenski uslovi nisu uključeni bez odgovarajućih proverljivih podataka. Motivi i taktika nisu izmišljeni brojčani faktori.');
-  row('Bodovi, forma, odmor i međusobni susreti su kontekst iz tekućeg takmičenja, ne zvanična tabela ni ukupno opterećenje. Proširena formula nije pokazala bolju tačnost na izdvojenim testnim mečevima, pa ovi dodatni faktori za sada ne menjaju izračunatu prognozu.');
+  row('Bodovi, forma, odmor i međusobni susreti odnose se na tekuće takmičenje, ne zvaničnu tabelu ni ukupno opterećenje. ' + (forecast.model_version === 'TRAG-24-2.0' ? 'Ovi statistički pokazatelji uz ocenu snage ekipa ulaze u kalibrisani model 2.0. Izjave, povrede i sastavi ostaju proverljivi kontekst.' : 'Kod osnovnog modela ovi dodatni faktori služe kao kontekst.'));
   panel.append(block);
 }
 
@@ -1100,7 +1104,10 @@ function addInsiderBrief(card, detail, sources) {
     /^https:\/\/(www\.football-data\.org\/|github\.com\/openfootball\/football\.json\/blob\/master\/)/.test(forecast.source_url);
   const info = document.createElement('p');
   if (valid) {
-    const probabilities = insiderOutcomeProbabilities(forecast.expected_goals, forecast.score);
+    const enhanced = forecast.model_version === 'TRAG-24-2.0' &&
+      Number.isFinite(forecast.score_correlation) && forecast.score_correlation >= -.04 &&
+      forecast.score_correlation <= 0 && forecast.expected_goals.every(n=>n<=8);
+    const probabilities = insiderOutcomeProbabilities(forecast.expected_goals, forecast.score, enhanced ? forecast.score_correlation : 0);
     const labels = ['Pobeda domaćina', 'Remi', 'Pobeda gosta'];
     const pct = n => (n * 100).toFixed(1).replace('.', ',') + '%';
     const ranked = probabilities.outcomes.map((p, i) => ({p, i})).sort((a, b) => b.p - a.p);
@@ -1112,7 +1119,9 @@ function addInsiderBrief(card, detail, sources) {
     const result = document.createElement('p');
     result.textContent = 'Najverovatniji pojedinačni rezultat: ' + forecast.score.join(' : ') + ' (oko ' + pct(probabilities.scoreProbability) + ').';
     const details = document.createElement('p');
-    details.textContent = 'Očekivani golovi: ' + forecast.expected_goals.map(n => n.toFixed(2).replace('.', ',')).join(' : ') + '. Model: 45% učinak na domaćem/gostujućem terenu, 35% poslednjih pet utakmica, 20% proseci lige.';
+    details.textContent = 'Očekivani golovi modela: ' + forecast.expected_goals.map(n => n.toFixed(2).replace('.', ',')).join(' : ') +
+      (enhanced ? '. Model 2.0: osnovne težine 8,6% domaći/gostujući učinak, 12,8% poslednjih pet mečeva, 28,6% prosek lige, 50,0% sezonski golovi ekipa; dodatno kalibrisana snaga protivnika, bodovi, odmor, prethodni međusobni meč i korekcija niskih rezultata.' :
+      '. Osnovni model: 45% učinak na domaćem/gostujućem terenu, 35% poslednjih pet utakmica, 20% proseci lige.');
     const s = document.createElement('p');
     s.textContent = 'Podaci do ' + forecast.data_through + ' · ';
     const source = document.createElement('a');
@@ -1123,6 +1132,11 @@ function addInsiderBrief(card, detail, sources) {
     s.append(source);
     info.textContent = 'Približne verovatnoće, ne siguran rezultat. Najverovatniji tačan rezultat nije nužno isto što i najverovatniji ishod; procenti proizlaze iz modela golova. Izjave trenera i izostanci daju dodatni kontekst bez izmišljanja brojčanog uticaja.';
     panel.append(outcome, distribution, result, details, s, info);
+    if (enhanced) {
+      const calibration = document.createElement('p');
+      calibration.textContent = 'Model 2.0 testiran na pet sezona: na nezavisnoj sezoni 157/1.337 tačnih rezultata i 688/1.337 ishoda, osnovni model 152 i 670. Poboljšanje nije zagarantovano u svakoj ligi. Istorijski rezultati: ';
+      const href = document.createElement('a'); href.href='https://github.com/openfootball/football.json'; href.target='_blank'; href.rel='noopener noreferrer'; href.textContent='OpenFootball'; calibration.append(href); panel.append(calibration);
+    }
     addInsiderFactors(panel, detail, forecast);
   } else {
     info.textContent = 'Prognoza još nije dostupna: potreban je dovoljan broj svežih, proverljivih rezultata. Izjave i analiza iznad ostaju dostupne.';

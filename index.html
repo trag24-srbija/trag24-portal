@@ -191,6 +191,9 @@ if ('serviceWorker' in navigator) {
   .insider-forecast-score { display: block; font-size: 26px; font-weight: 900; line-height: 1.3; }
   .insider-forecast p { margin: 4px 0; }
   .insider-forecast a { color: #101a2b; }
+  .insider-factors { border-top: 1px solid #b18b3e; margin-top: 10px; padding-top: 8px; }
+  .insider-factors > summary { cursor: pointer; font-weight: 800; }
+  .insider-factors p { margin: 8px 0; }
   .insider-brief .insider-interpretation { border-top: 1px solid #b49a5c; padding-top: 6px; }
   #sports-insider-description { margin: 0 0 14px; color: #46546b; font-size: .92rem; }
 </style>
@@ -981,6 +984,56 @@ function insiderOutcomeProbabilities(expectedGoals, score) {
   };
 }
 
+function addInsiderFactors(panel, detail, forecast) {
+  const block = document.createElement('details');
+  block.className = 'insider-factors';
+  const toggle = document.createElement('summary');
+  toggle.textContent = 'Dodatni faktori pred meč';
+  block.append(toggle);
+  const row = text => { const p = document.createElement('p'); p.textContent = text; block.append(p); };
+  const stats = forecast.context;
+  const validTeam = team => team && Number.isInteger(team.played) && team.played >= 5 &&
+    [team.points_per_game, team.scored_per_game, team.conceded_per_game].every(n => Number.isFinite(n) && n >= 0) &&
+    Array.isArray(team.last_five) && team.last_five.length === 5 &&
+    team.last_five.every(x => ['P','N','I'].includes(x)) &&
+    Number.isInteger(team.days_since_competition_match) && team.days_since_competition_match >= 0;
+  if (stats && stats.version === 1 && stats.scope === 'same_competition_current_season' &&
+      validTeam(stats.home) && validTeam(stats.away)) {
+    const num = n => n.toFixed(2).replace('.', ',');
+    for (const [label, team] of [['Domaćin',stats.home], ['Gost',stats.away]]) {
+      row(label + ': ' + team.last_five.join(' · ') + ' (P pobeda, N nerešeno, I poraz); ' +
+        num(team.points_per_game) + ' bodova po utakmici; ' + num(team.scored_per_game) + ' datih / ' +
+        num(team.conceded_per_game) + ' primljenih golova po meču; ' +
+        team.days_since_competition_match + ' dana od prethodnog meča u ovom takmičenju.');
+    }
+    const h2h = stats.last_head_to_head;
+    if (Number.isInteger(stats.head_to_head_count) && stats.head_to_head_count > 0 && h2h &&
+        typeof h2h.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(h2h.date) &&
+        Array.isArray(h2h.score) && h2h.score.length === 2 &&
+        h2h.score.every(n => Number.isInteger(n) && n >= 0 && n <= 20)) {
+      row('Međusobni mečevi ove sezone: ' + stats.head_to_head_count + '; poslednji ' +
+        h2h.date + ', ' + h2h.score.join(' : ') + ' (redosled današnjeg domaćina i gosta).');
+    } else {
+      row('Međusobni susreti: nema potvrđenog prethodnog meča u ovom skupu podataka.');
+    }
+  } else {
+    row('Dodatne brojčane informacije još nisu dostupne iz proverljivih rezultata.');
+  }
+  const kinds = Array.isArray(detail.information) ? new Set(detail.information.map(x => x.kind)) : new Set();
+  const available = [];
+  if (Array.isArray(detail.statements) && detail.statements.length) available.push('izjave trenera');
+  if (kinds.has('injury')) available.push('povrede/izostanci');
+  if (kinds.has('lineup_confirmed')) available.push('potvrđeni sastav');
+  else if (kinds.has('lineup_expected')) available.push('očekivani sastav');
+  if (kinds.has('tactics')) available.push('taktika');
+  if (kinds.has('club')) available.push('klupski kontekst');
+  row(available.length ? 'Dostupne informacije iz izvora iznad: ' + available.join(', ') + '.' :
+    'Dodatne izjave, sastavi i izostanci: nema novih potvrđenih informacija u ovoj najavi.');
+  row('Stvarni xG iz šuteva, šutevi i vremenski uslovi nisu uključeni bez odgovarajućih proverljivih podataka. Motivi i taktika nisu izmišljeni brojčani faktori.');
+  row('Bodovi, forma, odmor i međusobni susreti su kontekst iz tekućeg takmičenja, ne zvanična tabela ni ukupno opterećenje. Proširena formula nije pokazala bolju tačnost na izdvojenim testnim mečevima, pa ovi dodatni faktori za sada ne menjaju izračunatu prognozu.');
+  panel.append(block);
+}
+
 function addInsiderBrief(card, detail, sources) {
   const box = document.createElement('details');
   box.className = 'insider-brief';
@@ -1070,6 +1123,7 @@ function addInsiderBrief(card, detail, sources) {
     s.append(source);
     info.textContent = 'Približne verovatnoće, ne siguran rezultat. Najverovatniji tačan rezultat nije nužno isto što i najverovatniji ishod; procenti proizlaze iz modela golova. Izjave trenera i izostanci daju dodatni kontekst bez izmišljanja brojčanog uticaja.';
     panel.append(outcome, distribution, result, details, s, info);
+    addInsiderFactors(panel, detail, forecast);
   } else {
     info.textContent = 'Prognoza još nije dostupna: potreban je dovoljan broj svežih, proverljivih rezultata. Izjave i analiza iznad ostaju dostupne.';
     panel.append(info);

@@ -31,11 +31,14 @@ def tests(rendering):
     data = {"analize": [stale, future, one_host, sensitive, draft, different, good]}
     chosen = select_article(data, DAY, "06")
     assert chosen["id"] == good["id"]
-    ids, titles = set(), set()
-    apply_used_metadata({"vest": chosen}, ids, titles)
+    ids, titles, source_sets = set(), set(), set()
+    apply_used_metadata({"vest": chosen}, ids, titles, source_sets)
     assert select_article(data, DAY, "06", ids, titles)["id"] == different["id"]
     renamed_identity = article("ai-different-id", good["naslov"])
     assert select_article({"analize":[renamed_identity]}, DAY, "06", ids,titles) is None
+    near = article("ai-near", "Grad je najavio dodatne termine gradskog prevoza tokom praznika")
+    assert select_article({"analize":[near]}, DAY, "06", ids,titles) is None
+    assert select_article({"analize":[different]}, DAY, "06", ids,titles,source_sets) is None
     for denied in [stale, future, one_host, sensitive, draft]:
         assert select_article({"analize":[denied]}, DAY, "06") is None, denied["id"]
     for slot in SLOTS:

@@ -69,6 +69,8 @@ FEEDS = {
 # Keep the same source name and article IDs in both streams.
 CHRONICLE_FEEDS = (
     ('Blic', 'https://www.blic.rs/rss/Vesti/Hronika'),
+    ('B92', 'https://www.b92.net/rss/b92/info/hronika'),
+    ('Nova.rs', 'https://nova.rs/vesti/hronika/feed/'),
     # Public-safety reports can be filed under Society and rotate out of
     # the latest-news stream in a few hours. Only checked cards from here.
     ('Blic', 'https://www.blic.rs/rss/Vesti/Drustvo'),
@@ -897,6 +899,8 @@ REPORT_PLACES = {
     'Valjevo': r'valjev[oua]', 'Vranje': r'vranj[eau]',
     'Novi Pazar': r'nov(?:i pazar|om pazaru|og pazara)',
     'Sremska Mitrovica': r'sremsk(?:a mitrovica|oj mitrovici|e mitrovice)',
+    'Čajetina': r'cajetin[aeiu]', 'Kovin': r'kovin(?:u|a)?', 'Pirot': r'pirot(?:a|u)?',
+    'Kikinda': r'kikind[ai]', 'Sombor': r'sombor(?:a|u)?',
 }
 REPORT_TOPICS = (
     (r'dan\w* zalosti', 'Dan žalosti'),
@@ -1070,6 +1074,8 @@ MATERIAL_FIRE_OBJECTS = (
      r'pozar (?:je izbio )?u magacinu|izbio (?:je )?pozar u magacinu'),
     (r'podzemn\w* garaz\w*', 'Požar u podzemnoj garaži',
      r'pozar (?:je izbio )?u podzemnoj garazi|izbio (?:je )?pozar u podzemnoj garazi'),
+    (r'fabr(?:ik|ic)\w*', 'Požar u fabrici',
+     r'pozar (?:je izbio )?u fabrici|(?:u fabrici|u krugu fabrike)[^.!?]{0,160}izbio (?:je )?pozar'),
     (r'napusten\w* objek\w*', 'Požar u napuštenom objektu',
      r'pozar (?:je izbio )?u napustenom objektu|u napustenom objektu[^.!?]{0,75}doslo je do pozara'),
 )
@@ -1110,6 +1116,7 @@ def material_fire_title(head, body):
     return ''
 
 OVERNIGHT_FOUR_TITLE = 'Beograd: Hitna pomoć izvestila o četiri saobraćajne nezgode tokom noći'
+OVERNIGHT_ONE_TITLE = 'Beograd: Hitna pomoć izvestila o jednoj saobraćajnoj nezgodi tokom noći'
 
 
 def report_card(source, title, lead, link, date, now):
@@ -1124,6 +1131,16 @@ def report_card(source, title, lead, link, date, now):
                 'region': 'Srbija', 'source': source, 'source_url': url,
                 'published_at': date.isoformat(timespec='minutes'),
                 'verification_status': 'izvor_javna_bezbednost'}
+    # Require the same number, place, time period and service attribution.
+    if (source in {'B92', 'RTS – Hronika'}
+            and not REPORT_SKIP.search(MATERIAL_FIRE_NO_INJURY.sub('', head + ' ' + body))
+            and all(re.search(p, head) and re.search(p, body) for p in (
+                r'\b(?:jedna|1) saobracajn\w* nezgod\w*\b', r'\bu beogradu\b', r'\btokom noci\b'))
+            and re.search(r'\b(?:recen\w*|saopst\w*|navel\w*|izvestil\w*)[^.!?]{0,45}hitn\w* pomoc\w*\b', body)
+            and not re.search(r'\b(?:navodno|nezvanicno|ako|moglo|mogla|nije|nisu)\b', MATERIAL_FIRE_NO_INJURY.sub('', head + ' ' + body))):
+        return {'id': hashlib.sha256(url.encode()).hexdigest()[:20], 'title': OVERNIGHT_ONE_TITLE,
+                'summary': '', 'category': 'Hronika', 'region': 'Srbija', 'source': source, 'source_url': url,
+                'published_at': date.isoformat(timespec='minutes'), 'verification_status': 'izvor_javna_bezbednost'}
     if REPORT_SKIP.search(head + ' ' + body):
         return None
     detail = local_report_title(source, head, body)
@@ -1197,7 +1214,7 @@ def report_card(source, title, lead, link, date, now):
 # of private individuals, raw allegations, victim details or AI calls.
 # Dedicated source URL, two matching factual fields and explicit attribution.
 PUBLIC_CASE_SOURCES = {'RTS – Hronika', 'RTS', 'Južne vesti – Hronika', 'N1',
-                       'Blic', 'Nova.rs', 'Nedeljnik', 'Euronews Srbija', 'Insajder',
+                       'Blic', 'B92', 'Nova.rs', 'Nedeljnik', 'Euronews Srbija', 'Insajder',
                        '013info – Hronika', '013info Pančevo', 'Danas', 'Vreme'}
 PUBLIC_CASE_CITIES = {
     **REPORT_PLACES, 'Dimitrovgrad': r'dimitrovgrad(?:a|u)?',
@@ -1214,6 +1231,10 @@ PUBLIC_CASE_STATIC = {
     'Beograd: Sud odbio predlog za pritvor gradonačelnika',
     'Zadržavanje zbog sumnje na gradnju bez dozvole na lokaciji hotela Jugoslavija',
     'RERI: Pravnosnažna presuda kompaniji Ziđin zbog zagađenja životne sredine',
+    'Beograd: Specijalni sud izrekao presudu u predmetu pranja novca',
+    'Beograd: Viši sud produžio pritvor u predmetu iz nadležnosti odeljenja za suzbijanje korupcije',
+    'Beograd: Sud produžio pritvor vlasniku Informera',
+    'Beograd: Tužilaštvo uložilo žalbu na odluku o pritvoru gradonačelnika',
 }
 PUBLIC_CASE_TITLES = PUBLIC_CASE_STATIC | {
     f'{city}: Nastavljeno suđenje bivšem gradonačelniku, svedočio aktuelni gradonačelnik'
@@ -1254,6 +1275,31 @@ def public_case_title(source, title, lead):
         return 'Beograd: Najavljeno izricanje presude u postupku zbog sumnje na pranje novca'
     if '?' in title:
         return ''
+    # Court notices from dedicated feeds: retain an identifiable procedural fact,
+    # use no private names and no allegation inferred from the headline alone.
+    if source == 'B92':
+        if (re.search(r'\bdoneta\s+(?:prva\s+)?presuda\b', h)
+                and re.search(r'\bvece specijalnog suda u beogradu\s+osudilo\b', e)
+                and re.search(r'\bzbog pranja novca\b', e)
+                and not re.search(r'\b(?:nije|moguc\w*|mozda|planiran\w*)\b', h + ' ' + e)):
+            return 'Beograd: Specijalni sud izrekao presudu u predmetu pranja novca'
+        if (re.search(r'\bproduzen pritvor\b', h)
+                and re.search(r'\bvisi sud u beogradu,? posebno odeljenje za suzbijanje korupcije,?\s+(?:je\s+)?produzil\w* pritvor\b', e)
+                and re.search(r'\bsaopsteno je\b', e)
+                and not re.search(r'\b(?:nije|moguc\w*|mozda)\b', h + ' ' + e)):
+            return 'Beograd: Viši sud produžio pritvor u predmetu iz nadležnosti odeljenja za suzbijanje korupcije'
+    if (source == 'Nova.rs'
+            and re.search(r'\bproduzen pritvor\b', h) and re.search(r'\bdraganu j\.? vucicevicu\b', h)
+            and re.search(r'\bdrugi osnovni sud u beogradu doneo je odluku\b', e)
+            and re.search(r'\bvlasniku informera draganu j\.? vucicevicu produzi pritvor\b', e)
+            and not re.search(r'\b(?:nije|moguc\w*|mozda)\b', h + ' ' + e)):
+        return 'Beograd: Sud produžio pritvor vlasniku Informera'
+    if (source == 'Blic'
+            and re.search(r'\btuzilastvo ulozilo zalbu na odluku suda\b', h) and re.search(r'\bpritvor\b', h)
+            and re.search(r'\btrece osnovno javno tuzilastvo u beogradu je izjavilo zalbu\b', e)
+            and re.search(r'\bodbijen predlog za odredjivanje pritvora gradonacelniku beograda\b', e)
+            and not re.search(r'\b(?:moguc\w*|mozda)\b', h + ' ' + e)):
+        return 'Beograd: Tužilaštvo uložilo žalbu na odluku o pritvoru gradonačelnika'
     # Public-office trials: report the procedural stage, not guilt or allegations.
     if source in {'RTS – Hronika', 'RTS', 'Južne vesti – Hronika', 'N1'}:
         if (re.search(r'\bnastavljen\w* sudjenj\w*\b', h)
@@ -1366,7 +1412,7 @@ def keep_report(item, now):
                 and item['category'] == 'Hronika' and item['region'] == 'Srbija' and not item.get('summary')
                 and (item['source'] in LOCAL_REPORT_TITLES.get(item['title'], ())
                      or item['title'] in MATERIAL_FIRE_TITLES
-                     or item['id'] in CHRONICLE_TITLES or item['title'] == OVERNIGHT_FOUR_TITLE or item['title'] in {
+                     or item['id'] in CHRONICLE_TITLES or item['title'] in {OVERNIGHT_FOUR_TITLE, OVERNIGHT_ONE_TITLE} or item['title'] in {
                     f'{place}: {detail}' for place in REPORT_PLACES
                     for rules in REPORT_DETAILS.values() for _, detail, _ in rules}))
     except (TypeError, KeyError, ValueError):
@@ -1644,7 +1690,7 @@ def main():
     articles = sorted([*fires.values(), *publishable_judicial(group_judicial(judicial.values())), *mourning.values(), *preferred_shelter], key=lambda x: x['published_at'], reverse=True)[:24]
     # Prefer a checked report to an unedited card with the same URL.
     # Suppress both raw copies even when the checked reports group into one.
-    checked_local_ids = {x['id'] for x in reports.values() if x['title'] in LOCAL_REPORT_TITLES or x['title'] in MATERIAL_FIRE_TITLES or x['title'] in PUBLIC_CASE_TITLES}
+    checked_local_ids = {x['id'] for x in reports.values() if x['title'] in LOCAL_REPORT_TITLES or x['title'] in MATERIAL_FIRE_TITLES or x['title'] in PUBLIC_CASE_TITLES or x['title'] in {OVERNIGHT_ONE_TITLE, OVERNIGHT_FOUR_TITLE}}
     if any(x['id'] == '9a1293b6e682225c06f8' for x in reports.values()):
         # This exact pair was checked against the publishers' article text.
         checked_local_ids.add('7fb643e25d1a79f640b8')
@@ -1652,12 +1698,18 @@ def main():
         sve_vesti = [x for x in sve_vesti if x['id'] not in checked_local_ids]
         for izvor in po_izvorima:
             po_izvorima[izvor] = [x for x in po_izvorima[izvor] if x['id'] not in checked_local_ids]
+    # The result supersedes the earlier scheduled hearing on the same date.
+    verdict_days = {dt.datetime.fromisoformat(x['published_at']).astimezone(ZoneInfo('Europe/Belgrade')).date()
+                    for x in reports.values() if x['title'] == 'Beograd: Specijalni sud izrekao presudu u predmetu pranja novca'}
+    reports = {ident: x for ident, x in reports.items() if not (
+        x['title'] == 'Beograd: Najavljeno izricanje presude u postupku zbog sumnje na pranje novca'
+        and x['id'] == '6757afadf0fe64623730' and dt.datetime.fromisoformat(x['published_at']).astimezone(ZoneInfo('Europe/Belgrade')).date() in verdict_days)}
     used = {x['id'] for x in articles + sve_vesti}
     def report_key(item):
         title = item['title']
         if title in MATERIAL_FIRE_TITLES:
             return title, item['id']
-        if title in {OVERNIGHT_FOUR_TITLE, ROAD_VERGE_FIRE}:
+        if title in {OVERNIGHT_FOUR_TITLE, OVERNIGHT_ONE_TITLE, ROAD_VERGE_FIRE}:
             report_day = dt.datetime.fromisoformat(item['published_at']).astimezone(ZoneInfo('Europe/Belgrade')).date()
             return title, report_day
         return title

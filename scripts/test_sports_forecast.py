@@ -25,6 +25,26 @@ class Tests(unittest.TestCase):
         self.assertEqual(p["version"],VERSION)
         self.assertEqual(len(p["score"]),2)
         self.assertEqual(p["home_recent_goals"],[2.0,0.4])
+    def test_optimized_model_and_fallback(self):
+        rows,m=sample()
+        p=estimate(rows,m,NOW)
+        self.assertEqual(p["model_version"],"TRAG-24-2.0")
+        self.assertEqual(p["score_correlation"],MODEL2_RHO)
+        self.assertTrue(all(.05 <= x <= 8.0 for x in p["expected_goals"]))
+        self.assertEqual(p["baseline_score"], modal_score(*p["baseline_expected_goals"]))
+        m["league"]="Liga šampiona"
+        fallback=estimate(rows,m,NOW)
+        self.assertNotIn("model_version",fallback)
+        self.assertEqual(fallback["score"],p["baseline_score"])
+        self.assertEqual(fallback["expected_goals"],p["baseline_expected_goals"])
+    def test_learned_rate_parity(self):
+        x=[[1.2,1.5,1.4,1.7],[0.9,1.3,1.2,1.1]]
+        f=[[1,1,.3,.2,.1,-.2],[1,0,-.3,-.2,-.1,.2]]
+        vals=goal_rates_v2(x,f)
+        self.assertEqual(len(vals),2)
+        self.assertAlmostEqual(sum(MODEL2_WEIGHTS),1.0)
+        self.assertEqual(modal_score(1.58,1.05,MODEL2_RHO),[1,1])
+        self.assertGreater(dc_factor(0,0,1.58,1.05,MODEL2_RHO),1)
     def test_future_excluded(self):
         rows,m=sample()
         p=estimate(rows,m,NOW)

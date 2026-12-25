@@ -428,6 +428,72 @@ def candidate(item, records, now, fixtures=None):
             "region": "Srbija" if item["league"] == "Superliga Srbije" else "Svet"}
 
 
+# Only explicit suspension declarations from checked official club RSS feeds.
+# These are not inferred from player mentions and do not need a model call.
+CLUB_DOMAINS = {
+    "Aston Villa FC": {"avfc.co.uk"},
+    "Everton FC": {"evertonfc.com"},
+    "Brentford FC": {"brentfordfc.com"},
+    "Crystal Palace FC": {"cpfc.co.uk"},
+    "Nottingham Forest FC": {"nottinghamforest.co.uk"},
+    "AFC Bournemouth": {"afcb.co.uk"},
+    "Coventry City FC": {"ccfc.co.uk"},
+    "Hull City FC": {"wearehullcity.co.uk"},
+    "Sunderland AFC": {"safc.com"},
+}
+# A literal personal name (two to four components, uppercase initials) and
+# an unconditional, complete confirmation of suspension.
+NAME = r"[A-ZÀ-ÖØ-Þ][^\W\d_]+(?:[-’'][A-ZÀ-ÖØ-Þa-zà-öø-ÿ][^\W\d_]+)?(?:\s+[A-ZÀ-ÖØ-Þ][^\W\d_]+(?:[-’'][A-ZÀ-ÖØ-Þa-zà-öø-ÿ][^\W\d_]+)?){1,3}"
+OFFICIAL_SUSPENSIONS = [
+    re.compile(r"\b(?P<name>" + NAME + r")\s+will miss\b[^.!?]{4,150}\bdue to (?:a )?suspension(?=[.!?])"),
+    re.compile(r"\bwith (?P<name>" + NAME + r")\s+unavailable through suspension(?=[;.!?])"),
+]
+
+
+def verified_official_absences(records, fixtures, now):
+    if not fixtures:
+        return []
+    rows = []
+    for index, record in enumerate(records):
+        domains = CLUB_DOMAINS.get(record["source"])
+        host = (urlsplit(record["url"]).hostname or "").removeprefix("www.")
+        if not domains or host not in domains:
+            continue
+        ids = record_fixture_ids(record, fixtures)
+        if len(ids) != 1 or record.get("fixture_ids") != ids:
+            continue
+        fixture = fixtures[ids[0]]
+        if team_key(record["source"]) not in fixture["home_keys"] + fixture["away_keys"]:
+            continue
+        # Source article must be a current, named pre-match report, not a
+        # retrospective, youth or women's report or a rumor.
+        combined = record["description"][:1000]
+        if NON_FOOTBALL.search(record["title"]) or not re.search(
+                r"team news|fitness update|preview|pre-match", record["title"], re.I):
+            continue
+        for pattern in OFFICIAL_SUSPENSIONS:
+            for hit in pattern.finditer(combined):
+                matched = hit.group()
+                name = hit.group("name")
+                if re.search(r"\b(?:if|could|might|may|would|reported|rumou?r|alleged|potential)\b", matched, re.I):
+                    continue
+                summary = f"{name} neće biti na raspolaganju zbog suspenzije, prema zvaničnoj objavi kluba."
+                raw = {"fixture_id": fixture["id"], "home": fixture["home"],
+                       "away": fixture["away"], "league": fixture["league"],
+                       "kickoff": fixture["kickoff"],
+                       "title": f"{fixture['home']} – {fixture['away']}: {name} neće igrati zbog suspenzije",
+                       "statements": [], "information": [{"source": index,
+                           "kind": "injury", "subject": name, "summary": summary,
+                           "evidence": matched}]}
+                try:
+                    item = candidate(raw, records, now, fixtures)
+                except (ValueError, KeyError, TypeError, AttributeError):
+                    continue
+                if item:
+                    rows.append(item)
+    return rows
+
+
 def detail_time(row):
     return row.get("source_published_at", row.get("source_published_date", ""))
 
@@ -565,6 +631,15 @@ def main():
                                and team_key(m["home"]) in f["home_keys"] and team_key(m["away"]) in f["away_keys"])
                                for m in matches.values())}
     records = select_records(batches, fixtures, existing_fixture_ids)
+    verified = verified_official_absences(records, fixtures, now)
+    seeded = 0
+    for item in verified:
+        item = reconcile(matches, item, fixtures)
+        if item:
+            if item["id"] not in matches:
+                seeded += 1
+            matches[item["id"]] = merge(matches.get(item["id"]), item)
+    print("Sportski insajder: direktno potvrđene nove klupske najave:", seeded)
     print(f"Sportski insajder: {len(records)} RSS kandidata iz {sum(bool(batch) for batch in batches)} izvora.")
     key = os.getenv("OPENAI_API_KEY")
     # Revisit unchanged feeds periodically as matches enter the 96-hour window.
@@ -598,11 +673,14 @@ def main():
             except (ValueError, OSError, AttributeError):
                 pass
             detail = re.sub(r"[^a-zA-Z0-9_.-]", "", detail)[:80]
-            raise SystemExit(f"AI obrada nije završena (HTTP {error.code}, {detail}).")
+            if not verified:
+                raise SystemExit(f"AI obrada nije završena (HTTP {error.code}, {detail}).")
+            print(f"AI obrada nije završena (HTTP {error.code}, {detail}); čuvam samo direktno potvrđene klupske činjenice.")
         except (OSError, ValueError, KeyError, TypeError, StopIteration) as error:
             print(f"AI obrada nije završena: {error}")
-            raise SystemExit(1)
-    elif records:
+            if not verified:
+                raise SystemExit(1)
+    elif records and not verified:
         raise SystemExit("Nedostaje OPENAI_API_KEY.")
     rows = sorted(matches.values(), key=lambda row: row["published_at"], reverse=True)
     save(DATA, json.dumps({"matches": rows, "ai_check": ai_check}, ensure_ascii=False, indent=2) + "\n")

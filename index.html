@@ -959,6 +959,28 @@ async function loadSportsInsider() {
   if (active === sportsInsiderCategory) render();
 }
 
+// Independent Poisson goal probabilities; the rounded expected goals give approximate percentages.
+function insiderOutcomeProbabilities(expectedGoals, score) {
+  const distributions = expectedGoals.map(lambda => {
+    const p = [Math.exp(-lambda)];
+    for (let k = 1; k <= 60; k++) p.push(p[k-1] * lambda / k);
+    return p;
+  });
+  const outcomes = [0, 0, 0];
+  let total = 0;
+  for (let i = 0; i < distributions[0].length; i++) {
+    for (let j = 0; j < distributions[1].length; j++) {
+      const p = distributions[0][i] * distributions[1][j];
+      outcomes[i > j ? 0 : i === j ? 1 : 2] += p;
+      total += p;
+    }
+  }
+  return {
+    outcomes: outcomes.map(p => p / total),
+    scoreProbability: distributions[0][score[0]] * distributions[1][score[1]] / total
+  };
+}
+
 function addInsiderBrief(card, detail, sources) {
   const box = document.createElement('details');
   box.className = 'insider-brief';
@@ -1025,9 +1047,17 @@ function addInsiderBrief(card, detail, sources) {
     /^https:\/\/(www\.football-data\.org\/|github\.com\/openfootball\/football\.json\/blob\/master\/)/.test(forecast.source_url);
   const info = document.createElement('p');
   if (valid) {
-    const result = document.createElement('strong');
-    result.className = 'insider-forecast-score';
-    result.textContent = forecast.score.join(' : ');
+    const probabilities = insiderOutcomeProbabilities(forecast.expected_goals, forecast.score);
+    const labels = ['Pobeda domaćina', 'Remi', 'Pobeda gosta'];
+    const pct = n => (n * 100).toFixed(1).replace('.', ',') + '%';
+    const ranked = probabilities.outcomes.map((p, i) => ({p, i})).sort((a, b) => b.p - a.p);
+    const outcome = document.createElement('strong');
+    outcome.className = 'insider-forecast-score';
+    outcome.textContent = ranked[0].p - ranked[1].p < 0.03 ? 'Izjednačena procena' : labels[ranked[0].i];
+    const distribution = document.createElement('p');
+    distribution.textContent = labels.map((label, i) => label + ': ' + pct(probabilities.outcomes[i])).join(' · ');
+    const result = document.createElement('p');
+    result.textContent = 'Najverovatniji pojedinačni rezultat: ' + forecast.score.join(' : ') + ' (oko ' + pct(probabilities.scoreProbability) + ').';
     const details = document.createElement('p');
     details.textContent = 'Očekivani golovi: ' + forecast.expected_goals.map(n => n.toFixed(2).replace('.', ',')).join(' : ') + '. Model: 45% učinak na domaćem/gostujućem terenu, 35% poslednjih pet utakmica, 20% proseci lige.';
     const s = document.createElement('p');
@@ -1038,8 +1068,8 @@ function addInsiderBrief(card, detail, sources) {
     source.rel = 'noopener noreferrer';
     source.textContent = forecast.source;
     s.append(source);
-    info.textContent = 'Statistička procena, ne siguran rezultat. Izjave trenera i izostanci daju dodatni kontekst iznad, bez izmišljanja njihovog brojčanog uticaja.';
-    panel.append(result, details, s, info);
+    info.textContent = 'Približne verovatnoće, ne siguran rezultat. Najverovatniji tačan rezultat nije nužno isto što i najverovatniji ishod; procenti proizlaze iz modela golova. Izjave trenera i izostanci daju dodatni kontekst bez izmišljanja brojčanog uticaja.';
+    panel.append(outcome, distribution, result, details, s, info);
   } else {
     info.textContent = 'Prognoza još nije dostupna: potreban je dovoljan broj svežih, proverljivih rezultata. Izjave i analiza iznad ostaju dostupne.';
     panel.append(info);

@@ -12,7 +12,7 @@ on:
       - '.github/trag24-news-refresh.txt'
   workflow_dispatch:
   workflow_run:
-    workflows: ['TRAG 24 - automatske vesti']
+    workflows: ['TRAG 24 - automatske vesti', 'TRAG 24 - Sportski insajder']
     branches: [main]
     types: [completed]
 
@@ -24,8 +24,87 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  sports_guard:
+    if: github.event_name == 'workflow_run' && github.event.workflow_run.name == 'TRAG 24 - Sportski insajder' && github.event.workflow_run.conclusion == 'success' && vars.TRAG24_CUSTOM_PAGES == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    outputs:
+      changed: ${{ steps.changed.outputs.changed }}
+    steps:
+      - name: Proveri da li se javni sportski sadržaj zaista promenio
+        id: changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          python -u - <<'PY'
+          import json, os, time, xml.etree.ElementTree as ET
+          from urllib.error import HTTPError
+          from urllib.request import Request, urlopen
+
+          PATHS = ("sportski-insajder.json", "sportski-insajder.xml", "sportski-prognoze.json")
+
+          def projection(path, body):
+              if body is None:
+                  return None
+              if path.endswith(".json"):
+                  rows = json.loads(body)["matches"]
+                  if not isinstance(rows, list if path == "sportski-insajder.json" else dict):
+                      raise ValueError("Neispravan sportski dokument")
+                  return rows
+              root = ET.fromstring(body)
+              if root.tag != "rss" or root.find("channel") is None:
+                  raise ValueError("Neispravan sportski RSS")
+              return [
+                  ([item.findtext(key) for key in ("guid", "title", "link", "description",
+                    "pubDate", "category", "kickoff")],
+                    sorted(enclosure.attrib.items()) if (enclosure := item.find("enclosure")) is not None else [])
+                  for item in root.findall("./channel/item")
+              ]
+
+          def fetch(path, public):
+              if public:
+                  address = "https://www.trag24.rs/" + path + "?sports-guard=" + str(time.time_ns())
+                  headers = {"Cache-Control": "no-cache", "User-Agent": "TRAG24/1.0 (+https://www.trag24.rs/)"}
+              else:
+                  address = "https://api.github.com/repos/" + os.environ["REPO"] + "/contents/" + path + "?ref=main"
+                  headers = {"Authorization": "Bearer " + os.environ["GH_TOKEN"],
+                             "Accept": "application/vnd.github.raw+json"}
+              try:
+                  with urlopen(Request(address, headers=headers), timeout=10) as response:
+                      return response.read(2_000_000)
+              except HTTPError as error:
+                  if public and error.code == 404:
+                      return None
+                  raise
+
+          # Ignore AI check timestamps and the fixture-only API cache.
+          # If the live file cannot be read, do not package speculatively; the
+          # normal news deployment still provides a separate fallback.
+          changed = False
+          try:
+              for path in PATHS:
+                  expected = projection(path, fetch(path, False))
+                  published = projection(path, fetch(path, True))
+                  if expected != published:
+                      print("Sportski sadržaj traži objavu:", path)
+                      changed = True
+              print("Sportski sadržaj promenjen:", changed)
+          except (OSError, ValueError, KeyError, TypeError, ET.ParseError) as error:
+              print("Ne mogu pouzdano proveriti sportske izmene:", type(error).__name__)
+              changed = False
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              output.write("changed=" + str(changed).lower() + "\n")
+          PY
+
   build:
-    if: (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success') && (github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch' || vars.TRAG24_CUSTOM_PAGES == '1')
+    needs: sports_guard
+    if: >-
+      !cancelled() &&
+      (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success') &&
+      (github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch' || vars.TRAG24_CUSTOM_PAGES == '1') &&
+      (github.event_name != 'workflow_run' || github.event.workflow_run.name != 'TRAG 24 - Sportski insajder' ||
+       (needs.sports_guard.result == 'success' && needs.sports_guard.outputs.changed == 'true'))
     runs-on: ubuntu-latest
     timeout-minutes: 20
     outputs:

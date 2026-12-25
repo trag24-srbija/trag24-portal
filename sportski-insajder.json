@@ -1,6 +1,72 @@
 {
   "matches": [
     {
+      "id": "si-553b401db8b1e3a0",
+      "fixture_id": 560704,
+      "home": "Crystal Palace",
+      "away": "Arsenal",
+      "league": "Premijer liga",
+      "title": "Crystal Palace – Arsenal: Jean-Philippe Mateta neće igrati zbog povrede",
+      "kickoff": "2026-12-27T19:00:00+00:00",
+      "published_at": "2026-12-25T16:02:08+00:00",
+      "statements": [],
+      "information": [
+        {
+          "kind": "injury",
+          "label": "Povrede i izostanci",
+          "subject": "Jean-Philippe Mateta",
+          "summary": "Jean-Philippe Mateta neće biti na raspolaganju zbog povrede, prema zvaničnoj objavi kluba.",
+          "source_url": "https://www.cpfc.co.uk/news/first-team/team-news-frank-on-mitchell-and-mateta-ahead-of-arsenal/",
+          "source_published_at": "2026-12-23T16:22:29+00:00",
+          "evidence_id": "9e330dc6270fde07"
+        },
+        {
+          "kind": "injury",
+          "label": "Povrede i izostanci",
+          "subject": "Ben Chilwell",
+          "summary": "Ben Chilwell neće biti na raspolaganju zbog povrede, prema zvaničnoj objavi kluba.",
+          "source_url": "https://www.cpfc.co.uk/news/first-team/team-news-frank-on-mitchell-and-mateta-ahead-of-arsenal/",
+          "source_published_at": "2026-12-23T16:22:29+00:00",
+          "evidence_id": "ffc7c0bea9d331bd"
+        }
+      ],
+      "analysis": null,
+      "sources": {
+        "https://www.football-data.org/": "Football data provided by the Football-Data.org API",
+        "https://www.cpfc.co.uk/news/first-team/team-news-frank-on-mitchell-and-mateta-ahead-of-arsenal/": "Crystal Palace FC"
+      },
+      "region": "Svet",
+      "social_description": "Povrede i izostanci: Jean-Philippe Mateta neće biti na raspolaganju zbog povrede, prema zvaničnoj objavi kluba."
+    },
+    {
+      "id": "si-e026ae96a9b889a5",
+      "fixture_id": 560703,
+      "home": "Man United",
+      "away": "Nottingham",
+      "league": "Premijer liga",
+      "title": "Man United – Nottingham: Chris Wood neće igrati zbog povrede",
+      "kickoff": "2026-12-27T16:30:00+00:00",
+      "published_at": "2026-12-25T16:02:08+00:00",
+      "statements": [],
+      "information": [
+        {
+          "kind": "injury",
+          "label": "Povrede i izostanci",
+          "subject": "Chris Wood",
+          "summary": "Chris Wood neće biti na raspolaganju zbog povrede, prema zvaničnoj objavi kluba.",
+          "source_url": "https://www.nottinghamforest.co.uk/news/2026/december/24/forest-preview---man-utd-await-after-christmas/",
+          "source_published_at": "2026-12-24T12:00:00+00:00",
+          "evidence_id": "dee7635d3a289821"
+        }
+      ],
+      "analysis": null,
+      "sources": {
+        "https://www.football-data.org/": "Football data provided by the Football-Data.org API",
+        "https://www.nottinghamforest.co.uk/news/2026/december/24/forest-preview---man-utd-await-after-christmas/": "Nottingham Forest FC"
+      },
+      "region": "Svet"
+    },
+    {
       "id": "si-74656ffef2014f4a",
       "fixture_id": 560706,
       "home": "Coventry City",
@@ -364,7 +430,7 @@
     }
   ],
   "ai_check": {
-    "fingerprint": "1e37242de57af672a0b5871d3a795213b614e0f43d0e5a11b0243625878aef68",
-    "checked_at": "2026-12-25T10:00:42+00:00"
+    "fingerprint": "972c398ffae42112148ec68ce2564b460165df7291a42a202b76f48b1227e5a1",
+    "checked_at": "2026-12-25T16:02:08+00:00"
   }
 }

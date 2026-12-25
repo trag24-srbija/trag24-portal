@@ -170,6 +170,74 @@ def forecast_context(rows, match, now):
             "scope": "same_competition_current_season"}
 
 
+# Calibrated on OpenFootball 2021/22-2023/24, selected using 2024/25;
+# held out 2025/26 and checked 2026/27. Only domestic leagues represented in training.
+MODEL2_LEAGUES = {"Premijer liga", "La Liga", "Serija A", "Bundesliga", "Liga 1"}
+MODEL2_WEIGHTS = (0.08628923117504958, 0.1279452982654287, 0.28608304386747097, 0.4996824266920508)
+MODEL2_BETA = (-0.10761345119947917, 0.15298738716999347, 0.36362543416632437, 0.2460933377362157, -0.03868211123393148, 0.010483105685787307)
+MODEL2_RHO = -0.02836469834157168
+
+
+def model2_features(rows, played, home, away):
+    """Rating, points, rest and current-season H2H using strictly prior results."""
+    from collections import defaultdict
+    def canonical(names):
+        return min(names, key=lambda k: (-len(k), k))
+    alias = {}
+    for r in rows:
+        for side in ("home", "away"):
+            for k in r[side]:
+                alias[k] = canonical(r[side])
+    hx, ax = alias[home], alias[away]
+    elo = defaultdict(lambda: 1500.0)
+    pts, games, last, meet = defaultdict(int), defaultdict(int), {}, []
+    for r in played:
+        x, y = canonical(r["home"]), canonical(r["away"])
+        i, j = r["score"]
+        pr = 1 / (1 + 10 ** ((elo[y] - elo[x] - 60) / 400))
+        delta = 20 * ((1 if i > j else 0 if i < j else .5) - pr)
+        elo[x] += delta
+        elo[y] -= delta
+        pts[x] += 3 if i > j else 1 if i == j else 0
+        pts[y] += 3 if i < j else 1 if i == j else 0
+        games[x] += 1
+        games[y] += 1
+        last[x], last[y] = r["at"], r["at"]
+        if {x, y} == {hx, ax}:
+            meet.append(i-j if x == hx else j-i)
+    diff = (elo[hx] - elo[ax]) / 400
+    pd = (pts[hx] / games[hx] - pts[ax] / games[ax]) / 3
+    rest = max(-7, min(7, (last[ax].date() - last[hx].date()).days)) / 7
+    h2h = math.tanh(sum(meet) / (max(1, len(meet)) * 2)) if meet else 0
+    return [[1, 1, diff, pd, rest, h2h], [1, 0, -diff, -pd, -rest, -h2h]]
+
+
+def goal_rates_v2(components, features):
+    return [max(.05, min(8.0, sum(w*v for w, v in zip(MODEL2_WEIGHTS, c)) *
+                       math.exp(sum(b*x for b, x in zip(MODEL2_BETA, f)))))
+            for c, f in zip(components, features)]
+
+
+def dc_factor(i, j, home, away, rho):
+    if (i, j) == (0, 0):
+        return 1-home*away*rho
+    if (i, j) == (0, 1):
+        return 1+home*rho
+    if (i, j) == (1, 0):
+        return 1+away*rho
+    if (i, j) == (1, 1):
+        return 1-rho
+    return 1.0
+
+
+def modal_score(home, away, rho=0.0):
+    def p(k, lam):
+        return math.exp(-lam)*lam**k/math.factorial(k)
+    _, i, j = max(((p(i, home)*p(j, away)*dc_factor(i,j,home,away,rho), i, j)
+                   for i in range(13) for j in range(13)), key=lambda x:x[0])
+    return [i, j]
+
+
 def estimate(rows, match, now):
     """Strictly pre-match, minimum five recent played matches each, no missing last fixtures."""
     kickoff = stamp(match["kickoff"])
@@ -198,10 +266,27 @@ def estimate(rows, match, now):
     la = mean([r["score"][1] for r in played])
     eh = .45*(hsgf+avga)/2 + .35*(hgf+aga)/2 + .20*lh
     ea = .45*(avgf+hsga)/2 + .35*(agf+hga)/2 + .20*la
-    def p(k, lam):
-        return math.exp(-lam)*lam**k/math.factorial(k)
-    exact = max(((p(i,eh)*p(j,ea),i,j) for i in range(13) for j in range(13)), key=lambda x:x[0])
-    return {"version": VERSION, "score":[exact[1],exact[2]],
+    baseline = [eh, ea]
+    model = {}
+    result = modal_score(eh, ea)
+    if match.get("league") in MODEL2_LEAGUES:
+        hg, ha = rates([r for r in played if home in r['home'] or home in r['away']], home)
+        ag, aa = rates([r for r in played if away in r['home'] or away in r['away']], away)
+        components = [[(hsgf+avga)/2, (hgf+aga)/2, lh, (hg+aa)/2],
+                      [(avgf+hsga)/2, (agf+hga)/2, la, (ag+ha)/2]]
+        try:
+            features = model2_features(rows, played, home, away)
+            eh, ea = goal_rates_v2(components, features)
+            result = modal_score(eh, ea, MODEL2_RHO)
+            model = {"model_version": "TRAG-24-2.0",
+                     "score_correlation": MODEL2_RHO,
+                     "baseline_score": modal_score(*baseline),
+                     "baseline_expected_goals": [round(x,2) for x in baseline]}
+        except (KeyError, ZeroDivisionError, ValueError, OverflowError):
+            # Never fabricate a factor; keep the validated v1 baseline if input fails.
+            eh, ea = baseline
+            result = modal_score(eh, ea)
+    return {"version": VERSION, "score":result, **model,
             "expected_goals":[round(eh,2),round(ea,2)],
             "data_through":max(r["at"] for r in played).date().isoformat(),
             "home_recent_goals":[round(hgf,2),round(hga,2)],
@@ -245,6 +330,8 @@ def apply(data, archive, now, fetch):
                 saved["actual_score"] = list(r["score"])
                 saved["result_source"] = url
                 saved["exact_hit"] = saved["last_forecast"]["score"] == saved["actual_score"]
+                if "baseline_score" in saved["last_forecast"]:
+                    saved["baseline_exact_hit"] = saved["last_forecast"]["baseline_score"] == saved["actual_score"]
                 break
     return data, archive
 

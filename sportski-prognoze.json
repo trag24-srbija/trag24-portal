@@ -35,8 +35,8 @@
           1
         ],
         "expected_goals": [
-          1.48,
-          1.25
+          1.49,
+          1.2
         ],
         "data_through": "2026-12-21",
         "home_recent_goals": [
@@ -49,7 +49,7 @@
         ],
         "source": "Football data provided by the Football-Data.org API",
         "source_url": "https://www.football-data.org/",
-        "generated_at": "2026-12-24T08:13:32+00:00",
+        "generated_at": "2026-12-25T08:39:07+00:00",
         "context": {
           "version": 1,
           "home": {
@@ -83,7 +83,17 @@
           "head_to_head_count": 0,
           "last_head_to_head": null,
           "scope": "same_competition_current_season"
-        }
+        },
+        "model_version": "TRAG-24-2.0",
+        "score_correlation": -0.02836469834157168,
+        "baseline_score": [
+          1,
+          1
+        ],
+        "baseline_expected_goals": [
+          1.48,
+          1.25
+        ]
       }
     },
     "si-9858ea7486541e4e": {
@@ -121,7 +131,7 @@
           1
         ],
         "expected_goals": [
-          1.44,
+          1.35,
           1.12
         ],
         "data_through": "2026-12-21",
@@ -135,7 +145,7 @@
         ],
         "source": "Football data provided by the Football-Data.org API",
         "source_url": "https://www.football-data.org/",
-        "generated_at": "2026-12-24T08:13:32+00:00",
+        "generated_at": "2026-12-25T08:39:07+00:00",
         "context": {
           "version": 1,
           "home": {
@@ -169,7 +179,17 @@
           "head_to_head_count": 0,
           "last_head_to_head": null,
           "scope": "same_competition_current_season"
-        }
+        },
+        "model_version": "TRAG-24-2.0",
+        "score_correlation": -0.02836469834157168,
+        "baseline_score": [
+          1,
+          1
+        ],
+        "baseline_expected_goals": [
+          1.44,
+          1.12
+        ]
       }
     },
     "si-0407faa3f71e38e0": {
@@ -207,8 +227,8 @@
           1
         ],
         "expected_goals": [
-          1.48,
-          1.43
+          1.49,
+          1.41
         ],
         "data_through": "2026-12-21",
         "home_recent_goals": [
@@ -221,7 +241,7 @@
         ],
         "source": "Football data provided by the Football-Data.org API",
         "source_url": "https://www.football-data.org/",
-        "generated_at": "2026-12-24T08:13:32+00:00",
+        "generated_at": "2026-12-25T08:39:07+00:00",
         "context": {
           "version": 1,
           "home": {
@@ -255,7 +275,17 @@
           "head_to_head_count": 0,
           "last_head_to_head": null,
           "scope": "same_competition_current_season"
-        }
+        },
+        "model_version": "TRAG-24-2.0",
+        "score_correlation": -0.02836469834157168,
+        "baseline_score": [
+          1,
+          1
+        ],
+        "baseline_expected_goals": [
+          1.48,
+          1.43
+        ]
       }
     },
     "si-67272e6f811bd36d": {
@@ -294,7 +324,7 @@
         ],
         "expected_goals": [
           1.58,
-          1.26
+          1.05
         ],
         "data_through": "2026-12-21",
         "home_recent_goals": [
@@ -307,7 +337,7 @@
         ],
         "source": "Football data provided by the Football-Data.org API",
         "source_url": "https://www.football-data.org/",
-        "generated_at": "2026-12-25T06:30:02.732686+00:00",
+        "generated_at": "2026-12-25T08:39:07+00:00",
         "context": {
           "version": 1,
           "home": {
@@ -341,7 +371,17 @@
           "head_to_head_count": 0,
           "last_head_to_head": null,
           "scope": "same_competition_current_season"
-        }
+        },
+        "model_version": "TRAG-24-2.0",
+        "score_correlation": -0.02836469834157168,
+        "baseline_score": [
+          1,
+          1
+        ],
+        "baseline_expected_goals": [
+          1.58,
+          1.26
+        ]
       }
     },
     "si-87ec691b9ac9bb66": {
@@ -379,8 +419,8 @@
           1
         ],
         "expected_goals": [
-          1.15,
-          1.79
+          1.11,
+          1.84
         ],
         "data_through": "2026-12-21",
         "home_recent_goals": [
@@ -393,7 +433,7 @@
         ],
         "source": "Football data provided by the Football-Data.org API",
         "source_url": "https://www.football-data.org/",
-        "generated_at": "2026-12-25T06:30:02.732686+00:00",
+        "generated_at": "2026-12-25T08:39:07+00:00",
         "context": {
           "version": 1,
           "home": {
@@ -427,7 +467,17 @@
           "head_to_head_count": 0,
           "last_head_to_head": null,
           "scope": "same_competition_current_season"
-        }
+        },
+        "model_version": "TRAG-24-2.0",
+        "score_correlation": -0.02836469834157168,
+        "baseline_score": [
+          1,
+          1
+        ],
+        "baseline_expected_goals": [
+          1.15,
+          1.79
+        ]
       }
     }
   },

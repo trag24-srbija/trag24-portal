@@ -141,7 +141,8 @@ jobs:
           path: ${{ runner.temp }}/trag24-site
 
   deploy:
-    if: github.ref == 'refs/heads/main' && vars.TRAG24_CUSTOM_PAGES == '1'
+    # An optional skipped sports_guard must not skip a successful production build.
+    if: ${{ !cancelled() && needs.build.result == 'success' && github.ref == 'refs/heads/main' && vars.TRAG24_CUSTOM_PAGES == '1' }}
     needs: build
     runs-on: ubuntu-latest
     permissions:

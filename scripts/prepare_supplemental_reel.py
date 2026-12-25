@@ -25,7 +25,18 @@ ID_PATTERN = re.compile(r"[A-Za-z0-9_-]{6,80}\Z")
 
 def title_key(title):
     normalized = unicodedata.normalize("NFKC", str(title).casefold())
-    return hashlib.sha256(" ".join(re.findall(r"\w+", normalized)).encode()).hexdigest()
+    return " ".join(re.findall(r"\w+", normalized))
+
+
+def near_title(a, b):
+    aa, bb = set(a.split()), set(b.split())
+    shared = len(aa & bb)
+    return shared >= 5 and shared / max(1, min(len(aa), len(bb))) >= .70
+
+
+def url_keys(urls):
+    # Tracking parameters cannot make the same source article new.
+    return frozenset((urlsplit(u).hostname or "").lower().removeprefix("www.") + urlsplit(u).path.rstrip("/") for u in verified_urls(urls))
 
 
 def verified_urls(values):
@@ -41,7 +52,7 @@ def verified_urls(values):
     return list(dict.fromkeys(result))
 
 
-def select_article(document, day, hour, used_ids=(), used_titles=()):
+def select_article(document, day, hour, used_ids=(), used_titles=(), used_source_sets=()):
     if hour not in SLOTS:
         raise ValueError("Unknown supplemental slot")
     deadline = dt.datetime.combine(day, dt.time(int(hour)), TZ)
@@ -54,7 +65,7 @@ def select_article(document, day, hour, used_ids=(), used_titles=()):
         if not ID_PATTERN.fullmatch(ident) or not 15 <= len(headline) <= 160:
             continue
         key = title_key(headline)
-        if ident in used_ids or key in used_titles:
+        if ident in used_ids or key in used_titles or any(near_title(key, old) for old in used_titles):
             continue
         try:
             stamp = dt.datetime.fromisoformat(str(item["objavljeno_u"]).replace("Z", "+00:00"))
@@ -68,6 +79,9 @@ def select_article(document, day, hour, used_ids=(), used_titles=()):
         urls = verified_urls(item.get("izvori"))
         hosts = list(dict.fromkeys(urlsplit(u).hostname.lower().removeprefix("www.") for u in urls))
         if len(hosts) < 2:
+            continue
+        links = url_keys(urls)
+        if any(len(links & old) >= 2 for old in used_source_sets):
             continue
         summary = clean_summary(item)
         full_source_text = str(item.get("tekst", ""))
@@ -93,7 +107,7 @@ def release_tag(day, hour):
     return f"standard-reel-{hour}-{day.isoformat()}"
 
 
-def apply_used_metadata(meta, ids, titles):
+def apply_used_metadata(meta, ids, titles, source_sets=None):
     story = meta.get("vest")
     if not isinstance(story, dict):
         raise ValueError("Release metadata lacks article")
@@ -102,11 +116,15 @@ def apply_used_metadata(meta, ids, titles):
         ids.add(ident)
     if isinstance(headline, str) and headline.strip():
         titles.add(title_key(headline))
+    if source_sets is not None:
+        links = url_keys(story.get("source_urls"))
+        if len(links) >= 2:
+            source_sets.add(links)
 
 
 def collect_recent_used(day):
     """Fail closed if a prior release exists but its editorial metadata is unreadable."""
-    ids, titles = set(), set()
+    ids, titles, source_sets = set(), set(), set()
     wanted = []
     for date in (day - dt.timedelta(days=1), day):
         for hour in SLOTS:
@@ -132,8 +150,8 @@ def collect_recent_used(day):
             subprocess.run(["gh", "release", "download", tag, "--repo", REPO,
                             "--pattern", filename, "--dir", str(destination)],
                            check=True, timeout=25, capture_output=True)
-            apply_used_metadata(json.loads((destination / filename).read_text(encoding="utf-8")), ids, titles)
-    return ids, titles
+            apply_used_metadata(json.loads((destination / filename).read_text(encoding="utf-8")), ids, titles, source_sets)
+    return ids, titles, source_sets
 
 
 def public_article_ready(ident):
@@ -219,16 +237,16 @@ def main():
                               args.github_run_id, args.approved)
         (OUT / "standard-make.json").write_text(json.dumps(packet, ensure_ascii=False, indent=2)+"\n", encoding="utf-8")
         return
-    ids, titles = collect_recent_used(day)
+    ids, titles, source_sets = collect_recent_used(day)
     # Preserve likely 11:00 and 14:00 themes for the unchanged premium programs.
     for scheduled in ("11", "14"):
         upcoming = choose(scheduled, day)
         if upcoming:
-            apply_used_metadata({"vest": upcoming}, ids, titles)
+            apply_used_metadata({"vest": upcoming}, ids, titles, source_sets)
     published = json.loads(DATA.read_text(encoding="utf-8"))
     article = None
     for _ in range(4):
-        candidate = select_article(published, day, hour, ids, titles)
+        candidate = select_article(published, day, hour, ids, titles, source_sets)
         if candidate is None:
             break
         if public_article_ready(candidate["id"]):

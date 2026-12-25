@@ -128,6 +128,48 @@ def rates(rows, team):
             mean([r["score"][1 if team in r["home"] else 0] for r in rows]))
 
 
+def forecast_context(rows, match, now):
+    """Descriptive, pre-match context; none of these values changes goal estimates."""
+    kickoff = stamp(match["kickoff"])
+    if now >= kickoff or match.get("league") not in LEAGUES:
+        return None
+    zone = ZoneInfo(LEAGUES[match["league"]][2])
+    cutoff = now.replace(hour=0, minute=0, second=0, microsecond=0)
+    prior = sorted((r for r in rows if r["at"] < cutoff and r["score"] is not None),
+                   key=lambda r: r["at"])
+    home, away = key(match["home"]), key(match["away"])
+
+    def team_stats(team):
+        matches = [r for r in prior if team in r["home"] or team in r["away"]]
+        if len(matches) < 5:
+            return None
+        pairs = [(r["score"][0], r["score"][1]) if team in r["home"] else
+                 (r["score"][1], r["score"][0]) for r in matches]
+        points = sum(3 if a > b else 1 if a == b else 0 for a, b in pairs)
+        recent = ["P" if a > b else "N" if a == b else "I" for a, b in pairs[-5:]]
+        last_day = matches[-1]["at"].astimezone(zone).date()
+        kickoff_day = kickoff.astimezone(zone).date()
+        return {"played": len(matches), "points_per_game": round(points / len(matches), 2),
+                "last_five": recent, "scored_per_game": round(mean([a for a, b in pairs]), 2),
+                "conceded_per_game": round(mean([b for a, b in pairs]), 2),
+                "days_since_competition_match": (kickoff_day - last_day).days}
+
+    h, a = team_stats(home), team_stats(away)
+    if h is None or a is None:
+        return None
+    meetings = []
+    for r in prior:
+        if home in r["home"] and away in r["away"]:
+            meetings.append((r["at"], list(r["score"])))
+        elif away in r["home"] and home in r["away"]:
+            meetings.append((r["at"], list(reversed(r["score"]))))
+    return {"version": 1, "home": h, "away": a,
+            "head_to_head_count": len(meetings),
+            "last_head_to_head": {"date": meetings[-1][0].date().isoformat(),
+                                  "score": meetings[-1][1]} if meetings else None,
+            "scope": "same_competition_current_season"}
+
+
 def estimate(rows, match, now):
     """Strictly pre-match, minimum five recent played matches each, no missing last fixtures."""
     kickoff = stamp(match["kickoff"])
@@ -163,7 +205,8 @@ def estimate(rows, match, now):
             "expected_goals":[round(eh,2),round(ea,2)],
             "data_through":max(r["at"] for r in played).date().isoformat(),
             "home_recent_goals":[round(hgf,2),round(hga,2)],
-            "away_recent_goals":[round(agf,2),round(aga,2)]}
+            "away_recent_goals":[round(agf,2),round(aga,2)],
+            "context":forecast_context(rows, match, now)}
 
 
 def apply(data, archive, now, fetch):

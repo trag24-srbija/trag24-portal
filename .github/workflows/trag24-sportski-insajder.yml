@@ -8,6 +8,7 @@ on:
       - 'scripts/update_sports_insider.py'
       - 'scripts/sports_social_card.py'
       - '.github/workflows/trag24-sportski-insajder.yml'
+      - '.github/trag24-sports-refresh.txt'
   schedule:
     - cron: '4,34 * * * *'
 

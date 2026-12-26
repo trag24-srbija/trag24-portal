@@ -344,6 +344,61 @@ ROAD_SAFETY_STATES = {
 ROAD_SAFETY_KEYS = {title: key for key, titles in ROAD_SAFETY_STATES.items() for title in titles}
 
 
+# Road-service accident bulletins use a consistent, nationwide junction
+# grammar. Only extract two explicit, capitalized junction names and a verified
+# present traffic state from the SAME official line. No inferred incident
+# locations, injuries, identities, accident causes or routine roadworks.
+_ROAD_CYR = dict(zip("абвгдђежзијклљмнњопрстћуфхцчџш",
+    ("a","b","v","g","d","đ","e","ž","z","i","j","k","l","lj","m","n","nj","o","p","r","s","t","ć","u","f","h","c","č","dž","š")))
+_ROAD_CYR.update({k.upper(): v.title() for k, v in list(_ROAD_CYR.items())})
+_ROAD_CYR = str.maketrans(_ROAD_CYR)
+_ROAD_NAME = r"[A-ZČĆŽŠĐ][A-Za-zČĆŽŠĐčćžšđ]{1,30}(?: [A-ZČĆŽŠĐ][A-Za-zČĆŽŠĐčćžšđ]{1,30}){0,3}"
+_ROAD_SEGMENT = re.compile(
+    r"^(?P<accident>Saobraćajna nezgoda:\s*)?(?:I|II)\s*[AB]\s*br\.\s*\d{1,4}\s*,\s*petlja\s+"
+    r"(?P<left>" + _ROAD_NAME + r")\s*[-–—]\s*petlja\s+(?P<right>" + _ROAD_NAME + r")\s*,\s*(?P<tail>.+)$"
+)
+_ROAD_DYNAMIC = re.compile(
+    r"Putevi Srbije: (?:Ograničen saobraćaj zbog nezgode|Normalizovan saobraćaj posle nezgode) na deonici "
+    r"(?P<left>" + _ROAD_NAME + r")–(?P<right>" + _ROAD_NAME + r")"
+)
+
+
+def road_safety_key(item):
+    title = item.get('title', '')
+    if title in ROAD_SAFETY_KEYS:
+        return ROAD_SAFETY_KEYS[title]
+    match = _ROAD_DYNAMIC.fullmatch(title)
+    if match and match['left'] != match['right']:
+        return 'accident-segment:' + ':'.join(sorted(_normalized(match[k]) for k in ('left', 'right')))
+    return None
+
+
+def road_accident_label(lead):
+    found = []
+    # The source may include a second routine bulletin; never borrow words
+    # from it to classify the first. Multiple qualifying segments are held.
+    for line in re.split(r"[•\n]", str(lead or '').translate(_ROAD_CYR)):
+        # Road designation A/B is written as Cyrillic А/Б in the official feed.
+        line = re.sub(r"\s+", " ", line.strip())
+        match = _ROAD_SEGMENT.match(line)
+        if not match or match['left'] == match['right']:
+            continue
+        tail = _normalized(match['tail'])
+        # The direction `ka Nišu` normalizes to `ka nisu`; it is not negation.
+        risk_tail = re.sub(r'\b(?:ka|prema) nisu\b', '', tail)
+        if re.search(r'\b(?:nije|nisu|moguc\w*|navodno|nezvanic\w*|planiran\w*|radov\w*|vezba\w*|simulacij\w*)\b', risk_tail):
+            continue
+        if re.search(r'\bnormalizovan saobracaj nakon saobracajne nezgode\b', tail):
+            prefix = 'Normalizovan saobraćaj posle nezgode'
+        elif match['accident'] and re.search(
+                r'\b(?:zatvoren\w*|obustavljen\w*)\s+(?:vozna i zaustavna|zaustavna i vozna|preticajna(?: saobracajna)?|vozna(?: saobracajna)?|zaustavna(?: saobracajna)?)\s+trak\w*\b', tail):
+            prefix = 'Ograničen saobraćaj zbog nezgode'
+        else:
+            continue
+        found.append(f"Putevi Srbije: {prefix} na deonici {match['left']}–{match['right']}")
+    return found[0] if len(found) == 1 else ''
+
+
 def road_safety_card(title, lead, link, now):
     card = road_bulletin(title, link, now)
     if not card:
@@ -367,6 +422,8 @@ def road_safety_card(title, lead, link, now):
         if re.search(r'\b(?:nije|nisu)\b', body):
             return None
     if not label:
+        label = road_accident_label(lead)
+    if not label:
         return None
     return dict(card, title=label, verification_status='zvanicno_stanje_puta')
 
@@ -376,7 +433,7 @@ def keep_road_safety(item, now):
         date = dt.datetime.fromisoformat(item['published_at'])
         return (item.get('source') == ROAD_SOURCE and item.get('verification_status') == 'zvanicno_stanje_puta'
                 and road_link(item['source_url']) and item['id'] == hashlib.sha256(item['source_url'].encode()).hexdigest()[:20]
-                and item.get('title') in ROAD_SAFETY_KEYS and item.get('category') == 'Hronika'
+                and road_safety_key(item) and item.get('category') == 'Hronika'
                 and item.get('region') == 'Srbija' and not item.get('summary')
                 and now - dt.timedelta(hours=24) <= date <= now)
     except (TypeError, ValueError, KeyError, AttributeError):
@@ -384,7 +441,9 @@ def keep_road_safety(item, now):
 
 
 def update_road_safety(items, card):
-    key = ROAD_SAFETY_KEYS[card['title']]
+    key = road_safety_key(card)
+    if key is None:
+        return
     if key not in items or items[key]['published_at'] < card['published_at']:
         items[key] = card
 
@@ -1084,7 +1143,9 @@ def report_detail(label, head, lead):
 ROAD_VERGE_FIRE = 'Požar pored auto-puta Beograd–Niš kod Mihajlovca'
 SUBOTICA_ROAD_SIGNS = 'NPS Subotica: Policija utvrdila nepravilnosti u privremenoj signalizaciji na Majšanskom putu'
 SAJKAS_ACCIDENT = 'Saobraćajna nezgoda na putu između Šajkaša i Budisave'
+MIRIJEVO_EXTINGUISHED = 'Beograd: Ugašen požar u stanu u Mirijevu'
 LOCAL_REPORT_TITLES = {
+    MIRIJEVO_EXTINGUISHED: {'Blic'},
     SAJKAS_ACCIDENT: {'Blic'},
     ROAD_VERGE_FIRE: {'Blic'},
     SUBOTICA_ROAD_SIGNS: {'N1'},
@@ -1093,6 +1154,15 @@ LOCAL_REPORT_TITLES = {
 
 def local_report_title(source, head, body):
     # Require matching source headline and lead. The slug is not evidence.
+    # Corroborated in independent reporting (Tanjug and Kurir): only the
+    # extinguished residential fire, not an address, person, injury or cause.
+    if (source == 'Blic'
+            and re.search(r'\bpozar\w* u mirijevu\b', head)
+            and re.search(r'\bu stanu\b', head) and re.search(r'\bu stanu\b', body)
+            and re.search(r'\bbeogradskom naselju mirijevo\b', body)
+            and re.search(r'\bpozar je ugasen\b', body)
+            and not re.search(r'\b(?:nije|nisu|mozda|moguc\w*|navodno|nezvanic\w*|vezba\w*|simulacij\w*)\b', head + ' ' + body)):
+        return MIRIJEVO_EXTINGUISHED
     if re.search(r'\b(?:nije|nisu|stari|arhivsk\w*|ako|moguc\w*)\b', head):
         return ''
     # The two settlements agree in the headline and the lead; do not infer

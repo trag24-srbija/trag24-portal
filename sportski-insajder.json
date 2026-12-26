@@ -79,6 +79,15 @@
       "statements": [],
       "information": [
         {
+          "kind": "club",
+          "label": "Atmosfera u klubu",
+          "subject": "Mauricio Pochettino",
+          "summary": "Mauricio Pochettino ocenio je da njegova ekipa mora da pobedi u predstojećem duelu, navodi The Guardian.",
+          "source_url": "https://www.theguardian.com/football/2026/dec/26/manchester-united-forest-must-win-pochettino-premier-league",
+          "source_published_at": "2026-12-26T15:14:46+00:00",
+          "evidence_id": "46c0a5f3b7740d16"
+        },
+        {
           "kind": "injury",
           "label": "Povrede i izostanci",
           "subject": "Chris Wood",
@@ -91,10 +100,18 @@
       "analysis": null,
       "sources": {
         "https://www.football-data.org/": "Football data provided by the Football-Data.org API",
-        "https://www.nottinghamforest.co.uk/news/2026/december/24/forest-preview---man-utd-await-after-christmas/": "Nottingham Forest FC"
+        "https://www.nottinghamforest.co.uk/news/2026/december/24/forest-preview---man-utd-await-after-christmas/": "Nottingham Forest FC",
+        "https://www.theguardian.com/football/2026/dec/26/manchester-united-forest-must-win-pochettino-premier-league": "The Guardian"
       },
       "region": "Svet",
-      "social_description": "Povrede i izostanci: Chris Wood neće biti na raspolaganju zbog povrede, prema zvaničnoj objavi kluba."
+      "social_description": "Povrede i izostanci: Chris Wood neće biti na raspolaganju zbog povrede, prema zvaničnoj objavi kluba.",
+      "updated_at": "2026-12-26T17:19:16+00:00",
+      "latest_update": {
+        "title": "Man United – Nottingham: Mauricio Pochettino ističe imperativ pobede",
+        "summary": "Mauricio Pochettino ocenio je da njegova ekipa mora da pobedi u predstojećem duelu, navodi The Guardian.",
+        "source_url": "https://www.theguardian.com/football/2026/dec/26/manchester-united-forest-must-win-pochettino-premier-league",
+        "source_published_at": "2026-12-26T15:14:46+00:00"
+      }
     },
     {
       "id": "si-74656ffef2014f4a",
@@ -633,7 +650,7 @@
     }
   ],
   "ai_check": {
-    "fingerprint": "fded4dd3fa7f50b57af55f00c6ee9ea80df8744d0e658a17bfc03ff90dd6fe66",
-    "checked_at": "2026-12-26T17:09:21+00:00"
+    "fingerprint": "fa9db335aba799c93a3ba0c87b6fc0658db67475ebd8ee61ef18e9e91bf93416",
+    "checked_at": "2026-12-26T17:19:16+00:00"
   }
 }

@@ -216,6 +216,15 @@
           "source_url": "https://www.sportsmole.co.uk/football/fulham/injury-news/news/fulham-to-receive-double-injury-boost-for-brighton-clash_611765.html",
           "source_published_at": "2026-12-24T17:56:00+00:00",
           "evidence_id": "editorial-fulham-20261224-status"
+        },
+        {
+          "kind": "injury",
+          "label": "Povrede i izostanci",
+          "subject": "Fulham",
+          "summary": "Arbeloa izveštava o statusu povreda Emilea Smith Rowea i Huga Larssona pred utakmicu sa Brightonom.",
+          "source_url": "https://www.sportsmole.co.uk/football/fulham/injury-news/news/fulham-to-receive-double-injury-boost-for-brighton-clash_611765.html",
+          "source_published_at": "2026-12-24T17:56:00+00:00",
+          "evidence_id": "3a09895522b08987"
         }
       ],
       "analysis": null,
@@ -242,7 +251,16 @@
       "title": "Everton – Sunderland: James Garner neće igrati zbog suspenzije",
       "kickoff": "2026-12-26T15:00:00+00:00",
       "published_at": "2026-12-25T05:38:56+00:00",
-      "statements": [],
+      "statements": [
+        {
+          "coach": "David Moyes",
+          "summary": "Moyes najavljuje utakmicu sa Sunderlandom, osvrće se na poslednji poraz i govori o izazovima perioda praznika.",
+          "source_url": "https://www.evertonfc.com/news/2026/december/23/watch-moyes--press-conference--9-30am-gmt----follow-live-blog/",
+          "statement_at": "2026-12-23T09:30:00+00:00",
+          "source_published_at": "2026-12-23T17:00:00+00:00",
+          "evidence_id": "d126a00d5582b9d1"
+        }
+      ],
       "information": [
         {
           "kind": "injury",
@@ -252,12 +270,22 @@
           "source_url": "https://www.evertonfc.com/news/2026/december/24/garner-misses-out-as-everton-team-news-revealed-for-sunderland-clash/",
           "source_published_at": "2026-12-24T09:45:00+00:00",
           "evidence_id": "1f05e604825f74c8"
+        },
+        {
+          "kind": "injury",
+          "label": "Povrede i izostanci",
+          "subject": "Everton",
+          "summary": "James Garner pauzira zbog suspenzije; Christian Nørgaard je dugoročno odsutan zbog operacije Ahilove tetive.",
+          "source_url": "https://www.evertonfc.com/news/2026/december/24/garner-misses-out-as-everton-team-news-revealed-for-sunderland-clash/",
+          "source_published_at": "2026-12-24T09:45:00+00:00",
+          "evidence_id": "d445983d27f9812a"
         }
       ],
       "analysis": null,
       "sources": {
         "https://www.football-data.org/": "Football data provided by the Football-Data.org API",
-        "https://www.evertonfc.com/news/2026/december/24/garner-misses-out-as-everton-team-news-revealed-for-sunderland-clash/": "Everton FC"
+        "https://www.evertonfc.com/news/2026/december/24/garner-misses-out-as-everton-team-news-revealed-for-sunderland-clash/": "Everton FC",
+        "https://www.evertonfc.com/news/2026/december/23/watch-moyes--press-conference--9-30am-gmt----follow-live-blog/": "Everton FC"
       },
       "region": "Svet",
       "social_description": "Povrede i izostanci: James Garner neće biti na raspolaganju zbog suspenzije, prema zvaničnoj objavi kluba."
@@ -331,6 +359,15 @@
           "label": "Povrede i izostanci",
           "subject": "Victor Lindelöf",
           "summary": "Viktor Lindelef, Amadu Onana i Leon Gorecka neće igrati protiv Lidsa zbog povreda. Žoao Gomeš je suspendovan.",
+          "source_url": "https://avfc.co.uk/news/2026/december/24/prematch-team-news-for-leeds-encounter/",
+          "source_published_at": "2026-12-24T13:30:00+00:00",
+          "evidence_id": "b702ff4e42d89787"
+        },
+        {
+          "kind": "injury",
+          "label": "Povrede i izostanci",
+          "subject": "Aston Villa",
+          "summary": "Lindelöf se oporavlja, ali neće igrati protiv Leedsa; Onana i Goretzka su povređeni, a Gomes suspendovan.",
           "source_url": "https://avfc.co.uk/news/2026/december/24/prematch-team-news-for-leeds-encounter/",
           "source_published_at": "2026-12-24T13:30:00+00:00",
           "evidence_id": "b702ff4e42d89787"
@@ -505,7 +542,7 @@
     }
   ],
   "ai_check": {
-    "fingerprint": "9d456b32b3225569a44884728967d0d6a98befa5e209dbadab325da7020522c0",
-    "checked_at": "2026-12-25T22:07:13+00:00"
+    "fingerprint": "cb1e3f5ef4bc8bd0fa975440e383e9126f53c3246bc5c22db11b68cf87cde5eb",
+    "checked_at": "2026-12-26T02:33:00+00:00"
   }
 }

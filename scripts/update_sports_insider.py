@@ -556,6 +556,74 @@ def verified_official_absences(records, fixtures, now):
     return rows
 
 
+# A report on this week's match can also explicitly confirm a one-game ban
+# ending for the *next* fixture. Never carry a generic status across fixtures.
+OFFICIAL_BAN_RETURN = re.compile(
+    r"\b(?P<name>" + NAME + r")\s+will miss\b[^.!?]{4,150}\bdue to (?:a )?suspension\.\s+"
+    r"[^.!?]{5,200}\bserves a one-match ban and will be available for selection again for the visit of "
+    r"(?P<opponent>[A-Z][A-Za-z .-]{2,60}) on (?P<day>\d{1,2}) "
+    r"(?P<month>January|February|March|April|May|June|July|August|September|October|November|December)(?=[.!?])"
+)
+MONTHS = ("January", "February", "March", "April", "May", "June",
+          "July", "August", "September", "October", "November", "December")
+
+
+def verified_official_returns(records, fixtures, now):
+    """Specific future fixture named and dated in the club's own current team report."""
+    if not fixtures:
+        return []
+    rows = []
+    for record in records:
+        if not official_club(record["source"], record["url"]):
+            continue
+        if NON_FOOTBALL.search(record["title"]) or not re.search(
+                r"team news|fitness update|preview|pre-match", record["title"], re.I):
+            continue
+        try:
+            source_at = timestamp(record["published_at"])
+        except (ValueError, TypeError):
+            continue
+        if not now - WINDOW <= source_at <= now:
+            continue
+        current_ids = record_fixture_ids(record, fixtures)
+        if len(current_ids) != 1:
+            continue
+        current = fixtures[current_ids[0]]
+        own = team_key(record["source"])
+        if own not in current["home_keys"] + current["away_keys"]:
+            continue
+        for hit in OFFICIAL_BAN_RETURN.finditer(record["description"]):
+            phrase = hit.group()
+            if re.search(r"\b(?:if|could|might|may|would|reported|rumou?r|alleged|potential)\b", phrase, re.I):
+                continue
+            target = [f for f in fixtures.values()
+                      if f["id"] != current["id"] and f["league"] == current["league"]
+                      and own in f["home_keys"] and team_key(hit.group("opponent")) in f["away_keys"]
+                      and timestamp(current["kickoff"]) < timestamp(f["kickoff"]) <= now + WINDOW
+                      and timestamp(f["kickoff"]).day == int(hit.group("day"))
+                      and timestamp(f["kickoff"]).month == MONTHS.index(hit.group("month")) + 1]
+            if len(target) != 1:
+                continue
+            f = target[0]
+            name = hit.group("name")
+            # Eligibility after a suspension is not a fitness or starting-XI guarantee.
+            summary = f"{name} će posle odslužene suspenzije od jedne utakmice ponovo imati pravo nastupa, prema zvaničnoj objavi kluba. Njegov nastup nije potvrđen."
+            rows.append({
+                "id": "si-" + hashlib.sha256(("football-data|" + str(f["id"])).encode()).hexdigest()[:16],
+                "fixture_id": f["id"], "home": f["home"], "away": f["away"], "league": f["league"],
+                "title": f"{f['home']} – {f['away']}: {name} se vraća u konkurenciju nakon suspenzije",
+                "kickoff": f["kickoff"], "published_at": now.isoformat(), "statements": [],
+                "information": [{"kind": "injury", "label": INFO_LABELS["injury"], "subject": name,
+                                 "summary": summary, "source_url": record["url"],
+                                 "source_published_at": source_at.isoformat(),
+                                 "evidence_id": hashlib.sha256(norm(phrase).encode()).hexdigest()[:16]}],
+                "analysis": None, "sources": {
+                    "https://www.football-data.org/": "Football data provided by the Football-Data.org API",
+                    record["url"]: record["source"]}, "region": "Svet",
+            })
+    return rows
+
+
 def detail_time(row):
     return row.get("source_published_at", row.get("source_published_date", ""))
 
@@ -695,6 +763,8 @@ def main():
     records = select_records(batches, fixtures, existing_fixture_ids)
     records = enrich_official_short_reports(records, fixtures)
     verified = verified_official_absences(records, fixtures, now)
+    # Check every official report for explicit future-fixture updates, outside the AI cap.
+    verified += verified_official_returns([row for batch in batches for row in batch], fixtures, now)
     seeded = 0
     for item in verified:
         item = reconcile(matches, item, fixtures)

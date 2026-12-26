@@ -328,6 +328,67 @@ def road_bulletin(title, link, now):
     }
 
 
+# Official Putevi Srbije incident bulletins, not routine roadworks.
+# Latest update per location supersedes earlier warnings or restrictions.
+ROAD_SAFETY_STATES = {
+    'tunel-bancarevo-fog': {
+        'Putevi Srbije: Smanjena vidljivost zbog magle u zoni tunela Bancarevo',
+        'Putevi Srbije: Vidljivost normalizovana u zoni tunela Bancarevo',
+    },
+    'gostun-landslide': {
+        'Putevi Srbije: Obustavljen saobraćaj kod graničnog prelaza Gostun zbog odrona',
+        'Putevi Srbije: Naizmenično propuštanje vozila kod Gostuna posle odrona',
+        'Putevi Srbije: Normalizovan saobraćaj kod Gostuna posle odrona',
+    },
+}
+ROAD_SAFETY_KEYS = {title: key for key, titles in ROAD_SAFETY_STATES.items() for title in titles}
+
+
+def road_safety_card(title, lead, link, now):
+    card = road_bulletin(title, link, now)
+    if not card:
+        return None
+    body = _normalized(lead)
+    if re.search(r'\b(?:moguc\w*|navodno|nezvanic\w*|vezba\w*|simulacij\w*|malolet\w*|dete|povred\w*|pogin\w*|pucnj\w*|bomb\w*|eksploz\w*|nasil\w*)\b', body):
+        return None
+    label = ''
+    if re.search(r'\btunel\w* bancarev\w*\b', body) and re.search(r'\bmagl\w*\b', body):
+        if re.search(r'\bnema vise magle i vidljivost je normalna\b', body):
+            label = 'Putevi Srbije: Vidljivost normalizovana u zoni tunela Bancarevo'
+        elif re.search(r'\bzbog pojav\w* magle vidljivost smanjena\b', body) and not re.search(r'\b(?:nije|nisu|nema vise)\b', body):
+            label = 'Putevi Srbije: Smanjena vidljivost zbog magle u zoni tunela Bancarevo'
+    elif re.search(r'\b(?:granicn\w* prelaz\w*|gp) gostun\b', body) and re.search(r'\bodron\w*\b', body):
+        if re.search(r'\b(?:nakon|posle) (?:obustav\w* zbog )?odron\w*[^.!?]{0,100}(?:normalizovan\w* saobracaj|saobracaj (?:je )?normalizovan)\b', body):
+            label = 'Putevi Srbije: Normalizovan saobraćaj kod Gostuna posle odrona'
+        elif re.search(r'\bnakon obustave zbog odrona,? vozila se naizmenicno propustaju\b', body):
+            label = 'Putevi Srbije: Naizmenično propuštanje vozila kod Gostuna posle odrona'
+        elif re.search(r'\bobustava saobracaja zbog odrona\b', body):
+            label = 'Putevi Srbije: Obustavljen saobraćaj kod graničnog prelaza Gostun zbog odrona'
+        if re.search(r'\b(?:nije|nisu)\b', body):
+            return None
+    if not label:
+        return None
+    return dict(card, title=label, verification_status='zvanicno_stanje_puta')
+
+
+def keep_road_safety(item, now):
+    try:
+        date = dt.datetime.fromisoformat(item['published_at'])
+        return (item.get('source') == ROAD_SOURCE and item.get('verification_status') == 'zvanicno_stanje_puta'
+                and road_link(item['source_url']) and item['id'] == hashlib.sha256(item['source_url'].encode()).hexdigest()[:20]
+                and item.get('title') in ROAD_SAFETY_KEYS and item.get('category') == 'Hronika'
+                and item.get('region') == 'Srbija' and not item.get('summary')
+                and now - dt.timedelta(hours=24) <= date <= now)
+    except (TypeError, ValueError, KeyError, AttributeError):
+        return False
+
+
+def update_road_safety(items, card):
+    key = ROAD_SAFETY_KEYS[card['title']]
+    if key not in items or items[key]['published_at'] < card['published_at']:
+        items[key] = card
+
+
 PUBLIC_NOTICE_SOURCE = 'GO Obrenovac'
 PUBLIC_NOTICE_PREFIX = '/vanredna-situacija-u-obrenovcu-'
 # Verified service notices only: no incident details, casualty reports or accusations.
@@ -570,6 +631,7 @@ ARREST_TOPICS = (
     (r'prodaj\w+ (?:opojne )?droge', 'prodaju droge'),
     (r'tesk\w+ kradj\w+', 'tešku krađu'),
     (r'kradj\w*|ukra[lo]\w*', 'krađu'),
+    (r'privrednik\w*[^.!?]{0,100}prevar[aeui]|prevar[aeui] u privrednom poslovanju', 'prevaru u privrednom poslovanju'),
     (r'prevar[aeui]', 'prevaru'),
     (r'korupcij\w+', 'korupciju'),
     (r'razbojnistv\w+', 'razbojništvo'),
@@ -755,6 +817,7 @@ def judicial_card(source, title, lead, link, date, now):
                 or FICTION_OR_METAPHOR.search(title + ' ' + lead)
                 or not re.search(r'\b(?:policij\w*|mup|tuzilastv\w*|sud|suda|sudu|sudom|sudsko\w*)\b', excerpt)))
             or (source not in {'Južne vesti – Hronika', '013info – Hronika'} and region(title + ' ' + lead) != 'Srbija'
+                and not (source == 'RTS – Hronika' and region(headline + ' ' + excerpt) == 'Srbija')
                 and not (in_section and (any(re.search(r'\bu ' + _normalized(place) + r'\b', headline)
                                              for place in LOCAL_PLACES)
                     or (source == 'RTS – Hronika'
@@ -1117,6 +1180,16 @@ def material_fire_title(head, body):
 
 OVERNIGHT_FOUR_TITLE = 'Beograd: Hitna pomoć izvestila o četiri saobraćajne nezgode tokom noći'
 OVERNIGHT_ONE_TITLE = 'Beograd: Hitna pomoć izvestila o jednoj saobraćajnoj nezgodi tokom noći'
+# Fixed domestic road corridors only. The route and affirmative accident must
+# agree in both source fields, never infer from the URL or mention casualty details.
+HIGHWAY_ROUTES = {
+    'Beograd–Niš': r'beograd\s*[-–—]\s*nis',
+    'Beograd–Novi Sad': r'beograd\s*[-–—]\s*novi sad',
+    'Niš–Dimitrovgrad': r'nis\s*[-–—]\s*dimitrovgrad',
+    'Niš–Preševo': r'nis\s*[-–—]\s*presevo',
+    'Beograd–Čačak': r'beograd\s*[-–—]\s*cacak',
+}
+HIGHWAY_TITLES = {f'Saobraćajna nezgoda na auto-putu {route}' for route in HIGHWAY_ROUTES}
 
 
 def report_card(source, title, lead, link, date, now):
@@ -1143,6 +1216,20 @@ def report_card(source, title, lead, link, date, now):
                 'published_at': date.isoformat(timespec='minutes'), 'verification_status': 'izvor_javna_bezbednost'}
     if REPORT_SKIP.search(head + ' ' + body):
         return None
+    # Direct traffic reports on a matched domestic highway; no unverified
+    # accident consequence, timing, responsibility or personal details.
+    if (source in {'Blic', 'B92', 'RTS – Hronika', 'Nova.rs', 'N1'}
+            and not re.search(r'\b(?:nije|nisu|moguc\w*|moglo|mogla|ako|navodno|nezvanic\w*|povred\w*|pogin\w*|strad\w*|ranjen\w*|smrt\w*|nasil\w*|pucnj\w*|bomb\w*|eksploz\w*)\b', head + ' ' + body)
+            and all(re.search(r'\bsaobracajn\w* (?:nesrec|nezgod)\w*\b', t) for t in (head, body))
+            and re.search(r'\b(?:doslo(?: je)? do (?:tesk\w* )?saobracajn\w* (?:nesrec|nezgod)\w*|dogodil\w* se (?:tesk\w* )?saobracajn\w* (?:nesrec|nezgod)\w*)\b', body)):
+        routes = [route for route, patt in HIGHWAY_ROUTES.items()
+                  if all(re.search(r'\bauto[- ]?put\w*\s+' + patt + r'\b', t) for t in (head, body))]
+        if len(routes) == 1:
+            return {'id': hashlib.sha256(url.encode()).hexdigest()[:20],
+                    'title': f'Saobraćajna nezgoda na auto-putu {routes[0]}',
+                    'summary': '', 'category': 'Hronika', 'region': 'Srbija', 'source': source,
+                    'source_url': url, 'published_at': date.isoformat(timespec='minutes'),
+                    'verification_status': 'izvor_javna_bezbednost'}
     detail = local_report_title(source, head, body)
     if detail:
         return {'id': hashlib.sha256(url.encode()).hexdigest()[:20],
@@ -1235,6 +1322,8 @@ PUBLIC_CASE_STATIC = {
     'Beograd: Viši sud produžio pritvor u predmetu iz nadležnosti odeljenja za suzbijanje korupcije',
     'Beograd: Sud produžio pritvor vlasniku Informera',
     'Beograd: Tužilaštvo uložilo žalbu na odluku o pritvoru gradonačelnika',
+    'Beograd: Više javno tužilaštvo objavilo da je podneta prijava protiv vrhovnog javnog tužioca',
+    'Beograd: Tužilaštvo saslušalo odgovorna lica zbog sumnje na gradnju bez dozvole',
 }
 PUBLIC_CASE_TITLES = PUBLIC_CASE_STATIC | {
     f'{city}: Nastavljeno suđenje bivšem gradonačelniku, svedočio aktuelni gradonačelnik'
@@ -1275,6 +1364,24 @@ def public_case_title(source, title, lead):
         return 'Beograd: Najavljeno izricanje presude u postupku zbog sumnje na pranje novca'
     if '?' in title:
         return ''
+    # Formal procedural steps, not the truth of the underlying allegation.
+    # Require the publishing authority and action in the lead; never name
+    # private individuals, assert guilt, or infer a requested detention.
+    if source == 'Blic':
+        if (re.search(r'\bkrivicn\w* prijav\w*\b', h)
+                and re.search(r'\bpodneo\b', h) and re.search(r'\boglasilo se vise javno tuzilastvo\b', h)
+                and re.search(r'\bglavni javni tuzilac viseg javnog tuzilastva u beogradu\b', e)
+                and re.search(r'\bpodneo je javnom tuzilastvu za organizovani kriminal (?:novu )?krivicnu prijavu protiv vrhovnog javnog tuzioca\b', e)
+                and not re.search(r'\b(?:nije|moguc\w*|mozda|planira\w*)\b', h + ' ' + e)):
+            return 'Beograd: Više javno tužilaštvo objavilo da je podneta prijava protiv vrhovnog javnog tužioca'
+        if (re.search(r'\bsaslusani pred tuziocem\b', h)
+                and re.search(r'\btrece osnovno javno tuzilastvo u beogradu obavestava javnost\b', e)
+                and re.search(r'\bjavni tuzilac saslusao osumnjicene\b', e)
+                and re.search(r'\bodgovorna lica privrednog drustva\b', e)
+                and re.search(r'\bzbog postojanja osnova sumnje\b', e)
+                and re.search(r'\bgradjenje bez gradjevinske dozvole\b', e)
+                and not re.search(r'\b(?:nije|moguc\w*|mozda|planira\w*)\b', h + ' ' + e)):
+            return 'Beograd: Tužilaštvo saslušalo odgovorna lica zbog sumnje na gradnju bez dozvole'
     # Court notices from dedicated feeds: retain an identifiable procedural fact,
     # use no private names and no allegation inferred from the headline alone.
     if source == 'B92':
@@ -1411,7 +1518,7 @@ def keep_report(item, now):
                 and now - dt.timedelta(hours=48) <= published <= now
                 and item['category'] == 'Hronika' and item['region'] == 'Srbija' and not item.get('summary')
                 and (item['source'] in LOCAL_REPORT_TITLES.get(item['title'], ())
-                     or item['title'] in MATERIAL_FIRE_TITLES
+                     or item['title'] in MATERIAL_FIRE_TITLES | HIGHWAY_TITLES
                      or item['id'] in CHRONICLE_TITLES or item['title'] in {OVERNIGHT_FOUR_TITLE, OVERNIGHT_ONE_TITLE} or item['title'] in {
                     f'{place}: {detail}' for place in REPORT_PLACES
                     for rules in REPORT_DETAILS.values() for _, detail, _ in rules}))
@@ -1466,6 +1573,10 @@ def main():
         and str(x.get('published_at', '')) >= cutoff
         and re.fullmatch(r'Stanje na državnim putevima: servisni izveštaj u \d{2}:\d{2}', x.get('title', ''))
     }
+    road_safety = {}
+    for x in old:
+        if isinstance(x, dict) and keep_road_safety(x, now):
+            update_road_safety(road_safety, x)
     notices = {x['id']: x for x in old if isinstance(x, dict) and x.get('id')
                and x.get('source') == PUBLIC_NOTICE_SOURCE and keep_official_notice(x, now)}
     fires = {x['id']: x for x in old if isinstance(x, dict) and keep_fire(x, now)}
@@ -1514,6 +1625,9 @@ def main():
                     bulletin = road_bulletin(title, link, now)
                     if bulletin:
                         road_items[bulletin['id']] = bulletin
+                        safety = road_safety_card(title, clean(get_text(entry, ('description',))), link, now)
+                        if safety:
+                            update_road_safety(road_safety, safety)
                     continue
                 try:
                     date = email.utils.parsedate_to_datetime(rawdate)
@@ -1670,7 +1784,9 @@ def main():
     print(f'Nova ili reklasifikovana zadržavanja: {len(items) - len(eligible)}.')
     eligible.extend(notices.values())
     if road_items:
-        eligible.append(dict(max(road_items.values(), key=lambda x: x['published_at']), category='Društvo'))
+        latest_road = max(road_items.values(), key=lambda x: x['published_at'])
+        if latest_road['id'] not in {x['id'] for x in road_safety.values()}:
+            eligible.append(dict(latest_road, category='Društvo'))
     sve_vesti = sorted(
         eligible,
         key=lambda x: x.get('published_at', ''),
@@ -1687,10 +1803,10 @@ def main():
     # Multiple media reports about the same official notice make one card.
     # Prefer the verified public broadcaster's original, when available.
     preferred_shelter = sorted(shelters.values(), key=lambda x: (x['source'] != 'RTS', x['published_at']))[:1]
-    articles = sorted([*fires.values(), *publishable_judicial(group_judicial(judicial.values())), *mourning.values(), *preferred_shelter], key=lambda x: x['published_at'], reverse=True)[:24]
+    articles = sorted([*road_safety.values(), *fires.values(), *publishable_judicial(group_judicial(judicial.values())), *mourning.values(), *preferred_shelter], key=lambda x: x['published_at'], reverse=True)[:24]
     # Prefer a checked report to an unedited card with the same URL.
     # Suppress both raw copies even when the checked reports group into one.
-    checked_local_ids = {x['id'] for x in reports.values() if x['title'] in LOCAL_REPORT_TITLES or x['title'] in MATERIAL_FIRE_TITLES or x['title'] in PUBLIC_CASE_TITLES or x['title'] in {OVERNIGHT_ONE_TITLE, OVERNIGHT_FOUR_TITLE}}
+    checked_local_ids = {x['id'] for x in reports.values() if x['title'] in LOCAL_REPORT_TITLES or x['title'] in MATERIAL_FIRE_TITLES | HIGHWAY_TITLES or x['title'] in PUBLIC_CASE_TITLES or x['title'] in {OVERNIGHT_ONE_TITLE, OVERNIGHT_FOUR_TITLE}}
     if any(x['id'] == '9a1293b6e682225c06f8' for x in reports.values()):
         # This exact pair was checked against the publishers' article text.
         checked_local_ids.add('7fb643e25d1a79f640b8')
@@ -1709,7 +1825,7 @@ def main():
         title = item['title']
         if title in MATERIAL_FIRE_TITLES:
             return title, item['id']
-        if title in {OVERNIGHT_FOUR_TITLE, OVERNIGHT_ONE_TITLE, ROAD_VERGE_FIRE}:
+        if title in {OVERNIGHT_FOUR_TITLE, OVERNIGHT_ONE_TITLE, ROAD_VERGE_FIRE} | HIGHWAY_TITLES:
             report_day = dt.datetime.fromisoformat(item['published_at']).astimezone(ZoneInfo('Europe/Belgrade')).date()
             return title, report_day
         return title

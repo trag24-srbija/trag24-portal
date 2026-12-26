@@ -1179,6 +1179,146 @@
         "source_url": "https://www.football-data.org/",
         "generated_at": "2026-12-25T16:30:18.371796+00:00"
       }
+    },
+    "si-4eb69a2d9fe6b7b0": {
+      "home": "Everton",
+      "away": "Man City",
+      "league": "Premijer liga",
+      "kickoff": "2026-12-29T20:15:00+00:00",
+      "first_forecast": {
+        "version": "TRAG-24-1.0",
+        "score": [
+          1,
+          1
+        ],
+        "model_version": "TRAG-24-2.0",
+        "score_correlation": -0.02836469834157168,
+        "baseline_score": [
+          1,
+          1
+        ],
+        "baseline_expected_goals": [
+          1.41,
+          1.59
+        ],
+        "expected_goals": [
+          1.26,
+          1.61
+        ],
+        "data_through": "2026-12-21",
+        "home_recent_goals": [
+          1.2,
+          1.8
+        ],
+        "away_recent_goals": [
+          2,
+          1.4
+        ],
+        "context": {
+          "version": 1,
+          "home": {
+            "played": 16,
+            "points_per_game": 1.12,
+            "last_five": [
+              "N",
+              "I",
+              "N",
+              "I",
+              "I"
+            ],
+            "scored_per_game": 1.12,
+            "conceded_per_game": 1.44,
+            "days_since_competition_match": 9
+          },
+          "away": {
+            "played": 16,
+            "points_per_game": 1.94,
+            "last_five": [
+              "N",
+              "P",
+              "N",
+              "N",
+              "P"
+            ],
+            "scored_per_game": 2,
+            "conceded_per_game": 1.31,
+            "days_since_competition_match": 10
+          },
+          "head_to_head_count": 0,
+          "last_head_to_head": null,
+          "scope": "same_competition_current_season"
+        },
+        "source": "Football data provided by the Football-Data.org API",
+        "source_url": "https://www.football-data.org/",
+        "generated_at": "2026-12-26T06:59:58.227696+00:00"
+      },
+      "last_forecast": {
+        "version": "TRAG-24-1.0",
+        "score": [
+          1,
+          1
+        ],
+        "model_version": "TRAG-24-2.0",
+        "score_correlation": -0.02836469834157168,
+        "baseline_score": [
+          1,
+          1
+        ],
+        "baseline_expected_goals": [
+          1.41,
+          1.59
+        ],
+        "expected_goals": [
+          1.26,
+          1.61
+        ],
+        "data_through": "2026-12-21",
+        "home_recent_goals": [
+          1.2,
+          1.8
+        ],
+        "away_recent_goals": [
+          2,
+          1.4
+        ],
+        "context": {
+          "version": 1,
+          "home": {
+            "played": 16,
+            "points_per_game": 1.12,
+            "last_five": [
+              "N",
+              "I",
+              "N",
+              "I",
+              "I"
+            ],
+            "scored_per_game": 1.12,
+            "conceded_per_game": 1.44,
+            "days_since_competition_match": 9
+          },
+          "away": {
+            "played": 16,
+            "points_per_game": 1.94,
+            "last_five": [
+              "N",
+              "P",
+              "N",
+              "N",
+              "P"
+            ],
+            "scored_per_game": 2,
+            "conceded_per_game": 1.31,
+            "days_since_competition_match": 10
+          },
+          "head_to_head_count": 0,
+          "last_head_to_head": null,
+          "scope": "same_competition_current_season"
+        },
+        "source": "Football data provided by the Football-Data.org API",
+        "source_url": "https://www.football-data.org/",
+        "generated_at": "2026-12-26T06:59:58.227696+00:00"
+      }
     }
   },
   "fixture_schedule": {

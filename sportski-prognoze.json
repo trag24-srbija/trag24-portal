@@ -1366,7 +1366,7 @@
   "fixture_schedule": {
     "version": 1,
     "source": "Football data provided by the Football-Data.org API",
-    "generated_at": "2026-12-26T20:00:16.537783+00:00",
+    "generated_at": "2026-12-26T20:30:15.987595+00:00",
     "fixtures": [
       {
         "id": 560706,
@@ -1517,6 +1517,32 @@
         ],
         "away_keys": [
           "bournemouth"
+        ]
+      },
+      {
+        "id": 560714,
+        "league": "Premijer liga",
+        "kickoff": "2026-12-30T20:15:00+00:00",
+        "home": "Aston Villa",
+        "away": "Liverpool",
+        "home_keys": [
+          "aston villa"
+        ],
+        "away_keys": [
+          "liverpool"
+        ]
+      },
+      {
+        "id": 560718,
+        "league": "Premijer liga",
+        "kickoff": "2026-12-30T20:15:00+00:00",
+        "home": "Ipswich Town",
+        "away": "Chelsea",
+        "home_keys": [
+          "ipswich town"
+        ],
+        "away_keys": [
+          "chelsea"
         ]
       }
     ]

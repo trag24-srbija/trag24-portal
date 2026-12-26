@@ -26,7 +26,8 @@
         "https://www.football-data.org/": "Football data provided by the Football-Data.org API",
         "https://www.evertonfc.com/news/2026/december/24/garner-misses-out-as-everton-team-news-revealed-for-sunderland-clash/": "Everton FC"
       },
-      "region": "Svet"
+      "region": "Svet",
+      "social_description": "Povrede i izostanci: James Garner će posle odslužene suspenzije od jedne utakmice ponovo imati pravo nastupa, prema zvaničnoj objavi kluba. Njegov nastup nije potvrđen."
     },
     {
       "id": "si-553b401db8b1e3a0",
@@ -373,6 +374,14 @@
           "evidence_id": "dc2e39fd33ec0c05"
         },
         {
+          "coach": "Unai Emery",
+          "summary": "Unai Emery istakao je kvalitet Leedsa, pohvalivši trenera i strukturu tima, naglašavajući važnost konkurentnosti protiv ekipe iznad na tabeli.",
+          "source_url": "https://avfc.co.uk/news/2026/december/24/prematch-emery-on-boxing-day-bout-against-leeds/",
+          "statement_at": "2026-12-24T13:43:36+00:00",
+          "source_published_at": "2026-12-24T13:43:36+00:00",
+          "evidence_id": "879a1f33fad72094"
+        },
+        {
           "coach": "Daniel Farke",
           "summary": "Farke kaže da je odsustvo kapitena veliki problem i da Lids mora da pronađe druga rešenja za subotnji meč.",
           "source_url": "https://www.leedsunited.com/en/news/daniel-farke-reveals-fresh-injury-doubts-along-with-possible-good-news-for-aston-villa-clash",
@@ -570,7 +579,7 @@
     }
   ],
   "ai_check": {
-    "fingerprint": "e138bfac727c35150acb27209de5a70ed244fdb0965a30c047ef5f345fab3c9b",
-    "checked_at": "2026-12-26T06:52:25+00:00"
+    "fingerprint": "406d1ef160990a5fe1394d6347c8a85c924837717d81cbfb6c7ad09ed4b5ad09",
+    "checked_at": "2026-12-26T08:09:16+00:00"
   }
 }

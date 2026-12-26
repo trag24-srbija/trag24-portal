@@ -1311,6 +1311,7 @@ PUBLIC_CASE_CITIES = {
     'Prokuplje': r'prokuplj[eu]', 'Prijepolje': r'prijepolj[eu]',
     'Jagodina': r'jagodin[ai]', 'Ćuprija': r'cuprij[ai]',
     'Paraćin': r'paracin(?:a|u)?', 'Kruševac': r'krusev(?:ac|ca|cu)',
+    'Vrnjačka Banja': r'vrnjack[aeiu] banj[aeiu]',
 }
 PUBLIC_CASE_STATIC = {
     'Beograd: Najavljeno izricanje presude u postupku zbog sumnje na pranje novca',
@@ -1325,7 +1326,19 @@ PUBLIC_CASE_STATIC = {
     'Beograd: Više javno tužilaštvo objavilo da je podneta prijava protiv vrhovnog javnog tužioca',
     'Beograd: Tužilaštvo saslušalo odgovorna lica zbog sumnje na gradnju bez dozvole',
 }
-PUBLIC_CASE_TITLES = PUBLIC_CASE_STATIC | {
+# Explicitly financial procedural notices involving local institutions.
+# A venue mention alone is insufficient; the title and lead must agree,
+# with a formal custody action and a named authority in the lead.
+PUBLIC_FINANCE_INSTITUTIONS = {
+    'sportskog centra': (r'\b(?:sportsk\w* centr\w*|sc)\b', r'\bsportsk\w* centr\w*\b'),
+    'javnog preduzeća': (r'\bjavn\w* preduzec\w*\b', r'\bjavn\w* preduzec\w*\b'),
+    'javne ustanove': (r'\bjavn\w* ustanov\w*\b', r'\bjavn\w* ustanov\w*\b'),
+}
+PUBLIC_FINANCE_TITLES = {
+    f'{city}: Zadržavanje rukovodilaca {institution} zbog sumnje na finansijske nepravilnosti'
+    for city in PUBLIC_CASE_CITIES for institution in PUBLIC_FINANCE_INSTITUTIONS
+}
+PUBLIC_CASE_TITLES = PUBLIC_CASE_STATIC | PUBLIC_FINANCE_TITLES | {
     f'{city}: Nastavljeno suđenje bivšem gradonačelniku, svedočio aktuelni gradonačelnik'
     for city in PUBLIC_CASE_CITIES
 } | {
@@ -1432,6 +1445,25 @@ def public_case_title(source, title, lead):
                 and re.search(r'\bpada nadstresnice zeleznicke stanice\b', e)
                 and not re.search(r'\b(?:nije|moguc\w*|mozda)\b', h)):
             return 'Novi Sad: Vrhovni sud odbio zahteve odbrane u predmetu pada nadstrešnice'
+    # A prosecutor-ordered detention or an explicitly reported police
+    # detention of management, not a finding of guilt. The exact allegation
+    # can differ across reports of one case, so use a neutral shared label.
+    if (source in {'RTS – Hronika', 'RTS', 'B92', 'Nova.rs', 'Blic', 'N1', 'Danas',
+                   'Južne vesti – Hronika', '013info – Hronika'}
+            and re.search(r'\b(?:uhaps\w*|hapsenj\w*|zadrzavanj\w*|zadrzan\w*)\b', h)
+            and re.search(r'\b(?:direktor\w*|rukovodil\w*)\b', e)
+            and re.search(r'\b(?:zadrzan\w*|zadrzavanj\w*)\b', e)
+            and re.search(r'\b(?:po nalogu (?:vjt|ojt|(?:vis\w*|osnovn\w*) (?:javn\w* )?tuzilastv\w*)|policijsk\w* zadrzavanj\w*)\b', e)
+            and re.search(r'\b(?:sumnj\w*|osumnjic\w*)\b', e)
+            and re.search(r'\b(?:pranj[aeu] novca|fiktivn\w* ugovor\w*|zloupotreb\w* (?:sluzbenog )?polozaja|primanj\w* mita|korupcij\w*|pronever\w*)\b', e)
+            and not re.search(r'\b(?:nije|(?<!u )nisu\s+(?:uhaps\w*|zadrz\w*|odred\w*|potvrd\w*)|nece|moguc\w*|mogao|mogla|mozda|planira\w*|trazi se|predlozen\w*|pusten\w*)\b', h + ' ' + e)):
+        places = [city for city, pattern in PUBLIC_CASE_CITIES.items()
+                  if re.search(r'\b(?:' + pattern + r')\b', h)
+                  and re.search(r'\b(?:' + pattern + r')\b', e)]
+        institutions = [label for label, (headline_rule, lead_rule) in PUBLIC_FINANCE_INSTITUTIONS.items()
+                        if re.search(headline_rule, h) and re.search(lead_rule, e)]
+        if len(places) == len(institutions) == 1:
+            return f'{places[0]}: Zadržavanje rukovodilaca {institutions[0]} zbog sumnje na finansijske nepravilnosti'
     # Procurement/budget cases concerning elected local officials. A mention
     # of a preschool as an institution is not a report about its children;
     # reports about actual minors still cannot enter this path.
@@ -1825,7 +1857,7 @@ def main():
         title = item['title']
         if title in MATERIAL_FIRE_TITLES:
             return title, item['id']
-        if title in {OVERNIGHT_FOUR_TITLE, OVERNIGHT_ONE_TITLE, ROAD_VERGE_FIRE} | HIGHWAY_TITLES:
+        if title in {OVERNIGHT_FOUR_TITLE, OVERNIGHT_ONE_TITLE, ROAD_VERGE_FIRE} | HIGHWAY_TITLES | PUBLIC_FINANCE_TITLES:
             report_day = dt.datetime.fromisoformat(item['published_at']).astimezone(ZoneInfo('Europe/Belgrade')).date()
             return title, report_day
         return title

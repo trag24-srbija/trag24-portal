@@ -197,7 +197,14 @@
           1.44,
           1.12
         ]
-      }
+      },
+      "actual_score": [
+        1,
+        1
+      ],
+      "result_source": "https://www.football-data.org/",
+      "exact_hit": true,
+      "baseline_exact_hit": true
     },
     "si-0407faa3f71e38e0": {
       "home": "Newcastle United",
@@ -1359,7 +1366,7 @@
   "fixture_schedule": {
     "version": 1,
     "source": "Football data provided by the Football-Data.org API",
-    "generated_at": "2026-12-26T17:30:54.256498+00:00",
+    "generated_at": "2026-12-26T19:30:14.890087+00:00",
     "fixtures": [
       {
         "id": 560707,
@@ -1457,6 +1464,74 @@
         "away_keys": [
           "man city",
           "manchester city"
+        ]
+      },
+      {
+        "id": 560712,
+        "league": "Premijer liga",
+        "kickoff": "2026-12-30T19:30:00+00:00",
+        "home": "Fulham",
+        "away": "Arsenal",
+        "home_keys": [
+          "fulham"
+        ],
+        "away_keys": [
+          "arsenal"
+        ]
+      },
+      {
+        "id": 560713,
+        "league": "Premijer liga",
+        "kickoff": "2026-12-30T19:30:00+00:00",
+        "home": "Coventry City",
+        "away": "Brentford",
+        "home_keys": [
+          "coventry city"
+        ],
+        "away_keys": [
+          "brentford"
+        ]
+      },
+      {
+        "id": 560715,
+        "league": "Premijer liga",
+        "kickoff": "2026-12-30T19:30:00+00:00",
+        "home": "Newcastle",
+        "away": "Nottingham",
+        "home_keys": [
+          "newcastle",
+          "newcastle united"
+        ],
+        "away_keys": [
+          "nottingham",
+          "nottingham forest"
+        ]
+      },
+      {
+        "id": 560717,
+        "league": "Premijer liga",
+        "kickoff": "2026-12-30T19:30:00+00:00",
+        "home": "Man United",
+        "away": "Sunderland",
+        "home_keys": [
+          "man united",
+          "manchester united"
+        ],
+        "away_keys": [
+          "sunderland"
+        ]
+      },
+      {
+        "id": 560721,
+        "league": "Premijer liga",
+        "kickoff": "2026-12-30T19:30:00+00:00",
+        "home": "Crystal Palace",
+        "away": "Bournemouth",
+        "home_keys": [
+          "crystal palace"
+        ],
+        "away_keys": [
+          "bournemouth"
         ]
       }
     ]

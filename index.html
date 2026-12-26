@@ -187,6 +187,18 @@ if ('serviceWorker' in navigator) {
   .insider-brief p { margin: 0 0 8px; }
   .insider-brief a { font-size: .8rem; text-decoration: underline; }
   .insider-forecast { margin: 14px 0 6px; padding: 12px 14px; color: #101a2b; border: 1px solid #b18b3e; border-radius: 10px; background: linear-gradient(115deg,#e8bb65,#ffebac 54%,#e8b65c); }
+
+  .insider-risk { margin-top: 12px; padding: 10px; border: 1px solid #b18b3e; border-radius: 9px; background: #fffaf0; }
+  .insider-risk h4 { margin-bottom: 6px; font-size: 14px; }
+  .insider-risk-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; }
+  .insider-risk-cell { border: 1px solid #d4d7dc; border-radius: 7px; background: #f0f2f5; padding: 7px 8px; min-width: 0; overflow-wrap: anywhere; }
+  .insider-risk-cell[data-state="signal"] { background: #fff1cf; border-color: #c78927; }
+  .insider-risk-cell[data-state="info"] { background: #e8f0f7; border-color: #9bb3c9; }
+  .insider-risk-cell strong, .insider-risk-cell small { display: block; }
+  .insider-risk-cell strong { font-size: 13px; }
+  .insider-risk-cell small { font-size: 12px; line-height: 1.4; font-weight: 600; }
+  .insider-risk-note { font-size: 12px; line-height: 1.4; color: #45566c; }
+  @media (max-width: 350px) { .insider-risk-grid { grid-template-columns: 1fr; } }
   .insider-forecast h4 { margin: 0 0 4px; letter-spacing: .04em; }
   .insider-forecast-score { display: block; font-size: 26px; font-weight: 900; line-height: 1.3; }
   .insider-forecast p { margin: 4px 0; }
@@ -988,6 +1000,80 @@ function insiderOutcomeProbabilities(expectedGoals, score, rho = 0) {
   };
 }
 
+
+function insiderRiskSignals(detail, forecast, probabilities) {
+  const rows = [];
+  const add = (label, state, status) => rows.push({label,state,status});
+  const num = n => n.toFixed(2).replace('.', ',');
+  const stats = forecast && forecast.context;
+  const teamOK = t => t && Number.isInteger(t.played) && t.played >= 5 &&
+    Number.isFinite(t.conceded_per_game) && t.conceded_per_game >= 0 &&
+    Number.isInteger(t.days_since_competition_match) && t.days_since_competition_match >= 0 &&
+    Array.isArray(t.last_five) && t.last_five.length === 5 &&
+    t.last_five.every(v => ['P','N','I'].includes(v));
+  const valid = stats && stats.version === 1 && stats.scope === 'same_competition_current_season' &&
+    teamOK(stats.home) && teamOK(stats.away);
+  const p = probabilities && probabilities.outcomes;
+  const validP = Array.isArray(p) && p.length === 3 && p.every(n => Number.isFinite(n) && n >= 0 && n <= 1) &&
+    Math.abs(p.reduce((a,b)=>a+b,0)-1) < .001;
+  const fav = validP && p[0] > p[1] && p[0] > p[2] ? 0 :
+    validP && p[2] > p[1] && p[2] > p[0] ? 1 : null;
+  add('Realizacija', 'unknown', 'Nema podataka o šutevima i stvarnom xG.');
+  if (valid) {
+    const teams=[stats.home,stats.away];
+    const opponent = fav===null ? null : teams[1-fav];
+    const signal = opponent && opponent.conceded_per_game <= 1;
+    add('Odbrana', signal ? 'signal' : 'info',
+      'Primljeni golovi/meč D/G: '+num(teams[0].conceded_per_game)+' / '+num(teams[1].conceded_per_game)+
+      (signal ? '. Protivnik favorita prima najviše jedan gol u proseku.' : '. Golmanska forma nije dostupna.'));
+    const short = teams.some(t=>t.days_since_competition_match<=2);
+    add('Odmor', short ? 'signal' : 'info',
+      'Dana od meča u ligi D/G: '+teams[0].days_since_competition_match+' / '+teams[1].days_since_competition_match+
+      (short ? '. Kratak razmak u ligi.' : '. Ostala takmičenja nisu obuhvaćena.'));
+  } else {
+    add('Odbrana', 'unknown', 'Nema dovoljno proverljivih rezultata.');
+    add('Odmor', 'unknown', 'Nema dovoljno proverljivih podataka o rasporedu.');
+  }
+  const information = Array.isArray(detail.information) ? detail.information : [];
+  const squad = information.filter(x=>x && ['injury','lineup_expected','lineup_confirmed'].includes(x.kind));
+  const reportedAbsence = squad.some(x=>x.kind==='injury' && typeof x.summary==='string' &&
+    /neće biti na raspolaganju|izostaju zbog|i dalje izostaju|ostaju van tima|su suspendovani|odrađuje suspenziju/i.test(x.summary));
+  add('Sastav', reportedAbsence ? 'signal' : squad.length ? 'info' : 'unknown',
+    reportedAbsence ? 'Izvor navodi izostanak ili suspenziju; detalji iznad.' :
+    squad.length ? 'Postoje predmeč informacije; pogledaj izostanke i sastave iznad.' : 'Nema potvrđenih informacija o sastavu.');
+  if (validP) {
+    const close = Math.max(p[0],p[2]) - p[1] <= .10;
+    add('Remi', close ? 'signal' : 'info',
+      'Model: '+(p[1]*100).toFixed(1).replace('.', ',')+'%'+(close ? '. Remi je blizu vodećeg ishoda (do 10 p.p.).' : '. Procena modela, ne garancija.'));
+  } else add('Remi', 'unknown', 'Prognoza nije dostupna.');
+  if (valid) {
+    const points = t=>t.last_five.reduce((s,v)=>s+(v==='P'?3:v==='N'?1:0),0);
+    const scores=[points(stats.home),points(stats.away)];
+    const signal = fav!==null && scores[fav]<scores[1-fav];
+    add('Forma', signal ? 'signal' : 'info', 'Bodovi u poslednjih pet mečeva D/G: '+scores.join(' / ')+
+      (signal ? '. Protivnik favorita ima bolji poslednji niz.' : '. Samo isto takmičenje.'));
+  } else add('Forma','unknown','Nema pet proverljivih rezultata.');
+  return rows;
+}
+function addInsiderRisk(panel, detail, forecast, probabilities) {
+  const block=document.createElement('section');
+  block.className='insider-risk';
+  const h=document.createElement('h4');
+  h.textContent='⚠ TRAG 24 – ALARM RIZIKA';
+  const grid=document.createElement('div');
+  grid.className='insider-risk-grid';
+  for (const row of insiderRiskSignals(detail,forecast,probabilities)) {
+    const cell=document.createElement('div');cell.className='insider-risk-cell';cell.dataset.state=row.state;
+    const label=document.createElement('strong');
+    label.textContent=(row.state==='signal'?'⚠ ':row.state==='info'?'● ':'? ')+row.label;
+    const status=document.createElement('small');status.textContent=row.status;
+    cell.append(label,status);grid.append(cell);
+  }
+  const note=document.createElement('p');note.className='insider-risk-note';
+  note.textContent='Narandžasto: preliminarni signal; plavo: raspoloživ podatak; sivo: nedostaje podatak. D/G = domaćin/gost. Pravila nisu istorijski potvrđena kao model rizika i ne menjaju prognozu.';
+  block.append(h,grid,note);panel.append(block);
+}
+
 function addInsiderFactors(panel, detail, forecast) {
   const block = document.createElement('details');
   block.className = 'insider-factors';
@@ -1131,7 +1217,9 @@ function addInsiderBrief(card, detail, sources) {
     source.textContent = forecast.source;
     s.append(source);
     info.textContent = 'Približne verovatnoće, ne siguran rezultat. Najverovatniji tačan rezultat nije nužno isto što i najverovatniji ishod; procenti proizlaze iz modela golova. Izjave trenera i izostanci daju dodatni kontekst bez izmišljanja brojčanog uticaja.';
-    panel.append(outcome, distribution, result, details, s, info);
+    panel.append(outcome, distribution, result);
+    addInsiderRisk(panel, detail, forecast, probabilities);
+    panel.append(details, s, info);
     if (enhanced) {
       const calibration = document.createElement('p');
       calibration.textContent = 'Model 2.0 testiran na pet sezona: na nezavisnoj sezoni 157/1.337 tačnih rezultata i 688/1.337 ishoda, osnovni model 152 i 670. Poboljšanje nije zagarantovano u svakoj ligi. Istorijski rezultati: ';
@@ -1141,6 +1229,7 @@ function addInsiderBrief(card, detail, sources) {
   } else {
     info.textContent = 'Prognoza još nije dostupna: potreban je dovoljan broj svežih, proverljivih rezultata. Izjave i analiza iznad ostaju dostupne.';
     panel.append(info);
+    addInsiderRisk(panel, detail, null, null);
   }
   box.append(panel);
   card.append(box);

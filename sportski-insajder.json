@@ -134,6 +134,24 @@
       ],
       "information": [
         {
+          "kind": "lineup_expected",
+          "label": "Očekivani sastav",
+          "subject": "Chelsea",
+          "summary": "Očekuje se da će Joao Pedro prvi put od oktobra biti u startnoj postavi Chelsea protiv Coventry Cityja.",
+          "source_url": "https://www.sportsmole.co.uk/football/chelsea/predicted-lineups/jp-morgan-reunite-how-chelsea-could-line-up-against-coventry_611812.html",
+          "source_published_at": "2026-12-25T23:30:00+00:00",
+          "evidence_id": "16cfafec6b71a21d"
+        },
+        {
+          "kind": "injury",
+          "label": "Povrede i izostanci",
+          "subject": "Chelsea",
+          "summary": "Levi Colwill odrađuje suspenziju od jedne utakmice zbog petog žutog kartona.",
+          "source_url": "https://www.chelseafc.com/en/news/article/chelsea-vs-coventry-key-statistics-and-facts",
+          "source_published_at": "2026-12-24T08:00:11.689+00:00",
+          "evidence_id": "editorial-chelsea-20261224-suspension"
+        },
+        {
           "kind": "injury",
           "label": "Povrede i izostanci",
           "subject": "Chelsea",
@@ -150,15 +168,6 @@
           "source_url": "https://www.chelseafc.com/en/news/article/xabi-alonso-confirms-chelsea-team-news-for-coventry",
           "source_published_at": "2026-12-23T14:10:00+00:00",
           "evidence_id": "editorial-chelsea-20261223-pedro"
-        },
-        {
-          "kind": "injury",
-          "label": "Povrede i izostanci",
-          "subject": "Chelsea",
-          "summary": "Levi Colwill odrađuje suspenziju od jedne utakmice zbog petog žutog kartona.",
-          "source_url": "https://www.chelseafc.com/en/news/article/chelsea-vs-coventry-key-statistics-and-facts",
-          "source_published_at": "2026-12-24T08:00:11.689+00:00",
-          "evidence_id": "editorial-chelsea-20261224-suspension"
         }
       ],
       "analysis": null,
@@ -166,16 +175,17 @@
         "https://www.football-data.org/": "Football data provided by the Football-Data.org API",
         "https://www.sportsmole.co.uk/football/chelsea/injury-news/news/alonso-provides-pedro-james-hato-injury-updates-ahead-of-coventry-trip_611692.html": "Sports Mole",
         "https://www.chelseafc.com/en/news/article/xabi-alonso-confirms-chelsea-team-news-for-coventry": "Chelsea FC",
-        "https://www.chelseafc.com/en/news/article/chelsea-vs-coventry-key-statistics-and-facts": "Chelsea FC"
+        "https://www.chelseafc.com/en/news/article/chelsea-vs-coventry-key-statistics-and-facts": "Chelsea FC",
+        "https://www.sportsmole.co.uk/football/chelsea/predicted-lineups/jp-morgan-reunite-how-chelsea-could-line-up-against-coventry_611812.html": "Sports Mole"
       },
       "region": "Svet",
       "social_description": "Xabi Alonso — Xabi Alonso je dao najnovije informacije o povredama Joao Pedra, Reece Jamesa i Jorrela Hatea pred utakmicu sa Coventryjem. Povrede i izostanci: Chelsea ima povređene Joao Pedra, Reece Jamesa i Jorrela Hatea.",
-      "updated_at": "2026-12-25T18:02:36.201Z",
+      "updated_at": "2026-12-26T20:00:11+00:00",
       "latest_update": {
-        "title": "Koventri – Čelsi: Colwill suspendovan, James i Hato izostaju; Pedro neizvestan za start",
-        "summary": "Colwill je suspendovan na jednu utakmicu. James i Hato su van tima, a odluka o startu João Pedra tek predstoji.",
-        "source_url": "https://www.chelseafc.com/en/news/article/chelsea-vs-coventry-key-statistics-and-facts",
-        "source_published_at": "2026-12-24T08:00:11.689+00:00"
+        "title": "Premijer liga: Coventry City dočekuje Chelsea uz nekoliko izostanaka i predviđene početne postave",
+        "summary": "Očekuje se da će Joao Pedro prvi put od oktobra biti u startnoj postavi Chelsea protiv Coventry Cityja.",
+        "source_url": "https://www.sportsmole.co.uk/football/chelsea/predicted-lineups/jp-morgan-reunite-how-chelsea-could-line-up-against-coventry_611812.html",
+        "source_published_at": "2026-12-25T23:30:00+00:00"
       }
     },
     {
@@ -650,7 +660,7 @@
     }
   ],
   "ai_check": {
-    "fingerprint": "3ef1b3633fc4f2b0dd39dadc3e1a6544f031ba7076f8824c8844a9a863bce664",
-    "checked_at": "2026-12-26T18:39:09+00:00"
+    "fingerprint": "17927466d3006358e54b23b6729c4c0f98e2c162f08f02a2428c3c1cbfb5c866",
+    "checked_at": "2026-12-26T20:00:11+00:00"
   }
 }

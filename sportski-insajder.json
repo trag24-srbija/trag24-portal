@@ -516,6 +516,15 @@
       ],
       "information": [
         {
+          "kind": "lineup_expected",
+          "label": "Očekivani sastav",
+          "subject": "Liverpool",
+          "summary": "Predviđaju se tri izmene u startnoj postavi Liverpoola, trener Iraola će morati da prilagodi tim.",
+          "source_url": "https://www.sportsmole.co.uk/football/liverpool/predicted-lineups/three-changes-with-araujo-suspended-how-liverpool-could-line-up-against-hull_611773.html",
+          "source_published_at": "2026-12-24T23:57:15+00:00",
+          "evidence_id": "9f4f3474010f9d64"
+        },
+        {
           "kind": "tactics",
           "label": "Taktička najava",
           "subject": "Liverpool",
@@ -555,10 +564,21 @@
         "https://www.liverpoolfc.com/news/andoni-iraola-press-conference-hull-city-premier-league": "Liverpool FC",
         "https://www.premierleague.com/en/news/4713230": "Premier League – raspored",
         "https://www.liverpoolfc.com/news/liverpools-injury-list-suspensions-and-availability": "Liverpool FC – pregled izostanaka",
-        "https://www.reuters.com/sports/soccer/liverpools-van-dijk-doubtful-hull-clash-amid-defensive-absences-2026-12-23/": "Reuters"
+        "https://www.reuters.com/sports/soccer/liverpools-van-dijk-doubtful-hull-clash-amid-defensive-absences-2026-12-23/": "Reuters",
+        "https://www.football-data.org/": "Football data provided by the Football-Data.org API",
+        "https://www.sportsmole.co.uk/football/liverpool/predicted-lineups/three-changes-with-araujo-suspended-how-liverpool-could-line-up-against-hull_611773.html": "Sports Mole"
       },
       "region": "Svet",
-      "editorial_verified": true
+      "editorial_verified": true,
+      "social_description": "Andoni Iraola — Iraola upozorava da je Hal posebno opasan kada brzo prelazi iz odbrane u napad i da Liverpul mora da bude efikasan i oprezan kada izgubi loptu. Taktička najava: Iraola naglašava potrebu za dobrim pozicioniranjem i kontrolom trenutaka nakon izgubljene lopte. Povrede i izostanci: Araujo neće igrati protiv Hala zbog suspenzije nakon petog žutog kartona. Povrede i izostanci: Van Dajkov nastup ostaje neizvestan nakon problema sa kolenom i izostanka sa treninga. Procena TRAG 24: Kombinacija suspenzije jednog defanzivca i neizvesnog statusa drugog povećava značaj discipline prilikom gubitka lopte. To je procena zasnovana na upozorenj",
+      "fixture_id": 560710,
+      "updated_at": "2026-12-26T17:09:21+00:00",
+      "latest_update": {
+        "title": "Hull City protiv Liverpoola: problemi sa povredama i službene potvrde početne postave",
+        "summary": "Predviđaju se tri izmene u startnoj postavi Liverpoola, trener Iraola će morati da prilagodi tim.",
+        "source_url": "https://www.sportsmole.co.uk/football/liverpool/predicted-lineups/three-changes-with-araujo-suspended-how-liverpool-could-line-up-against-hull_611773.html",
+        "source_published_at": "2026-12-24T23:57:15+00:00"
+      }
     },
     {
       "id": "si-0407faa3f71e38e0",
@@ -613,7 +633,7 @@
     }
   ],
   "ai_check": {
-    "fingerprint": "7c3346567bd359a0f17c880ca0fa0898880d1a2a0269bca8163860fc2af569ee",
-    "checked_at": "2026-12-26T15:36:52+00:00"
+    "fingerprint": "fded4dd3fa7f50b57af55f00c6ee9ea80df8744d0e658a17bfc03ff90dd6fe66",
+    "checked_at": "2026-12-26T17:09:21+00:00"
   }
 }

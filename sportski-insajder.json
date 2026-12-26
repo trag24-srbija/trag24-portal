@@ -1,6 +1,34 @@
 {
   "matches": [
     {
+      "id": "si-4eb69a2d9fe6b7b0",
+      "fixture_id": 560720,
+      "home": "Everton",
+      "away": "Man City",
+      "league": "Premijer liga",
+      "title": "Everton – Man City: James Garner se vraća u konkurenciju nakon suspenzije",
+      "kickoff": "2026-12-29T20:15:00+00:00",
+      "published_at": "2026-12-26T06:54:49+00:00",
+      "statements": [],
+      "information": [
+        {
+          "kind": "injury",
+          "label": "Povrede i izostanci",
+          "subject": "James Garner",
+          "summary": "James Garner će posle odslužene suspenzije od jedne utakmice ponovo imati pravo nastupa, prema zvaničnoj objavi kluba. Njegov nastup nije potvrđen.",
+          "source_url": "https://www.evertonfc.com/news/2026/december/24/garner-misses-out-as-everton-team-news-revealed-for-sunderland-clash/",
+          "source_published_at": "2026-12-24T09:45:00+00:00",
+          "evidence_id": "c3dab6a0e39a4ef8"
+        }
+      ],
+      "analysis": null,
+      "sources": {
+        "https://www.football-data.org/": "Football data provided by the Football-Data.org API",
+        "https://www.evertonfc.com/news/2026/december/24/garner-misses-out-as-everton-team-news-revealed-for-sunderland-clash/": "Everton FC"
+      },
+      "region": "Svet"
+    },
+    {
       "id": "si-553b401db8b1e3a0",
       "fixture_id": 560704,
       "home": "Crystal Palace",

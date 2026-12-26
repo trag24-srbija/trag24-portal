@@ -492,7 +492,14 @@
           1.15,
           1.79
         ]
-      }
+      },
+      "actual_score": [
+        0,
+        0
+      ],
+      "result_source": "https://www.football-data.org/",
+      "exact_hit": false,
+      "baseline_exact_hit": false
     },
     "si-74656ffef2014f4a": {
       "home": "Coventry City",
@@ -1352,21 +1359,8 @@
   "fixture_schedule": {
     "version": 1,
     "source": "Football data provided by the Football-Data.org API",
-    "generated_at": "2026-12-26T17:00:18.301323+00:00",
+    "generated_at": "2026-12-26T17:30:54.256498+00:00",
     "fixtures": [
-      {
-        "id": 560710,
-        "league": "Premijer liga",
-        "kickoff": "2026-12-26T17:30:00+00:00",
-        "home": "Hull City",
-        "away": "Liverpool",
-        "home_keys": [
-          "hull city"
-        ],
-        "away_keys": [
-          "liverpool"
-        ]
-      },
       {
         "id": 560707,
         "league": "Premijer liga",

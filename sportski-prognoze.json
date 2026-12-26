@@ -389,7 +389,14 @@
           1.58,
           1.26
         ]
-      }
+      },
+      "actual_score": [
+        0,
+        2
+      ],
+      "result_source": "https://www.football-data.org/",
+      "exact_hit": false,
+      "baseline_exact_hit": false
     },
     "si-87ec691b9ac9bb66": {
       "home": "Ipswich Town",
@@ -765,7 +772,14 @@
         "source": "Football data provided by the Football-Data.org API",
         "source_url": "https://www.football-data.org/",
         "generated_at": "2026-12-25T10:32:44.012061+00:00"
-      }
+      },
+      "actual_score": [
+        1,
+        0
+      ],
+      "result_source": "https://www.football-data.org/",
+      "exact_hit": false,
+      "baseline_exact_hit": false
     },
     "si-b1fd4cac33ffe7f4": {
       "home": "Fulham",
@@ -905,7 +919,14 @@
         "source": "Football data provided by the Football-Data.org API",
         "source_url": "https://www.football-data.org/",
         "generated_at": "2026-12-25T10:32:44.012061+00:00"
-      }
+      },
+      "actual_score": [
+        0,
+        4
+      ],
+      "result_source": "https://www.football-data.org/",
+      "exact_hit": false,
+      "baseline_exact_hit": false
     },
     "si-553b401db8b1e3a0": {
       "home": "Crystal Palace",
@@ -1331,7 +1352,7 @@
   "fixture_schedule": {
     "version": 1,
     "source": "Football data provided by the Football-Data.org API",
-    "generated_at": "2026-12-26T15:00:15.462771+00:00",
+    "generated_at": "2026-12-26T17:00:18.301323+00:00",
     "fixtures": [
       {
         "id": 560710,

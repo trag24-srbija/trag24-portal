@@ -133,5 +133,69 @@ class FutureReturnTests(unittest.TestCase):
         self.assertEqual(len(next(iter(matches.values()))["information"]), 1)
 
 
+class ReportedCoachTests(unittest.TestCase):
+    def setUp(self):
+        self.now = dt.datetime(2026, 12, 26, 17, tzinfo=dt.timezone.utc)
+        self.fixtures = {
+            301: {"id": 301, "league": "Premijer liga", "kickoff": "2026-12-27T16:30:00+00:00",
+                  "home": "Man United", "away": "Nottingham", "home_keys": ["man united", "manchester united"],
+                  "away_keys": ["nottingham", "nottingham forest"]},
+        }
+        self.record = {
+            "source": "The Guardian", "title": "Manchester United's clash with Forest a must-win, says Pochettino",
+            "url": "https://www.theguardian.com/football/2026/dec/26/test",
+            "published_at": "2026-12-26T15:14:46+00:00",
+            "description": "Mauricio Pochettino has called Manchester United’s clash with Nottingham Forest as “must-win”.",
+        }
+
+    def extract(self, **overrides):
+        return si.verified_reported_coach_assessments([dict(self.record, **overrides)], self.fixtures, self.now)
+
+    def test_exact_match_website_only(self):
+        rows = self.extract()
+        self.assertEqual([r["fixture_id"] for r in rows], [301])
+        self.assertEqual(rows[0]["information"][0]["subject"], "Mauricio Pochettino")
+        self.assertIn("The Guardian", rows[0]["information"][0]["summary"])
+        self.assertFalse(rows[0]["statements"])
+
+    def test_wrong_domain(self):
+        self.assertFalse(self.extract(url="https://example.com/football/2026/dec/26/test"))
+
+    def test_wrong_opponent(self):
+        self.assertFalse(self.extract(description=self.record["description"].replace("Nottingham Forest", "Leeds United")))
+
+    def test_speculative(self):
+        self.assertFalse(self.extract(description=self.record["description"].replace("has called", "might call")))
+
+    def test_stale(self):
+        self.assertFalse(self.extract(published_at="2026-12-01T15:14:46+00:00"))
+
+    def test_youth(self):
+        self.assertFalse(self.extract(title="Under-21 clash"))
+
+    def test_no_ai_records(self):
+        # This record normally has no candidate keyword; its deterministic
+        # extraction must not change the model's input limit or frequency.
+        self.assertFalse(si.CANDIDATE.search(self.record["title"]+" "+self.record["description"]))
+        raw = """<rss><channel><item><title>Man United must-win, says Pochettino</title>
+        <description>Mauricio Pochettino has called Manchester United’s clash with Nottingham Forest as “must-win”.</description>
+        <link>https://www.theguardian.com/football/2026/dec/26/test</link>
+        <pubDate>Sat, 26 Dec 2026 15:14:46 GMT</pubDate></item></channel></rss>"""
+        with patch.object(si,"read",return_value=raw.encode()):
+            records=si.fetch_source(("The Guardian","https://www.theguardian.com/football/rss"), self.now)
+        self.assertEqual(len(records),1)
+        self.assertTrue(records[0]["direct_only"])
+        self.assertEqual(si.select_records([[r for r in records if not r.get("direct_only")]], self.fixtures), [])
+
+    def test_same_guid_and_date(self):
+        row=self.extract()[0]
+        old=dict(row, published_at="2026-12-25T16:00:00+00:00", information=[])
+        result=si.merge(old,row)
+        self.assertEqual(result["id"],old["id"])
+        self.assertEqual(result["published_at"],old["published_at"])
+        self.assertEqual(len(result["information"]),1)
+        self.assertEqual(len(si.merge(result,row)["information"]),1)
+
+
 if __name__ == "__main__":
     unittest.main()

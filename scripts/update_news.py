@@ -1250,6 +1250,36 @@ def material_fire_title(head, body):
 
 OVERNIGHT_FOUR_TITLE = 'Beograd: Hitna pomoć izvestila o četiri saobraćajne nezgode tokom noći'
 OVERNIGHT_ONE_TITLE = 'Beograd: Hitna pomoć izvestila o jednoj saobraćajnoj nezgodi tokom noći'
+# Count incidents only, never people affected or private health information.
+OVERNIGHT_COUNT_WORDS = {1: ('jedna', r'jedn[auo]|1'), 2: ('dve', r'dve|dva|2'), 3: ('tri', r'tri|3'), 4: ('četiri', r'cetiri|4'), 5: ('pet', r'pet|5'), 6: ('šest', r'sest|6'), 7: ('sedam', r'sedam|7'), 8: ('osam', r'osam|8'), 9: ('devet', r'devet|9')}
+OVERNIGHT_TITLE_BY_COUNT = {n: f'Beograd: Hitna pomoć – {word} saobraćajne nezgode tokom noći' for n, (word, _) in OVERNIGHT_COUNT_WORDS.items() if n < 5}
+OVERNIGHT_TITLE_BY_COUNT.update({n: f'Beograd: Hitna pomoć – {word} saobraćajnih nezgoda tokom noći' for n, (word, _) in OVERNIGHT_COUNT_WORDS.items() if n >= 5})
+OVERNIGHT_TITLE_BY_COUNT[1] = OVERNIGHT_ONE_TITLE
+OVERNIGHT_TITLE_BY_COUNT[4] = OVERNIGHT_FOUR_TITLE
+OVERNIGHT_TITLES = set(OVERNIGHT_TITLE_BY_COUNT.values()) | {'Beograd: Dve saobraćajne nezgode tokom noći'}
+
+
+def overnight_count_title(source, head, body):
+    if source not in {'B92', 'RTS – Hronika'} or not re.search(r'\bu beogradu\b', body):
+        return ''
+    # Explicit statements of absence of injuries/deaths do not imply harm.
+    sanitized = MATERIAL_FIRE_NO_INJURY.sub('', head + ' ' + body)
+    sanitized = re.sub(r'\b(?:nema stradalih|bez stradalih|nema poginulih|bez poginulih|nema teze povredjenih niti poginulih)\b', '', sanitized)
+    if REPORT_SKIP.search(sanitized) or re.search(r'\b(?:nije|nisu|moguc\w*|navodno|nezvanic\w*|nasilj\w*|napad\w*|pucnj\w*|bomb\w*|eksploz\w*|ubij\w*|ubist\w*|samoub\w*|pogin\w*|strad\w*|smrt\w*)\b', sanitized):
+        return ''
+    def counts(text):
+        return {n for n, (_, number) in OVERNIGHT_COUNT_WORDS.items() if re.search(r'\b(?:' + number + r')\s+(?:odvojen\w*\s+)?(?:saobracajn\w*\s+(?:nezgod|nesrec)\w*|udes\w*|saobracajk\w*)\b', text)}
+    head_counts = counts(head)
+    if len(head_counts) != 1:
+        return ''
+    # The same sentence must link the count, city, overnight reporting interval
+    # and emergency service attribution; do not combine mismatched statements.
+    for sentence in re.split(r'[.!?;]', body):
+        if (counts(sentence) == head_counts and re.search(r'\bu beogradu\b', sentence)
+                and re.search(r'\b(?:tokom|protekle) noci\b|\bnocas\b', sentence)
+                and re.search(r'\b(?:recen\w*|saopst\w*|navel\w*|izvestil\w*)[^.!?]{0,60}hitn\w* pomoc\w*\b', sentence)):
+            return OVERNIGHT_TITLE_BY_COUNT[next(iter(head_counts))]
+    return ''
 # Fixed domestic road corridors only. The route and affirmative accident must
 # agree in both source fields, never infer from the URL or mention casualty details.
 HIGHWAY_ROUTES = {
@@ -1274,14 +1304,9 @@ def report_card(source, title, lead, link, date, now):
                 'region': 'Srbija', 'source': source, 'source_url': url,
                 'published_at': date.isoformat(timespec='minutes'),
                 'verification_status': 'izvor_javna_bezbednost'}
-    # Require the same number, place, time period and service attribution.
-    if (source in {'B92', 'RTS – Hronika'}
-            and not REPORT_SKIP.search(MATERIAL_FIRE_NO_INJURY.sub('', head + ' ' + body))
-            and all(re.search(p, head) and re.search(p, body) for p in (
-                r'\b(?:jedna|1) saobracajn\w* nezgod\w*\b', r'\bu beogradu\b', r'\btokom noci\b'))
-            and re.search(r'\b(?:recen\w*|saopst\w*|navel\w*|izvestil\w*)[^.!?]{0,45}hitn\w* pomoc\w*\b', body)
-            and not re.search(r'\b(?:navodno|nezvanicno|ako|moglo|mogla|nije|nisu)\b', MATERIAL_FIRE_NO_INJURY.sub('', head + ' ' + body))):
-        return {'id': hashlib.sha256(url.encode()).hexdigest()[:20], 'title': OVERNIGHT_ONE_TITLE,
+    overnight = overnight_count_title(source, head, body)
+    if overnight:
+        return {'id': hashlib.sha256(url.encode()).hexdigest()[:20], 'title': overnight,
                 'summary': '', 'category': 'Hronika', 'region': 'Srbija', 'source': source, 'source_url': url,
                 'published_at': date.isoformat(timespec='minutes'), 'verification_status': 'izvor_javna_bezbednost'}
     if REPORT_SKIP.search(head + ' ' + body):
@@ -1621,7 +1646,7 @@ def keep_report(item, now):
                 and item['category'] == 'Hronika' and item['region'] == 'Srbija' and not item.get('summary')
                 and (item['source'] in LOCAL_REPORT_TITLES.get(item['title'], ())
                      or item['title'] in MATERIAL_FIRE_TITLES | HIGHWAY_TITLES
-                     or item['id'] in CHRONICLE_TITLES or item['title'] in {OVERNIGHT_FOUR_TITLE, OVERNIGHT_ONE_TITLE} or item['title'] in {
+                     or item['id'] in CHRONICLE_TITLES or item['title'] in OVERNIGHT_TITLES or item['title'] in {
                     f'{place}: {detail}' for place in REPORT_PLACES
                     for rules in REPORT_DETAILS.values() for _, detail, _ in rules}))
     except (TypeError, KeyError, ValueError):
@@ -1908,7 +1933,7 @@ def main():
     articles = sorted([*road_safety.values(), *fires.values(), *publishable_judicial(group_judicial(judicial.values())), *mourning.values(), *preferred_shelter], key=lambda x: x['published_at'], reverse=True)[:24]
     # Prefer a checked report to an unedited card with the same URL.
     # Suppress both raw copies even when the checked reports group into one.
-    checked_local_ids = {x['id'] for x in reports.values() if x['title'] in LOCAL_REPORT_TITLES or x['title'] in MATERIAL_FIRE_TITLES | HIGHWAY_TITLES or x['title'] in PUBLIC_CASE_TITLES or x['title'] in {OVERNIGHT_ONE_TITLE, OVERNIGHT_FOUR_TITLE}}
+    checked_local_ids = {x['id'] for x in reports.values() if x['title'] in LOCAL_REPORT_TITLES or x['title'] in MATERIAL_FIRE_TITLES | HIGHWAY_TITLES or x['title'] in PUBLIC_CASE_TITLES or x['title'] in OVERNIGHT_TITLES}
     if any(x['id'] == '9a1293b6e682225c06f8' for x in reports.values()):
         # This exact pair was checked against the publishers' article text.
         checked_local_ids.add('7fb643e25d1a79f640b8')
@@ -1927,7 +1952,10 @@ def main():
         title = item['title']
         if title in MATERIAL_FIRE_TITLES:
             return title, item['id']
-        if title in {OVERNIGHT_FOUR_TITLE, OVERNIGHT_ONE_TITLE, ROAD_VERGE_FIRE} | HIGHWAY_TITLES | PUBLIC_FINANCE_TITLES:
+        if title in OVERNIGHT_TITLES:
+            report_day = dt.datetime.fromisoformat(item['published_at']).astimezone(ZoneInfo('Europe/Belgrade')).date()
+            return 'hitna-pomoc-overnight', report_day
+        if title in {ROAD_VERGE_FIRE} | HIGHWAY_TITLES | PUBLIC_FINANCE_TITLES:
             report_day = dt.datetime.fromisoformat(item['published_at']).astimezone(ZoneInfo('Europe/Belgrade')).date()
             return title, report_day
         return title

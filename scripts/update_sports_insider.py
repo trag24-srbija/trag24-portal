@@ -106,11 +106,19 @@ def fetch_source(pair, now):
             except (ValueError, TypeError):
                 continue
             signal = f"{title} {description[:600]}"
-            if not now - WINDOW <= date <= now or not CANDIDATE.search(signal) or NON_FOOTBALL.search(title):
+            if not now - WINDOW <= date <= now or NON_FOOTBALL.search(title):
+                continue
+            # A verified, narrowly attributed assessment can be useful even if it
+            # lacks the regular injury/lineup keywords. Keep it outside the AI input.
+            direct_only = not CANDIDATE.search(signal)
+            if direct_only and not reported_coach_phrase(name, link, description):
                 continue
             description = official_rss_excerpt(name, link, title, description)
-            records.append({"source": name, "title": title, "description": description,
-                            "url": link, "published_at": date.isoformat()})
+            record = {"source": name, "title": title, "description": description,
+                      "url": link, "published_at": date.isoformat()}
+            if direct_only:
+                record["direct_only"] = True
+            records.append(record)
     except (OSError, ValueError, ET.ParseError) as error:
         print(f"{name}: {error}")
     return records
@@ -624,6 +632,69 @@ def verified_official_returns(records, fixtures, now):
     return rows
 
 
+# Narrow, attributable assessments from the existing Guardian football feed.
+# The reporting timestamp is NOT assigned as the coach's statement timestamp.
+COACH_MUST_WIN = re.compile(
+    r"\b(?P<coach>" + NAME + r") has called (?P<club>[A-Z][A-Za-z .-]{2,60})[’']s "
+    r"clash with (?P<opponent>[A-Z][A-Za-z .-]{2,60}) as [“\"‘']must-win[”\"’'](?=[ .,:;]|$)"
+)
+
+
+def reported_coach_phrase(source, url, description):
+    parts = urlsplit(url)
+    if (source != "The Guardian" or parts.scheme != "https"
+            or parts.hostname not in ("theguardian.com", "www.theguardian.com")
+            or not re.match(r"^/football/\d{4}/[a-z]{3}/\d{2}/", parts.path)):
+        return None
+    return COACH_MUST_WIN.search(description)
+
+
+def verified_reported_coach_assessments(records, fixtures, now):
+    """Exact-match attribution from reputable reporting, without private statement alerts."""
+    if not fixtures:
+        return []
+    rows = []
+    for record in records:
+        hit = reported_coach_phrase(record["source"], record["url"], record["description"])
+        if not hit or NON_FOOTBALL.search(record["title"]):
+            continue
+        try:
+            source_at = timestamp(record["published_at"])
+        except (TypeError, ValueError):
+            continue
+        if not now - dt.timedelta(hours=36) <= source_at <= now:
+            continue
+        club, opp = team_key(hit.group("club")), team_key(hit.group("opponent"))
+        name = hit.group("coach")
+        if club == opp or norm(name) not in norm(record["title"] + " " + record["description"]):
+            continue
+        # A direct phrase must name both distinct teams, not merely "United".
+        target = [f for f in fixtures.values()
+                  if now < timestamp(f["kickoff"]) <= now + dt.timedelta(hours=48)
+                  and source_at < timestamp(f["kickoff"])
+                  and ((club in f["home_keys"] and opp in f["away_keys"])
+                       or (club in f["away_keys"] and opp in f["home_keys"]))]
+        if len(target) != 1:
+            continue
+        f = target[0]
+        summary = f"{name} ocenio je da njegova ekipa mora da pobedi u predstojećem duelu, navodi The Guardian."
+        rows.append({
+            "id": "si-" + hashlib.sha256(("football-data|" + str(f["id"])).encode()).hexdigest()[:16],
+            "fixture_id": f["id"], "home": f["home"], "away": f["away"], "league": f["league"],
+            "title": f"{f['home']} – {f['away']}: {name} ističe imperativ pobede",
+            "kickoff": f["kickoff"], "published_at": now.isoformat(), "statements": [],
+            # Website-only attributed context, not a timed interview event.
+            "information": [{"kind": "club", "label": INFO_LABELS["club"], "subject": name,
+                             "summary": summary, "source_url": record["url"],
+                             "source_published_at": source_at.isoformat(),
+                             "evidence_id": hashlib.sha256(norm(hit.group()).encode()).hexdigest()[:16]}],
+            "analysis": None, "sources": {
+                "https://www.football-data.org/": "Football data provided by the Football-Data.org API",
+                record["url"]: record["source"]}, "region": "Svet",
+        })
+    return rows
+
+
 def detail_time(row):
     return row.get("source_published_at", row.get("source_published_date", ""))
 
@@ -760,11 +831,13 @@ def main():
                                m["league"] == f["league"] and timestamp(m["kickoff"]) == timestamp(f["kickoff"])
                                and team_key(m["home"]) in f["home_keys"] and team_key(m["away"]) in f["away_keys"])
                                for m in matches.values())}
-    records = select_records(batches, fixtures, existing_fixture_ids)
+    records = select_records([[r for r in batch if not r.get("direct_only")] for batch in batches], fixtures, existing_fixture_ids)
     records = enrich_official_short_reports(records, fixtures)
     verified = verified_official_absences(records, fixtures, now)
     # Check every official report for explicit future-fixture updates, outside the AI cap.
-    verified += verified_official_returns([row for batch in batches for row in batch], fixtures, now)
+    all_records = [row for batch in batches for row in batch]
+    verified += verified_official_returns(all_records, fixtures, now)
+    verified += verified_reported_coach_assessments(all_records, fixtures, now)
     seeded = 0
     for item in verified:
         item = reconcile(matches, item, fixtures)

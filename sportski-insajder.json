@@ -76,7 +76,24 @@
       "title": "Man United – Nottingham: Chris Wood neće igrati zbog povrede",
       "kickoff": "2026-12-27T16:30:00+00:00",
       "published_at": "2026-12-25T16:02:08+00:00",
-      "statements": [],
+      "statements": [
+        {
+          "coach": "Oliver Glasner",
+          "summary": "Glasner navodi da njegov tim neće potceniti Manchester United, ističući kvalitet i opasnost domaćina.",
+          "source_url": "https://www.nottinghamforest.co.uk/news/2026/december/24/glasner-s-thoughts-on-man-utd-trip/",
+          "statement_at": "2026-12-24T09:15:29+00:00",
+          "source_published_at": "2026-12-24T09:15:29+00:00",
+          "evidence_id": "a75dc8833510a1bc"
+        },
+        {
+          "coach": "Oliver Glasner",
+          "summary": "Glasner smatra da niko u Premijer ligi ne sme biti potcenjen, a posebno ne Manchester United.",
+          "source_url": "https://www.nottinghamforest.co.uk/news/2026/december/24/glasner-s-thoughts-on-man-utd-trip/",
+          "statement_at": "2026-12-24T09:15:29+00:00",
+          "source_published_at": "2026-12-24T09:15:29+00:00",
+          "evidence_id": "7832aa9f8c266115"
+        }
+      ],
       "information": [
         {
           "kind": "club",
@@ -101,7 +118,8 @@
       "sources": {
         "https://www.football-data.org/": "Football data provided by the Football-Data.org API",
         "https://www.nottinghamforest.co.uk/news/2026/december/24/forest-preview---man-utd-await-after-christmas/": "Nottingham Forest FC",
-        "https://www.theguardian.com/football/2026/dec/26/manchester-united-forest-must-win-pochettino-premier-league": "The Guardian"
+        "https://www.theguardian.com/football/2026/dec/26/manchester-united-forest-must-win-pochettino-premier-league": "The Guardian",
+        "https://www.nottinghamforest.co.uk/news/2026/december/24/glasner-s-thoughts-on-man-utd-trip/": "Nottingham Forest FC"
       },
       "region": "Svet",
       "social_description": "Povrede i izostanci: Chris Wood neće biti na raspolaganju zbog povrede, prema zvaničnoj objavi kluba.",
@@ -660,7 +678,7 @@
     }
   ],
   "ai_check": {
-    "fingerprint": "17927466d3006358e54b23b6729c4c0f98e2c162f08f02a2428c3c1cbfb5c866",
-    "checked_at": "2026-12-26T20:00:11+00:00"
+    "fingerprint": "fe2bef641530cd02c08e7c2a09105e0c310471becb71d0ffbba798dcca36712d",
+    "checked_at": "2026-12-26T22:09:18+00:00"
   }
 }

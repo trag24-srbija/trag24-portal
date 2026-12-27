@@ -600,14 +600,14 @@
           1
         ],
         "baseline_expected_goals": [
-          1.56,
+          1.55,
           1.89
         ],
         "expected_goals": [
-          1.44,
+          1.43,
           1.76
         ],
-        "data_through": "2026-12-21",
+        "data_through": "2026-12-26",
         "home_recent_goals": [
           0.8,
           2.6
@@ -652,7 +652,7 @@
         },
         "source": "Football data provided by the Football-Data.org API",
         "source_url": "https://www.football-data.org/",
-        "generated_at": "2026-12-25T10:32:44.012061+00:00"
+        "generated_at": "2026-12-27T10:00:39.105319+00:00"
       },
       "pre_match_review": {
         "checked_at": "2026-12-27T09:34:07.513Z",
@@ -1055,14 +1055,14 @@
           1
         ],
         "baseline_expected_goals": [
-          1.46,
+          1.45,
           1.82
         ],
         "expected_goals": [
-          1.09,
+          1.08,
           2.11
         ],
-        "data_through": "2026-12-21",
+        "data_through": "2026-12-26",
         "home_recent_goals": [
           2,
           2.2
@@ -1107,7 +1107,7 @@
         },
         "source": "Football data provided by the Football-Data.org API",
         "source_url": "https://www.football-data.org/",
-        "generated_at": "2026-12-25T16:30:18.371796+00:00"
+        "generated_at": "2026-12-27T10:00:39.105319+00:00"
       },
       "pre_match_review": {
         "checked_at": "2026-12-27T09:34:07.513Z",
@@ -1215,10 +1215,10 @@
           1.72
         ],
         "expected_goals": [
-          1.39,
+          1.38,
           1.53
         ],
-        "data_through": "2026-12-21",
+        "data_through": "2026-12-26",
         "home_recent_goals": [
           1.4,
           2.4
@@ -1263,7 +1263,7 @@
         },
         "source": "Football data provided by the Football-Data.org API",
         "source_url": "https://www.football-data.org/",
-        "generated_at": "2026-12-25T16:30:18.371796+00:00"
+        "generated_at": "2026-12-27T10:00:39.105319+00:00"
       },
       "pre_match_review": {
         "checked_at": "2026-12-27T09:34:07.513Z",
@@ -1372,51 +1372,51 @@
           1
         ],
         "baseline_expected_goals": [
-          1.41,
-          1.59
+          1.28,
+          1.65
         ],
         "expected_goals": [
-          1.26,
-          1.61
+          1.15,
+          1.69
         ],
-        "data_through": "2026-12-21",
+        "data_through": "2026-12-26",
         "home_recent_goals": [
-          1.2,
-          1.8
+          1,
+          2
         ],
         "away_recent_goals": [
           2,
-          1.4
+          1.2
         ],
         "context": {
           "version": 1,
           "home": {
-            "played": 16,
-            "points_per_game": 1.12,
+            "played": 17,
+            "points_per_game": 1.06,
             "last_five": [
-              "N",
               "I",
               "N",
+              "I",
               "I",
               "I"
             ],
-            "scored_per_game": 1.12,
-            "conceded_per_game": 1.44,
-            "days_since_competition_match": 9
+            "scored_per_game": 1.06,
+            "conceded_per_game": 1.47,
+            "days_since_competition_match": 3
           },
           "away": {
-            "played": 16,
-            "points_per_game": 1.94,
+            "played": 17,
+            "points_per_game": 2,
             "last_five": [
-              "N",
               "P",
               "N",
               "N",
+              "P",
               "P"
             ],
             "scored_per_game": 2,
-            "conceded_per_game": 1.31,
-            "days_since_competition_match": 10
+            "conceded_per_game": 1.29,
+            "days_since_competition_match": 3
           },
           "head_to_head_count": 0,
           "last_head_to_head": null,
@@ -1424,10 +1424,10 @@
         },
         "source": "Football data provided by the Football-Data.org API",
         "source_url": "https://www.football-data.org/",
-        "generated_at": "2026-12-26T06:59:58.227696+00:00"
+        "generated_at": "2026-12-27T10:00:39.105319+00:00"
       },
       "pre_match_review": {
-        "checked_at": "2026-12-27T09:34:07.513Z",
+        "checked_at": "2026-12-27T10:01:16.917Z",
         "facts": [
           {
             "summary": "James Garner je odslužio suspenziju protiv Sanderlenda 26.12. i imaće pravo nastupa protiv Mančester Sitija. Start još nije potvrđen.",
@@ -1435,14 +1435,14 @@
             "published_at": "2026-12-26"
           }
         ],
-        "assessment": "Ova procena je privremena: oba kluba su odigrala ligaški meč 26.12, posle datuma statističkih podataka prethodne prognoze. Pre početka neophodno je osvežiti proračun i proveriti odmor, sastave i izostanke iz nove najave."
+        "assessment": "Statistički proračun sada obuhvata rezultate do 26.12. Oba kluba imaju tri kalendarska dana od prethodnog ligaškog meča do susreta. Siti je u poslednjih pet postizao prosečno 2 gola po meču, Everton 1; odbrana Evertona je primala prosečno 2, a Sitija 1,2. Ovi podaci podržavaju blagu prednost gosta, ali kratak interval između utakmica i nepoznati sastavi povećavaju neizvesnost. Garner ima pravo nastupa, ne i potvrđen start."
       }
     }
   },
   "fixture_schedule": {
     "version": 1,
     "source": "Football data provided by the Football-Data.org API",
-    "generated_at": "2026-12-27T08:00:16.217659+00:00",
+    "generated_at": "2026-12-27T10:00:39.105319+00:00",
     "fixtures": [
       {
         "id": 560706,

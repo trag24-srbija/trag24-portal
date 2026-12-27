@@ -1265,16 +1265,18 @@ function addInsiderBrief(card, detail, sources) {
     const outcome = document.createElement('strong');
     outcome.className = 'insider-forecast-score';
     const balanced = ranked[0].p - ranked[1].p < 0.03;
-    outcome.textContent = probabilities.topScores[0].score.join(' : ');
+    const primary = balanced ? probabilities.topScores[0] : {score:probabilities.bestScores[ranked[0].i],probability:probabilities.bestScoreProbabilities[ranked[0].i]};
+    const displayedScores = [primary,...probabilities.topScores.filter(z=>z.score[0]!==primary.score[0]||z.score[1]!==primary.score[1]).slice(0,2)];
+    outcome.textContent = primary.score.join(' : ');
     const distribution = document.createElement('p');
-    distribution.textContent = 'Verovatnoće ishoda 1/X/2: ' + labels.map((label, i) => label + ': ' + pct(probabilities.outcomes[i])).join(' · ');
+    distribution.textContent = (balanced?'Izjednačena procena · ':'Glavni ishod: '+labels[ranked[0].i]+' · ') + 'Verovatnoće ishoda 1/X/2: ' + labels.map((label, i) => label + ': ' + pct(probabilities.outcomes[i])).join(' · ');
     const result = document.createElement('p');
-    result.textContent = 'Najverovatniji pojedinačni rezultat · '+pct(probabilities.topScores[0].probability)+'.';
+    result.textContent = (balanced?'Najverovatniji pojedinačni rezultat':'Najverovatniji tačan rezultat u kategoriji '+labels[ranked[0].i])+' · '+pct(primary.probability)+'.';
     const alternatives = document.createElement('div');
     alternatives.className = 'insider-top-scores';
-    const headline = document.createElement('h4');headline.textContent = 'Tri najverovatnija rezultata';
+    const headline = document.createElement('h4');headline.textContent = 'Glavni predlog i dve alternative';
     alternatives.append(headline);
-    for(const [i,item] of probabilities.topScores.entries()){
+    for(const [i,item] of displayedScores.entries()){
       const row=document.createElement('div');row.className='insider-top-row';
       const label=document.createElement('strong');label.textContent=item.score.join(' : ');
       const track=document.createElement('span');track.className='insider-top-track';
@@ -1283,7 +1285,7 @@ function addInsiderBrief(card, detail, sources) {
       const value=document.createElement('b');value.textContent=pct(item.probability);
       row.append(label,track,value);alternatives.append(row);
     }
-    const coverage=document.createElement('p');coverage.textContent='Zbir verovatnoća ova tri rezultata: '+pct(probabilities.topScores.reduce((n,x)=>n+x.probability,0))+'.';
+    const coverage=document.createElement('p');coverage.textContent='Zbir verovatnoća ova tri rezultata: '+pct(displayedScores.reduce((n,x)=>n+x.probability,0))+'.';
     alternatives.append(coverage);
     const details = document.createElement('p');
     details.textContent = 'Očekivani golovi modela: ' + forecast.expected_goals.map(n => n.toFixed(2).replace('.', ',')).join(' : ') +
@@ -1297,7 +1299,7 @@ function addInsiderBrief(card, detail, sources) {
     source.rel = 'noopener noreferrer';
     source.textContent = forecast.source;
     s.append(source);
-    info.textContent = 'Približne verovatnoće, ne siguran rezultat. Glavni rezultat je statistički najverovatniji pojedinačni rezultat, bez prilagođavanja kategoriji 1/X/2. Verovatnoće ishoda su zbirovi svih mogućih rezultata, zato najverovatniji rezultat i vodeća kategorija mogu biti različiti. Izjave trenera i izostanci daju dodatni kontekst bez izmišljanja brojčanog uticaja.';
+    info.textContent = 'Približne verovatnoće, ne siguran rezultat. Kada postoji vodeća kategorija 1/X/2 (prednost najmanje 3 procentna poena), glavni rezultat je najverovatniji tačan rezultat unutar nje. Kod izjednačene procene prikazuje se najverovatniji pojedinačni rezultat. Dve alternative mogu pripadati drugim ishodima. Procenti ishoda i tačnog rezultata nisu isti. Izjave trenera i izostanci daju dodatni kontekst bez izmišljanja brojčanog uticaja.';
     panel.append(outcome, result, alternatives, distribution);
     addInsiderRisk(panel, detail, forecast, probabilities);
     panel.append(details, s, info);

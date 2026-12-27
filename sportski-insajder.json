@@ -1,6 +1,50 @@
 {
   "matches": [
     {
+      "id": "si-bba54bce3e864c92",
+      "fixture_id": 560716,
+      "home": "Hull City",
+      "away": "Leeds United",
+      "league": "Premijer liga",
+      "title": "Premier liga: Hull City - Leeds United",
+      "kickoff": "2026-12-29T19:30:00+00:00",
+      "published_at": "2026-12-27T14:38:24+00:00",
+      "statements": [],
+      "information": [
+        {
+          "kind": "injury",
+          "label": "Povrede i izostanci",
+          "subject": "Ethan Ampadu",
+          "summary": "Kapiten Leedsa Ethan Ampadu vraća se nakon suspenzije za meč protiv Hull City-a.",
+          "source_url": "https://www.sportsmole.co.uk/football/leeds-united/predicted-lineups/ampadu-returns-okafor-call-how-leeds-could-line-up-against-hull_611879.html",
+          "source_published_at": "2026-12-27T12:24:49+00:00",
+          "evidence_id": "9b1c42eda6b7751a"
+        },
+        {
+          "kind": "lineup_expected",
+          "label": "Očekivani sastav",
+          "subject": "Hull City",
+          "summary": "Hull City može napraviti tri prinudne promene u sastavu protiv Leedsa.",
+          "source_url": "https://www.sportsmole.co.uk/football/hull-city/predicted-lineups/triple-blow-triple-change-how-hull-could-line-up-against-leeds_611877.html",
+          "source_published_at": "2026-12-27T11:48:00+00:00",
+          "evidence_id": "48024727b75f227b"
+        }
+      ],
+      "analysis": {
+        "summary": "Povratak kapiten Ampadua sa suspenzije mogao bi ojačati Leeds United, dok Hull City planira tri prinudne izmene u timu, što može uticati na strategiju obe ekipe.",
+        "source_urls": [
+          "https://www.sportsmole.co.uk/football/hull-city/predicted-lineups/triple-blow-triple-change-how-hull-could-line-up-against-leeds_611877.html",
+          "https://www.sportsmole.co.uk/football/leeds-united/predicted-lineups/ampadu-returns-okafor-call-how-leeds-could-line-up-against-hull_611879.html"
+        ]
+      },
+      "sources": {
+        "https://www.football-data.org/": "Football data provided by the Football-Data.org API",
+        "https://www.sportsmole.co.uk/football/leeds-united/predicted-lineups/ampadu-returns-okafor-call-how-leeds-could-line-up-against-hull_611879.html": "Sports Mole",
+        "https://www.sportsmole.co.uk/football/hull-city/predicted-lineups/triple-blow-triple-change-how-hull-could-line-up-against-leeds_611877.html": "Sports Mole"
+      },
+      "region": "Svet"
+    },
+    {
       "id": "si-4eb69a2d9fe6b7b0",
       "fixture_id": 560720,
       "home": "Everton",
@@ -150,6 +194,14 @@
       "statements": [
         {
           "coach": "Mauricio Pochettino",
+          "summary": "Mauricio Pochettino potvrđuje ukupno šest povređenih igrača za utakmicu protiv Nottingham Foresta.",
+          "source_url": "https://www.sportsmole.co.uk/football/man-utd/injury-news/news/poch-confirms-six-absences-as-united-crisis-bites_611859.html",
+          "statement_at": "2026-12-26T23:45:00+00:00",
+          "source_published_at": "2026-12-26T23:45:00+00:00",
+          "evidence_id": "4e6b8cbbfe323058"
+        },
+        {
+          "coach": "Mauricio Pochettino",
           "summary": "Pochettino je 26.12. objasnio da želi da Junajted kontroliše igru na protivničkoj polovini, uz poseban oprez kada Notingem osvoji loptu. Njegova ekipa mora da zatvori prostor za brze protivnapade.",
           "source_url": "https://roundtable.io/sports/soccer/premier-league/manchester-united/news/every-word-mauricio-pochettino-said-ahead-of-man-utd-vs-nottingham-forest-as-january-transfer-plans-revealed",
           "source_published_date": "2026-12-26",
@@ -217,16 +269,17 @@
         "https://www.nottinghamforest.co.uk/news/2026/december/24/glasner-s-thoughts-on-man-utd-trip/": "Nottingham Forest FC",
         "https://www.manutd.com/en/news/team-news-for-united-v-forest-27-dec-2027": "Manchester United FC",
         "https://www.manutd.com/en/news/what-united-gain-from-double-training-sessions-under-pochettino": "Manchester United FC",
-        "https://roundtable.io/sports/soccer/premier-league/manchester-united/news/every-word-mauricio-pochettino-said-ahead-of-man-utd-vs-nottingham-forest-as-january-transfer-plans-revealed": "Roundtable Sports"
+        "https://roundtable.io/sports/soccer/premier-league/manchester-united/news/every-word-mauricio-pochettino-said-ahead-of-man-utd-vs-nottingham-forest-as-january-transfer-plans-revealed": "Roundtable Sports",
+        "https://www.sportsmole.co.uk/football/man-utd/injury-news/news/poch-confirms-six-absences-as-united-crisis-bites_611859.html": "Sports Mole"
       },
       "region": "Svet",
       "social_description": "Povrede i izostanci: Chris Wood neće biti na raspolaganju zbog povrede, prema zvaničnoj objavi kluba.",
-      "updated_at": "2026-12-27T10:27:56.178Z",
+      "updated_at": "2026-12-27T14:38:24+00:00",
       "latest_update": {
-        "title": "Mančester junajted – Notingem: Pochettino potvrdio dva izostanka u odbrani",
-        "summary": "Na konferenciji 26.12. Pochettino je potvrdio da Lisandro Martínez i Matthijs de Ligt nisu spremni za meč protiv Notingema. Nije potvrdio da će se vratiti ni za narednu utakmicu protiv Sanderlenda.",
-        "source_url": "https://www.manutd.com/en/news/team-news-for-united-v-forest-27-dec-2027",
-        "source_published_at": "2026-12-26"
+        "title": "Premier liga: Man United - Nottingham Forest",
+        "summary": "Mauricio Pochettino potvrđuje ukupno šest povređenih igrača za utakmicu protiv Nottingham Foresta.",
+        "source_url": "https://www.sportsmole.co.uk/football/man-utd/injury-news/news/poch-confirms-six-absences-as-united-crisis-bites_611859.html",
+        "source_published_at": "2026-12-26T23:45:00+00:00"
       }
     },
     {
@@ -821,7 +874,7 @@
     }
   ],
   "ai_check": {
-    "fingerprint": "24d5fe8989969877596d78c4f7d138a9e2859364514c851886433b2d11b2c6e7",
-    "checked_at": "2026-12-27T12:39:16+00:00"
+    "fingerprint": "88a0e15bf1f575780cb6a92447ee5283b739f68a453389c3dfca15b44c4d2161",
+    "checked_at": "2026-12-27T14:38:24+00:00"
   }
 }

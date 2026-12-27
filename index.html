@@ -1042,7 +1042,7 @@ function insiderOutcomeProbabilities(expectedGoals, score, rho = 0) {
     i===0 && j===1 ? 1+home*rho : i===1 && j===0 ? 1+away*rho :
     i===1 && j===1 ? 1-rho : 1;
   const outcomes = [0, 0, 0];
-  const bestScores = [null, null, null], bestMasses = [-1, -1, -1], topScores = [];
+  const bestScores = [null, null, null], bestMasses = [-1, -1, -1], topScores = [], categoryTopScores=[[],[],[]];
   let total = 0;
   for (let i = 0; i < distributions[0].length; i++) {
     for (let j = 0; j < distributions[1].length; j++) {
@@ -1051,6 +1051,8 @@ function insiderOutcomeProbabilities(expectedGoals, score, rho = 0) {
       outcomes[category] += p;
       if (p > bestMasses[category]) { bestMasses[category] = p; bestScores[category] = [i,j]; }
       total += p;
+      const list=categoryTopScores[category];
+      if(list.length<3||p>list[list.length-1].mass){list.push({score:[i,j],mass:p});list.sort((a,b)=>b.mass-a.mass||a.score[0]-b.score[0]||a.score[1]-b.score[1]);if(list.length>3)list.pop()}
       if (topScores.length < 3 || p > topScores[topScores.length-1].mass) {
         topScores.push({score:[i,j],mass:p});
         topScores.sort((a,b)=>b.mass-a.mass || a.score[0]-b.score[0] || a.score[1]-b.score[1]);
@@ -1061,6 +1063,7 @@ function insiderOutcomeProbabilities(expectedGoals, score, rho = 0) {
   return {
     outcomes: outcomes.map(p => p / total),
     topScores: topScores.map(x=>({score:x.score,probability:x.mass/total})),
+    categoryTopScores: categoryTopScores.map(list=>list.map(x=>({score:x.score,probability:x.mass/total}))),
     bestScores, bestScoreProbabilities: bestMasses.map(p => p / total),
     scoreProbability: distributions[0][score[0]] * distributions[1][score[1]] * adjust(score[0],score[1]) / total
   };
@@ -1290,7 +1293,7 @@ function addInsiderBrief(card, detail, sources) {
     outcome.className = 'insider-forecast-score';
     const balanced = ranked[0].p - ranked[1].p < 0.03;
     const primary = balanced ? probabilities.topScores[0] : {score:probabilities.bestScores[ranked[0].i],probability:probabilities.bestScoreProbabilities[ranked[0].i]};
-    const displayedScores = [primary,...probabilities.topScores.filter(z=>z.score[0]!==primary.score[0]||z.score[1]!==primary.score[1]).slice(0,2)];
+    const displayedScores=balanced?probabilities.topScores:probabilities.categoryTopScores[ranked[0].i];
     outcome.textContent = primary.score.join(' : ');
     const distribution = document.createElement('div');distribution.className='forecast-outcomes';
     for(const [i,label] of labels.entries()){const cell=document.createElement('div');cell.className='forecast-outcome';cell.dataset.top=String(!balanced&&i===ranked[0].i);const l=document.createElement('small');l.textContent=label;const v=document.createElement('strong');v.textContent=pct(probabilities.outcomes[i]);cell.append(l,v);distribution.append(cell);}
@@ -1298,7 +1301,7 @@ function addInsiderBrief(card, detail, sources) {
     result.className='forecast-result-note';result.textContent=(balanced?'Izjednačena procena':labels[ranked[0].i])+' · Tačan rezultat: '+pct(primary.probability)+'.';
     const alternatives = document.createElement('div');
     alternatives.className = 'insider-top-scores';
-    const headline = document.createElement('h4');headline.textContent = 'Glavni predlog i dve alternative';
+    const headline = document.createElement('h4');headline.textContent = balanced?'Tri najverovatnija rezultata – svi ishodi':'Tri rezultata · '+labels[ranked[0].i];
     alternatives.append(headline);
     for(const [i,item] of displayedScores.entries()){
       const row=document.createElement('div');row.className='insider-top-row';
@@ -1311,6 +1314,10 @@ function addInsiderBrief(card, detail, sources) {
     }
     const coverage=document.createElement('p');coverage.textContent='Zbir verovatnoća ova tri rezultata: '+pct(displayedScores.reduce((n,x)=>n+x.probability,0))+'.';
     alternatives.append(coverage);
+    const overall=probabilities.topScores[0];
+    if(!balanced&&overall.score.join(':')!==primary.score.join(':')){
+      const other=document.createElement('p');other.className='forecast-context';other.textContent='Najverovatniji pojedinačni rezultat svih ishoda: '+overall.score.join(' : ')+' · '+pct(overall.probability)+'. Razlikuje se od glavnog ishoda, koji sabira više rezultata.';alternatives.append(other);
+    }
     const details = document.createElement('p');
     details.textContent = 'Očekivani golovi modela: ' + forecast.expected_goals.map(n => n.toFixed(2).replace('.', ',')).join(' : ') +
       (enhanced ? '. Model 2.0: osnovne težine 8,6% domaći/gostujući učinak, 12,8% poslednjih pet mečeva, 28,6% prosek lige, 50,0% sezonski golovi ekipa; dodatno kalibrisana snaga protivnika, bodovi, odmor, prethodni međusobni meč i korekcija niskih rezultata.' :
@@ -1323,7 +1330,7 @@ function addInsiderBrief(card, detail, sources) {
     source.rel = 'noopener noreferrer';
     source.textContent = forecast.source;
     s.append(source);
-    info.textContent = 'Približne verovatnoće, ne siguran rezultat. Kada postoji vodeća kategorija 1/X/2 (prednost najmanje 3 procentna poena), glavni rezultat je najverovatniji tačan rezultat unutar nje. Kod izjednačene procene prikazuje se najverovatniji pojedinačni rezultat. Dve alternative mogu pripadati drugim ishodima. Procenti ishoda i tačnog rezultata nisu isti. Izjave trenera i izostanci daju dodatni kontekst bez izmišljanja brojčanog uticaja.';
+    info.textContent = 'Približne verovatnoće, ne siguran rezultat. Kada postoji vodeća kategorija 1/X/2 (prednost najmanje 3 procentna poena), glavni rezultat je najverovatniji tačan rezultat unutar nje. Kod izjednačene procene prikazuje se najverovatniji pojedinačni rezultat. Tri prikazana rezultata pripadaju vodećoj kategoriji kada je razlika najmanje 3 procentna poena. Najverovatniji pojedinačni rezultat svih ishoda prikazuje se posebno ako se razlikuje. Procenti su uvek stvarne pojedinačne verovatnoće, ne procenat kategorije. Izjave trenera i izostanci daju dodatni kontekst bez izmišljanja brojčanog uticaja.';
     panel.append(outcome, result, distribution, alternatives);
     addForecastParameterSummary(panel,forecast,enhanced);
     addInsiderRisk(panel, detail, forecast, probabilities);

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "reviewed_at": "2026-12-27T09:02:00Z",
+  "reviewed_at": "2026-12-27T21:32:18.873Z",
   "matches": {
     "si-a89132b4fea6ea2c": {
       "kickoff": "2026-12-26T12:30:00+00:00",
@@ -130,6 +130,75 @@
         {
           "name": "Fulham – izveštaj",
           "url": "https://www.fulhamfc.com/news/2026/december/26/fulham-0-4-brighton/"
+        }
+      ]
+    },
+    "si-74656ffef2014f4a": {
+      "kickoff": "2026-12-27T14:00:00+00:00",
+      "score": [
+        1,
+        3
+      ],
+      "summary": "Čelsi je pobedio 3:1 uz het-trik Žoaa Pedra, koji je prvi put posle više od dva meseca počeo utakmicu. Njegov mogući povratak bio je poznat u najavi, ali potvrđeni sastav nije zabeležen u našoj premeč proceni; očekivanje 1,76 golova gosta nije obuhvatilo stvarnu realizaciju.",
+      "factors": [
+        "Povratak važnog napadača potvrđen pred meč",
+        "Tri gola jednog igrača",
+        "Sastav nije zabeležen u premeč proceni"
+      ],
+      "sources": [
+        {
+          "name": "Chelsea FC – potvrđeni sastav",
+          "url": "https://www.chelseafc.com/en/news/article/confirmed-chelsea-line-up-vs-coventry-city-271226"
+        },
+        {
+          "name": "Chelsea FC – osvrt trenera",
+          "url": "https://www.chelseafc.com/en/news/article/xabi-alonso-on-joao-pedro-fitness-after-hat-trick-heroics-at-coventry"
+        }
+      ]
+    },
+    "si-e026ae96a9b889a5": {
+      "kickoff": "2026-12-27T16:30:00+00:00",
+      "score": [
+        2,
+        0
+      ],
+      "summary": "Junajted je pobedio 2:0, posle dva brza gola u drugom poluvremenu; prvi je usledio nakon kornera, a Forestov pokušaj da smanji prednost zaustavljen je na gol-liniji. Model je blago favorizovao goste iako je premeč procena već ukazivala na napadački potencijal domaćina i izostanak Wooda; vrednost tih signala treba proveriti na istorijskom uzorku.",
+      "factors": [
+        "Prekidi i realizacija domaćina",
+        "Sprečen pogodak gostiju",
+        "Napadački potencijal domaćina poznat pre meča"
+      ],
+      "sources": [
+        {
+          "name": "Manchester United – izveštaj",
+          "url": "https://www.manutd.com/en/news/report-manchester-united-2-nottingham-forest-0-dec-2026"
+        },
+        {
+          "name": "Premier League – najava",
+          "url": "https://www.premierleague.com/en/news/4803768/ten-key-questions-for-matchweek-17-fixtures-in-premier-league"
+        }
+      ]
+    },
+    "si-553b401db8b1e3a0": {
+      "kickoff": "2026-12-27T19:00:00+00:00",
+      "score": [
+        1,
+        1
+      ],
+      "summary": "Arsenal je remizirao 1:1 nakon što je Palace izjednačio u završnici. Naša prognoza 1:2 precenila je realizaciju Arsenala, iako je pre meča bila zabeležena njegova slabija gostujuća efikasnost, odsustvo Sake iz startne postave i dobra serija domaćina. Rezultat 1:1 bio je jedna od tri prikazane alternative, ne glavni pogodak.",
+      "factors": [
+        "Slabija gostujuća realizacija bila je poznata",
+        "Promene u početnom sastavu",
+        "Kasno izjednačenje domaćina"
+      ],
+      "sources": [
+        {
+          "name": "Reuters – izveštaj",
+          "url": "https://www.reuters.com/sports/soccer/rashford-helps-fire-man-utd-out-drop-zone-joao-pedro-treble-lifts-chelsea-2026-12-27/"
+        },
+        {
+          "name": "Guardian – sastavi i tok meča",
+          "url": "https://www.theguardian.com/football/live/2026/dec/27/crystal-palace-v-arsenal-premier-league-live"
         }
       ]
     }

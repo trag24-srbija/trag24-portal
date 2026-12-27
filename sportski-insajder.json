@@ -269,6 +269,15 @@
       ],
       "information": [
         {
+          "kind": "injury",
+          "label": "Povrede i izostanci",
+          "subject": "Manchester United",
+          "summary": "Pochettino potvrdio ukupno šest povređenih igrača za meč sa Nottingham Forest.",
+          "source_url": "https://www.sportsmole.co.uk/football/man-utd/injury-news/news/poch-confirms-six-absences-as-united-crisis-bites_611859.html",
+          "source_published_at": "2026-12-26T23:45:00+00:00",
+          "evidence_id": "4e6b8cbbfe323058"
+        },
+        {
           "kind": "club",
           "label": "Atmosfera u klubu",
           "subject": "Mauricio Pochettino",
@@ -900,7 +909,7 @@
     }
   ],
   "ai_check": {
-    "fingerprint": "88a0e15bf1f575780cb6a92447ee5283b739f68a453389c3dfca15b44c4d2161",
-    "checked_at": "2026-12-27T14:38:24+00:00"
+    "fingerprint": "0c4a1a51b3fe64a6e0d78ebe77a16d80bb365f627a2557437fae226e72ff9f9c",
+    "checked_at": "2026-12-27T15:10:24+00:00"
   }
 }

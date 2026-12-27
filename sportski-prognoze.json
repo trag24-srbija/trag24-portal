@@ -2291,26 +2291,174 @@
         ],
         "assessment": "Statistika do 26.12. sugeriše izjednačenu utakmicu uz nešto bolju formu i odbranu Sanderlenda. Domaći teren, pobeda Junajteda nad Forestom 2:0 i suspenzija Angula su važni protivargumenti. Danas odigran meč još nije obuhvaćen proračunom; naredno osvežavanje koristiće sveže podatke kada model dozvoli. Sastavi, stvarni xG i šutevi za pripremu ovog duela nisu potvrđeni."
       }
+    },
+    "si-56d10817c13428eb": {
+      "home": "Fulham",
+      "away": "Arsenal",
+      "league": "Premijer liga",
+      "kickoff": "2026-12-30T19:30:00+00:00",
+      "first_forecast": {
+        "version": "TRAG-24-1.0",
+        "score": [
+          0,
+          1
+        ],
+        "model_version": "TRAG-24-2.0",
+        "score_correlation": -0.02836469834157168,
+        "baseline_score": [
+          1,
+          1
+        ],
+        "baseline_expected_goals": [
+          1.08,
+          1.76
+        ],
+        "expected_goals": [
+          0.93,
+          1.79
+        ],
+        "data_through": "2026-12-26",
+        "home_recent_goals": [
+          0.6,
+          2.4
+        ],
+        "away_recent_goals": [
+          2.2,
+          1.4
+        ],
+        "context": {
+          "version": 1,
+          "home": {
+            "played": 17,
+            "points_per_game": 0.76,
+            "last_five": [
+              "N",
+              "N",
+              "I",
+              "I",
+              "I"
+            ],
+            "scored_per_game": 0.88,
+            "conceded_per_game": 1.59,
+            "days_since_competition_match": 4
+          },
+          "away": {
+            "played": 16,
+            "points_per_game": 2.31,
+            "last_five": [
+              "N",
+              "N",
+              "N",
+              "P",
+              "P"
+            ],
+            "scored_per_game": 1.75,
+            "conceded_per_game": 0.88,
+            "days_since_competition_match": 10
+          },
+          "head_to_head_count": 0,
+          "last_head_to_head": null,
+          "scope": "same_competition_current_season"
+        },
+        "source": "Football data provided by the Football-Data.org API",
+        "source_url": "https://www.football-data.org/",
+        "generated_at": "2026-12-27T19:00:19.826204+00:00"
+      },
+      "last_forecast": {
+        "version": "TRAG-24-1.0",
+        "score": [
+          0,
+          1
+        ],
+        "model_version": "TRAG-24-2.0",
+        "score_correlation": -0.02836469834157168,
+        "baseline_score": [
+          1,
+          1
+        ],
+        "baseline_expected_goals": [
+          1.08,
+          1.76
+        ],
+        "expected_goals": [
+          0.93,
+          1.79
+        ],
+        "data_through": "2026-12-26",
+        "home_recent_goals": [
+          0.6,
+          2.4
+        ],
+        "away_recent_goals": [
+          2.2,
+          1.4
+        ],
+        "context": {
+          "version": 1,
+          "home": {
+            "played": 17,
+            "points_per_game": 0.76,
+            "last_five": [
+              "N",
+              "N",
+              "I",
+              "I",
+              "I"
+            ],
+            "scored_per_game": 0.88,
+            "conceded_per_game": 1.59,
+            "days_since_competition_match": 4
+          },
+          "away": {
+            "played": 16,
+            "points_per_game": 2.31,
+            "last_five": [
+              "N",
+              "N",
+              "N",
+              "P",
+              "P"
+            ],
+            "scored_per_game": 1.75,
+            "conceded_per_game": 0.88,
+            "days_since_competition_match": 10
+          },
+          "head_to_head_count": 0,
+          "last_head_to_head": null,
+          "scope": "same_competition_current_season"
+        },
+        "source": "Football data provided by the Football-Data.org API",
+        "source_url": "https://www.football-data.org/",
+        "generated_at": "2026-12-27T19:00:19.826204+00:00"
+      },
+      "pre_match_review": {
+        "checked_at": "2026-12-27T19:01:04.511Z",
+        "facts": [
+          {
+            "summary": "Arbeloa je posle poraza 0:4 od Brajtona ocenio da je to bila najlošija utakmica Fulama ove sezone, uz brojna odsustva, i najavio pripremu za Arsenal.",
+            "url": "https://www.fulhamfc.com/news/2026/december/26/post-brighton-press-conference/",
+            "published_at": "2026-12-26"
+          },
+          {
+            "summary": "Klub je saopštio da povreda Josha Kinga utiče na dostupnost igrača i u januaru.",
+            "url": "https://www.fulhamfc.com/news/2026/december/26/mr-khans-programme-notes/",
+            "published_at": "2026-12-26"
+          },
+          {
+            "summary": "Arsenal 27.12. gostuje Palaceu; do meča sa Fulamom ima tri kalendarska dana, dok Fulam ima četiri. Proračun trenutno koristi podatke do 26.12.",
+            "url": "https://www.arsenal.com/feature/all-the-key-dates-for-your-202627-diary-ai6qf7J3rIW0",
+            "published_at": "2026-06-16"
+          }
+        ],
+        "assessment": "Arsenal ima bolji sezonski napadački i odbrambeni učinak, dok Fulam u poslednjih pet utakmica prima prosečno 2,4 gola. Domaći teren i nešto duži odmor Fulama su protivargumenti. Konačni sastavi i potvrđeni napredni premeč podaci za ovaj duel još nedostaju; proračun će proći obnovu kada bude imao sveže rezultate."
+      }
     }
   },
   "fixture_schedule": {
     "version": 1,
     "source": "Football data provided by the Football-Data.org API",
-    "generated_at": "2026-12-27T16:30:38.280657+00:00",
+    "generated_at": "2026-12-27T19:00:19.826204+00:00",
     "fixtures": [
-      {
-        "id": 560704,
-        "league": "Premijer liga",
-        "kickoff": "2026-12-27T19:00:00+00:00",
-        "home": "Crystal Palace",
-        "away": "Arsenal",
-        "home_keys": [
-          "crystal palace"
-        ],
-        "away_keys": [
-          "arsenal"
-        ]
-      },
       {
         "id": 560716,
         "league": "Premijer liga",

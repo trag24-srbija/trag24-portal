@@ -169,6 +169,15 @@
       ],
       "information": [
         {
+          "kind": "injury",
+          "label": "Povrede i izostanci",
+          "subject": "Chelsea",
+          "summary": "Chelsea ima povrede i suspenzije koje treba pratiti pred susret protiv Coventry City-ja.",
+          "source_url": "https://www.sportsmole.co.uk/football/coventry-city/injury-news/team-news/coventry-vs-chelsea-injury-suspension-list-predicted-xis_611811.html",
+          "source_published_at": "2026-12-26T14:00:00+00:00",
+          "evidence_id": "e0b103faeb80f646"
+        },
+        {
           "kind": "lineup_expected",
           "label": "Očekivani sastav",
           "subject": "Chelsea",
@@ -221,16 +230,17 @@
         "https://www.chelseafc.com/en/news/article/xabi-alonso-confirms-chelsea-team-news-for-coventry": "Chelsea FC",
         "https://www.chelseafc.com/en/news/article/chelsea-vs-coventry-key-statistics-and-facts": "Chelsea FC",
         "https://www.sportsmole.co.uk/football/chelsea/predicted-lineups/jp-morgan-reunite-how-chelsea-could-line-up-against-coventry_611812.html": "Sports Mole",
-        "https://www.fantasyfootballscout.co.uk/2026/12/26/coventry-v-chelsea-predicted-line-ups-fpl-team-news": "Fantasy Football Scout"
+        "https://www.fantasyfootballscout.co.uk/2026/12/26/coventry-v-chelsea-predicted-line-ups-fpl-team-news": "Fantasy Football Scout",
+        "https://www.sportsmole.co.uk/football/coventry-city/injury-news/team-news/coventry-vs-chelsea-injury-suspension-list-predicted-xis_611811.html": "Sports Mole"
       },
       "region": "Svet",
       "social_description": "Xabi Alonso — Xabi Alonso je dao najnovije informacije o povredama Joao Pedra, Reece Jamesa i Jorrela Hatea pred utakmicu sa Coventryjem. Povrede i izostanci: Chelsea ima povređene Joao Pedra, Reece Jamesa i Jorrela Hatea.",
-      "updated_at": "2026-12-26T23:29:16+00:00",
+      "updated_at": "2026-12-27T00:39:26+00:00",
       "latest_update": {
-        "title": "Coventry City dočekuje Chelsea uz potvrđene povrede i predviđene početne postave",
-        "summary": "Fantasy Football Scout predviđa početne postave Coventry Cityja i Chelseaja.",
-        "source_url": "https://www.fantasyfootballscout.co.uk/2026/12/26/coventry-v-chelsea-predicted-line-ups-fpl-team-news",
-        "source_published_at": "2026-12-26T09:48:24+00:00"
+        "title": "Coventry City i Chelsea – sastavi, povrede, atmosfera na dan utakmice",
+        "summary": "Chelsea ima povrede i suspenzije koje treba pratiti pred susret protiv Coventry City-ja.",
+        "source_url": "https://www.sportsmole.co.uk/football/coventry-city/injury-news/team-news/coventry-vs-chelsea-injury-suspension-list-predicted-xis_611811.html",
+        "source_published_at": "2026-12-26T14:00:00+00:00"
       }
     },
     {
@@ -705,7 +715,7 @@
     }
   ],
   "ai_check": {
-    "fingerprint": "86ac0f8eb75017bdf6fb87bf80612daeea83dc184735228fc8adc5978130ede5",
-    "checked_at": "2026-12-26T23:29:16+00:00"
+    "fingerprint": "858a3a2ba3420c43a28ab05ad2a469decbd7413b0a255d694178b13bdf1f595d",
+    "checked_at": "2026-12-27T00:39:26+00:00"
   }
 }

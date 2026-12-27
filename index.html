@@ -186,6 +186,7 @@ if ('serviceWorker' in navigator) {
   .insider-brief h4 { font-size: .95rem; margin: 12px 0 4px; }
   .insider-brief p { margin: 0 0 8px; }
   .insider-brief a { font-size: .8rem; text-decoration: underline; }
+.forecast-parameters{margin:12px 0;padding:12px;background:#fffdf8;border:1px solid #cfb57b;border-radius:10px;color:#17253b;font-size:13px;line-height:1.4;min-width:0}.forecast-parameters h4{font-size:15px;margin:0 0 8px;letter-spacing:0}.forecast-parameters h5{font-size:13px;margin:12px 0 5px}.forecast-parameters p{margin:6px 0!important;font-size:12px;font-weight:500;color:#4d5d71}.forecast-weight{display:grid;grid-template-columns:minmax(0,1fr) 62px;gap:4px 8px;align-items:center;padding:5px 0;border-bottom:1px solid #ece7db}.forecast-weight strong{font-size:13px}.forecast-weight b{text-align:right;font-variant-numeric:tabular-nums}.forecast-weight-line{grid-column:1/-1;height:4px;background:#e9e3d4;border-radius:4px;overflow:hidden}.forecast-weight-line i{display:block;height:100%;background:#99722e;border-radius:4px}.forecast-compare{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr);gap:0;font-size:12px}.forecast-compare>*{min-width:0;padding:5px 3px;border-bottom:1px solid #e5e1d7;overflow-wrap:anywhere}.forecast-compare>*:nth-child(3n+2),.forecast-compare>*:nth-child(3n+3){text-align:center;font-variant-numeric:tabular-nums}.forecast-compare b{color:#394d66}.forecast-context{padding:7px 8px;border-radius:6px;background:#edf2f7;font-size:12px;font-weight:600}.forecast-outcomes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:9px 0}.forecast-outcome{background:#fff8e5;border:1px solid #d4be85;padding:8px 3px;border-radius:7px;text-align:center}.forecast-outcome[data-top=true]{background:#dfeddf;border-color:#5f9274}.forecast-outcome small,.forecast-outcome strong{display:block}.forecast-outcome small{font-size:11px;line-height:1.2}.forecast-outcome strong{font-size:18px;font-variant-numeric:tabular-nums}.forecast-method{font-size:12px;margin-top:8px}.forecast-method summary{cursor:pointer;font-weight:700;color:#4b3b19}.forecast-method p{font-size:12px;line-height:1.45}.insider-risk-grid{grid-template-columns:1fr}.insider-risk>summary{font-weight:800;color:#17253b;cursor:pointer;font-size:14px}.insider-risk-cell small{font-size:12px}.insider-forecast p.forecast-result-note{font-size:13px;line-height:1.3}.insider-forecast .forecast-parameters p{font-size:12px}@media(max-width:380px){.forecast-parameters{padding:9px}.forecast-outcome strong{font-size:15px}.forecast-compare{font-size:11px}}
   .insider-forecast { margin: 14px 0 6px; padding: 12px 14px; color: #101a2b; border: 1px solid #b18b3e; border-radius: 10px; background: linear-gradient(115deg,#e8bb65,#ffebac 54%,#e8b65c); }
 
   .insider-risk { margin-top: 12px; padding: 10px; border: 1px solid #b18b3e; border-radius: 9px; background: #fffaf0; }
@@ -1121,13 +1122,14 @@ function insiderRiskSignals(detail, forecast, probabilities) {
   return rows;
 }
 function addInsiderRisk(panel, detail, forecast, probabilities) {
-  const block=document.createElement('section');
+  const block=document.createElement('details');
   block.className='insider-risk';
-  const h=document.createElement('h4');
-  h.textContent='⚠ TRAG 24 – ALARM RIZIKA';
+  const h=document.createElement('summary');
+  const riskRows=insiderRiskSignals(detail,forecast,probabilities);
+  h.textContent='⚠ 6 signala rizika · '+riskRows.filter(r=>r.state==='signal').length+' upozorenja';
   const grid=document.createElement('div');
   grid.className='insider-risk-grid';
-  for (const row of insiderRiskSignals(detail,forecast,probabilities)) {
+  for (const row of riskRows) {
     const cell=document.createElement('div');cell.className='insider-risk-cell';cell.dataset.state=row.state;
     const label=document.createElement('strong');
     label.textContent=(row.state==='signal'?'⚠ ':row.state==='info'?'● ':'? ')+row.label;
@@ -1143,7 +1145,7 @@ function addInsiderFactors(panel, detail, forecast) {
   const block = document.createElement('details');
   block.className = 'insider-factors';
   const toggle = document.createElement('summary');
-  toggle.textContent = 'Dodatni faktori pred meč';
+  toggle.textContent = 'Detaljna statistika i kontekst';
   block.append(toggle);
   const row = text => { const p = document.createElement('p'); p.textContent = text; block.append(p); };
   const stats = forecast.context;
@@ -1187,6 +1189,28 @@ function addInsiderFactors(panel, detail, forecast) {
   row('Stvarni xG iz šuteva, šutevi i vremenski uslovi nisu uključeni bez odgovarajućih proverljivih podataka. Motivi i taktika nisu izmišljeni brojčani faktori.');
   row('Bodovi, forma, odmor i međusobni susreti odnose se na tekuće takmičenje, ne zvaničnu tabelu ni ukupno opterećenje. ' + (forecast.model_version === 'TRAG-24-2.0' ? 'Ovi statistički pokazatelji uz ocenu snage ekipa ulaze u kalibrisani model 2.0. Izjave, povrede i sastavi ostaju proverljivi kontekst.' : 'Kod osnovnog modela ovi dodatni faktori služe kao kontekst.'));
   panel.append(block);
+}
+
+function addForecastParameterSummary(panel, forecast, enhanced, editorialContext='') {
+  const section=document.createElement('section');section.className='forecast-parameters';
+  const make=(tag,t,cls)=>{const n=document.createElement(tag);if(t!==null)n.textContent=t;if(cls)n.className=cls;return n};
+  section.append(make('h4','1. Kako računamo prognozu'));
+  section.append(make('p','Osnovne težine modela; nisu procenti pogodaka.'));
+  const weights=enhanced?[[50,'Golovi ekipa tokom sezone'],[28.6,'Prosek golova lige'],[12.8,'Forma: poslednjih 5 mečeva'],[8.6,'Domaći / gostujući teren']]:[[45,'Domaći / gostujući teren'],[35,'Forma: poslednjih 5 mečeva'],[20,'Prosek golova lige']];
+  for(const [weight,name] of weights){const row=make('div',null,'forecast-weight'),line=make('span',null,'forecast-weight-line'),bar=make('i',null);bar.style.width=weight+'%';line.append(bar);row.append(make('strong',name),make('b',String(weight).replace('.',',')+'%'),line);section.append(row)}
+  if(enhanced)section.append(make('p','Dodatno: snaga protivnika, bodovi, odmor, međusobni dueli i korekcija malog broja golova. Bez fiksnih procentualnih težina.'));
+  section.append(make('h5','2. Podaci za ovaj meč'));
+  const ctx=forecast.context,fmt=x=>Number.isFinite(x)?x.toFixed(2).replace('.',','):'—',form=t=>Array.isArray(t?.last_five)?t.last_five.join(' '):'—',n=t=>Number.isInteger(t)?String(t):'—',team=ctx?.home&&ctx?.away;
+  const grid=make('div',null,'forecast-compare');for(const header of ['Parametar','Domaćin','Gost'])grid.append(make('b',header));
+  const row=(label,x,y)=>{grid.append(make('span',label),make('strong',x),make('strong',y))};
+  row('Očekivani golovi',fmt(forecast.expected_goals?.[0]),fmt(forecast.expected_goals?.[1]));
+  if(team){const h=ctx.home,a=ctx.away;row('Poslednjih 5',form(h),form(a));row('Dati golovi/meč',fmt(h.scored_per_game),fmt(a.scored_per_game));row('Primljeni/meč',fmt(h.conceded_per_game),fmt(a.conceded_per_game));row('Bodovi/meč',fmt(h.points_per_game),fmt(a.points_per_game));row('Odmor u ligi (dani)',n(h.days_since_competition_match),n(a.days_since_competition_match))}
+  section.append(grid);
+  if(team)section.append(make('p','P = pobeda, N = nerešeno, I = poraz. Brojke su za tekuće takmičenje.'));
+  else section.append(make('p','Detaljna statistika nije dostupna.'));
+  section.append(make('h5','3. Sastav i rizici'));
+  section.append(make('div',editorialContext||'Izjave trenera, sastavi, izostanci i taktika: provereni kontekst, ne numerička korekcija. Nedostupne podatke označavamo.', 'forecast-context'));
+  panel.append(section);
 }
 
 function addInsiderBrief(card, detail, sources) {
@@ -1268,10 +1292,10 @@ function addInsiderBrief(card, detail, sources) {
     const primary = balanced ? probabilities.topScores[0] : {score:probabilities.bestScores[ranked[0].i],probability:probabilities.bestScoreProbabilities[ranked[0].i]};
     const displayedScores = [primary,...probabilities.topScores.filter(z=>z.score[0]!==primary.score[0]||z.score[1]!==primary.score[1]).slice(0,2)];
     outcome.textContent = primary.score.join(' : ');
-    const distribution = document.createElement('p');
-    distribution.textContent = (balanced?'Izjednačena procena · ':'Glavni ishod: '+labels[ranked[0].i]+' · ') + 'Verovatnoće ishoda 1/X/2: ' + labels.map((label, i) => label + ': ' + pct(probabilities.outcomes[i])).join(' · ');
+    const distribution = document.createElement('div');distribution.className='forecast-outcomes';
+    for(const [i,label] of labels.entries()){const cell=document.createElement('div');cell.className='forecast-outcome';cell.dataset.top=String(!balanced&&i===ranked[0].i);const l=document.createElement('small');l.textContent=label;const v=document.createElement('strong');v.textContent=pct(probabilities.outcomes[i]);cell.append(l,v);distribution.append(cell);}
     const result = document.createElement('p');
-    result.textContent = (balanced?'Najverovatniji pojedinačni rezultat':'Najverovatniji tačan rezultat u kategoriji '+labels[ranked[0].i])+' · '+pct(primary.probability)+'.';
+    result.className='forecast-result-note';result.textContent=(balanced?'Izjednačena procena':labels[ranked[0].i])+' · Tačan rezultat: '+pct(primary.probability)+'.';
     const alternatives = document.createElement('div');
     alternatives.className = 'insider-top-scores';
     const headline = document.createElement('h4');headline.textContent = 'Glavni predlog i dve alternative';
@@ -1300,13 +1324,15 @@ function addInsiderBrief(card, detail, sources) {
     source.textContent = forecast.source;
     s.append(source);
     info.textContent = 'Približne verovatnoće, ne siguran rezultat. Kada postoji vodeća kategorija 1/X/2 (prednost najmanje 3 procentna poena), glavni rezultat je najverovatniji tačan rezultat unutar nje. Kod izjednačene procene prikazuje se najverovatniji pojedinačni rezultat. Dve alternative mogu pripadati drugim ishodima. Procenti ishoda i tačnog rezultata nisu isti. Izjave trenera i izostanci daju dodatni kontekst bez izmišljanja brojčanog uticaja.';
-    panel.append(outcome, result, alternatives, distribution);
+    panel.append(outcome, result, distribution, alternatives);
+    addForecastParameterSummary(panel,forecast,enhanced);
     addInsiderRisk(panel, detail, forecast, probabilities);
-    panel.append(details, s, info);
+    const method=document.createElement('details');method.className='forecast-method';
+    const methodTitle=document.createElement('summary');methodTitle.textContent='Metodologija i izvori';method.append(methodTitle,details,s,info);panel.append(method);
     if (enhanced) {
       const calibration = document.createElement('p');
       calibration.textContent = 'Model 2.0 testiran na pet sezona: na nezavisnoj sezoni 157/1.337 tačnih rezultata i 688/1.337 ishoda, osnovni model 152 i 670. Poboljšanje nije zagarantovano u svakoj ligi. Istorijski rezultati: ';
-      const href = document.createElement('a'); href.href='https://github.com/openfootball/football.json'; href.target='_blank'; href.rel='noopener noreferrer'; href.textContent='OpenFootball'; calibration.append(href); panel.append(calibration);
+      const href = document.createElement('a'); href.href='https://github.com/openfootball/football.json'; href.target='_blank'; href.rel='noopener noreferrer'; href.textContent='OpenFootball'; calibration.append(href); method.append(calibration);
     }
     addInsiderFactors(panel, detail, forecast);
   } else {

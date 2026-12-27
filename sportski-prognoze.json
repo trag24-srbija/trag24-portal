@@ -674,7 +674,14 @@
           }
         ],
         "assessment": "Napadačka efikasnost gostiju i ranjivost domaće odbrane podržavaju statističku prednost Čelsija, ali slaba gostujuća forma i izostanci u odbrani povećavaju neizvesnost. Pobeda gosta nije snažan zaključak; sastavi još nisu potvrđeni."
-      }
+      },
+      "actual_score": [
+        1,
+        3
+      ],
+      "result_source": "https://www.football-data.org/",
+      "exact_hit": false,
+      "baseline_exact_hit": false
     },
     "si-4a82dbd7cef8e998": {
       "home": "Tottenham",
@@ -1607,6 +1614,172 @@
           }
         ],
         "assessment": "Hal je u poslednjih pet ligaških mečeva postizao 1,4 i primao 0,8 golova po meču, dok je Lids postizao i primao po 1,0. Lids ima bolji sezonski prosek bodova (1,59 prema 1,47) i primljenih golova (0,82 prema 1,00), ali model očekuje nešto više golova domaćina (1,29 prema 1,02). Obe ekipe imaju tri kalendarska dana odmora; suspenzije i povrede Hala predstavljaju dodatni rizik, a Farke skreće pažnju na realizaciju i pozicioniranje. Potvrđeni sastavi, pouzdani napredni pokazatelji i noviji međusobni dueli nisu dostupni u modelu. Brojčani rezultat je nepromenjena statistička procena."
+      }
+    },
+    "si-6679e06f4a2e33fe": {
+      "home": "Tottenham",
+      "away": "Brighton Hove",
+      "league": "Premijer liga",
+      "kickoff": "2026-12-29T19:30:00+00:00",
+      "first_forecast": {
+        "version": "TRAG-24-1.0",
+        "score": [
+          1,
+          1
+        ],
+        "model_version": "TRAG-24-2.0",
+        "score_correlation": -0.02836469834157168,
+        "baseline_score": [
+          0,
+          1
+        ],
+        "baseline_expected_goals": [
+          0.98,
+          1.39
+        ],
+        "expected_goals": [
+          0.98,
+          1.43
+        ],
+        "data_through": "2026-12-26",
+        "home_recent_goals": [
+          0.8,
+          1.2
+        ],
+        "away_recent_goals": [
+          2,
+          0.2
+        ],
+        "context": {
+          "version": 1,
+          "home": {
+            "played": 17,
+            "points_per_game": 1.35,
+            "last_five": [
+              "N",
+              "N",
+              "I",
+              "I",
+              "P"
+            ],
+            "scored_per_game": 1.06,
+            "conceded_per_game": 1,
+            "days_since_competition_match": 3
+          },
+          "away": {
+            "played": 17,
+            "points_per_game": 1.94,
+            "last_five": [
+              "N",
+              "N",
+              "P",
+              "P",
+              "P"
+            ],
+            "scored_per_game": 2.12,
+            "conceded_per_game": 0.65,
+            "days_since_competition_match": 3
+          },
+          "head_to_head_count": 0,
+          "last_head_to_head": null,
+          "scope": "same_competition_current_season"
+        },
+        "source": "Football data provided by the Football-Data.org API",
+        "source_url": "https://www.football-data.org/",
+        "generated_at": "2026-12-27T16:00:38.912610+00:00"
+      },
+      "last_forecast": {
+        "version": "TRAG-24-1.0",
+        "score": [
+          1,
+          1
+        ],
+        "model_version": "TRAG-24-2.0",
+        "score_correlation": -0.02836469834157168,
+        "baseline_score": [
+          0,
+          1
+        ],
+        "baseline_expected_goals": [
+          0.98,
+          1.39
+        ],
+        "expected_goals": [
+          0.98,
+          1.43
+        ],
+        "data_through": "2026-12-26",
+        "home_recent_goals": [
+          0.8,
+          1.2
+        ],
+        "away_recent_goals": [
+          2,
+          0.2
+        ],
+        "context": {
+          "version": 1,
+          "home": {
+            "played": 17,
+            "points_per_game": 1.35,
+            "last_five": [
+              "N",
+              "N",
+              "I",
+              "I",
+              "P"
+            ],
+            "scored_per_game": 1.06,
+            "conceded_per_game": 1,
+            "days_since_competition_match": 3
+          },
+          "away": {
+            "played": 17,
+            "points_per_game": 1.94,
+            "last_five": [
+              "N",
+              "N",
+              "P",
+              "P",
+              "P"
+            ],
+            "scored_per_game": 2.12,
+            "conceded_per_game": 0.65,
+            "days_since_competition_match": 3
+          },
+          "head_to_head_count": 0,
+          "last_head_to_head": null,
+          "scope": "same_competition_current_season"
+        },
+        "source": "Football data provided by the Football-Data.org API",
+        "source_url": "https://www.football-data.org/",
+        "generated_at": "2026-12-27T16:00:38.912610+00:00"
+      },
+      "pre_match_review": {
+        "checked_at": "2026-12-27T16:02:17.623Z",
+        "facts": [
+          {
+            "summary": "Hürzeler je najavio da kapiten Lewis Dunk propušta praznične mečeve i da povratak očekuje početkom januara.",
+            "url": "https://www.brightonandhovealbion.com/media-article/fulham-team-news-update-on-dunk-mitoma-and-tzimas-december-2026",
+            "published_at": "2026-12-23T20:00:00Z"
+          },
+          {
+            "summary": "De Zerbi je 26.12. rekao da Marmoush nije igrao protiv Bornmuta zbog fizičke pripreme i da bi mogao početi narednu utakmicu; sastav nije potvrđen.",
+            "url": "https://www.tottenhamhotspur.com/news/1272210/roberto-de-zerbi-on-omar-marmoush-absence-against-bournemouth",
+            "published_at": "2026-12-26"
+          },
+          {
+            "summary": "Hürzeler nakon 4:0 protiv Fulama ističe učinak u posedu, tranziciji i prekidima; Mitoma je odradio dva ekipna treninga, bez datuma povratka na teren.",
+            "url": "https://www.brightonandhovealbion.com/media-article/every-word-from-fabian-hurzelers-fulham-press-conference-december-26-2026",
+            "published_at": "2026-12-26T17:50:00Z"
+          },
+          {
+            "summary": "De Zerbi je posle 1:0 protiv Bornmuta ocenio da Totenhem mora bolje koristiti šanse i završne pasove.",
+            "url": "https://www.tottenhamhotspur.com/news/1272248/spurs-1-0-bournemouth-every-word-of-robertos-post-match-press-conference",
+            "published_at": "2026-12-26"
+          }
+        ],
+        "assessment": "Brajton je osvojio tri uzastopne ligaške pobede, u poslednjih pet mečeva primao 0,2 gola po utakmici i davao 2,0; Totenhem u istom periodu 0,8 i 1,2. Sezonski učinak gostiju je bolji, ali Totenhem igra kod kuće i upravo je prekinuo niz bez pobede. Odmor je isti (tri kalendarska dana); izostanak Dunka i neizvesni povratak Mitome/Marmousha mogu promeniti tok igre. Potvrđeni sastavi i precizni uporedivi napredni podaci i međusobni dueli nisu dostupni. Brojčana procena ostaje zasnovana na zvaničnim rezultatima."
       }
     }
   },

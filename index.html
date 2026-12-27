@@ -208,6 +208,7 @@ if ('serviceWorker' in navigator) {
   .insider-factors p { margin: 8px 0; }
   .insider-brief .insider-interpretation { border-top: 1px solid #b49a5c; padding-top: 6px; }
   #sports-insider-description { margin: 0 0 14px; color: #46546b; font-size: .92rem; }
+  .insider-top-scores{background:#fff9e8;border:1px solid #c3a568;border-radius:10px;padding:10px 12px;margin:12px 0;color:#101b2c}.insider-top-scores h4{font-size:.92rem;margin:0 0 8px}.insider-top-row{display:grid;grid-template-columns:55px minmax(40px,1fr) 58px;gap:8px;align-items:center;margin:6px 0}.insider-top-row strong,.insider-top-row b{font-size:.94rem}.insider-top-row b{text-align:right}.insider-top-track{display:block;background:#e8dfc9;height:9px;border-radius:8px;overflow:hidden}.insider-top-track span{height:100%;display:block;background:#a08748;border-radius:8px}.insider-top-track .insider-top-primary{background:#176b4a}.insider-top-scores p{font-size:.78rem;margin:6px 0 0}
   #coach-interviews {background:#fff;border:1px solid #d8c18b;border-radius:12px;padding:13px 14px;margin:0 0 18px;color:#101b2c} #coach-interviews h2{font-size:1rem;margin:0 0 4px;color:#101b2c;font-weight:850} #coach-interviews .coach-caption{font-size:.8rem;color:#526276;margin:0 0 7px} #coach-interviews article{border-top:1px solid #ece7db;padding:9px 0} #coach-interviews article:first-of-type{border-top:0} #coach-interviews .coach-meta{font-size:.78rem;color:#74551c;font-weight:750;margin-bottom:3px} #coach-interviews .coach-summary{font-size:.9rem;font-weight:650;margin:0 0 3px;line-height:1.42} #coach-interviews a{font-size:.82rem;color:#9b1630;font-weight:750} #coach-interviews details summary{cursor:pointer;font-weight:800;color:#74551c;font-size:.85rem;padding:9px 0 0} #coach-interviews[hidden]{display:none}
 </style>
 </head><body>
@@ -1040,7 +1041,7 @@ function insiderOutcomeProbabilities(expectedGoals, score, rho = 0) {
     i===0 && j===1 ? 1+home*rho : i===1 && j===0 ? 1+away*rho :
     i===1 && j===1 ? 1-rho : 1;
   const outcomes = [0, 0, 0];
-  const bestScores = [null, null, null], bestMasses = [-1, -1, -1];
+  const bestScores = [null, null, null], bestMasses = [-1, -1, -1], topScores = [];
   let total = 0;
   for (let i = 0; i < distributions[0].length; i++) {
     for (let j = 0; j < distributions[1].length; j++) {
@@ -1049,10 +1050,16 @@ function insiderOutcomeProbabilities(expectedGoals, score, rho = 0) {
       outcomes[category] += p;
       if (p > bestMasses[category]) { bestMasses[category] = p; bestScores[category] = [i,j]; }
       total += p;
+      if (topScores.length < 3 || p > topScores[topScores.length-1].mass) {
+        topScores.push({score:[i,j],mass:p});
+        topScores.sort((a,b)=>b.mass-a.mass || a.score[0]-b.score[0] || a.score[1]-b.score[1]);
+        if (topScores.length > 3) topScores.pop();
+      }
     }
   }
   return {
     outcomes: outcomes.map(p => p / total),
+    topScores: topScores.map(x=>({score:x.score,probability:x.mass/total})),
     bestScores, bestScoreProbabilities: bestMasses.map(p => p / total),
     scoreProbability: distributions[0][score[0]] * distributions[1][score[1]] * adjust(score[0],score[1]) / total
   };
@@ -1258,13 +1265,26 @@ function addInsiderBrief(card, detail, sources) {
     const outcome = document.createElement('strong');
     outcome.className = 'insider-forecast-score';
     const balanced = ranked[0].p - ranked[1].p < 0.03;
-    outcome.textContent = balanced ? 'Izjednačena procena' : labels[ranked[0].i];
+    outcome.textContent = probabilities.topScores[0].score.join(' : ');
     const distribution = document.createElement('p');
-    distribution.textContent = labels.map((label, i) => label + ': ' + pct(probabilities.outcomes[i])).join(' · ');
+    distribution.textContent = 'Verovatnoće ishoda 1/X/2: ' + labels.map((label, i) => label + ': ' + pct(probabilities.outcomes[i])).join(' · ');
     const result = document.createElement('p');
-    const selectedScore = balanced ? forecast.score : probabilities.bestScores[ranked[0].i];
-    const selectedProbability = balanced ? probabilities.scoreProbability : probabilities.bestScoreProbabilities[ranked[0].i];
-    result.textContent = (balanced ? 'Pojedinačni rezultat pri neizvesnom ishodu: ' : 'Prognozirani rezultat uz glavni ishod: ') + selectedScore.join(' : ') + ' (ukupna verovatnoća oko ' + pct(selectedProbability) + ').';
+    result.textContent = 'Najverovatniji pojedinačni rezultat · '+pct(probabilities.topScores[0].probability)+'.';
+    const alternatives = document.createElement('div');
+    alternatives.className = 'insider-top-scores';
+    const headline = document.createElement('h4');headline.textContent = 'Tri najverovatnija rezultata';
+    alternatives.append(headline);
+    for(const [i,item] of probabilities.topScores.entries()){
+      const row=document.createElement('div');row.className='insider-top-row';
+      const label=document.createElement('strong');label.textContent=item.score.join(' : ');
+      const track=document.createElement('span');track.className='insider-top-track';
+      const bar=document.createElement('span');bar.style.width=(100*item.probability)+'%';bar.className=i===0?'insider-top-primary':'';
+      track.append(bar);
+      const value=document.createElement('b');value.textContent=pct(item.probability);
+      row.append(label,track,value);alternatives.append(row);
+    }
+    const coverage=document.createElement('p');coverage.textContent='Zbir verovatnoća ova tri rezultata: '+pct(probabilities.topScores.reduce((n,x)=>n+x.probability,0))+'.';
+    alternatives.append(coverage);
     const details = document.createElement('p');
     details.textContent = 'Očekivani golovi modela: ' + forecast.expected_goals.map(n => n.toFixed(2).replace('.', ',')).join(' : ') +
       (enhanced ? '. Model 2.0: osnovne težine 8,6% domaći/gostujući učinak, 12,8% poslednjih pet mečeva, 28,6% prosek lige, 50,0% sezonski golovi ekipa; dodatno kalibrisana snaga protivnika, bodovi, odmor, prethodni međusobni meč i korekcija niskih rezultata.' :
@@ -1277,8 +1297,8 @@ function addInsiderBrief(card, detail, sources) {
     source.rel = 'noopener noreferrer';
     source.textContent = forecast.source;
     s.append(source);
-    info.textContent = 'Približne verovatnoće, ne siguran rezultat. Kada postoji glavni ishod, prikazujemo najverovatniji rezultat unutar tog ishoda. Originalna pojedinačna prognoza i učinak ostaju posebno u istoriji. Izjave trenera i izostanci daju dodatni kontekst bez izmišljanja brojčanog uticaja.';
-    panel.append(outcome, distribution, result);
+    info.textContent = 'Približne verovatnoće, ne siguran rezultat. Glavni rezultat je statistički najverovatniji pojedinačni rezultat, bez prilagođavanja kategoriji 1/X/2. Verovatnoće ishoda su zbirovi svih mogućih rezultata, zato najverovatniji rezultat i vodeća kategorija mogu biti različiti. Izjave trenera i izostanci daju dodatni kontekst bez izmišljanja brojčanog uticaja.';
+    panel.append(outcome, result, alternatives, distribution);
     addInsiderRisk(panel, detail, forecast, probabilities);
     panel.append(details, s, info);
     if (enhanced) {

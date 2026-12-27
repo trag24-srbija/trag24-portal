@@ -2452,6 +2452,167 @@
         ],
         "assessment": "Arsenal ima bolji sezonski napadački i odbrambeni učinak, dok Fulam u poslednjih pet utakmica prima prosečno 2,4 gola. Domaći teren i nešto duži odmor Fulama su protivargumenti. Konačni sastavi i potvrđeni napredni premeč podaci za ovaj duel još nedostaju; proračun će proći obnovu kada bude imao sveže rezultate."
       }
+    },
+    "si-0cd25eb917bc02fe": {
+      "home": "Crystal Palace",
+      "away": "Bournemouth",
+      "league": "Premijer liga",
+      "kickoff": "2026-12-30T19:30:00+00:00",
+      "first_forecast": {
+        "version": "TRAG-24-1.0",
+        "score": [
+          1,
+          1
+        ],
+        "model_version": "TRAG-24-2.0",
+        "score_correlation": -0.02836469834157168,
+        "baseline_score": [
+          1,
+          1
+        ],
+        "baseline_expected_goals": [
+          1.74,
+          1.59
+        ],
+        "expected_goals": [
+          1.38,
+          1.65
+        ],
+        "data_through": "2026-12-26",
+        "home_recent_goals": [
+          2,
+          2.2
+        ],
+        "away_recent_goals": [
+          0.4,
+          1.6
+        ],
+        "context": {
+          "version": 1,
+          "home": {
+            "played": 16,
+            "points_per_game": 0.75,
+            "last_five": [
+              "I",
+              "I",
+              "N",
+              "P",
+              "N"
+            ],
+            "scored_per_game": 1.38,
+            "conceded_per_game": 2.38,
+            "days_since_competition_match": 10
+          },
+          "away": {
+            "played": 17,
+            "points_per_game": 1.35,
+            "last_five": [
+              "N",
+              "I",
+              "I",
+              "N",
+              "I"
+            ],
+            "scored_per_game": 1.29,
+            "conceded_per_game": 1.35,
+            "days_since_competition_match": 4
+          },
+          "head_to_head_count": 0,
+          "last_head_to_head": null,
+          "scope": "same_competition_current_season"
+        },
+        "source": "Football data provided by the Football-Data.org API",
+        "source_url": "https://www.football-data.org/",
+        "generated_at": "2026-12-27T19:30:12.660900+00:00"
+      },
+      "last_forecast": {
+        "version": "TRAG-24-1.0",
+        "score": [
+          1,
+          1
+        ],
+        "model_version": "TRAG-24-2.0",
+        "score_correlation": -0.02836469834157168,
+        "baseline_score": [
+          1,
+          1
+        ],
+        "baseline_expected_goals": [
+          1.74,
+          1.59
+        ],
+        "expected_goals": [
+          1.38,
+          1.65
+        ],
+        "data_through": "2026-12-26",
+        "home_recent_goals": [
+          2,
+          2.2
+        ],
+        "away_recent_goals": [
+          0.4,
+          1.6
+        ],
+        "context": {
+          "version": 1,
+          "home": {
+            "played": 16,
+            "points_per_game": 0.75,
+            "last_five": [
+              "I",
+              "I",
+              "N",
+              "P",
+              "N"
+            ],
+            "scored_per_game": 1.38,
+            "conceded_per_game": 2.38,
+            "days_since_competition_match": 10
+          },
+          "away": {
+            "played": 17,
+            "points_per_game": 1.35,
+            "last_five": [
+              "N",
+              "I",
+              "I",
+              "N",
+              "I"
+            ],
+            "scored_per_game": 1.29,
+            "conceded_per_game": 1.35,
+            "days_since_competition_match": 4
+          },
+          "head_to_head_count": 0,
+          "last_head_to_head": null,
+          "scope": "same_competition_current_season"
+        },
+        "source": "Football data provided by the Football-Data.org API",
+        "source_url": "https://www.football-data.org/",
+        "generated_at": "2026-12-27T19:30:12.660900+00:00"
+      },
+      "pre_match_review": {
+        "checked_at": "2026-12-27T19:30:55.404Z",
+        "facts": [
+          {
+            "summary": "Marco Rose je rekao da Evanilson može ponovo biti starter u sredu ako dobro trenira; protiv Totenhema počeo je na klupi.",
+            "url": "https://www.fantasyfootballscout.co.uk/2026/12/27/fpl-notes-rose-on-benching-evanilson-if-hell-start-in-gameweek-18",
+            "published_at": "2026-12-27"
+          },
+          {
+            "summary": "Adrien Truffert izostaje zbog petog žutog kartona.",
+            "url": "https://www.sportsmole.co.uk/football/bournemouth/news/bournemouth-dealt-early-blow-ahead-of-palace-clash-as-key-defender-receives-ban_611847.html",
+            "published_at": "2026-12-26"
+          },
+          {
+            "summary": "Bornmut je izgubio 0:1 od Totenhema 26.12. i do meča sa Palaceom ima četiri kalendarska dana. Naredni meč domaćina je 27.12. sa Arsenalom, tri dana pre Bornmuta.",
+            "url": "https://www.afcb.co.uk/news/2026/december/26/spurs-match-report/",
+            "published_at": "2026-12-26"
+          }
+        ],
+        "assessment": "Bornmut ima bolju sezonsku odbranu, ali je u poslednjih pet ligaških mečeva postigao prosečno samo 0,4 gola. Palace je u istom periodu postizao više, uz veći broj primljenih golova. Suspenzija Trufferta i mogući povratak Evanilsona mogu uticati na sastav gosta; ne unose se proizvoljne brojčane korekcije. Današnji rezultat Palacea još nije u modelu, a konačni sastavi i potpuni napredni podaci nedostaju."
+      }
     }
   },
   "fixture_schedule": {

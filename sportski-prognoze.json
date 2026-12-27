@@ -1786,6 +1786,162 @@
         ],
         "assessment": "Brajton je osvojio tri uzastopne ligaške pobede, u poslednjih pet mečeva primao 0,2 gola po utakmici i davao 2,0; Totenhem u istom periodu 0,8 i 1,2. Sezonski učinak gostiju je bolji, ali Totenhem igra kod kuće i upravo je prekinuo niz bez pobede. Odmor je isti (tri kalendarska dana); izostanak Dunka i neizvesni povratak Mitome/Marmousha mogu promeniti tok igre. Potvrđeni sastavi i precizni uporedivi napredni podaci i međusobni dueli nisu dostupni. Brojčana procena ostaje zasnovana na zvaničnim rezultatima."
       }
+    },
+    "si-f9832aacaf6cc6c2": {
+      "home": "Ipswich Town",
+      "away": "Chelsea",
+      "league": "Premijer liga",
+      "kickoff": "2026-12-30T20:15:00+00:00",
+      "first_forecast": {
+        "version": "TRAG-24-1.0",
+        "score": [
+          1,
+          1
+        ],
+        "model_version": "TRAG-24-2.0",
+        "score_correlation": -0.02836469834157168,
+        "baseline_score": [
+          1,
+          1
+        ],
+        "baseline_expected_goals": [
+          1.33,
+          1.68
+        ],
+        "expected_goals": [
+          1.37,
+          1.69
+        ],
+        "data_through": "2026-12-26",
+        "home_recent_goals": [
+          0.2,
+          2.2
+        ],
+        "away_recent_goals": [
+          2,
+          1.8
+        ],
+        "context": {
+          "version": 1,
+          "home": {
+            "played": 17,
+            "points_per_game": 0.76,
+            "last_five": [
+              "I",
+              "I",
+              "I",
+              "I",
+              "N"
+            ],
+            "scored_per_game": 1.06,
+            "conceded_per_game": 2.06,
+            "days_since_competition_match": 4
+          },
+          "away": {
+            "played": 16,
+            "points_per_game": 1.44,
+            "last_five": [
+              "I",
+              "P",
+              "P",
+              "N",
+              "I"
+            ],
+            "scored_per_game": 1.88,
+            "conceded_per_game": 1.81,
+            "days_since_competition_match": 9
+          },
+          "head_to_head_count": 0,
+          "last_head_to_head": null,
+          "scope": "same_competition_current_season"
+        },
+        "source": "Football data provided by the Football-Data.org API",
+        "source_url": "https://www.football-data.org/",
+        "generated_at": "2026-12-27T17:30:27.421050+00:00"
+      },
+      "last_forecast": {
+        "version": "TRAG-24-1.0",
+        "score": [
+          1,
+          1
+        ],
+        "model_version": "TRAG-24-2.0",
+        "score_correlation": -0.02836469834157168,
+        "baseline_score": [
+          1,
+          1
+        ],
+        "baseline_expected_goals": [
+          1.33,
+          1.68
+        ],
+        "expected_goals": [
+          1.37,
+          1.69
+        ],
+        "data_through": "2026-12-26",
+        "home_recent_goals": [
+          0.2,
+          2.2
+        ],
+        "away_recent_goals": [
+          2,
+          1.8
+        ],
+        "context": {
+          "version": 1,
+          "home": {
+            "played": 17,
+            "points_per_game": 0.76,
+            "last_five": [
+              "I",
+              "I",
+              "I",
+              "I",
+              "N"
+            ],
+            "scored_per_game": 1.06,
+            "conceded_per_game": 2.06,
+            "days_since_competition_match": 4
+          },
+          "away": {
+            "played": 16,
+            "points_per_game": 1.44,
+            "last_five": [
+              "I",
+              "P",
+              "P",
+              "N",
+              "I"
+            ],
+            "scored_per_game": 1.88,
+            "conceded_per_game": 1.81,
+            "days_since_competition_match": 9
+          },
+          "head_to_head_count": 0,
+          "last_head_to_head": null,
+          "scope": "same_competition_current_season"
+        },
+        "source": "Football data provided by the Football-Data.org API",
+        "source_url": "https://www.football-data.org/",
+        "generated_at": "2026-12-27T17:30:27.421050+00:00"
+      },
+      "pre_match_review": {
+        "checked_at": "2026-12-27T17:31:27.172Z",
+        "facts": [
+          {
+            "summary": "Alonso je 26.12. rekao da će Emmanuel Emegha biti van ekipe još nekoliko nedelja; povratak očekuje kasnije u januaru ili februaru. Nastup protiv Ipsviča zato nije očekivan.",
+            "url": "https://www.chelseafc.com/en/news/article/alonso-updates-on-lacroix-and-emegha-fitness-ahead-of-coventry",
+            "published_at": "2026-12-26"
+          },
+          {
+            "summary": "Čelsi je 27.12. pobedio Koventri 3:1, uz povratak João Pedra u startnu postavu i njegov het-trik, potvrđeno posle utakmice. Rezultat je noviji od preseka statističkog modela.",
+            "url": "https://www.reuters.com/sports/soccer/joao-pedro-treble-lampard-suffers-unhappy-chelsea-reunion-2026-12-27/",
+            "published_at": "2026-12-27"
+          }
+        ],
+        "assessment": "Model koristi završene ligaške mečeve do 26.12. Ipsvič je u poslednjih pet postizao 0,2 i primao 2,2 gola po utakmici, Čelsi je postizao 2 i primao 1,8. To govori u prilog većoj napadačkoj snazi gosta, uz rizik zbog njegove odbrane. Čelsi je u međuvremenu 27.12. pobedio Koventri 3:1; do susreta 30.12. ima tri kalendarska dana odmora, ne devet iz statističkog preseka. Model će ponovo računati kada rezultat uđe u sledeći dnevni presek. Emegha je van ekipe, ali João Pedro se vratio; sastavi, taktika i napredni podaci za novi meč još nisu potvrđeni. Brojčana procena nije ručno korigovana."
+      }
     }
   },
   "fixture_schedule": {

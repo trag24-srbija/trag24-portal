@@ -19,8 +19,9 @@ MAX_IMAGE = 425_000
 
 def per_image_limit(image_count, fixed_bytes, budget=DEFAULT_BUDGET):
     # Reserve space for tar headers and future growth, and fail before uploading.
+    # 75 kB is already the rounded limit at the former 80 kB threshold.
     remaining = budget - 30_000_000 - fixed_bytes
-    if remaining < 80_000 * max(image_count, 1):
+    if remaining < 75_000 * max(image_count, 1):
         raise ValueError("Not enough space to stage images safely; archive policy needs review.")
     available = min(MAX_IMAGE, remaining // max(image_count, 1))
     return (available // 25_000) * 25_000

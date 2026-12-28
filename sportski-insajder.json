@@ -752,6 +752,22 @@
       "published_at": "2026-12-26T06:54:49+00:00",
       "statements": [
         {
+          "coach": "David Moyes",
+          "summary": "Moyes ističe dobru prošlogodišnju igru Evertona protiv Manchester Cityja i motiviše ekipu da ponove dobar nastup",
+          "source_url": "https://www.evertonfc.com/news/2026/december/28/on-demand--moyes--man-city-pre-match-press-conference/",
+          "source_published_at": "2026-12-28T12:00:00+00:00",
+          "evidence_id": "6b1e7b3a69596d90",
+          "statement_date": "2026-12-26"
+        },
+        {
+          "coach": "David Moyes",
+          "summary": "David Moyes potvrdio da Grealish neće igrati protiv Man Cityja jer je pozajmljen kod njih.",
+          "source_url": "https://www.evertonfc.com/news/2026/december/28/on-demand--moyes--man-city-pre-match-press-conference/",
+          "statement_at": "2026-12-28T12:00:00+00:00",
+          "source_published_at": "2026-12-28T12:00:00+00:00",
+          "evidence_id": "db028d2fdadc1559"
+        },
+        {
           "coach": "Enzo Maresca",
           "summary": "U predmeč konferenciji posle pobede nad Njukaslom 26.12, objavljenoj 28.12, Enzo Maresca najavio je da razmatra odmor više igrača zbog utakmica na svaka tri dana. Protiv Evertona očekuje težak duel; još nije potvrdio ko će biti u startnoj postavi.",
           "source_url": "https://www.mancity.com/citytv/mens/enzo-maresca-everton-man-city-premier-league-63933984",
@@ -766,14 +782,6 @@
           "source_published_date": "2026-12-28",
           "statement_date": "2026-12-26",
           "evidence_id": "d3847e07f4950be2"
-        },
-        {
-          "coach": "David Moyes",
-          "summary": "Moyes ističe dobru prošlogodišnju igru Evertona protiv Manchester Cityja i motiviše ekipu da ponove dobar nastup",
-          "source_url": "https://www.evertonfc.com/news/2026/december/28/on-demand--moyes--man-city-pre-match-press-conference/",
-          "source_published_at": "2026-12-28T12:00:00+00:00",
-          "evidence_id": "6b1e7b3a69596d90",
-          "statement_date": "2026-12-26"
         },
         {
           "coach": "Enzo Maresca",
@@ -1643,7 +1651,7 @@
     }
   ],
   "ai_check": {
-    "fingerprint": "5cd21b4e8a50e5b0b02e2fcf058fc72c49d2443d967095994e3cdca9237d5e99",
-    "checked_at": "2026-12-28T17:09:59+00:00"
+    "fingerprint": "f4a82b6dacc380dbdc3acd4825ce0a42b69f2a3c23e51bde483389f08c381a82",
+    "checked_at": "2026-12-28T18:12:20+00:00"
   }
 }

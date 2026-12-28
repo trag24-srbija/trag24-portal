@@ -3077,7 +3077,7 @@
   "fixture_schedule": {
     "version": 1,
     "source": "Football data provided by the Football-Data.org API",
-    "generated_at": "2026-12-28T18:30:53.585179+00:00",
+    "generated_at": "2026-12-28T20:30:09.498196+00:00",
     "fixtures": [
       {
         "id": 560716,
@@ -3213,6 +3213,19 @@
         ],
         "away_keys": [
           "chelsea"
+        ]
+      },
+      {
+        "id": 560724,
+        "league": "Premijer liga",
+        "kickoff": "2027-01-01T20:00:00+00:00",
+        "home": "Leeds United",
+        "away": "Everton",
+        "home_keys": [
+          "leeds united"
+        ],
+        "away_keys": [
+          "everton"
         ]
       }
     ]

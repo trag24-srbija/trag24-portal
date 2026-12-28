@@ -176,6 +176,15 @@
       ],
       "information": [
         {
+          "kind": "lineup_expected",
+          "label": "Očekivani sastav",
+          "subject": "Arsenal",
+          "summary": "Mikel Arteta planira četiri promene u startnoj postavi Arsenala za duel sa Fulhamom.",
+          "source_url": "https://www.sportsmole.co.uk/football/arsenal/predicted-lineups/dowman-dropped-in-quadruple-change-how-arsenal-could-line-up-against-fulham_611953.html",
+          "source_published_at": "2026-12-28T11:12:43+00:00",
+          "evidence_id": "d91b073fc3c29ed3"
+        },
+        {
           "kind": "injury",
           "label": "Povrede i izostanci",
           "subject": "Arsenal",
@@ -201,16 +210,17 @@
         "https://www.fulhamfc.com/news/2026/december/26/mr-khans-programme-notes/": "Fulham FC",
         "https://www.reuters.com/sports/soccer/arsenal-rue-lack-cutting-edge-draw-battling-palace-2026-12-27/": "Reuters",
         "https://www.sportsmole.co.uk/football/arsenal/injury-news/injuries-and-suspensions/saka-recovery-update-arsenal-injury-suspension-list-vs-fulham_611924.html": "Sports Mole",
-        "https://www.fulhamfc.com/news/2026/december/26/fulham-0-4-brighton/": "Fulham FC"
+        "https://www.fulhamfc.com/news/2026/december/26/fulham-0-4-brighton/": "Fulham FC",
+        "https://www.sportsmole.co.uk/football/arsenal/predicted-lineups/dowman-dropped-in-quadruple-change-how-arsenal-could-line-up-against-fulham_611953.html": "Sports Mole"
       },
       "region": "Svet",
       "social_description": "Álvaro Arbeloa je posle poraza Fulama od Brajtona 0:4, 26.12, poručio da brojni izostanci nisu opravdanje za lošu igru. Najavio je da pripreme za Arsenal počinju narednog dana i da očekuje reakciju ekipe na terenu.",
-      "updated_at": "2026-12-28T01:59:48.708Z",
+      "updated_at": "2026-12-28T12:39:31+00:00",
       "latest_update": {
-        "title": "Arteta ukazuje na realizaciju i odbranu pred naredni duel",
-        "summary": "Arteta je posle remija sa Kristal Palasom 27.12. ukazao na propuštene šanse i neodržanu prednost, uz zabrinutost zbog odbrane. Arsenal je remizirao u pet od poslednjih sedam ligaških mečeva; to je kontekst za Fulam 30.12, ne nova predmeč konferencija.",
-        "source_url": "https://www.reuters.com/sports/soccer/arsenal-rue-lack-cutting-edge-draw-battling-palace-2026-12-27/",
-        "source_published_at": "2026-12-27T23:05:27Z"
+        "title": "Novosti i predviđene postave Fulham - Arsenal",
+        "summary": "Mikel Arteta planira četiri promene u startnoj postavi Arsenala za duel sa Fulhamom.",
+        "source_url": "https://www.sportsmole.co.uk/football/arsenal/predicted-lineups/dowman-dropped-in-quadruple-change-how-arsenal-could-line-up-against-fulham_611953.html",
+        "source_published_at": "2026-12-28T11:12:43+00:00"
       }
     },
     {
@@ -390,6 +400,13 @@
       "statements": [
         {
           "coach": "Fabian Hürzeler",
+          "summary": "U izjavi objavljenoj 28.12. pred gostovanje Totenhemu, Hürzeler je rekao da se Kaoru Mitoma vratio modifikovanom treningu, ali još ne radi punim intenzitetom. Ne navodi rok povratka; prema izveštaju The Argusa, Brajton ga još ne očekuje protiv Totenhema.",
+          "source_url": "https://uk.sports.yahoo.com/news/hurzeler-says-mitoma-must-adapt-105258266.html",
+          "source_published_at": "2026-12-28T10:52:00Z",
+          "evidence_id": "e0988244826c5865"
+        },
+        {
+          "coach": "Fabian Hürzeler",
           "summary": "Posle pobede protiv Fulama 26.12. Hürzeler je saopštio da se Kaoru Mitoma već priključio ekipi na dva treninga. Trener još ne zna kada će biti spreman za utakmicu, pa povratak protiv Totenhema ostaje neizvestan.",
           "source_url": "https://www.brightonandhovealbion.com/media-article/every-word-from-fabian-hurzelers-fulham-press-conference-december-26-2026",
           "source_published_at": "2026-12-26T17:50:00Z",
@@ -411,13 +428,6 @@
           "source_published_at": "2026-12-23T20:00:00Z",
           "statement_date": "2026-12-23",
           "evidence_id": "57fa7d155f329de3"
-        },
-        {
-          "coach": "Fabian Hürzeler",
-          "summary": "U izjavi objavljenoj 28.12. pred gostovanje Totenhemu, Hürzeler je rekao da se Kaoru Mitoma vratio modifikovanom treningu, ali još ne radi punim intenzitetom. Ne navodi rok povratka; prema izveštaju The Argusa, Brajton ga još ne očekuje protiv Totenhema.",
-          "source_url": "https://uk.sports.yahoo.com/news/hurzeler-says-mitoma-must-adapt-105258266.html",
-          "source_published_at": "2026-12-28T10:52:00Z",
-          "evidence_id": "e0988244826c5865"
         }
       ],
       "information": [
@@ -1469,7 +1479,7 @@
     }
   ],
   "ai_check": {
-    "fingerprint": "aafc49636dcd22a82a7f92de7b4115b740ffaaa96733593a0b409ff1059e53e5",
-    "checked_at": "2026-12-28T11:42:09+00:00"
+    "fingerprint": "5db253e9299ba2c2fe5baef78c61bb5b7213616d876426185734f747b8943108",
+    "checked_at": "2026-12-28T12:39:31+00:00"
   }
 }

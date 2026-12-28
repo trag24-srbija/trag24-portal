@@ -158,29 +158,40 @@
       "published_at": "2026-12-27T18:59:53.580Z",
       "statements": [
         {
-          "coach": "Álvaro Arbeloa",
-          "summary": "Álvaro Arbeloa je posle poraza Fulama od Brajtona 0:4, 26.12, poručio da brojni izostanci nisu opravdanje za lošu igru. Najavio je da pripreme za Arsenal počinju narednog dana i da očekuje reakciju ekipe na terenu.",
-          "source_url": "https://www.fulhamfc.com/news/2026/december/26/post-brighton-press-conference/",
-          "source_published_date": "2026-12-26",
-          "statement_date": "2026-12-26",
-          "evidence_id": "08656d66280f25ec"
-        },
-        {
           "coach": "Mikel Arteta",
           "summary": "Arteta je posle remija sa Kristal Palasom 27.12. ukazao na propuštene šanse i neodržanu prednost, uz zabrinutost zbog odbrane. Arsenal je remizirao u pet od poslednjih sedam ligaških mečeva; to je kontekst za Fulam 30.12, ne nova predmeč konferencija.",
           "source_url": "https://www.reuters.com/sports/soccer/arsenal-rue-lack-cutting-edge-draw-battling-palace-2026-12-27/",
           "source_published_at": "2026-12-27T23:05:27Z",
           "statement_date": "2026-12-27",
           "evidence_id": "91dde6a4da2cf513"
+        },
+        {
+          "coach": "Álvaro Arbeloa",
+          "summary": "Álvaro Arbeloa je posle poraza Fulama od Brajtona 0:4, 26.12, poručio da brojni izostanci nisu opravdanje za lošu igru. Najavio je da pripreme za Arsenal počinju narednog dana i da očekuje reakciju ekipe na terenu.",
+          "source_url": "https://www.fulhamfc.com/news/2026/december/26/post-brighton-press-conference/",
+          "source_published_date": "2026-12-26",
+          "statement_date": "2026-12-26",
+          "evidence_id": "08656d66280f25ec"
         }
       ],
-      "information": [],
+      "information": [
+        {
+          "kind": "injury",
+          "label": "Povrede i izostanci",
+          "subject": "Arsenal",
+          "summary": "Pregled povreda i suspenzija igrača Arsenala pred duel sa Fulhamom, uključujući ažuriranje oporavka Bukayo Sake.",
+          "source_url": "https://www.sportsmole.co.uk/football/arsenal/injury-news/injuries-and-suspensions/saka-recovery-update-arsenal-injury-suspension-list-vs-fulham_611924.html",
+          "source_published_at": "2026-12-27T21:44:59+00:00",
+          "evidence_id": "6960cb18641492b9"
+        }
+      ],
       "analysis": null,
       "sources": {
         "https://www.football-data.org/": "Football data provided by the Football-Data.org API",
         "https://www.fulhamfc.com/news/2026/december/26/post-brighton-press-conference/": "Fulham FC",
         "https://www.fulhamfc.com/news/2026/december/26/mr-khans-programme-notes/": "Fulham FC",
-        "https://www.reuters.com/sports/soccer/arsenal-rue-lack-cutting-edge-draw-battling-palace-2026-12-27/": "Reuters"
+        "https://www.reuters.com/sports/soccer/arsenal-rue-lack-cutting-edge-draw-battling-palace-2026-12-27/": "Reuters",
+        "https://www.sportsmole.co.uk/football/arsenal/injury-news/injuries-and-suspensions/saka-recovery-update-arsenal-injury-suspension-list-vs-fulham_611924.html": "Sports Mole"
       },
       "region": "Svet",
       "social_description": "Álvaro Arbeloa je posle poraza Fulama od Brajtona 0:4, 26.12, poručio da brojni izostanci nisu opravdanje za lošu igru. Najavio je da pripreme za Arsenal počinju narednog dana i da očekuje reakciju ekipe na terenu.",
@@ -265,22 +276,33 @@
           "evidence_id": "d3f8b134010b662a"
         }
       ],
-      "information": [],
+      "information": [
+        {
+          "kind": "injury",
+          "label": "Povrede i izostanci",
+          "subject": "Liverpool",
+          "summary": "Liverpool ima značajne probleme sa povredama u svom timu za utakmicu sa Aston Villom.",
+          "source_url": "https://www.sportsmole.co.uk/football/liverpool/injury-news/injuries-and-suspensions/van-dijk-gakpo-barcola-latest-liverpool-injury-suspension-list-vs-villa_611934.html",
+          "source_published_at": "2026-12-28T05:54:55+00:00",
+          "evidence_id": "f33f43a58dd88a65"
+        }
+      ],
       "analysis": null,
       "sources": {
         "https://www.football-data.org/": "Football data provided by the Football-Data.org API",
         "https://www.liverpoolfc.com/news/andoni-iraola-press-conference-every-word-hull-city-1-1-liverpool": "Liverpool FC",
         "https://www.liverpoolfc.com/news/milos-kerkez-suspended-for-aston-villa-v-liverpool": "Liverpool FC",
-        "https://www.avfc.co.uk/news/2026/december/26/postmatch-emery-so-so-happy-after-leeds-win/": "Aston Villa FC"
+        "https://www.avfc.co.uk/news/2026/december/26/postmatch-emery-so-so-happy-after-leeds-win/": "Aston Villa FC",
+        "https://www.sportsmole.co.uk/football/liverpool/injury-news/injuries-and-suspensions/van-dijk-gakpo-barcola-latest-liverpool-injury-suspension-list-vs-villa_611934.html": "Sports Mole"
       },
       "region": "Svet",
       "social_description": "Andoni Iraola je posle remija sa Halom 26.12. najavio izostanak Miloša Kerkeza protiv Aston Vile zbog žutog kartona. Klub je potvrdio da će levi bek odslužiti suspenziju 30.12. zbog petog žutog kartona.",
-      "updated_at": "2026-12-28T01:59:48.708Z",
+      "updated_at": "2026-12-28T10:11:27+00:00",
       "latest_update": {
-        "title": "Emery ističe napredak Vile pred Liverpul",
-        "summary": "Emery je 26.12. posle pobede nad Lidsom 2:0 istakao reakciju igrača i značaj igre kod kuće; Vila je produžila niz bez poraza na 13 ligaških mečeva, uz treću uzastopnu pobedu i sačuvanu mrežu. Izjava je osvrt na prethodni meč, kao kontekst za Liverpul 30.12.",
-        "source_url": "https://www.avfc.co.uk/news/2026/december/26/postmatch-emery-so-so-happy-after-leeds-win/",
-        "source_published_at": "2026-12-26"
+        "title": "Aston Villa i Liverpool: povrede, suspenzije i povratak igrača",
+        "summary": "Liverpool ima značajne probleme sa povredama u svom timu za utakmicu sa Aston Villom.",
+        "source_url": "https://www.sportsmole.co.uk/football/liverpool/injury-news/injuries-and-suspensions/van-dijk-gakpo-barcola-latest-liverpool-injury-suspension-list-vs-villa_611934.html",
+        "source_published_at": "2026-12-28T05:54:55+00:00"
       }
     },
     {
@@ -408,6 +430,15 @@
           "source_url": "https://www.sportsmole.co.uk/football/spurs/predicted-lineups/could-maddisons-minutes-be-managed-how-spurs-could-line-up-against-brighton_611904.html",
           "source_published_at": "2026-12-27T16:41:11+00:00",
           "evidence_id": "e0c2df85cb9014fb"
+        },
+        {
+          "kind": "lineup_expected",
+          "label": "Očekivani sastav",
+          "subject": "Tottenham",
+          "summary": "Predviđa se sastav tima Tottenham Hotspur za meč protiv Brighton & Hove Albion.",
+          "source_url": "https://www.sportsmole.co.uk/football/spurs/predicted-lineups/could-maddisons-minutes-be-managed-how-spurs-could-line-up-against-brighton_611904.html",
+          "source_published_at": "2026-12-27T16:41:11+00:00",
+          "evidence_id": "cfa43c96cad93477"
         }
       ],
       "analysis": null,
@@ -1411,7 +1442,7 @@
     }
   ],
   "ai_check": {
-    "fingerprint": "ec2d22bc8699422e9cde97887a3a066527fe302b31d68fe81611851a10e700b7",
-    "checked_at": "2026-12-28T08:10:32+00:00"
+    "fingerprint": "cf4801f872c017ab243dfad98cddddbf0baa6ac8846420bf32686e72548ffc44",
+    "checked_at": "2026-12-28T10:11:27+00:00"
   }
 }

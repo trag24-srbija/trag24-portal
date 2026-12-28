@@ -75,8 +75,12 @@ def parse_open(data, zone):
         try:
             when = dt.datetime.fromisoformat(m["date"] + "T" + (m.get("time") or "00:00"))
             when = when.replace(tzinfo=ZoneInfo(zone)).astimezone(UTC)
+            raw_score = m.get("score")
+            # OpenFootball uses both {"ft": [h, a]} and plain [h, a].
+            # Invalid or unplayed results remain in the fixture list as unknown.
+            final_score = raw_score.get("ft") if isinstance(raw_score, dict) else raw_score
             rows.append({"at": when, "home": {key(m["team1"])}, "away": {key(m["team2"])},
-                         "score": score(m.get("score", {}).get("ft"))})
+                         "score": score(final_score)})
         except (TypeError, KeyError, ValueError, AttributeError):
             continue
     return rows

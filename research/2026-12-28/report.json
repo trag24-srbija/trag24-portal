@@ -1,0 +1,134 @@
+{
+  "rows": 10870,
+  "coverage_by_season": {
+    "2018": 1405,
+    "2019": 1272,
+    "2020": 1433,
+    "2021": 1359,
+    "2022": 1410,
+    "2023": 1314,
+    "2024": 1332,
+    "2025": 1337,
+    "2026": 8
+  },
+  "date_latest": "2026-09-20",
+  "alpha": 1.0,
+  "rho": -0.01587813793940378,
+  "ensemble_weight": 0.9999940391390134,
+  "models": {
+    "TRAG2": {
+      "train": {
+        "n": 8193,
+        "outcome": 4265,
+        "exact": 1056,
+        "top3": 2683,
+        "score_logloss": 2.92378,
+        "outcome_logloss": 0.99747,
+        "brier": 0.59524
+      },
+      "validation": {
+        "n": 1332,
+        "outcome": 694,
+        "exact": 166,
+        "top3": 408,
+        "score_logloss": 2.93371,
+        "outcome_logloss": 0.99665,
+        "brier": 0.5951
+      },
+      "test": {
+        "n": 1337,
+        "outcome": 688,
+        "exact": 158,
+        "top3": 417,
+        "score_logloss": 2.90793,
+        "outcome_logloss": 1.00692,
+        "brier": 0.6018
+      },
+      "current": {
+        "n": 8,
+        "outcome": 5,
+        "exact": 3,
+        "top3": 5,
+        "score_logloss": 3.06542,
+        "outcome_logloss": 1.0495,
+        "brier": 0.62351
+      }
+    },
+    "dynamic": {
+      "train": {
+        "n": 8193,
+        "outcome": 4293,
+        "exact": 1048,
+        "top3": 2704,
+        "score_logloss": 2.91251,
+        "outcome_logloss": 0.99264,
+        "brier": 0.59155
+      },
+      "validation": {
+        "n": 1332,
+        "outcome": 697,
+        "exact": 175,
+        "top3": 441,
+        "score_logloss": 2.91793,
+        "outcome_logloss": 0.99103,
+        "brier": 0.59092
+      },
+      "test": {
+        "n": 1337,
+        "outcome": 683,
+        "exact": 167,
+        "top3": 426,
+        "score_logloss": 2.89107,
+        "outcome_logloss": 0.99964,
+        "brier": 0.59672
+      },
+      "current": {
+        "n": 8,
+        "outcome": 3,
+        "exact": 3,
+        "top3": 3,
+        "score_logloss": 3.00545,
+        "outcome_logloss": 0.99225,
+        "brier": 0.58901
+      }
+    },
+    "ensemble": {
+      "train": {
+        "n": 8193,
+        "outcome": 4293,
+        "exact": 1048,
+        "top3": 2704,
+        "score_logloss": 2.91251,
+        "outcome_logloss": 0.99264,
+        "brier": 0.59155
+      },
+      "validation": {
+        "n": 1332,
+        "outcome": 697,
+        "exact": 175,
+        "top3": 441,
+        "score_logloss": 2.91793,
+        "outcome_logloss": 0.99103,
+        "brier": 0.59092
+      },
+      "test": {
+        "n": 1337,
+        "outcome": 683,
+        "exact": 167,
+        "top3": 426,
+        "score_logloss": 2.89107,
+        "outcome_logloss": 0.99964,
+        "brier": 0.59672
+      },
+      "current": {
+        "n": 8,
+        "outcome": 3,
+        "exact": 3,
+        "top3": 3,
+        "score_logloss": 3.00545,
+        "outcome_logloss": 0.99225,
+        "brier": 0.58901
+      }
+    }
+  }
+}

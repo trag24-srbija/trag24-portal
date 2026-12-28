@@ -97,6 +97,17 @@ class Tests(unittest.TestCase):
         rows[-1]["score"]=(1,0)
         apply(data,archive,stamp(m["kickoff"])+dt.timedelta(hours=3),fetch)
         self.assertEqual(archive["matches"]["test"]["actual_score"],[1,0])
+    def test_openfootball_score_formats_and_unknown_fixtures(self):
+        fixture={"date":"2026-08-20","team1":"Home FC","team2":"Away FC"}
+        raw=[dict(fixture,score={"ft":[2,1]}),dict(fixture,score=[2,1]),
+             dict(fixture,score=None),dict(fixture,score={"ht":[0,0]}),
+             dict(fixture,score=[True,1]),dict(fixture,score=[1,1,1]),fixture]
+        rows=parse_open({"matches":raw},"UTC")
+        self.assertEqual(len(rows),7)
+        self.assertEqual([r["score"] for r in rows],
+                         [(2,1),(2,1),None,None,None,None,None])
+        self.assertTrue(all(r["home"]=={"home"} and r["away"]=={"away"} for r in rows))
+
     def test_parse_api(self):
         d={"matches":[{"status":"FINISHED","utcDate":"2026-12-20T14:00:00Z","homeTeam":{"name":"Aston Villa FC","shortName":"Aston Villa"},"awayTeam":{"name":"Leeds United FC"},"score":{"duration":"REGULAR","fullTime":{"home":2,"away":1}}}]}
         self.assertEqual(parse_api(d)[0]["score"],(2,1))

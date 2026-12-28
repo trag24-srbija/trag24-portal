@@ -1,0 +1,728 @@
+{
+  "version": 1,
+  "created_at": "2026-12-28T00:45:08.021516+00:00",
+  "journal": {
+    "si-a89132b4fea6ea2c": {
+      "id": "si-a89132b4fea6ea2c",
+      "league": "Premijer liga",
+      "home": "Aston Villa",
+      "away": "Leeds United",
+      "kickoff": "2026-12-26T12:30:00+00:00",
+      "forecast_generated_at": "2026-12-25T08:39:07+00:00",
+      "model_version": "TRAG-24-2.0",
+      "data_through": "2026-12-21",
+      "official_history": false,
+      "actual_score": [
+        2,
+        0
+      ],
+      "result_source": "https://www.football-data.org/",
+      "forecast_source": "https://www.football-data.org/",
+      "published_score": [
+        1,
+        1
+      ],
+      "published_top3": [],
+      "expected_goals": [
+        1.49,
+        1.2
+      ],
+      "outcome_probabilities": [
+        0.4354705413914041,
+        0.26246355176939984,
+        0.30206590683919604
+      ],
+      "main_outcome": 0,
+      "balanced": false,
+      "actual_outcome": 0,
+      "exact_hit": false,
+      "top3_hit": null,
+      "outcome_hit": true,
+      "goal_residual": [
+        0.51,
+        -1.2
+      ],
+      "score_error": [
+        1,
+        -1
+      ],
+      "context": {
+        "pre_match_tags": [],
+        "pre_match_sources": [],
+        "post_match_tags": [
+          "realizacija"
+        ],
+        "post_match_sources": [
+          "https://www.avfc.co.uk/news/2026/december/26/report-villa-v-leeds"
+        ],
+        "post_match_factors": [
+          "Individualna greška",
+          "Realizacija"
+        ],
+        "review_verified": true,
+        "note": "Oznake se zasnivaju na dokumentovanim tekstovima, nisu dokaz uzroka niti koeficijenti modela."
+      }
+    },
+    "si-9858ea7486541e4e": {
+      "id": "si-9858ea7486541e4e",
+      "league": "Premijer liga",
+      "home": "Hull City",
+      "away": "Liverpool",
+      "kickoff": "2026-12-26T17:30:00+00:00",
+      "forecast_generated_at": "2026-12-25T08:39:07+00:00",
+      "model_version": "TRAG-24-2.0",
+      "data_through": "2026-12-21",
+      "official_history": false,
+      "actual_score": [
+        1,
+        1
+      ],
+      "result_source": "https://www.football-data.org/",
+      "forecast_source": "https://www.football-data.org/",
+      "published_score": [
+        1,
+        1
+      ],
+      "published_top3": [],
+      "expected_goals": [
+        1.35,
+        1.12
+      ],
+      "outcome_probabilities": [
+        0.41646549494045865,
+        0.2770133118066299,
+        0.30652119325291144
+      ],
+      "main_outcome": 0,
+      "balanced": false,
+      "actual_outcome": 1,
+      "exact_hit": true,
+      "top3_hit": null,
+      "outcome_hit": false,
+      "goal_residual": [
+        -0.3500000000000001,
+        -0.1200000000000001
+      ],
+      "score_error": [
+        0,
+        0
+      ],
+      "context": {
+        "pre_match_tags": [],
+        "pre_match_sources": [],
+        "post_match_tags": [
+          "odmor",
+          "realizacija"
+        ],
+        "post_match_sources": [
+          "https://www.premierleague.com/en/news/4797069/report"
+        ],
+        "post_match_factors": [
+          "Promena igre posle odmora",
+          "Realizacija"
+        ],
+        "review_verified": true,
+        "note": "Oznake se zasnivaju na dokumentovanim tekstovima, nisu dokaz uzroka niti koeficijenti modela."
+      }
+    },
+    "si-0407faa3f71e38e0": {
+      "id": "si-0407faa3f71e38e0",
+      "league": "Premijer liga",
+      "home": "Newcastle United",
+      "away": "Manchester City",
+      "kickoff": "2026-12-26T20:00:00+00:00",
+      "forecast_generated_at": "2026-12-25T08:39:07+00:00",
+      "model_version": "TRAG-24-2.0",
+      "data_through": "2026-12-21",
+      "official_history": false,
+      "actual_score": [
+        1,
+        2
+      ],
+      "result_source": "https://www.football-data.org/",
+      "forecast_source": "https://www.football-data.org/",
+      "published_score": [
+        1,
+        1
+      ],
+      "published_top3": [],
+      "expected_goals": [
+        1.49,
+        1.41
+      ],
+      "outcome_probabilities": [
+        0.3908096293795402,
+        0.2540942782195038,
+        0.3550960924009559
+      ],
+      "main_outcome": 0,
+      "balanced": false,
+      "actual_outcome": 2,
+      "exact_hit": false,
+      "top3_hit": null,
+      "outcome_hit": false,
+      "goal_residual": [
+        -0.49,
+        0.5900000000000001
+      ],
+      "score_error": [
+        0,
+        1
+      ],
+      "context": {
+        "pre_match_tags": [],
+        "pre_match_sources": [],
+        "post_match_tags": [
+          "realizacija"
+        ],
+        "post_match_sources": [
+          "https://www.premierleague.com/en/match/2645363/newcastle-united-vs-manchester-city/overview"
+        ],
+        "post_match_factors": [
+          "Individualna greška",
+          "Realizacija"
+        ],
+        "review_verified": true,
+        "note": "Oznake se zasnivaju na dokumentovanim tekstovima, nisu dokaz uzroka niti koeficijenti modela."
+      }
+    },
+    "si-67272e6f811bd36d": {
+      "id": "si-67272e6f811bd36d",
+      "league": "Premijer liga",
+      "home": "Everton",
+      "away": "Sunderland",
+      "kickoff": "2026-12-26T15:00:00+00:00",
+      "forecast_generated_at": "2026-12-25T08:39:07+00:00",
+      "model_version": "TRAG-24-2.0",
+      "data_through": "2026-12-21",
+      "official_history": false,
+      "actual_score": [
+        0,
+        2
+      ],
+      "result_source": "https://www.football-data.org/",
+      "forecast_source": "https://www.football-data.org/",
+      "published_score": [
+        1,
+        1
+      ],
+      "published_top3": [],
+      "expected_goals": [
+        1.58,
+        1.05
+      ],
+      "outcome_probabilities": [
+        0.492997120591692,
+        0.2581911103318987,
+        0.24881176907640934
+      ],
+      "main_outcome": 0,
+      "balanced": false,
+      "actual_outcome": 2,
+      "exact_hit": false,
+      "top3_hit": null,
+      "outcome_hit": false,
+      "goal_residual": [
+        -1.58,
+        0.95
+      ],
+      "score_error": [
+        -1,
+        1
+      ],
+      "context": {
+        "pre_match_tags": [],
+        "pre_match_sources": [],
+        "post_match_tags": [
+          "forma",
+          "odbrana",
+          "realizacija"
+        ],
+        "post_match_sources": [
+          "https://www.safc.com/news/2026/december/26/sadiki--everybody-stepped-up/",
+          "https://www.safc.com/news/2026/december/24/preview--sunderland-travel-to-everton-on-boxing-day/"
+        ],
+        "post_match_factors": [
+          "Odbrana",
+          "Forma",
+          "Realizacija"
+        ],
+        "review_verified": true,
+        "note": "Oznake se zasnivaju na dokumentovanim tekstovima, nisu dokaz uzroka niti koeficijenti modela."
+      }
+    },
+    "si-87ec691b9ac9bb66": {
+      "id": "si-87ec691b9ac9bb66",
+      "league": "Premijer liga",
+      "home": "Ipswich Town",
+      "away": "Brentford",
+      "kickoff": "2026-12-26T15:00:00+00:00",
+      "forecast_generated_at": "2026-12-25T08:39:07+00:00",
+      "model_version": "TRAG-24-2.0",
+      "data_through": "2026-12-21",
+      "official_history": false,
+      "actual_score": [
+        0,
+        0
+      ],
+      "result_source": "https://www.football-data.org/",
+      "forecast_source": "https://www.football-data.org/",
+      "published_score": [
+        1,
+        1
+      ],
+      "published_top3": [],
+      "expected_goals": [
+        1.11,
+        1.84
+      ],
+      "outcome_probabilities": [
+        0.2246072841885402,
+        0.23398958515408164,
+        0.5414031306573782
+      ],
+      "main_outcome": 2,
+      "balanced": false,
+      "actual_outcome": 1,
+      "exact_hit": false,
+      "top3_hit": null,
+      "outcome_hit": false,
+      "goal_residual": [
+        -1.11,
+        -1.84
+      ],
+      "score_error": [
+        -1,
+        -1
+      ],
+      "context": {
+        "pre_match_tags": [],
+        "pre_match_sources": [],
+        "post_match_tags": [
+          "golman",
+          "odbrana",
+          "realizacija"
+        ],
+        "post_match_sources": [
+          "https://www.brentfordfc.com/en/matches/mens/ipswich-town-v-brentford-premier-league-20261226"
+        ],
+        "post_match_factors": [
+          "Golman i odbrana",
+          "Realizacija"
+        ],
+        "review_verified": true,
+        "note": "Oznake se zasnivaju na dokumentovanim tekstovima, nisu dokaz uzroka niti koeficijenti modela."
+      }
+    },
+    "si-74656ffef2014f4a": {
+      "id": "si-74656ffef2014f4a",
+      "league": "Premijer liga",
+      "home": "Coventry City",
+      "away": "Chelsea",
+      "kickoff": "2026-12-27T14:00:00+00:00",
+      "forecast_generated_at": "2026-12-27T10:00:39.105319+00:00",
+      "model_version": "TRAG-24-2.0",
+      "data_through": "2026-12-26",
+      "official_history": true,
+      "actual_score": [
+        1,
+        3
+      ],
+      "result_source": "https://www.football-data.org/",
+      "forecast_source": "https://www.football-data.org/",
+      "published_score": [
+        1,
+        1
+      ],
+      "published_top3": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "expected_goals": [
+        1.43,
+        1.76
+      ],
+      "outcome_probabilities": [
+        0.31105137086920914,
+        0.23728053777147767,
+        0.45166809135931324
+      ],
+      "main_outcome": 2,
+      "balanced": false,
+      "actual_outcome": 2,
+      "exact_hit": false,
+      "top3_hit": false,
+      "outcome_hit": true,
+      "goal_residual": [
+        -0.42999999999999994,
+        1.24
+      ],
+      "score_error": [
+        0,
+        2
+      ],
+      "context": {
+        "pre_match_tags": [
+          "odbrana",
+          "povratak",
+          "realizacija"
+        ],
+        "pre_match_sources": [
+          "https://www.chelseafc.com/en/news/article/chelsea-vs-coventry-key-statistics-and-facts",
+          "https://www.chelseafc.com/en/news/article/xabi-alonso-confirms-chelsea-team-news-for-coventry",
+          "https://www.premierleague.com/en/news/4803768/ten-key-questions-for-matchweek-17-fixtures-in-premier-league"
+        ],
+        "post_match_tags": [
+          "povratak",
+          "sastav"
+        ],
+        "post_match_sources": [
+          "https://www.chelseafc.com/en/news/article/confirmed-chelsea-line-up-vs-coventry-city-271226",
+          "https://www.chelseafc.com/en/news/article/xabi-alonso-on-joao-pedro-fitness-after-hat-trick-heroics-at-coventry"
+        ],
+        "post_match_factors": [
+          "Povratak važnog napadača potvrđen pred meč",
+          "Tri gola jednog igrača",
+          "Sastav nije zabeležen u premeč proceni"
+        ],
+        "review_verified": true,
+        "note": "Oznake se zasnivaju na dokumentovanim tekstovima, nisu dokaz uzroka niti koeficijenti modela."
+      }
+    },
+    "si-4a82dbd7cef8e998": {
+      "id": "si-4a82dbd7cef8e998",
+      "league": "Premijer liga",
+      "home": "Tottenham",
+      "away": "Bournemouth",
+      "kickoff": "2026-12-26T15:00:00+00:00",
+      "forecast_generated_at": "2026-12-25T10:32:44.012061+00:00",
+      "model_version": "TRAG-24-2.0",
+      "data_through": "2026-12-21",
+      "official_history": false,
+      "actual_score": [
+        1,
+        0
+      ],
+      "result_source": "https://www.football-data.org/",
+      "forecast_source": "https://www.football-data.org/",
+      "published_score": [
+        1,
+        1
+      ],
+      "published_top3": [],
+      "expected_goals": [
+        1.4,
+        1.12
+      ],
+      "outcome_probabilities": [
+        0.42989851952625713,
+        0.27274815043213857,
+        0.2973533300416044
+      ],
+      "main_outcome": 0,
+      "balanced": false,
+      "actual_outcome": 0,
+      "exact_hit": false,
+      "top3_hit": null,
+      "outcome_hit": true,
+      "goal_residual": [
+        -0.3999999999999999,
+        -1.12
+      ],
+      "score_error": [
+        0,
+        -1
+      ],
+      "context": {
+        "pre_match_tags": [],
+        "pre_match_sources": [],
+        "post_match_tags": [
+          "odbrana",
+          "realizacija"
+        ],
+        "post_match_sources": [
+          "https://www.tottenhamhotspur.com/news/1272229/spurs-vs-bournemouth-match-report"
+        ],
+        "post_match_factors": [
+          "Odbrana",
+          "Realizacija"
+        ],
+        "review_verified": true,
+        "note": "Oznake se zasnivaju na dokumentovanim tekstovima, nisu dokaz uzroka niti koeficijenti modela."
+      }
+    },
+    "si-b1fd4cac33ffe7f4": {
+      "id": "si-b1fd4cac33ffe7f4",
+      "league": "Premijer liga",
+      "home": "Fulham",
+      "away": "Brighton Hove",
+      "kickoff": "2026-12-26T15:00:00+00:00",
+      "forecast_generated_at": "2026-12-25T10:32:44.012061+00:00",
+      "model_version": "TRAG-24-2.0",
+      "data_through": "2026-12-21",
+      "official_history": false,
+      "actual_score": [
+        0,
+        4
+      ],
+      "result_source": "https://www.football-data.org/",
+      "forecast_source": "https://www.football-data.org/",
+      "published_score": [
+        0,
+        1
+      ],
+      "published_top3": [],
+      "expected_goals": [
+        0.91,
+        1.64
+      ],
+      "outcome_probabilities": [
+        0.20510807534889827,
+        0.25262214140813966,
+        0.542269783242962
+      ],
+      "main_outcome": 2,
+      "balanced": false,
+      "actual_outcome": 2,
+      "exact_hit": false,
+      "top3_hit": null,
+      "outcome_hit": true,
+      "goal_residual": [
+        -0.91,
+        2.3600000000000003
+      ],
+      "score_error": [
+        0,
+        3
+      ],
+      "context": {
+        "pre_match_tags": [],
+        "pre_match_sources": [],
+        "post_match_tags": [
+          "odbrana",
+          "realizacija"
+        ],
+        "post_match_sources": [
+          "https://www.fulhamfc.com/news/2026/december/26/fulham-0-4-brighton/"
+        ],
+        "post_match_factors": [
+          "Realizacija",
+          "Odbrana"
+        ],
+        "review_verified": true,
+        "note": "Oznake se zasnivaju na dokumentovanim tekstovima, nisu dokaz uzroka niti koeficijenti modela."
+      }
+    },
+    "si-553b401db8b1e3a0": {
+      "id": "si-553b401db8b1e3a0",
+      "league": "Premijer liga",
+      "home": "Crystal Palace",
+      "away": "Arsenal",
+      "kickoff": "2026-12-27T19:00:00+00:00",
+      "forecast_generated_at": "2026-12-27T10:00:39.105319+00:00",
+      "model_version": "TRAG-24-2.0",
+      "data_through": "2026-12-26",
+      "official_history": true,
+      "actual_score": [
+        1,
+        1
+      ],
+      "result_source": "https://www.football-data.org/",
+      "forecast_source": "https://www.football-data.org/",
+      "published_score": [
+        1,
+        2
+      ],
+      "published_top3": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "expected_goals": [
+        1.08,
+        2.11
+      ],
+      "outcome_probabilities": [
+        0.18347430478185334,
+        0.20941607795286074,
+        0.607109617265286
+      ],
+      "main_outcome": 2,
+      "balanced": false,
+      "actual_outcome": 1,
+      "exact_hit": false,
+      "top3_hit": true,
+      "outcome_hit": false,
+      "goal_residual": [
+        -0.08000000000000007,
+        -1.1099999999999999
+      ],
+      "score_error": [
+        0,
+        -1
+      ],
+      "context": {
+        "pre_match_tags": [
+          "povreda_izostanak",
+          "sastav"
+        ],
+        "pre_match_sources": [
+          "https://www.premierleague.com/en/news/4803742/predicted-line-ups-for-premier-league-teams-matchweek-17/",
+          "https://www.premierleague.com/en/news/4803768/ten-key-questions-for-matchweek-17-fixtures-in-premier-league",
+          "https://www.theguardian.com/football/live/2026/dec/27/crystal-palace-v-arsenal-premier-league-live"
+        ],
+        "post_match_tags": [
+          "realizacija",
+          "remi",
+          "sastav"
+        ],
+        "post_match_sources": [
+          "https://www.reuters.com/sports/soccer/rashford-helps-fire-man-utd-out-drop-zone-joao-pedro-treble-lifts-chelsea-2026-12-27/",
+          "https://www.theguardian.com/football/live/2026/dec/27/crystal-palace-v-arsenal-premier-league-live"
+        ],
+        "post_match_factors": [
+          "Slabija gostujuća realizacija bila je poznata",
+          "Promene u početnom sastavu",
+          "Kasno izjednačenje domaćina"
+        ],
+        "review_verified": true,
+        "note": "Oznake se zasnivaju na dokumentovanim tekstovima, nisu dokaz uzroka niti koeficijenti modela."
+      }
+    },
+    "si-e026ae96a9b889a5": {
+      "id": "si-e026ae96a9b889a5",
+      "league": "Premijer liga",
+      "home": "Man United",
+      "away": "Nottingham",
+      "kickoff": "2026-12-27T16:30:00+00:00",
+      "forecast_generated_at": "2026-12-27T10:00:39.105319+00:00",
+      "model_version": "TRAG-24-2.0",
+      "data_through": "2026-12-26",
+      "official_history": true,
+      "actual_score": [
+        2,
+        0
+      ],
+      "result_source": "https://www.football-data.org/",
+      "forecast_source": "https://www.football-data.org/",
+      "published_score": [
+        1,
+        1
+      ],
+      "published_top3": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "expected_goals": [
+        1.38,
+        1.53
+      ],
+      "outcome_probabilities": [
+        0.34007842836361957,
+        0.2530255450453074,
+        0.40689602659107305
+      ],
+      "main_outcome": 2,
+      "balanced": false,
+      "actual_outcome": 0,
+      "exact_hit": false,
+      "top3_hit": false,
+      "outcome_hit": false,
+      "goal_residual": [
+        0.6200000000000001,
+        -1.53
+      ],
+      "score_error": [
+        1,
+        -1
+      ],
+      "context": {
+        "pre_match_tags": [
+          "forma",
+          "povratak",
+          "sastav"
+        ],
+        "pre_match_sources": [
+          "https://www.premierleague.com/en/news/4804052/glasners-thoughts-on-man-utd-trip",
+          "https://www.nottinghamforest.co.uk/news/2026/december/23/duo-in-line-for-return-against-manchester-united/",
+          "https://www.premierleague.com/en/news/4803768/ten-key-questions-for-matchweek-17-fixtures-in-premier-league",
+          "https://www.theguardian.com/football/live/2026/dec/27/manchester-united-v-nottingham-forest-premier-league-live"
+        ],
+        "post_match_tags": [
+          "prekidi",
+          "realizacija"
+        ],
+        "post_match_sources": [
+          "https://www.manutd.com/en/news/report-manchester-united-2-nottingham-forest-0-dec-2026",
+          "https://www.premierleague.com/en/news/4803768/ten-key-questions-for-matchweek-17-fixtures-in-premier-league"
+        ],
+        "post_match_factors": [
+          "Prekidi i realizacija domaćina",
+          "Sprečen pogodak gostiju",
+          "Napadački potencijal domaćina poznat pre meča"
+        ],
+        "review_verified": true,
+        "note": "Oznake se zasnivaju na dokumentovanim tekstovima, nisu dokaz uzroka niti koeficijenti modela."
+      }
+    }
+  },
+  "candidates": [],
+  "trials": {},
+  "summary": {
+    "official_games": 3,
+    "historical_training_records": 10,
+    "official_exact_hits": 0,
+    "official_top3_hits": 1,
+    "official_top3_n": 3,
+    "official_decisive_hits": 1,
+    "official_decisive_n": 3,
+    "documented_pre_match_tags_in_exact_misses": {
+      "forma": 1,
+      "odbrana": 1,
+      "povratak": 2,
+      "povreda_izostanak": 1,
+      "realizacija": 1,
+      "sastav": 2
+    },
+    "exact_miss_count": 3,
+    "train_min": 30,
+    "test_min": 100,
+    "cohort_limit": 120,
+    "status": "collecting",
+    "candidate_id": null,
+    "candidate_train_n": null,
+    "candidate_trials": 0,
+    "prospective": null,
+    "production_changed": false,
+    "note": "Učenje u probnom režimu; produkcijski model se ne menja. Oznake konteksta nisu uzročne tvrdnje."
+  }
+}

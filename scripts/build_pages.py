@@ -14,7 +14,7 @@ from pathlib import Path
 from PIL import Image
 
 GENERATED = re.compile(r"slike/ai-[0-9a-f]{16}(?:-story)?\.png\Z")
-DEFAULT_BUDGET = 800_000_000
+DEFAULT_BUDGET = 850_000_000
 MAX_IMAGE = 425_000
 
 def per_image_limit(image_count, fixed_bytes, budget=DEFAULT_BUDGET):

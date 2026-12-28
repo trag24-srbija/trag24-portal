@@ -1292,6 +1292,89 @@ HIGHWAY_ROUTES = {
 HIGHWAY_TITLES = {f'Saobraćajna nezgoda na auto-putu {route}' for route in HIGHWAY_ROUTES}
 
 
+def overnight_article_evidence(title, lead, link, date, document):
+    """Check only matching B92 article JSON-LD, with explicit service attribution."""
+    head, excerpt = _normalized(title), _normalized(lead)
+    if not re.match(r'^hitna pomoc\s*:\s*u beogradu tokom noci\b', head):
+        return ''
+    if not re.search(r'\breceno je tanjugu u hitnoj pomoci\b', excerpt):
+        return ''
+    if not isinstance(document, dict) or document.get('@type') != 'NewsArticle':
+        return ''
+    canonical = document.get('mainEntityOfPage')
+    if not isinstance(canonical, dict) or canonical.get('@id') != link:
+        return ''
+    if _normalized(document.get('headline')) != head:
+        return ''
+    try:
+        if dt.datetime.fromisoformat(document['datePublished'].replace('Z', '+00:00')) != date:
+            return ''
+    except (KeyError, TypeError, ValueError):
+        return ''
+    body = document.get('articleBody')
+    if not isinstance(body, str) or not body or len(body) > 25000:
+        return ''
+    body = _normalized(body)
+    all_text = head + ' ' + excerpt + ' ' + body
+    if REPORT_SKIP.search(all_text) or re.search(r'\b(?:navodno|nezvanic\w*|nije|nisu|moguc\w*|napad\w*|nasilj\w*|pucnj\w*|bomb\w*|eksploz\w*|pogin\w*|strad\w*|smrt\w*)\b', all_text):
+        return ''
+    # Count accidents, not people. Match precisely one count in both fields,
+    # linked to Belgrade and overnight in the actual article's own sentence.
+    def counts(text):
+        return {n for n, (_, number) in OVERNIGHT_COUNT_WORDS.items()
+                if re.search(r'\b(?:' + number + r')\s+(?:odvojen\w*\s+)?saobracajn\w*\s+(?:nezgod|nesrec)\w*\b', text)}
+    h, b = counts(head), counts(body)
+    if len(h) != 1 or h != b:
+        return ''
+    for sentence in re.split(r'[.!?;]', body):
+        if (counts(sentence) == h and 'u beogradu' in sentence
+                and 'tokom noci' in sentence and re.search(r'\bdogodil\w*\b', sentence)):
+            return OVERNIGHT_TITLE_BY_COUNT[next(iter(h))]
+    return ''
+
+
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+def overnight_evidence_hash(title, lead):
+    return hashlib.sha256((_normalized(title) + '\n' + _normalized(lead)).encode()).hexdigest()
+
+
+def verified_overnight_article(source, title, lead, link, date, now):
+    # Bounded to one exact trusted article; no generic crawling and no redirect.
+    if (source != 'B92' or judicial_section_url(source, link) != link
+            or not now - dt.timedelta(hours=24) <= date <= now
+            or not re.match(r'^hitna pomoc\s*:\s*u beogradu tokom noci\b', _normalized(title))
+            or not re.search(r'\breceno je tanjugu u hitnoj pomoci\b', _normalized(lead))):
+        return None
+    try:
+        req = urllib.request.Request(link, headers={'User-Agent': 'Mozilla/5.0 TRAG24News/1.0'})
+        with urllib.request.build_opener(_NoRedirect()).open(req, timeout=8) as response:
+            if response.geturl() != link:
+                return None
+            page = response.read(1_500_001)
+        if len(page) > 1_500_000:
+            return None
+        page = page.decode('utf-8', errors='replace')
+        for raw in re.findall(r'<script[^>]*type=["\']application/ld\+json["\'][^>]*>(.*?)</script>', page, re.S | re.I):
+            try:
+                document = json.loads(raw)
+            except ValueError:
+                continue
+            label = overnight_article_evidence(title, lead, link, date, document)
+            if label:
+                return {'id': hashlib.sha256(link.encode()).hexdigest()[:20], 'title': label,
+                        'summary': '', 'category': 'Hronika', 'region': 'Srbija', 'source': source,
+                        'source_url': link, 'published_at': date.isoformat(timespec='minutes'),
+                        'verification_status': 'izvor_javna_bezbednost',
+                        'overnight_evidence_hash': overnight_evidence_hash(title, lead)}
+    except (OSError, ValueError, TypeError):
+        return None
+    return None
+
+
 def report_card(source, title, lead, link, date, now):
     url = report_link(source, link)
     if not url or not now - dt.timedelta(hours=48) <= date <= now or '?' in title:
@@ -1408,7 +1491,17 @@ PUBLIC_CASE_CITIES = {
     'Paraćin': r'paracin(?:a|u)?', 'Kruševac': r'krusev(?:ac|ca|cu)',
     'Vrnjačka Banja': r'vrnjack[aeiu] banj[aeiu]',
 }
+EXCISE_ACTION_TITLE = 'MUP: Akcija protiv nelegalnog prometa duvana i cigareta'
+EXCISE_ARREST_TITLE = 'Tužilaštvo u Novom Sadu: Hapšenje zbog sumnje na krijumčarenje cigareta'
+EXCISE_TITLES = {EXCISE_ACTION_TITLE, EXCISE_ARREST_TITLE}
+# Verified identical case in two reports from 28 December. Do not
+# group unrelated tobacco cases merely because the headline matches.
+EXCISE_CASE_20261228 = {
+    'https://n1info.rs/vesti/uhapsen-osumnjiceni-za-krijumcarenje-preko-2100-paklica-cigareta-u-ventilacionom-otvoru-autobusa/',
+    'https://www.blic.rs/vesti/hronika/razbijen-bunker-u-autobusu-na-izlasku-iz-srbije-a-unutra-sok/ecfg676',
+}
 PUBLIC_CASE_STATIC = {
+    *EXCISE_TITLES,
     'Beograd: Najavljeno izricanje presude u postupku zbog sumnje na pranje novca',
     'Novi Sad: Vrhovni sud odbio zahteve odbrane u predmetu pada nadstrešnice',
     'Beograd: Sud odbio predlog za pritvor gradonačelnika',
@@ -1472,6 +1565,30 @@ def public_case_title(source, title, lead):
         return 'Beograd: Najavljeno izricanje presude u postupku zbog sumnje na pranje novca'
     if '?' in title:
         return ''
+    # Nationwide official action, even when the RSS description is truncated:
+    # both fields agree on the subject, do not infer a count or individual guilt.
+    safe_action = not re.search(r'\b(?:nije|nisu|nece|mozda|moguc\w*|mogao|mogla|planira\w*|najav\w*|otkaz\w*)\b', h + ' ' + e)
+    if (safe_action and source in {'N1', 'Blic', 'B92', 'RTS – Hronika', 'RTS', 'Nova.rs', 'Euronews Srbija'}
+            and re.search(r'\b(?:mup|policij\w*)\b', h)
+            and re.search(r'\bduvan\w*\b', h) and re.search(r'\bcigaret\w*\b', h)
+            and re.search(r'\b(?:pronadj\w*|zaplen\w*|akcij\w*)\b', h)
+            and re.search(r'\b(?:suzbijanj\w*|suzbij\w*)\s+nelegaln\w* prometa akcizn\w* proizvod\w*\b', e)
+            and re.search(r'\b(?:policij\w* uprav\w*|ministarstv\w* unutrasnj\w* poslov\w*)\b', e)
+            and re.search(r'\b(?:pronadj\w*|zaplen\w*|sproveden\w*|koordiniral\w*)\b', e)):
+        return EXCISE_ACTION_TITLE
+    # An explicit prosecutor announcement, not the location of an arrest.
+    # Confirm tobacco and suspicion from both headline and lead.
+    if (safe_action and source in {'Blic', 'N1', 'B92', 'RTS – Hronika', 'RTS', 'Nova.rs', 'Euronews Srbija'}
+            and re.search(r'\buhaps\w*\b', h)
+            and re.search(r'\b(?:cigar\w*|duvan\w*)\b', h)
+            and re.search(r'\b(?:krijumcarenj\w*|svercov\w*)\b', h)
+            and re.search(r'\bviseg? javn\w* tuzilastv\w* u novom sadu\b', e)
+            and re.search(r'\b(?:po nalogu|saopstil\w*)\b', e)
+            and re.search(r'\buhaps\w*\b', e)
+            and re.search(r'\b(?:zbog (?:osnova )?sumnje|osumnjic\w*)\b', e)
+            and (re.search(r'\b(?:cigaret\w*|duvan\w*)\b', e)
+                 or (source == 'N1' and re.search(r'\bkrivicno delo krijumcarenje\b', e)))):
+        return EXCISE_ARREST_TITLE
     # Formal procedural steps, not the truth of the underlying allegation.
     # Require the publishing authority and action in the lead; never name
     # private individuals, assert guilt, or infer a requested detention.
@@ -1714,6 +1831,7 @@ def main():
     success, added = 0, 0
     extra_urls = {url for _, url in CHRONICLE_FEEDS}
     handled_chronicle_urls = set()
+    tried_overnight_urls = set()
     for source, url in (*FEEDS.items(), *CHRONICLE_FEEDS):
         try:
             req = urllib.request.Request(url, headers={
@@ -1830,6 +1948,15 @@ def main():
                     # Drop formerly retained procedural cards when the same source retracts or alters the lead.
                     judicial.pop(hashlib.sha256(link.encode()).hexdigest()[:20], None)
                     report = report_card(source, title, lead, link, date, now)
+                    if (not report and source == 'B92' and previous_report
+                            and previous_report.get('title') in OVERNIGHT_TITLES
+                            and previous_report.get('overnight_evidence_hash') == overnight_evidence_hash(title, lead)):
+                        report = previous_report
+                    if (not report and source == 'B92' and not tried_overnight_urls
+                            and re.match(r'^hitna pomoc\s*:\s*u beogradu tokom noci\b', _normalized(title))
+                            and now - dt.timedelta(hours=24) <= date <= now):
+                        tried_overnight_urls.add(link)
+                        report = verified_overnight_article(source, title, lead, link, date, now)
                     if report:
                         if previous_report:
                             report['published_at'] = min(previous_report['published_at'], report['published_at'])
@@ -1955,7 +2082,11 @@ def main():
         if title in OVERNIGHT_TITLES:
             report_day = dt.datetime.fromisoformat(item['published_at']).astimezone(ZoneInfo('Europe/Belgrade')).date()
             return 'hitna-pomoc-overnight', report_day
-        if title in {ROAD_VERGE_FIRE} | HIGHWAY_TITLES | PUBLIC_FINANCE_TITLES:
+        if title == EXCISE_ARREST_TITLE:
+            if item.get('source_url') in EXCISE_CASE_20261228:
+                return 'excise-case-20261228'
+            return title, item['id']
+        if title in {ROAD_VERGE_FIRE} | HIGHWAY_TITLES | PUBLIC_FINANCE_TITLES | {EXCISE_ACTION_TITLE}:
             report_day = dt.datetime.fromisoformat(item['published_at']).astimezone(ZoneInfo('Europe/Belgrade')).date()
             return title, report_day
         return title

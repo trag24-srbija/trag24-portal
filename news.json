@@ -1,15 +1,353 @@
 {
-  "updated_at": "2026-12-28T20:33:05.093990+00:00",
+  "updated_at": "2026-12-28T20:47:56.667816+00:00",
   "articles": [
     {
-      "id": "7f3aa4843168e9b2b77e",
-      "title": "Šef albanske diplomatije: Albanija želi korektne odnose sa Srbijom ali ne na štetu Kosova",
+      "id": "12cdc474b955414a4658",
+      "title": "RIK objavio preliminarne rezultate predsedničkih izbora",
+      "summary": "",
+      "category": "Politika",
+      "region": "Neodređeno",
+      "source": "N1",
+      "source_url": "https://n1info.rs/vesti/rik-objavio-preliminarne-rezultate-predsednickih-izbora/",
+      "published_at": "2026-12-28T20:46+00:00",
+      "verification_status": "preneto_iz_izvora"
+    },
+    {
+      "id": "d508c483fb4d242a4a6d",
+      "title": "Posle Trampa i Putina, na red došao i Saičić: Frizer iz Novog Sada oduševio novim \"hair art\" radom",
+      "summary": "",
+      "category": "Društvo",
+      "region": "Svet",
+      "source": "Telegraf",
+      "source_url": "https://www.telegraf.rs/vesti/srbija/4459920-posle-trampa-i-putina-na-red-dosao-i-saicic-frizer-iz-novog-sada-odusevio-novim-hair-art-radom",
+      "published_at": "2026-12-28T20:46+00:00",
+      "verification_status": "preneto_iz_izvora"
+    },
+    {
+      "id": "b8aabc243014ae116d47",
+      "title": "Đoković na korak do miliona – evo kada se bori za titulu",
+      "summary": "",
+      "category": "Sport",
+      "region": "Srbija",
+      "source": "B92 Sport",
+      "source_url": "https://www.b92.net/sport/tenis/vesti/297522/djokovic-na-korak-do-miliona-evo-kada-se-bori-za-titulu/vest",
+      "published_at": "2026-12-28T20:46+00:00",
+      "verification_status": "preneto_iz_izvora",
+      "sports_insider": false
+    },
+    {
+      "id": "145ba05ab38ba4f64486",
+      "title": "Alen upecao ozbiljnu mačku! Čim se razveo od Maje našao drugu, sad je pokazao javno (FOTO)",
+      "summary": "",
+      "category": "Društvo",
+      "region": "Svet",
+      "source": "Informer",
+      "source_url": "https://informer.rs/dzet-set/estrada/1182435/alen-hadrovic-nova-devojka",
+      "published_at": "2026-12-28T20:45+00:00",
+      "verification_status": "preneto_iz_izvora"
+    },
+    {
+      "id": "644dc8575f650c6c9ce9",
+      "title": "Zelenskyy congratulates Saicic on election victory, pledges development of bilateral ties",
+      "summary": "",
+      "category": "Društvo",
+      "region": "Svet",
+      "source": "N1",
+      "source_url": "https://n1info.rs/english/news/zelenskyy-congratulates-saicic-on-election-victory-pledges-development-of-bilateral-ties/",
+      "published_at": "2026-12-28T20:45+00:00",
+      "verification_status": "preneto_iz_izvora"
+    },
+    {
+      "id": "1f406b27dcf701e56b16",
+      "title": "Milorad Dodik došao na koncert Milančeta Radosavljevića u Banjaluci: U prvom redu sedi sa sestrićem Bogoljubom",
+      "summary": "",
+      "category": "Zabava",
+      "region": "Neodređeno",
+      "source": "Telegraf",
+      "source_url": "https://www.telegraf.rs/jetset/vesti-jetset/4459909-milorad-dodik-dosao-na-koncert-milanceta-radosavljevica-u-banjaluci-u-prvom-redu-sedi-sa-sestricem-bogoljubom",
+      "published_at": "2026-12-28T20:45+00:00",
+      "verification_status": "preneto_iz_izvora"
+    },
+    {
+      "id": "2d5f6c049716d694c2c3",
+      "title": "RIK utvrdio preliminarne rezultate predsedničkih izbora, Saičić osvojio 84,82 odsto glasova",
+      "summary": "",
+      "category": "Politika",
+      "region": "Neodređeno",
+      "source": "Danas",
+      "source_url": "https://www.danas.rs/vesti/politika/rik-utvrdio-preliminarne-rezultate-predsednickih-izbora-saicic-osvojio-8482-odsto-glasova/",
+      "published_at": "2026-12-28T20:44+00:00",
+      "verification_status": "preneto_iz_izvora"
+    },
+    {
+      "id": "46f8c8c6d5d623dcca35",
+      "title": "RIK saopštio preliminarne rezultate predsedničkih izbora: Saičić osvojio 84,82 odsto glasova",
+      "summary": "",
+      "category": "Politika",
+      "region": "Neodređeno",
+      "source": "Republika",
+      "source_url": "https://www.republika.rs/vesti/politika/791104/rik-preliminarni-rezultati-izbora",
+      "published_at": "2026-12-28T20:44+00:00",
+      "verification_status": "preneto_iz_izvora"
+    },
+    {
+      "id": "3e71da5c19c111520b96",
+      "title": "Đoković \"razbio\" Zvereva, pa nasmejao sve: \"Ja sam mlad dečko, talenat, imam mnogo vremena pred sobom\"",
+      "summary": "",
+      "category": "Sport",
+      "region": "Srbija",
+      "source": "Telegraf",
+      "source_url": "https://www.telegraf.rs/sport/tenis/4459903-djokovic-razbio-zvereva-pa-nasmejao-sve-ja-sam-mlad-decko-talenat-imam-mnogo-vremena-pred-sobom",
+      "published_at": "2026-12-28T20:43+00:00",
+      "verification_status": "preneto_iz_izvora",
+      "sports_insider": false
+    },
+    {
+      "id": "3e359c59ef201349a2fb",
+      "title": "Maja Hadrović se oglasila nakon što je Alen objavio sliku sa novom devojkom: \"Postoje stvari koje znam i istine koje bih mogla da otkrijem\"",
+      "summary": "",
+      "category": "Društvo",
+      "region": "Neodređeno",
+      "source": "Blic",
+      "source_url": "https://www.blic.rs/zabava/maja-hadrovic-se-oglasila-nakon-sto-je-alen-objavio-sliku-sa-novom-devojkom/mdeyp3c",
+      "published_at": "2026-12-28T20:42+00:00",
+      "verification_status": "preneto_iz_izvora"
+    },
+    {
+      "id": "6182455a13564c879c7c",
+      "title": "РИК: Саичић освојио 84,82 одсто гласова, Дачић 8,47, Карић 4,17",
+      "summary": "",
+      "category": "Društvo",
+      "region": "Neodređeno",
+      "source": "Politika",
+      "source_url": "https://www.politika.rs/scc/clanak/815331/rik-saicic-osvojio-84-82-odsto-glasova-dacic-8-47-karic-4-17",
+      "published_at": "2026-12-28T20:42+00:00",
+      "verification_status": "preneto_iz_izvora"
+    },
+    {
+      "id": "48f724c9b1e16ae5f9fb",
+      "title": "RIK saopštio preeliminarne rezultate predsedničkih izbora",
+      "summary": "",
+      "category": "Politika",
+      "region": "Neodređeno",
+      "source": "B92",
+      "source_url": "https://www.b92.net/info/politika/297520/rik-saopstio-preeliminarne-rezultate-predsednickih-izbora/vest",
+      "published_at": "2026-12-28T20:42+00:00",
+      "verification_status": "preneto_iz_izvora"
+    },
+    {
+      "id": "f2b6f0a5243349ca61e2",
+      "title": "RIK OBJAVILA PRELIMINARNE REZULTATE PREDSEDNIČKIH IZBORA U SRBIJI: Obrađeno više od 99 odsto biračkih mesta, evo koliko je osvojio Saičić",
+      "summary": "",
+      "category": "Politika",
+      "region": "Srbija",
+      "source": "Kurir",
+      "source_url": "https://www.kurir.rs/vesti/politika/10205459/rik-preliminarni-rezultati-predsednickih-izbora-srbija",
+      "published_at": "2026-12-28T20:41+00:00",
+      "verification_status": "preneto_iz_izvora"
+    },
+    {
+      "id": "aa70e6b9fdb425a188ec",
+      "title": "Prošlo je 111 godina od osnivanja logora u Doboju: Linta traži osnivanje Memorijalnog centra",
+      "summary": "",
+      "category": "Društvo",
+      "region": "Neodređeno",
+      "source": "Euronews Srbija",
+      "source_url": "https://www.euronews.rs/srbija/politika/258589/miodrag-linta-trazi-memorijal-o-logoru-u-doboju/vest",
+      "published_at": "2026-12-28T20:40+00:00",
+      "verification_status": "preneto_iz_izvora"
+    },
+    {
+      "id": "30804855d554fe77a5ea",
+      "title": "Ambasada Srbije na Kubi se hitno oglasila: Otkrili stanje državljana Srbije",
+      "summary": "",
+      "category": "Društvo",
+      "region": "Srbija",
+      "source": "Mondo",
+      "source_url": "https://mondo.rs/Info/Drustvo/a2333369/ambasada-srbije-u-havani-o-napadu-na-kubu.html",
+      "published_at": "2026-12-28T20:40+00:00",
+      "verification_status": "preneto_iz_izvora"
+    },
+    {
+      "id": "869b617ff082a7f70cf2",
+      "title": "SKANDAL TRESE AMERIKU, VOJNA TAJNA PROCURILA DO KLADIONICE?! 61 novootvoreni nalog \"pogodio\" američki napad na Kubu - u igri čak 143.000 dolara!",
+      "summary": "",
+      "category": "Društvo",
+      "region": "Svet",
+      "source": "Kurir",
+      "source_url": "https://www.kurir.rs/planeta/10205452/kladjenje-na-americki-napad-na-kubu",
+      "published_at": "2026-12-28T20:40+00:00",
+      "verification_status": "preneto_iz_izvora"
+    },
+    {
+      "id": "557d6979395e3ec7a9a7",
+      "title": "Alkaras upalio alarm pred Australijan open: \"Videćemo narednih dana...\"",
+      "summary": "",
+      "category": "Sport",
+      "region": "Neodređeno",
+      "source": "B92 Sport",
+      "source_url": "https://www.b92.net/sport/tenis/vesti/297521/alkaras-zabrinuo-navijace-zbog-desnog-kolena/vest",
+      "published_at": "2026-12-28T20:40+00:00",
+      "verification_status": "preneto_iz_izvora",
+      "sports_insider": false
+    },
+    {
+      "id": "1d5a8c9386a2a8b1f047",
+      "title": "Ђоковић савладао Зверева",
+      "summary": "",
+      "category": "Sport",
+      "region": "Neodređeno",
+      "source": "Politika",
+      "source_url": "https://www.politika.rs/scc/clanak/815329/sport/tenis/dokovic-savladao-zvereva",
+      "published_at": "2026-12-28T20:39+00:00",
+      "verification_status": "preneto_iz_izvora",
+      "sports_insider": false
+    },
+    {
+      "id": "f312387ece634745838d",
+      "title": "\"Ne bih sebe nazvala manekenkom, ali bolje to nego žena fudbalera\": Jovana Đorđević iskreno o karijeri",
+      "summary": "",
+      "category": "Sport",
+      "region": "Neodređeno",
+      "source": "Mondo",
+      "source_url": "https://mondo.rs/Zabava/Zvezde-i-tracevi/a2333302/jovana-djordjevic-iskreno-o-karijeri-sebe-ne-smatra-manekenkom.html",
+      "published_at": "2026-12-28T20:39+00:00",
+      "verification_status": "preneto_iz_izvora"
+    },
+    {
+      "id": "36d1394dae939b5e982d",
+      "title": "Superkompjuter \"vidi\" Zvezdu u plej-ofu sa 24 pobede, Partizanu predstoji velika borba",
+      "summary": "",
+      "category": "Sport",
+      "region": "Srbija",
+      "source": "N1",
+      "source_url": "https://n1info.rs/sport-klub/kosarka/anse-crvene-zvezde-i-partizana-za-plej-of-evrolige/",
+      "published_at": "2026-12-28T20:39+00:00",
+      "verification_status": "preneto_iz_izvora",
+      "sports_insider": false
+    },
+    {
+      "id": "02d2e48bce8b7d8dabde",
+      "title": "Preliminarni rezultati RIK-a: Saičić osvojio 84,82 odsto, Dačić 8,47 odsto, Karić 4,17",
+      "summary": "",
+      "category": "Društvo",
+      "region": "Neodređeno",
+      "source": "Telegraf",
+      "source_url": "https://www.telegraf.rs/predsednicki-izbori-2026/4459915-preliminarni-rezultati-rik-a-saicic-osvojio-8482-odsto-dacic-847-odsto-karic-417",
+      "published_at": "2026-12-28T20:39+00:00",
+      "verification_status": "preneto_iz_izvora"
+    },
+    {
+      "id": "7e1df315e0271e6df622",
+      "title": "Dan uživo: Poruke i opomene predsedničkih izbora (28.12.2026)",
+      "summary": "",
+      "category": "Politika",
+      "region": "Neodređeno",
+      "source": "N1",
+      "source_url": "https://n1info.rs/video/dan-uzivo/dan-uzivo-poruke-i-opomene-predsednickih-izbora-28122026/",
+      "published_at": "2026-12-28T20:38+00:00",
+      "verification_status": "preneto_iz_izvora"
+    },
+    {
+      "id": "7f7e1a16fa3b07608532",
+      "title": "RIK objavio preliminarne rezultate predsedničkih izbora: Radomir Saičić osvojio 1.800.550 glasova",
+      "summary": "",
+      "category": "Politika",
+      "region": "Neodređeno",
+      "source": "Nova.rs",
+      "source_url": "https://nova.rs/vesti/politika/rik-objavio-preliminarne-rezultate-predsednickih-izbora/",
+      "published_at": "2026-12-28T20:37+00:00",
+      "verification_status": "preneto_iz_izvora"
+    },
+    {
+      "id": "9a8637b707ee4a6cad1d",
+      "title": "Partizan našao pojačanje u Zagrebu: Dušan Vuković želja crno-belih, problem milionsko obeštećenje",
+      "summary": "",
+      "category": "Sport",
+      "region": "Neodređeno",
+      "source": "Mondo Sport",
+      "source_url": "https://mondo.rs/Sport/Fudbal/a2333367/dusan-vukovic-prelazi-u-partizan-iz-lokomotive-zagreb.html",
+      "published_at": "2026-12-28T20:37+00:00",
+      "verification_status": "preneto_iz_izvora",
+      "sports_insider": false
+    },
+    {
+      "id": "fe8a64d7decd1201e15c",
+      "title": "Fondacija Alek Kavčić otvorila konkurs za Nastavničku nagradu „Prosvetitelj“: Prijave do 28. februara 2027.",
       "summary": "",
       "category": "Društvo",
       "region": "Neodređeno",
       "source": "Danas",
-      "source_url": "https://www.danas.rs/vesti/politika/sef-albanske-diplomatije-albanija-zeli-korektne-odnose-sa-srbijom-ali-ne-na-stetu-kosova/",
-      "published_at": "2026-12-28T20:32+00:00",
+      "source_url": "https://www.danas.rs/vesti/drustvo/fondacija-alek-kavcic-otvorila-konkurs-za-nastavnicku-nagradu-prosvetitelj-prijave-do-28-februara-2027/",
+      "published_at": "2026-12-28T20:37+00:00",
+      "verification_status": "preneto_iz_izvora"
+    },
+    {
+      "id": "c5a465592fea7e8b6381",
+      "title": "Haos u Vašingtonu; Republikanci besni; Kuba proglasila mobilizaciju FOTO/VIDEO",
+      "summary": "",
+      "category": "Društvo",
+      "region": "Neodređeno",
+      "source": "B92",
+      "source_url": "https://www.b92.net/info/svet/297285/haos-u-vasingtonu-republikanci-besni-kuba-proglasila-mobilizaciju-fotovideo/vest",
+      "published_at": "2026-12-28T20:37+00:00",
+      "verification_status": "preneto_iz_izvora"
+    },
+    {
+      "id": "b7b5c9bbc69a00659135",
+      "title": "NA \"BLAGDAN NEVINE DJEČICE\" MOLITVA ZA DUŠU ANTE PAVELIĆA: U Zagrebu održana misa za ustaškog zločinca i poglavara NDH",
+      "summary": "",
+      "category": "Društvo",
+      "region": "Svet",
+      "source": "Novosti",
+      "source_url": "https://www.novosti.rs/planeta/region/1685177/ustase-ndh-ante-pavelic-misa-drugi-svetski-rat-logori-ubijena-deca-hrvatska-najnovije-vjesti",
+      "published_at": "2026-12-28T20:36+00:00",
+      "verification_status": "preneto_iz_izvora"
+    },
+    {
+      "id": "1c692f50890354549856",
+      "title": "SRBIJA NA NOGAMA! Evo ko staje Novaku na crtu u finalu i kada se igra veliki meč u Rijadu!",
+      "summary": "",
+      "category": "Sport",
+      "region": "Srbija",
+      "source": "Kurir",
+      "source_url": "https://www.kurir.rs/sport/tenis/10205457/novak-djokovic-protiv-lorenca-musetija-u-finalu-u-rijadu",
+      "published_at": "2026-12-28T20:35+00:00",
+      "verification_status": "preneto_iz_izvora",
+      "sports_insider": false
+    },
+    {
+      "id": "d93a5c02f8eca85fbc0c",
+      "title": "Sprema se zemljotres na \"Marakani\": Rijera dobija kapitalca, Zvezda dovodi pakleno pojačanje!",
+      "summary": "",
+      "category": "Sport",
+      "region": "Srbija",
+      "source": "Informer",
+      "source_url": "https://informer.rs/sport/crvena-zvezda/1182433/nino-marceli-crvena-zvezda-albert-rijera",
+      "published_at": "2026-12-28T20:34+00:00",
+      "verification_status": "preneto_iz_izvora",
+      "sports_insider": false
+    },
+    {
+      "id": "16968df4432f1e96854e",
+      "title": "Zbog napada SAD na Kubu poremećeni letovi širom Severne i Južne Amerike",
+      "summary": "",
+      "category": "Društvo",
+      "region": "Neodređeno",
+      "source": "N1",
+      "source_url": "https://n1info.rs/svet/zbog-napada-sad-na-kubu-poremeceni-letovi-sirom-severne-i-juzne-amerike/",
+      "published_at": "2026-12-28T20:33+00:00",
+      "verification_status": "preneto_iz_izvora"
+    },
+    {
+      "id": "079a0a618518f1e2b73f",
+      "title": "Oglasila se ambasada Srbije na Kubi: \"Obezbedite zalihe hrane i vode i napunite mobilne telefone\"",
+      "summary": "",
+      "category": "Društvo",
+      "region": "Srbija",
+      "source": "Telegraf",
+      "source_url": "https://www.telegraf.rs/vesti/svet/4459912-oglasila-se-ambasada-srbije-na-kubi-pratimo-razvoj-situacije",
+      "published_at": "2026-12-28T20:33+00:00",
       "verification_status": "preneto_iz_izvora"
     },
     {
@@ -24,6 +362,17 @@
       "verification_status": "preneto_iz_izvora"
     },
     {
+      "id": "7f3aa4843168e9b2b77e",
+      "title": "Šef albanske diplomatije: Albanija želi korektne odnose sa Srbijom ali ne na štetu Kosova",
+      "summary": "",
+      "category": "Društvo",
+      "region": "Neodređeno",
+      "source": "Danas",
+      "source_url": "https://www.danas.rs/vesti/politika/sef-albanske-diplomatije-albanija-zeli-korektne-odnose-sa-srbijom-ali-ne-na-stetu-kosova/",
+      "published_at": "2026-12-28T20:32+00:00",
+      "verification_status": "preneto_iz_izvora"
+    },
+    {
       "id": "0364ed22f82ecd785c60",
       "title": "Od misteriozne torbe do Kristijana Bejla: Zanimljivi detalji sa snimanja Netfliksovog trilera koji je osvojio svet",
       "summary": "",
@@ -33,18 +382,6 @@
       "source_url": "https://nova.rs/zabava/film/od-misteriozne-torbe-do-kristijana-bejla-zanimljivi-detalji-sa-snimanja-netfliksovog-trilera-koji-je-osvojio-svet/",
       "published_at": "2026-12-28T20:31+00:00",
       "verification_status": "preneto_iz_izvora"
-    },
-    {
-      "id": "9df99d5a296955f2e564",
-      "title": "Novak stavio tačku na meč sa Zverevom potezom za pamćenje: Pogledajte poslednji poen!",
-      "summary": "",
-      "category": "Sport",
-      "region": "Neodređeno",
-      "source": "Telegraf",
-      "source_url": "https://www.telegraf.rs/sport/tenis/4459910-novak-stavio-tacku-na-mec-sa-zverevom-potezom-za-pamcenje-pogledajte-poslednji-poen",
-      "published_at": "2026-12-28T20:31+00:00",
-      "verification_status": "preneto_iz_izvora",
-      "sports_insider": false
     },
     {
       "id": "277262ff0962eebdde41",
@@ -69,24 +406,25 @@
       "verification_status": "preneto_iz_izvora"
     },
     {
-      "id": "c529c285f40aa6bb562f",
-      "title": "Kastrova ćerka okrenula leđa porodici! Sa Floride poslala poruku koja trese Havanu",
+      "id": "9df99d5a296955f2e564",
+      "title": "Novak stavio tačku na meč sa Zverevom potezom za pamćenje: Pogledajte poslednji poen!",
       "summary": "",
-      "category": "Društvo",
-      "region": "Neodređeno",
-      "source": "Informer",
-      "source_url": "https://informer.rs/planeta/vesti/1182398/alina-fernandez-fidel-kastro-kuba-amerika-napad",
-      "published_at": "2026-12-28T20:30+00:00",
-      "verification_status": "preneto_iz_izvora"
-    },
-    {
-      "id": "61b68ec568d292f0a73f",
-      "title": "Novogodišnja putovanja u inostranstvo: 5 načina da izbegnete skrivene troškove prevoza, hrane i plaćanja",
-      "summary": "",
-      "category": "Društvo",
+      "category": "Sport",
       "region": "Neodređeno",
       "source": "Telegraf",
-      "source_url": "https://ona.telegraf.rs/putovanja-destinacije/4459379-o-ovome-se-ne-razmislja-a-trebalo-bi-evo-kako-da-ne-potrosite-previse-novca-tokom-novogodisnjih-putovanja",
+      "source_url": "https://www.telegraf.rs/sport/tenis/4459910-novak-stavio-tacku-na-mec-sa-zverevom-potezom-za-pamcenje-pogledajte-poslednji-poen",
+      "published_at": "2026-12-28T20:31+00:00",
+      "verification_status": "preneto_iz_izvora",
+      "sports_insider": false
+    },
+    {
+      "id": "8a3751802a67d144eed2",
+      "title": "\"Nastavićemo da pratimo situaciju\" Oglasila se Ambasada Srbije nakon napada SAD na Kubu",
+      "summary": "",
+      "category": "Društvo",
+      "region": "Neodređeno",
+      "source": "Espreso",
+      "source_url": "https://www.espreso.co.rs/vesti/drustvo/1637307/oglasila-se-ambasada-srbije-nakon-napada-sad-na-kubu",
       "published_at": "2026-12-28T20:30+00:00",
       "verification_status": "preneto_iz_izvora"
     },
@@ -102,6 +440,17 @@
       "verification_status": "preneto_iz_izvora"
     },
     {
+      "id": "c529c285f40aa6bb562f",
+      "title": "Kastrova ćerka okrenula leđa porodici! Sa Floride poslala poruku koja trese Havanu",
+      "summary": "",
+      "category": "Društvo",
+      "region": "Neodređeno",
+      "source": "Informer",
+      "source_url": "https://informer.rs/planeta/vesti/1182398/alina-fernandez-fidel-kastro-kuba-amerika-napad",
+      "published_at": "2026-12-28T20:30+00:00",
+      "verification_status": "preneto_iz_izvora"
+    },
+    {
       "id": "67604f02ad183fe043bf",
       "title": "Šta će biti sa vašim podacima posle smrti? Evo kako da na vreme podesite Gugl nalog",
       "summary": "",
@@ -113,16 +462,15 @@
       "verification_status": "preneto_iz_izvora"
     },
     {
-      "id": "e47d475614c4e6af6307",
-      "title": "Novak Đoković u finalu, pobedio Zvereva",
+      "id": "61b68ec568d292f0a73f",
+      "title": "Novogodišnja putovanja u inostranstvo: 5 načina da izbegnete skrivene troškove prevoza, hrane i plaćanja",
       "summary": "",
-      "category": "Sport",
-      "region": "Srbija",
-      "source": "N1",
-      "source_url": "https://n1info.rs/sport-klub/tenis/novak-djokovic-pobedio-zvereva/",
-      "published_at": "2026-12-28T20:29+00:00",
-      "verification_status": "preneto_iz_izvora",
-      "sports_insider": false
+      "category": "Društvo",
+      "region": "Neodređeno",
+      "source": "Telegraf",
+      "source_url": "https://ona.telegraf.rs/putovanja-destinacije/4459379-o-ovome-se-ne-razmislja-a-trebalo-bi-evo-kako-da-ne-potrosite-previse-novca-tokom-novogodisnjih-putovanja",
+      "published_at": "2026-12-28T20:30+00:00",
+      "verification_status": "preneto_iz_izvora"
     },
     {
       "id": "0997bbbc633bcd87ac08",
@@ -136,15 +484,27 @@
       "verification_status": "preneto_iz_izvora"
     },
     {
-      "id": "93990c26457925c6969f",
-      "title": "Skandal na svadbi kod Kruševca! Deda Miodrag (81) u ponoć uzeo mikrofon i otvarao koverte: Kada je pročitao koliko je dao rođeni stric, nastao je haos!",
+      "id": "ea2a9280c06950808e40",
+      "title": "\"15 DANA SAM PLAKAO\" Milanče Radosavljević otkrio u kavom se stanju nalazio posle Bariča: Psihički sam morao da se pripremam kako bih otpevao ovaj koncert",
       "summary": "",
-      "category": "Društvo",
-      "region": "Neodređeno",
+      "category": "Zabava",
+      "region": "Srbija",
       "source": "Kurir",
-      "source_url": "https://www.kurir.rs/vesti/drustvo/10205109/deda-miodrag-81-na-svadbi-kod-krusevca-citao-iznose-iz-koverti",
-      "published_at": "2026-12-28T20:28+00:00",
+      "source_url": "https://www.kurir.rs/stars/10205453/intervju-milanceta-radosavljevica",
+      "published_at": "2026-12-28T20:29+00:00",
       "verification_status": "preneto_iz_izvora"
+    },
+    {
+      "id": "e47d475614c4e6af6307",
+      "title": "Novak Đoković u finalu, pobedio Zvereva",
+      "summary": "",
+      "category": "Sport",
+      "region": "Srbija",
+      "source": "N1",
+      "source_url": "https://n1info.rs/sport-klub/tenis/novak-djokovic-pobedio-zvereva/",
+      "published_at": "2026-12-28T20:29+00:00",
+      "verification_status": "preneto_iz_izvora",
+      "sports_insider": false
     },
     {
       "id": "010dd2672d7ed05ce00c",
@@ -169,6 +529,17 @@
       "verification_status": "preneto_iz_izvora"
     },
     {
+      "id": "93990c26457925c6969f",
+      "title": "Skandal na svadbi kod Kruševca! Deda Miodrag (81) u ponoć uzeo mikrofon i otvarao koverte: Kada je pročitao koliko je dao rođeni stric, nastao je haos!",
+      "summary": "",
+      "category": "Društvo",
+      "region": "Neodređeno",
+      "source": "Kurir",
+      "source_url": "https://www.kurir.rs/vesti/drustvo/10205109/deda-miodrag-81-na-svadbi-kod-krusevca-citao-iznose-iz-koverti",
+      "published_at": "2026-12-28T20:28+00:00",
+      "verification_status": "preneto_iz_izvora"
+    },
+    {
       "id": "ebafe4e0c0cf201c69ff",
       "title": "BRUTALNA PORUKA IZ MOSKVE! Rusi zapretili Evropi: Bez naših energenata nema vam opstanka",
       "summary": "",
@@ -177,6 +548,29 @@
       "source": "Novosti",
       "source_url": "https://www.novosti.rs/planeta/svet/1685174/moskva-podsetila-evropu-bez-ruskih-energenata-nema-opstanka-energetska-kriza",
       "published_at": "2026-12-28T20:27+00:00",
+      "verification_status": "preneto_iz_izvora"
+    },
+    {
+      "id": "582bc3fe45f56e5fc66a",
+      "title": "Selektor Gvineje dao otkaz jer mu kasni plata",
+      "summary": "",
+      "category": "Sport",
+      "region": "Neodređeno",
+      "source": "Mozzart Sport",
+      "source_url": "https://www.mozzartsport.com/fudbal/vesti/selektor-gvineje-dao-otkaz-jer-mu-kasni-plata/562368",
+      "published_at": "2026-12-28T20:26+00:00",
+      "verification_status": "preneto_iz_izvora",
+      "sports_insider": false
+    },
+    {
+      "id": "832f5de9810ce9107b0c",
+      "title": "Oglasila se Ambasada Srbije na Kubi o stanju naših državljana: Ima ih desetoro",
+      "summary": "",
+      "category": "Društvo",
+      "region": "Srbija",
+      "source": "Republika",
+      "source_url": "https://www.republika.rs/vesti/drustvo/791102/srbi-kuba-ambasada-stanje",
+      "published_at": "2026-12-28T20:26+00:00",
       "verification_status": "preneto_iz_izvora"
     },
     {
@@ -225,15 +619,16 @@
       "verification_status": "preneto_iz_izvora"
     },
     {
-      "id": "99b1bd01d4854d59b5af",
-      "title": "Амбасада Србије: наши држављани на Куби су безбедни",
+      "id": "8db7cc507711f6d96517",
+      "title": "Ovo obećava: Đoković rutinski preslišao Zvereva!",
       "summary": "",
-      "category": "Društvo",
-      "region": "Neodređeno",
-      "source": "Politika",
-      "source_url": "https://www.politika.rs/scc/clanak/815318/ambasada-srbije-nasi-drzavljani-na-kubi-su-bezbedni",
+      "category": "Sport",
+      "region": "Srbija",
+      "source": "Espreso",
+      "source_url": "https://www.espreso.co.rs/sport/tenis/1637306/novak-djokovic-aleksander-zverev-sest-kraljeva-slema-2026",
       "published_at": "2026-12-28T20:24+00:00",
-      "verification_status": "preneto_iz_izvora"
+      "verification_status": "preneto_iz_izvora",
+      "sports_insider": false
     },
     {
       "id": "51fb3848bf90c638e347",
@@ -243,6 +638,17 @@
       "region": "Svet",
       "source": "Novosti",
       "source_url": "https://www.novosti.rs/planeta/svet/1685173/jasna-poruka-agresoru-ljudi-parizu-spalili-americku-zastavu",
+      "published_at": "2026-12-28T20:24+00:00",
+      "verification_status": "preneto_iz_izvora"
+    },
+    {
+      "id": "99b1bd01d4854d59b5af",
+      "title": "Амбасада Србије: наши држављани на Куби су безбедни",
+      "summary": "",
+      "category": "Društvo",
+      "region": "Neodređeno",
+      "source": "Politika",
+      "source_url": "https://www.politika.rs/scc/clanak/815318/ambasada-srbije-nasi-drzavljani-na-kubi-su-bezbedni",
       "published_at": "2026-12-28T20:24+00:00",
       "verification_status": "preneto_iz_izvora"
     },
@@ -267,18 +673,6 @@
       "source_url": "https://www.kurir.rs/stars/10205448/milance-radosavljevic-place-na-koncertu-u-banjaluci",
       "published_at": "2026-12-28T20:23+00:00",
       "verification_status": "preneto_iz_izvora"
-    },
-    {
-      "id": "37589fb406c0a4cad475",
-      "title": "Poznato kada Novak Đoković igra finale turnira u Rijadu: Alkaraz mu \"pobegao sa crte\", čeka ga Italijan",
-      "summary": "",
-      "category": "Sport",
-      "region": "Neodređeno",
-      "source": "Telegraf",
-      "source_url": "https://www.telegraf.rs/sport/tenis/4459900-poznato-kada-novak-djokovic-igra-finale-turnira-u-rijadu-alkaraz-mu-pobegao-sa-crte-ceka-ga-italijan",
-      "published_at": "2026-12-28T20:23+00:00",
-      "verification_status": "preneto_iz_izvora",
-      "sports_insider": false
     },
     {
       "id": "4241b67bc21f9551a684",
@@ -314,14 +708,14 @@
       "verification_status": "preneto_iz_izvora"
     },
     {
-      "id": "46bfb65c19825c75d684",
-      "title": "U 102. godini umrla čuvena holivudska veteranka koja se proslavila u \"Zvezdanim stazama\": Njen glas obeležio je i ovaj Diznijev klasik",
+      "id": "e388dd6a3794c7d7b9b1",
+      "title": "Ministarstvo odbrane: Vojnici na služenju vojnog roka prolaze kolektivnu obuku",
       "summary": "",
-      "category": "Sport",
-      "region": "Srbija",
-      "source": "Kurir",
-      "source_url": "https://www.kurir.rs/zabava/pop-kultura/10205441/glumica-iv-brener-umrla-u-102-godini",
-      "published_at": "2026-12-28T20:21+00:00",
+      "category": "Politika",
+      "region": "Neodređeno",
+      "source": "Euronews Srbija",
+      "source_url": "https://www.euronews.rs/srbija/drustvo/258604/vojnici-generacije-septembar-2026-na-obuci/vest",
+      "published_at": "2026-12-28T20:20+00:00",
       "verification_status": "preneto_iz_izvora"
     },
     {
@@ -337,17 +731,6 @@
       "sports_insider": false
     },
     {
-      "id": "e388dd6a3794c7d7b9b1",
-      "title": "Ministarstvo odbrane: Vojnici na služenju vojnog roka prolaze kolektivnu obuku",
-      "summary": "",
-      "category": "Politika",
-      "region": "Neodređeno",
-      "source": "Euronews Srbija",
-      "source_url": "https://www.euronews.rs/srbija/drustvo/258604/vojnici-generacije-septembar-2026-na-obuci/vest",
-      "published_at": "2026-12-28T20:20+00:00",
-      "verification_status": "preneto_iz_izvora"
-    },
-    {
       "id": "d60383b578ba2a6f4811",
       "title": "\"Ovo su najteže okolnosti u životu\": Milanče u suzama, nastupio prvi put nakon tragedije u Bariču",
       "summary": "",
@@ -355,6 +738,17 @@
       "region": "Neodređeno",
       "source": "Mondo",
       "source_url": "https://mondo.rs/Zabava/Zvezde-i-tracevi/a2333358/milance-radosavljevic-prvi-koncert-nakon-tragedije-u-baricu.html",
+      "published_at": "2026-12-28T20:20+00:00",
+      "verification_status": "preneto_iz_izvora"
+    },
+    {
+      "id": "177fdcb611af3c69f95f",
+      "title": "\"Ovo su najteže okolnosti u životu\": Milanče u suzama, nastupio prvi put nakon tragedije u Bariču",
+      "summary": "",
+      "category": "Društvo",
+      "region": "Neodređeno",
+      "source": "Mondo",
+      "source_url": "https://mondo.rs/Zabava/Zvezde-i-tracevi/a2333358/milance-radosavljevic-place-na-koncertu-nakon-tragedije-u-baricu.html",
       "published_at": "2026-12-28T20:20+00:00",
       "verification_status": "preneto_iz_izvora"
     },
@@ -394,14 +788,14 @@
       "verification_status": "preneto_iz_izvora"
     },
     {
-      "id": "1328dd3d1c11d6765904",
-      "title": "Jokić ostaje bez saigrača! Denver prelomio, poznati NBA insajder otkrio šta čeka Demara Derozana",
+      "id": "12c8aab1b6fa07d3b374",
+      "title": "Đoković na pragu velike pobede, Zverev deluje nemoćno",
       "summary": "",
       "category": "Sport",
       "region": "Srbija",
-      "source": "Telegraf",
-      "source_url": "https://www.telegraf.rs/sport/kosarka/4459905-jokic-ostaje-bez-saigraca-denver-prelomio-poznati-nba-insajder-otkrio-sta-ceka-demara-derozana",
-      "published_at": "2026-12-28T20:18+00:00",
+      "source": "Nova.rs",
+      "source_url": "https://nova.rs/sport/tenis/uzivo-prenos-livestream-novak-djokovic-aleksander-zverev-six-kings-slam-2026/",
+      "published_at": "2026-12-28T20:17+00:00",
       "verification_status": "preneto_iz_izvora",
       "sports_insider": false
     },
@@ -415,18 +809,6 @@
       "source_url": "https://mondo.rs/Zabava/Zvezde-i-tracevi/a2333356/milance-radosavljevic-koncert-posle-tragedije-u-baricu.html",
       "published_at": "2026-12-28T20:17+00:00",
       "verification_status": "preneto_iz_izvora"
-    },
-    {
-      "id": "12c8aab1b6fa07d3b374",
-      "title": "Đoković na pragu velike pobede, Zverev deluje nemoćno",
-      "summary": "",
-      "category": "Sport",
-      "region": "Srbija",
-      "source": "Nova.rs",
-      "source_url": "https://nova.rs/sport/tenis/uzivo-prenos-livestream-novak-djokovic-aleksander-zverev-six-kings-slam-2026/",
-      "published_at": "2026-12-28T20:17+00:00",
-      "verification_status": "preneto_iz_izvora",
-      "sports_insider": false
     },
     {
       "id": "a606acf32cb359101a0e",
@@ -448,17 +830,6 @@
       "source": "Novosti",
       "source_url": "https://www.novosti.rs/planeta/svet/1684853/kuba-amerika-napad-28-decembar-najnovije-vesti-uzivo",
       "published_at": "2026-12-28T20:16+00:00",
-      "verification_status": "preneto_iz_izvora"
-    },
-    {
-      "id": "8d5a427203f1a1c5989e",
-      "title": "ALJA I ENTONI OŠTRO DEMANTOVALI NAVODE O RASKIDU! Finalisti Love Islanda se oglasili nakon tračeva",
-      "summary": "",
-      "category": "Društvo",
-      "region": "Neodređeno",
-      "source": "Kurir",
-      "source_url": "https://www.kurir.rs/stars/10205431/alja-i-entoni-nisu-raskinuli",
-      "published_at": "2026-12-28T20:15+00:00",
       "verification_status": "preneto_iz_izvora"
     },
     {
@@ -495,17 +866,6 @@
       "verification_status": "zvanicno_stanje_puta"
     },
     {
-      "id": "15dcfce7c3aece2df61b",
-      "title": "Umro Zoran Cvetković",
-      "summary": "",
-      "category": "Društvo",
-      "region": "Neodređeno",
-      "source": "Espreso",
-      "source_url": "https://www.espreso.co.rs/vesti/drustvo/1637303/umro-zoran-cvetkovic",
-      "published_at": "2026-12-28T20:12+00:00",
-      "verification_status": "preneto_iz_izvora"
-    },
-    {
       "id": "fe40fd67cf4e09f82136",
       "title": "Ambasada Srbije u Havani: Svih deset naših državljana na Kubi je dobro i na sigurnom",
       "summary": "",
@@ -517,25 +877,14 @@
       "verification_status": "preneto_iz_izvora"
     },
     {
-      "id": "f8909d70c9d696a2e907",
-      "title": "\"Oprostite mi za nemoć\" Milanče zaplakao na početku koncerta u Banjaluci: \"Sin mi je izašao iz bolnice, ali..\"",
+      "id": "15dcfce7c3aece2df61b",
+      "title": "Umro Zoran Cvetković",
       "summary": "",
-      "category": "Zabava",
+      "category": "Društvo",
       "region": "Neodređeno",
-      "source": "Telegraf",
-      "source_url": "https://www.telegraf.rs/jetset/vesti-jetset/4459897-oprostite-mi-za-nemoc-milance-zaplakao-na-pocetku-koncerta-u-banjaluci-sin-mi-je-izasao-iz-bolnice-ali",
+      "source": "Espreso",
+      "source_url": "https://www.espreso.co.rs/vesti/drustvo/1637303/umro-zoran-cvetkovic",
       "published_at": "2026-12-28T20:12+00:00",
-      "verification_status": "preneto_iz_izvora"
-    },
-    {
-      "id": "abec4f2473c58b5997cc",
-      "title": "(BLOG) Srbija posle predsedničkih izbora: Saičić ubedljivo pobedio - \"bilo je očekivano\"",
-      "summary": "",
-      "category": "Politika",
-      "region": "Srbija",
-      "source": "N1",
-      "source_url": "https://n1info.rs/vesti/rezultati-predsednickih-izbora-2026-saicic-pobedio-izlaznost-33-odsto-najnovije-vesti-blog/",
-      "published_at": "2026-12-28T20:11+00:00",
       "verification_status": "preneto_iz_izvora"
     },
     {
@@ -562,6 +911,17 @@
       "verification_status": "preneto_iz_izvora"
     },
     {
+      "id": "abec4f2473c58b5997cc",
+      "title": "(BLOG) Srbija posle predsedničkih izbora: Saičić ubedljivo pobedio - \"bilo je očekivano\"",
+      "summary": "",
+      "category": "Politika",
+      "region": "Srbija",
+      "source": "N1",
+      "source_url": "https://n1info.rs/vesti/rezultati-predsednickih-izbora-2026-saicic-pobedio-izlaznost-33-odsto-najnovije-vesti-blog/",
+      "published_at": "2026-12-28T20:11+00:00",
+      "verification_status": "preneto_iz_izvora"
+    },
+    {
       "id": "7d0cdbd46a28d6fb61e8",
       "title": "Ronaldo: \"Mbape će lako osvojiti Zlatnu loptu\"",
       "summary": "",
@@ -574,18 +934,6 @@
       "sports_insider": false
     },
     {
-      "id": "54ed4dee437195b2f5d1",
-      "title": "KRISTIJANO RONALDO POSLAO PORUKU TRAMPU I PUTINU: Molim vas, svetski lideri...",
-      "summary": "",
-      "category": "Sport",
-      "region": "Svet",
-      "source": "Kurir",
-      "source_url": "https://www.kurir.rs/sport/fudbal/10205434/kristijano-ronaldo-poruka-mira",
-      "published_at": "2026-12-28T20:10+00:00",
-      "verification_status": "preneto_iz_izvora",
-      "sports_insider": false
-    },
-    {
       "id": "0ec50b84fe4a407b863b",
       "title": "\"Bliži smo istini o uzroku eksplozije\" Čupić o tragediji u Bariču, Saičiću i Šoškiću",
       "summary": "",
@@ -593,17 +941,6 @@
       "region": "Neodređeno",
       "source": "Espreso",
       "source_url": "https://www.espreso.co.rs/vesti/politika/1637301/aleksandar-cupic-tvrdi-da-se-zna-sta-se-krije-iza-eksplozije-u-baricu",
-      "published_at": "2026-12-28T20:09+00:00",
-      "verification_status": "preneto_iz_izvora"
-    },
-    {
-      "id": "7cb48905152ed9e85ac0",
-      "title": "Predsednik udruženja pozvao penzionere na oprez zbog \"Plenkovićevih poklona\": \"Pitanje je šta ćete dobiti\"",
-      "summary": "",
-      "category": "Politika",
-      "region": "Neodređeno",
-      "source": "Telegraf",
-      "source_url": "https://biznis.telegraf.rs/info-biz/4457713-predsednik-udruzenja-pozvao-penzionere-na-oprez-zbog-plenkovicevih-poklona-pitanje-je-sta-cete-dobiti",
       "published_at": "2026-12-28T20:09+00:00",
       "verification_status": "preneto_iz_izvora"
     },
@@ -686,18 +1023,6 @@
       "verification_status": "preneto_iz_izvora"
     },
     {
-      "id": "93e90ca332a4a07c5a9b",
-      "title": "Đoković sa 39 godina demonstrirao silu, a ovim potezom je potpuno nadmudrio Zvereva!",
-      "summary": "",
-      "category": "Sport",
-      "region": "Srbija",
-      "source": "Telegraf",
-      "source_url": "https://www.telegraf.rs/sport/tenis/4459885-djokovic-sa-39-godina-demonstrirao-silu-a-ovim-potezom-je-potpuno-nadmudrio-zvereva",
-      "published_at": "2026-12-28T20:06+00:00",
-      "verification_status": "preneto_iz_izvora",
-      "sports_insider": false
-    },
-    {
       "id": "036506533ba179bda3ba",
       "title": "\"Emanuele, gledaj svoja posla!\" Tramp kipti od besa nakon Makronovih kritika oko Kube: \"Usredsredi se na svoju REVOLUCIJU\"",
       "summary": "",
@@ -705,17 +1030,6 @@
       "region": "Svet",
       "source": "Blic",
       "source_url": "https://www.blic.rs/vesti/svet/tramp-besan-na-makrona-zbog-kritika-o-kubi-gledaj-svoja-posla/j5gylwl",
-      "published_at": "2026-12-28T20:05+00:00",
-      "verification_status": "preneto_iz_izvora"
-    },
-    {
-      "id": "062d2bb3ff77b901ac99",
-      "title": "Croatia’s Plenkovic congratulates Saicic, signals openness to dialogue once institutions are formed",
-      "summary": "",
-      "category": "Društvo",
-      "region": "Neodređeno",
-      "source": "N1",
-      "source_url": "https://n1info.rs/english/news/croatias-plenkovic-congratulates-saicic-signals-openness-to-dialogue-once-institutions-are-formed/",
       "published_at": "2026-12-28T20:05+00:00",
       "verification_status": "preneto_iz_izvora"
     },
@@ -731,14 +1045,14 @@
       "verification_status": "preneto_iz_izvora"
     },
     {
-      "id": "f02f0292ad91d1aeed0b",
-      "title": "\"To je jedno od mojih prvih iskustava i bilo je zabavno\" Ivan Zarić je ulogu u veoma gledanoj seriji, čija popularnost ni danas ne jenjava, dobio pre 40 godina",
+      "id": "062d2bb3ff77b901ac99",
+      "title": "Croatia’s Plenkovic congratulates Saicic, signals openness to dialogue once institutions are formed",
       "summary": "",
-      "category": "Zabava",
+      "category": "Društvo",
       "region": "Neodređeno",
-      "source": "Kurir",
-      "source_url": "https://www.kurir.rs/zabava/kultura/10205392/u-cuvenom-boljem-zivotu-sinise-pavica-igrao-je-druga-jednog-od-glavnih-junaka-slobodana-bobe-popadica-ciji-je-lik-tumacio-dragan-bjelogrlic",
-      "published_at": "2026-12-28T20:04+00:00",
+      "source": "N1",
+      "source_url": "https://n1info.rs/english/news/croatias-plenkovic-congratulates-saicic-signals-openness-to-dialogue-once-institutions-are-formed/",
+      "published_at": "2026-12-28T20:05+00:00",
       "verification_status": "preneto_iz_izvora"
     },
     {
@@ -786,17 +1100,6 @@
       "verification_status": "preneto_iz_izvora"
     },
     {
-      "id": "266dc2e8d4b4077a8f39",
-      "title": "SVON: Tramp se nije konsultovao sa Evropljanima o vojnoj operaciji na Kubi",
-      "summary": "",
-      "category": "Ekonomija",
-      "region": "Svet",
-      "source": "Novosti",
-      "source_url": "https://www.novosti.rs/planeta/svet/1685171/svon-tramp-nije-konsultovao-evropljanima-vojnoj-operaciji-kubi",
-      "published_at": "2026-12-28T20:02+00:00",
-      "verification_status": "preneto_iz_izvora"
-    },
-    {
       "id": "7b023cfc2adaa25a911d",
       "title": "Ko bre ima 40 godina, ovo je nemoguće! Nestvaran poen Đokovića, Zverev nije znao šta ga je snašlo",
       "summary": "",
@@ -831,39 +1134,6 @@
       "verification_status": "preneto_iz_izvora"
     },
     {
-      "id": "eb5f3c6044d7882b6b5f",
-      "title": "Мењати себе",
-      "summary": "",
-      "category": "Društvo",
-      "region": "Neodređeno",
-      "source": "Politika",
-      "source_url": "https://www.politika.rs/scc/clanak/815118/pogledi/menjati-sebe",
-      "published_at": "2026-12-28T20:00+00:00",
-      "verification_status": "preneto_iz_izvora"
-    },
-    {
-      "id": "28550de506282c4bd25d",
-      "title": "Putin potpisao zakon! Rusija dobija ogromnu teritoriju pod posebnim režimom, plan traje do 2100. godine!",
-      "summary": "",
-      "category": "Društvo",
-      "region": "Svet",
-      "source": "Informer",
-      "source_url": "https://informer.rs/planeta/vesti/1182390/vladimir-putin-arktik-rusija-zakon",
-      "published_at": "2026-12-28T20:00+00:00",
-      "verification_status": "preneto_iz_izvora"
-    },
-    {
-      "id": "d1ceb722bfdc9ac6ea3f",
-      "title": "\"Nova\" piše: Tragom tvrdnji da su predsednički izbori dokaz pada podrške odlazećem režimu: Glasači Studentske liste ipak čvrsto stali uz Radomira Saičića",
-      "summary": "",
-      "category": "Politika",
-      "region": "Neodređeno",
-      "source": "Nova.rs",
-      "source_url": "https://nova.rs/vesti/drustvo/nova-pise-tragom-tvrdnji-da-su-predsednicki-izbori-dokaz-pada-podrske-odlazecem-rezimu-glasaci-studentske-liste-ipak-cvrsto-stali-uz-radomira-saicica/",
-      "published_at": "2026-12-28T20:00+00:00",
-      "verification_status": "preneto_iz_izvora"
-    },
-    {
       "id": "b53182725c7865266e79",
       "title": "\"Čestitam vam na neviđenom legitimitetu u istoriji Srbije!\" Brnabićeva poslala poruku Studentskoj listi: \"Morate da razmišljate o budućnosti, šta ćete posle Hiltona?!\" (Video)",
       "summary": "",
@@ -872,28 +1142,6 @@
       "source": "Blic",
       "source_url": "https://www.blic.rs/vesti/politika/brnabiceva-poslala-poruku-studentskoj-listi-nevidjen-legitimitet-u-istoriji-srbije/726s1j4",
       "published_at": "2026-12-28T19:59+00:00",
-      "verification_status": "preneto_iz_izvora"
-    },
-    {
-      "id": "58360ff120a7f872bc0e",
-      "title": "\"Da vadim budalo? Evo...\" - Prvi skinuo gaće uživo u programu i patosirao Srbiju: Ušao u anale pa se pokajao!",
-      "summary": "",
-      "category": "Društvo",
-      "region": "Srbija",
-      "source": "Informer",
-      "source_url": "https://informer.rs/dzet-set/estrada/1182424/vadi-budalu-pedja-d-boj-veliki-brat",
-      "published_at": "2026-12-28T19:59+00:00",
-      "verification_status": "preneto_iz_izvora"
-    },
-    {
-      "id": "4fa54fdfb311627d7469",
-      "title": "Кина покренула поступак усвајања свеобухватног закона о вештачкој интелигенцији",
-      "summary": "",
-      "category": "Društvo",
-      "region": "Neodređeno",
-      "source": "Politika",
-      "source_url": "https://www.politika.rs/scc/clanak/815314/kina-pokrenula-postupak-usvajanja-sveobuhvatnog-zakona-o-vestackoj-inteligenciji",
-      "published_at": "2026-12-28T19:58+00:00",
       "verification_status": "preneto_iz_izvora"
     },
     {
@@ -932,17 +1180,6 @@
       "sports_insider": false
     },
     {
-      "id": "d79b628d768fb335bee8",
-      "title": "Ko je i zašto izostao sa biračkih mesta u Novom Pazaru?",
-      "summary": "",
-      "category": "Društvo",
-      "region": "Neodređeno",
-      "source": "N1",
-      "source_url": "https://n1info.rs/vesti/novi-pazar-saslusani-clanovi-birackih-odbora/",
-      "published_at": "2026-12-28T19:55+00:00",
-      "verification_status": "preneto_iz_izvora"
-    },
-    {
       "id": "781ec826563bcb71d90d",
       "title": "Gmail ostaje bez dve opcije od januara, Google sve gasi: Evo da li ste među pogođenima",
       "summary": "",
@@ -962,17 +1199,6 @@
       "source": "Autonomija",
       "source_url": "https://autonomija.info/srdanovic-epidemija-konkursa-za-direktore-javnih-zdravstvenih-ustanova-u-vojvodini/",
       "published_at": "2026-12-28T19:52+00:00",
-      "verification_status": "preneto_iz_izvora"
-    },
-    {
-      "id": "0b01c6e4954df89e7e0d",
-      "title": "Održana komemoracija novinaru Savi Majstorovu: Bio je bio energija koja ċe nedostajati",
-      "summary": "",
-      "category": "Društvo",
-      "region": "Neodređeno",
-      "source": "N1",
-      "source_url": "https://n1info.rs/vesti/odrzana-komemoracija-novinaru-savi-majstorovu/",
-      "published_at": "2026-12-28T19:51+00:00",
       "verification_status": "preneto_iz_izvora"
     },
     {
@@ -1099,28 +1325,6 @@
       "verification_status": "preneto_iz_izvora"
     },
     {
-      "id": "3836ac602224b556be54",
-      "title": "Šef albanske diplomatije: Albanija želi korektne odnose sa Srbijom, ali ne na štetu Kosova",
-      "summary": "",
-      "category": "Društvo",
-      "region": "Neodređeno",
-      "source": "N1",
-      "source_url": "https://n1info.rs/region/sef-albanske-diplomatije-albanija-zeli-korektne-odnose-sa-srbijom-ali-ne-na-stetu-kosova/",
-      "published_at": "2026-12-28T19:39+00:00",
-      "verification_status": "preneto_iz_izvora"
-    },
-    {
-      "id": "d6b2b2e541818677a68f",
-      "title": "\"ULETELI SU, NAPRAVILI KRUG, ZAPUCALI I NESTALI!\" Potresne ispovesti Kubanaca posle američkog napada na Havanu: \"Probudile su nas eksplozije, sve se treslo\"",
-      "summary": "",
-      "category": "Društvo",
-      "region": "Svet",
-      "source": "Blic",
-      "source_url": "https://www.blic.rs/vesti/svet/potresne-ispovesti-kubanaca-posle-americkog-napada-na-havanu-probudile-su-nas/tc26rhp",
-      "published_at": "2026-12-28T19:39+00:00",
-      "verification_status": "preneto_iz_izvora"
-    },
-    {
       "id": "8f0f7bebe39b526021d3",
       "title": "Probudite se uz Euronews Jutro: Nova kriza na Karibima - kako bi Kuba i njeni saveznici mogli da odgovore na poteze SAD?",
       "summary": "",
@@ -1128,17 +1332,6 @@
       "region": "Neodređeno",
       "source": "Euronews Srbija",
       "source_url": "https://www.euronews.rs/srbija/drustvo/258626/euronews-jutro-29-decembra-kuba-grcka-nurdor/vest",
-      "published_at": "2026-12-28T19:38+00:00",
-      "verification_status": "preneto_iz_izvora"
-    },
-    {
-      "id": "4d83217c9b4a8b2cf84b",
-      "title": "(BLOG) SAD napale Kubu, ima povređenih - Havana negira proizvodnju \"ofanzivnog oružja\", prekinula diplomatske odnose s Vašingtonom",
-      "summary": "",
-      "category": "Društvo",
-      "region": "Svet",
-      "source": "N1",
-      "source_url": "https://n1info.rs/svet/blog-uzivo-najnovije-vesti-tramp-napao-kubu/",
       "published_at": "2026-12-28T19:38+00:00",
       "verification_status": "preneto_iz_izvora"
     },
@@ -1153,28 +1346,6 @@
       "published_at": "2026-12-28T19:34+00:00",
       "verification_status": "preneto_iz_izvora",
       "sports_insider": false
-    },
-    {
-      "id": "8bfbdc25de8fba9d4b2f",
-      "title": "Čupić otkrio 2 uzroka male izlaznosti na predsedničkim izborima: \"Ne vidim to kao nekakvo razočaranje\"",
-      "summary": "",
-      "category": "Politika",
-      "region": "Neodređeno",
-      "source": "Mondo",
-      "source_url": "https://mondo.rs/Info/Politika/a2333339/aleksandar-cupic-o-uzroku-male-izlaznosti-na-predsednickim-izborima.html",
-      "published_at": "2026-12-28T19:34+00:00",
-      "verification_status": "preneto_iz_izvora"
-    },
-    {
-      "id": "da0fdfb05941724d4bdc",
-      "title": "Gotovo osam decenija \"Književnih novina\": Kako štampa opstaje u digitalnom dobu",
-      "summary": "",
-      "category": "Društvo",
-      "region": "Neodređeno",
-      "source": "N1",
-      "source_url": "https://n1info.rs/kultura/gotovo-osam-decenija-knjizevnih-novina-kako-stampa-opstaje-u-digitalnom-dobu/",
-      "published_at": "2026-12-28T19:31+00:00",
-      "verification_status": "preneto_iz_izvora"
     },
     {
       "id": "c84f79f07a2c144d0085",
@@ -1210,17 +1381,6 @@
       "published_at": "2026-12-28T19:28+00:00",
       "verification_status": "preneto_iz_izvora",
       "sports_insider": false
-    },
-    {
-      "id": "c61475471699ac5d7d91",
-      "title": "Pukla još jedna rijaliti ljubav: Pričali bajke za javnost, čim se razveo našao drugu, sad je pokazao javno",
-      "summary": "",
-      "category": "Zabava",
-      "region": "Svet",
-      "source": "Mondo",
-      "source_url": "https://mondo.rs/Zabava/Zvezde-i-tracevi/a2333323/alen-hadrovic-odmah-nakon-razvoda-nasao-drugu.html",
-      "published_at": "2026-12-28T19:28+00:00",
-      "verification_status": "preneto_iz_izvora"
     },
     {
       "id": "8c63783d0de4fba6407b",
@@ -1302,17 +1462,6 @@
       "verification_status": "preneto_iz_izvora"
     },
     {
-      "id": "1109522cf996c710c360",
-      "title": "Sin Milančeta Radosavljevića napustio bolnicu posle teške operacije: Oglasio se srećan otac, večeras peva",
-      "summary": "",
-      "category": "Zabava",
-      "region": "Neodređeno",
-      "source": "Republika",
-      "source_url": "https://www.republika.rs/zabava/estrada/791096/milance-radosavljevic-sin-baric-bolnica",
-      "published_at": "2026-12-28T19:20+00:00",
-      "verification_status": "preneto_iz_izvora"
-    },
-    {
       "id": "2e2ca2921fdd431d89dc",
       "title": "Akademik Radomir Saičić pobednik predsedničkih izbora",
       "summary": "",
@@ -1320,6 +1469,17 @@
       "region": "Neodređeno",
       "source": "TV Jasenica",
       "source_url": "https://tvjasenica.rs/akademik-radomir-saicic-pobednik-predsednickih-izbora/",
+      "published_at": "2026-12-28T19:20+00:00",
+      "verification_status": "preneto_iz_izvora"
+    },
+    {
+      "id": "1109522cf996c710c360",
+      "title": "Sin Milančeta Radosavljevića napustio bolnicu posle teške operacije: Oglasio se srećan otac, večeras peva",
+      "summary": "",
+      "category": "Zabava",
+      "region": "Neodređeno",
+      "source": "Republika",
+      "source_url": "https://www.republika.rs/zabava/estrada/791096/milance-radosavljevic-sin-baric-bolnica",
       "published_at": "2026-12-28T19:20+00:00",
       "verification_status": "preneto_iz_izvora"
     },
@@ -1381,17 +1541,6 @@
       "sports_insider": false
     },
     {
-      "id": "9b05b1a3c41c686cd8a6",
-      "title": "Tramp pobesneo i izvređao Makrona: \"On je uskoro bivši predsednik Francuske\"",
-      "summary": "",
-      "category": "Politika",
-      "region": "Svet",
-      "source": "Mondo",
-      "source_url": "https://mondo.rs/Info/Svet/a2333332/tramp-izvredjao-makrona-zbog-kube.html",
-      "published_at": "2026-12-28T19:15+00:00",
-      "verification_status": "preneto_iz_izvora"
-    },
-    {
       "id": "9dc3e85614fa13bd6d73",
       "title": "Zadar serijom 17:0 okrenuo Studentski centar u Podgorici",
       "summary": "",
@@ -1450,17 +1599,6 @@
       "verification_status": "preneto_iz_izvora"
     },
     {
-      "id": "91797e6f3e3b0908d014",
-      "title": "Kakva ironija! Roditelji mu pobegli sa Kube, a on danas podržava napad na njihovu domovinu - A tek ova tajna...",
-      "summary": "",
-      "category": "Društvo",
-      "region": "Neodređeno",
-      "source": "Espreso",
-      "source_url": "https://www.espreso.co.rs/svet/planeta/1637252/roditelji-marka-rubia-pobegli-sa-kube",
-      "published_at": "2026-12-28T19:13+00:00",
-      "verification_status": "preneto_iz_izvora"
-    },
-    {
       "id": "a7ab539ba93d367dd77f",
       "title": "Trijumf košarkaških kadeta Mladosti SP u derbiju",
       "summary": "",
@@ -1493,17 +1631,6 @@
       "published_at": "2026-12-28T19:09+00:00",
       "verification_status": "preneto_iz_izvora",
       "sports_insider": false
-    },
-    {
-      "id": "fae9f854fc88a1e98db7",
-      "title": "Zaokružena smena Vučićevog režima: Šta su sve pokazali predsednički izbori?",
-      "summary": "",
-      "category": "Politika",
-      "region": "Srbija",
-      "source": "Danas",
-      "source_url": "https://www.danas.rs/vesti/politika/predsednicki-izbori-smena-vucicevog-rezima/",
-      "published_at": "2026-12-28T19:09+00:00",
-      "verification_status": "preneto_iz_izvora"
     },
     {
       "id": "b85000d4faa05da6b429",
@@ -1550,40 +1677,6 @@
       "verification_status": "preneto_iz_izvora"
     },
     {
-      "id": "f601137a3b57dce66427",
-      "title": "Povrede i transferi menjaju fantazi računicu: Ko dobija prostor pred 20. kolo Evrolige?",
-      "summary": "",
-      "category": "Sport",
-      "region": "Neodređeno",
-      "source": "B92 Sport",
-      "source_url": "https://www.b92.net/sport/kosarka/euroleague/297464/b92-games-euroleague-fantasy-plan-pred-20-kolo/vest",
-      "published_at": "2026-12-28T19:06+00:00",
-      "verification_status": "preneto_iz_izvora",
-      "sports_insider": false
-    },
-    {
-      "id": "b44521d0f8fd208a7580",
-      "title": "Loto 5+ rezultati: Koji brojevi su izvučeni u 103. kolu?",
-      "summary": "",
-      "category": "Društvo",
-      "region": "Neodređeno",
-      "source": "Danas",
-      "source_url": "https://www.danas.rs/zivot/loto-5-rezultati-koji-brojevi-su-izvuceni-u-103-kolu-2026-godina/",
-      "published_at": "2026-12-28T19:06+00:00",
-      "verification_status": "preneto_iz_izvora"
-    },
-    {
-      "id": "5c82e2125daf54ebef4c",
-      "title": "ISPLIVALE VRELE FOTKE POZNATE SRPKINJE: Teodora PROVOCIRA MUŠKARCE U TOPU, OBLINE SEVAJU NA SVE STRANE (FOTO)",
-      "summary": "",
-      "category": "Društvo",
-      "region": "Neodređeno",
-      "source": "Espreso",
-      "source_url": "https://www.espreso.co.rs/showbiz/rijaliti/1637297/teodora-delic-u-helankama-i-topu-pokazala-obline-u-teretani",
-      "published_at": "2026-12-28T19:02+00:00",
-      "verification_status": "preneto_iz_izvora"
-    },
-    {
       "id": "2f0f76841e86d0f278d8",
       "title": "Vlada produžila ograničenje cena goriva do kraja januara",
       "summary": "",
@@ -1595,17 +1688,6 @@
       "verification_status": "preneto_iz_izvora"
     },
     {
-      "id": "0d96e532821029cce428",
-      "title": "NA IVICI Dr Dragan Milić: \"Bez časti i obraza ne možemo da živimo\" (VIDEO)",
-      "summary": "",
-      "category": "Društvo",
-      "region": "Neodređeno",
-      "source": "Republika",
-      "source_url": "https://www.republika.rs/vesti/politika/791039/dr-dragan-milic-irina-veljkovic-na-ivici",
-      "published_at": "2026-12-28T19:00+00:00",
-      "verification_status": "preneto_iz_izvora"
-    },
-    {
       "id": "e04904776b1955bc6308",
       "title": "Završen povraćaj 50 odsto školarina za samofinansirajuće studente, novac dobilo ukupno 38.547 visokoškolaca",
       "summary": "",
@@ -1613,17 +1695,6 @@
       "region": "Neodređeno",
       "source": "Insajder",
       "source_url": "https://insajder.net/prenosimo/zavrsen-povracaj-50-odsto-skolarina-za-samofinansirajuce-studente-novac-dobilo-ukupno-38547-visokoskolaca",
-      "published_at": "2026-12-28T18:59+00:00",
-      "verification_status": "preneto_iz_izvora"
-    },
-    {
-      "id": "de590ea104707b3a85a3",
-      "title": "Krvavi napad na Harkovsku oblast; Rusi ostali bez važnog štita; Pogođen \"Pancir-S2\" FOTO/VIDEO",
-      "summary": "",
-      "category": "Društvo",
-      "region": "Neodređeno",
-      "source": "B92",
-      "source_url": "https://www.b92.net/info/svet/297249/rat-u-ukrajini-1768-dan/vest",
       "published_at": "2026-12-28T18:59+00:00",
       "verification_status": "preneto_iz_izvora"
     },
@@ -1662,28 +1733,6 @@
       "verification_status": "preneto_iz_izvora"
     },
     {
-      "id": "aeb894ebae4c900f8022",
-      "title": "Zelenski čestitao Radomiru Saičiću pobedu na predsedničkim izborima",
-      "summary": "",
-      "category": "Politika",
-      "region": "Svet",
-      "source": "B92",
-      "source_url": "https://www.b92.net/info/politika/297494/zelenski-cestitao-radomiru-saicicu-pobedu-na-predsednickim-izborima/vest",
-      "published_at": "2026-12-28T18:55+00:00",
-      "verification_status": "preneto_iz_izvora"
-    },
-    {
-      "id": "c69fb3e9e455d26153d4",
-      "title": "Ana Brnabić se iselila iz vile \"Bor\"",
-      "summary": "",
-      "category": "Društvo",
-      "region": "Srbija",
-      "source": "Republika",
-      "source_url": "https://www.republika.rs/vesti/politika/791093/ana-brnabic-vila-iseljavanje",
-      "published_at": "2026-12-28T18:52+00:00",
-      "verification_status": "preneto_iz_izvora"
-    },
-    {
       "id": "9271bf5c6a8f112abaca",
       "title": "Muzeti posle Medvedeva iznenadio i Alkarasa u Rijadu",
       "summary": "",
@@ -1691,18 +1740,6 @@
       "region": "Neodređeno",
       "source": "Mozzart Sport",
       "source_url": "https://www.mozzartsport.com/tenis/vesti/muzeti-posle-medvedeva-iznenadio-i-alkarasa-u-rijadu/562362",
-      "published_at": "2026-12-28T18:51+00:00",
-      "verification_status": "preneto_iz_izvora",
-      "sports_insider": false
-    },
-    {
-      "id": "69df0eafea64ef5f44a4",
-      "title": "Neće on nigde",
-      "summary": "",
-      "category": "Sport",
-      "region": "Neodređeno",
-      "source": "B92 Sport",
-      "source_url": "https://www.b92.net/sport/fudbal/lige-petice/297491/aleksandar-stankovic-ne-odlazi-iz-intera/vest",
       "published_at": "2026-12-28T18:51+00:00",
       "verification_status": "preneto_iz_izvora",
       "sports_insider": false
@@ -1899,18 +1936,6 @@
       "verification_status": "preneto_iz_izvora"
     },
     {
-      "id": "7d10350ff320885c9159",
-      "title": "Zvezda se rastala sa još jednim Amerikancem: Ostaje u Evroligi, hoće da se dokaže u drugom timu",
-      "summary": "",
-      "category": "Sport",
-      "region": "Neodređeno",
-      "source": "Mondo Sport",
-      "source_url": "https://mondo.rs/Sport/Kosarka/a2333311/patrik-boldvin-otisao-iz-zvezde-u-asvel.html",
-      "published_at": "2026-12-28T17:53+00:00",
-      "verification_status": "preneto_iz_izvora",
-      "sports_insider": false
-    },
-    {
       "id": "1445fcbefab4c2a337f9",
       "title": "ЦРТА: Радомир Саичић освојио 84,7 одсто гласова, резултат одражава слободно изражену вољу бирача",
       "summary": "",
@@ -1930,18 +1955,6 @@
       "source": "Mozzart Sport",
       "source_url": "https://www.mozzartsport.com/fudbal/vesti/nikola-lazetic-u-strucnom-stabu-veljka-paunovica/562359",
       "published_at": "2026-12-28T17:50+00:00",
-      "verification_status": "preneto_iz_izvora",
-      "sports_insider": false
-    },
-    {
-      "id": "60a24d24358c0caa6adc",
-      "title": "Novogodišnja turneja počela sunovratom Slovenca i Austrijanca",
-      "summary": "",
-      "category": "Sport",
-      "region": "Neodređeno",
-      "source": "Mozzart Sport",
-      "source_url": "https://www.mozzartsport.com/ostali-sportovi/vesti/novogodisnja-turneja-pocela-sunovratom-slovenca-i-austrijanca/562355",
-      "published_at": "2026-12-28T17:49+00:00",
       "verification_status": "preneto_iz_izvora",
       "sports_insider": false
     },
@@ -1976,17 +1989,6 @@
       "source": "Nedeljnik",
       "source_url": "https://www.nedeljnik.rs/putin-potvrdio-da-je-ruska-raketa-usla-na-teritoriju-finske-ali-tvrdi-da-je-zbog-kvara/",
       "published_at": "2026-12-28T17:42+00:00",
-      "verification_status": "preneto_iz_izvora"
-    },
-    {
-      "id": "5c06068771eb4dda797a",
-      "title": "Pisac Nenad Gugl o potrazi za smislom, životnim iskušenjima i čovekovoj prirodi",
-      "summary": "",
-      "category": "Društvo",
-      "region": "Neodređeno",
-      "source": "Euronews Srbija",
-      "source_url": "https://www.euronews.rs/srbija/drustvo/258605/nenad-gugl-o-knjigama-covekovoj-prirodi-i-smislu/vest",
-      "published_at": "2026-12-28T17:36+00:00",
       "verification_status": "preneto_iz_izvora"
     },
     {

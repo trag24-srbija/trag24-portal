@@ -819,14 +819,19 @@ function chronicleFeed(items){
   return items.concat(reviewed).sort((a,b)=>(Date.parse(b.published_at)||0)-(Date.parse(a.published_at)||0))
     .concat(chronicleArchive.filter(x=>!used.has(x.source_url)));
 }
+function cardTimestamp(x){
+  return x.match_details && Number.isFinite(Date.parse(x.updated_at)) &&
+    Date.parse(x.updated_at) > Date.parse(x.published_at) ? x.updated_at : x.published_at;
+}
 function cardDate(x){
   if(x.judicial && /^\d{4}-\d{2}-\d{2}$/.test(x.published_at)){
     const [y,m,d]=x.published_at.split('-');return Number(d)+'. '+Number(m)+'. '+y+'.';
   }
-  return formatDate(x.published_at);
+  const stamp=cardTimestamp(x);
+  return (stamp!==x.published_at ? 'Ažur. ' : '')+formatDate(stamp);
 }
 
-function sourceNode(x){const div=document.createElement('div');div.className='source';let domain='';try{domain=domains[x.source]||new URL(x.source_url).hostname}catch{}const img=document.createElement('img');img.src='https://www.google.com/s2/favicons?domain='+encodeURIComponent(domain)+'&sz=64';img.alt='';img.loading='lazy';const name=document.createElement('span');name.className='source-name';name.textContent=reportedSourceLabel(x,domain);const time=document.createElement('time');time.className='news-mobile-time';time.textContent=cardDate(x);if(x.published_at&&!Number.isNaN(Date.parse(x.published_at)))time.dateTime=x.published_at;const a=document.createElement('a');a.href=x.article_url||x.source_url;if(!x.article_url){a.target='_blank';a.rel='noopener noreferrer'}const longLabel=document.createElement('span');longLabel.className='news-desktop-link-label';longLabel.textContent=x.article_url?'Pročitaj vest →':'Pročitaj izvor ↗';const shortLabel=document.createElement('span');shortLabel.className='news-mobile-link-label';shortLabel.textContent=x.article_url?'Opširnije →':'Izvor ↗';a.append(longLabel,shortLabel);div.append(img,name,time,a);return div}
+function sourceNode(x){const div=document.createElement('div');div.className='source';let domain='';try{domain=domains[x.source]||new URL(x.source_url).hostname}catch{}const img=document.createElement('img');img.src='https://www.google.com/s2/favicons?domain='+encodeURIComponent(domain)+'&sz=64';img.alt='';img.loading='lazy';const name=document.createElement('span');name.className='source-name';name.textContent=reportedSourceLabel(x,domain);const time=document.createElement('time');time.className='news-mobile-time';time.textContent=cardDate(x);const stamp=cardTimestamp(x);if(stamp&&!Number.isNaN(Date.parse(stamp)))time.dateTime=stamp;const a=document.createElement('a');a.href=x.article_url||x.source_url;if(!x.article_url){a.target='_blank';a.rel='noopener noreferrer'}const longLabel=document.createElement('span');longLabel.className='news-desktop-link-label';longLabel.textContent=x.article_url?'Pročitaj vest →':'Pročitaj izvor ↗';const shortLabel=document.createElement('span');shortLabel.className='news-mobile-link-label';shortLabel.textContent=x.article_url?'Opširnije →':'Izvor ↗';a.append(longLabel,shortLabel);div.append(img,name,time,a);return div}
 const categoryPhotos = {
   Politika: 'politika', Hronika: 'hronika', Društvo: 'drustvo',
   Sport: 'sport', [sportsInsiderCategory]: 'sport', Ekonomija: 'ekonomija', Zabava: 'zabava', Vreme: 'vreme',

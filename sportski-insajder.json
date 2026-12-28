@@ -187,11 +187,29 @@
         {
           "kind": "injury",
           "label": "Povrede i izostanci",
+          "subject": "Fulham",
+          "summary": "Shea Charles i Antonee Robinson se vraćaju u sastav Fulhama posle suspenzije.",
+          "source_url": "https://www.sportsmole.co.uk/football/fulham/predicted-lineups/charles-robinson-return-how-fulham-could-line-up-against-arsenal_611951.html",
+          "source_published_at": "2026-12-28T11:01:00+00:00",
+          "evidence_id": "5135591139214634"
+        },
+        {
+          "kind": "injury",
+          "label": "Povrede i izostanci",
           "subject": "Arsenal",
           "summary": "Pregled povreda i suspenzija igrača Arsenala pred duel sa Fulhamom, uključujući ažuriranje oporavka Bukayo Sake.",
           "source_url": "https://www.sportsmole.co.uk/football/arsenal/injury-news/injuries-and-suspensions/saka-recovery-update-arsenal-injury-suspension-list-vs-fulham_611924.html",
           "source_published_at": "2026-12-27T21:44:59+00:00",
           "evidence_id": "6960cb18641492b9"
+        },
+        {
+          "kind": "injury",
+          "label": "Povrede i izostanci",
+          "subject": "Arsenal",
+          "summary": "Bukayo Saka je na oporavku, nije potvrđeno da li će igrati protiv Fulhama.",
+          "source_url": "https://www.sportsmole.co.uk/football/arsenal/injury-news/injuries-and-suspensions/saka-recovery-update-arsenal-injury-suspension-list-vs-fulham_611924.html",
+          "source_published_at": "2026-12-27T21:44:59+00:00",
+          "evidence_id": "6d87fabacd91439a"
         },
         {
           "kind": "injury",
@@ -211,7 +229,8 @@
         "https://www.reuters.com/sports/soccer/arsenal-rue-lack-cutting-edge-draw-battling-palace-2026-12-27/": "Reuters",
         "https://www.sportsmole.co.uk/football/arsenal/injury-news/injuries-and-suspensions/saka-recovery-update-arsenal-injury-suspension-list-vs-fulham_611924.html": "Sports Mole",
         "https://www.fulhamfc.com/news/2026/december/26/fulham-0-4-brighton/": "Fulham FC",
-        "https://www.sportsmole.co.uk/football/arsenal/predicted-lineups/dowman-dropped-in-quadruple-change-how-arsenal-could-line-up-against-fulham_611953.html": "Sports Mole"
+        "https://www.sportsmole.co.uk/football/arsenal/predicted-lineups/dowman-dropped-in-quadruple-change-how-arsenal-could-line-up-against-fulham_611953.html": "Sports Mole",
+        "https://www.sportsmole.co.uk/football/fulham/predicted-lineups/charles-robinson-return-how-fulham-could-line-up-against-arsenal_611951.html": "Sports Mole"
       },
       "region": "Svet",
       "social_description": "Álvaro Arbeloa je posle poraza Fulama od Brajtona 0:4, 26.12, poručio da brojni izostanci nisu opravdanje za lošu igru. Najavio je da pripreme za Arsenal počinju narednog dana i da očekuje reakciju ekipe na terenu.",
@@ -1479,7 +1498,7 @@
     }
   ],
   "ai_check": {
-    "fingerprint": "5db253e9299ba2c2fe5baef78c61bb5b7213616d876426185734f747b8943108",
-    "checked_at": "2026-12-28T12:39:31+00:00"
+    "fingerprint": "efeca959d5443b6f3957aa8e8aca39d93c855200eba4e1f33017039e2be9f568",
+    "checked_at": "2026-12-28T13:11:34+00:00"
   }
 }

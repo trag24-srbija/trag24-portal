@@ -340,6 +340,10 @@ ROAD_SAFETY_STATES = {
         'Putevi Srbije: Smanjena vidljivost zbog magle u zoni tunela Pržojna padina i Progon',
         'Putevi Srbije: Vidljivost normalizovana kod tunela Sarlah, Pržojna padina i Progon',
     },
+    'trupale-border-fog': {
+        'Putevi Srbije: Vidljivost normalizovana na deonici Trupale–granica sa Bugarskom',
+        'Putevi Srbije: Smanjena vidljivost zbog magle na deonici Trupale–granica sa Bugarskom',
+    },
     'gostun-landslide': {
         'Putevi Srbije: Obustavljen saobraćaj kod graničnog prelaza Gostun zbog odrona',
         'Putevi Srbije: Naizmenično propuštanje vozila kod Gostuna posle odrona',
@@ -438,6 +442,13 @@ def road_safety_card(title, lead, link, now):
             label = 'Putevi Srbije: Obustavljen saobraćaj kod graničnog prelaza Gostun zbog odrona'
         if re.search(r'\b(?:nije|nisu)\b', body):
             return None
+    # The official border corridor is an explicit, separate geographic key.
+    # Do not apply this label to every fog report or to a different junction.
+    corridor = r'(?:[• ]*)i a br\. 4, petlja trupale\s*[-–—]\s*gp srb/bug\s*[-–—,]\s*'
+    if not label and re.fullmatch(corridor + r'podigla se magla i vidljivost je normalna\.?', body):
+        label = 'Putevi Srbije: Vidljivost normalizovana na deonici Trupale–granica sa Bugarskom'
+    elif not label and re.fullmatch(corridor + r'(?:vidljivost smanjena zbog (?:pojave |mestimicne )?magle|zbog pojave magle (?:vidljivost smanjena|smanjena vidljivost))\.?', body):
+        label = 'Putevi Srbije: Smanjena vidljivost zbog magle na deonici Trupale–granica sa Bugarskom'
     if not label:
         label = road_accident_label(lead)
     if not label:
@@ -1523,6 +1534,7 @@ PUBLIC_CASE_CITIES = {
 EXCISE_ACTION_TITLE = 'MUP: Akcija protiv nelegalnog prometa duvana i cigareta'
 EXCISE_ARREST_TITLE = 'Tužilaštvo u Novom Sadu: Hapšenje zbog sumnje na krijumčarenje cigareta'
 EXCISE_TITLES = {EXCISE_ACTION_TITLE, EXCISE_ARREST_TITLE}
+TRAFFIC_CONTROL_TITLE = 'Saobraćajna policija: Objavljeni rezultati pojačane kontrole vozača'
 # Verified identical case in two reports from 28 December. Do not
 # group unrelated tobacco cases merely because the headline matches.
 EXCISE_CASE_20261228 = {
@@ -1530,7 +1542,7 @@ EXCISE_CASE_20261228 = {
     'https://www.blic.rs/vesti/hronika/razbijen-bunker-u-autobusu-na-izlasku-iz-srbije-a-unutra-sok/ecfg676',
 }
 PUBLIC_CASE_STATIC = {
-    *EXCISE_TITLES,
+    *EXCISE_TITLES, TRAFFIC_CONTROL_TITLE,
     'Vršac: Policija najavila krivičnu prijavu u vezi sa slučajem držanja pasa',
     'Novi Pazar: Tužilaštvo formiralo predmet povodom kašnjenja otvaranja biračkih mesta',
     'Beograd: Najavljeno izricanje presude u postupku zbog sumnje na pranje novca',
@@ -1633,6 +1645,16 @@ def public_case_title(source, title, lead):
     # Nationwide official action, even when the RSS description is truncated:
     # both fields agree on the subject, do not infer a count or individual guilt.
     safe_action = not re.search(r'\b(?:nije|nisu|nece|mozda|moguc\w*|mogao|mogla|planira\w*|najav\w*|otkaz\w*)\b', h + ' ' + e)
+    if (safe_action and source == 'Blic'
+            and re.search(r'\bpolicija otkrila vise od [0-9]+(?:\.[0-9]{3})* prekrsaja\b', h)
+            and re.search(r'\bpojacane kontrole\b', h)
+            and re.search(r'^saobracajna policija kontrolisala je (?:oko )?[0-9]+(?:\.[0-9]{3})* vozaca i otkrila [0-9]+(?:\.[0-9]{3})* prekrsaja\b', e)
+            and re.search(r'\b(?:akcije|akcija) pojacane kontrole saobracaja\b', e)
+            and re.search(r'\bizjavio je danas potpukovnik uprave saobracajne policije\b', e)):
+        minimum = re.search(r'\bpolicija otkrila vise od ([0-9]+(?:\.[0-9]{3})*) prekrsaja\b', h)
+        actual = re.search(r'\bi otkrila ([0-9]+(?:\.[0-9]{3})*) prekrsaja\b', e)
+        if int(minimum[1].replace('.', '')) < int(actual[1].replace('.', '')):
+            return TRAFFIC_CONTROL_TITLE
     if (safe_action and source in {'N1', 'Blic', 'B92', 'RTS – Hronika', 'RTS', 'Nova.rs', 'Euronews Srbija'}
             and re.search(r'\b(?:mup|policij\w*)\b', h)
             and re.search(r'\bduvan\w*\b', h) and re.search(r'\bcigaret\w*\b', h)
@@ -2158,7 +2180,7 @@ def main():
             if item.get('source_url') in EXCISE_CASE_20261228:
                 return 'excise-case-20261228'
             return title, item['id']
-        if title in {ROAD_VERGE_FIRE} | HIGHWAY_TITLES | PUBLIC_FINANCE_TITLES | {EXCISE_ACTION_TITLE}:
+        if title in {ROAD_VERGE_FIRE} | HIGHWAY_TITLES | PUBLIC_FINANCE_TITLES | {EXCISE_ACTION_TITLE, TRAFFIC_CONTROL_TITLE}:
             report_day = dt.datetime.fromisoformat(item['published_at']).astimezone(ZoneInfo('Europe/Belgrade')).date()
             return title, report_day
         return title

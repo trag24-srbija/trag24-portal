@@ -3082,7 +3082,7 @@
   "fixture_schedule": {
     "version": 1,
     "source": "Football data provided by the Football-Data.org API",
-    "generated_at": "2026-12-29T11:00:12.051382+00:00",
+    "generated_at": "2026-12-29T12:00:11.934567+00:00",
     "fixtures": [
       {
         "id": 560716,
@@ -3231,6 +3231,21 @@
         ],
         "away_keys": [
           "everton"
+        ]
+      },
+      {
+        "id": 558473,
+        "league": "Serija A",
+        "kickoff": "2027-01-02T11:30:00+00:00",
+        "home": "Cagliari",
+        "away": "Genoa",
+        "home_keys": [
+          "cagliari",
+          "cagliari calcio"
+        ],
+        "away_keys": [
+          "genoa",
+          "genoa cfc"
         ]
       }
     ]

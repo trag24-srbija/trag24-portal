@@ -20,7 +20,9 @@ permissions:
   contents: read
 
 concurrency:
-  group: trag24-pages-${{ github.event_name == 'pull_request' && github.ref || 'production' }}
+  # Failed/cancelled importer completions cannot publish. Keep them out of the
+  # production queue so they cannot displace a pending valid publication.
+  group: trag24-pages-${{ github.event_name == 'pull_request' && github.ref || (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion != 'success') && format('nonpublish-{0}', github.run_id) || 'production' }}
   cancel-in-progress: false
 
 jobs:

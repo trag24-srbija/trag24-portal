@@ -16,15 +16,30 @@ from PIL import Image
 GENERATED = re.compile(r"slike/ai-[0-9a-f]{16}(?:-story)?\.png\Z")
 DEFAULT_BUDGET = 850_000_000
 MAX_IMAGE = 425_000
+MIN_IMAGE = 75_000
+STAGING_RESERVE = 30_000_000
 
 def per_image_limit(image_count, fixed_bytes, budget=DEFAULT_BUDGET):
-    # Reserve space for tar headers and future growth, and fail before uploading.
-    # 75 kB is already the rounded limit at the former 80 kB threshold.
-    remaining = budget - 30_000_000 - fixed_bytes
-    if remaining < 75_000 * max(image_count, 1):
-        raise ValueError("Not enough space to stage images safely; archive policy needs review.")
+    remaining = budget - STAGING_RESERVE - fixed_bytes
+    if remaining < 0:
+        raise ValueError("Fixed files exceed the staging budget with reserve; archive policy needs review.")
     available = min(MAX_IMAGE, remaining // max(image_count, 1))
-    return (available // 25_000) * 25_000
+    # The byte limit is an upper bound per PNG, not its actual staged size.
+    # At the existing quality floor, stage and measure instead of rejecting
+    # based on every image taking its maximum size. Never lower the floor.
+    return max(MIN_IMAGE, (available // 25_000) * 25_000)
+
+def checked_staging_size(output, budget):
+    total = sum(p.stat().st_size for p in output.rglob("*") if p.is_file())
+    if total >= budget:
+        raise ValueError(f"Staging size {total:,} is at or above {budget:,} bytes")
+    usable = budget - STAGING_RESERVE
+    if total > usable:
+        raise ValueError(
+            f"Staging size {total:,} exceeds {usable:,} bytes after reserving "
+            f"{STAGING_RESERVE:,} bytes; archive policy needs review."
+        )
+    return total
 
 def valid_png(path):
     try:
@@ -129,6 +144,12 @@ def stage(source, output, budget, cache=None):
         else:
             fixed_bytes += src.stat().st_size
     limit = per_image_limit(count, fixed_bytes, budget)
+    if fixed_bytes + count * limit > budget - STAGING_RESERVE:
+        print(
+            "Conservative image estimate exceeds the staging allocation at the existing "
+            "quality floor; staging will be measured against the unchanged reserve.",
+            flush=True,
+        )
     output.mkdir()
     if cache is not None:
         cache.mkdir(parents=True, exist_ok=True)
@@ -154,18 +175,18 @@ def stage(source, output, budget, cache=None):
         document["analize"] = public_rows
         analyses_path.write_text(json.dumps(document, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     (output / ".nojekyll").touch()
-    total = sum(p.stat().st_size for p in output.rglob("*") if p.is_file())
-    if total >= budget:
-        raise ValueError(f"Staging size {total:,} is at or above {budget:,} bytes")
+    total = checked_staging_size(output, budget)
     # Optional reader navigation. Existing feeds, articles and publishing remain the fallback.
     try:
         from publish_analysis_archive import publish_archive
         archive = publish_archive(output, public_rows, budget - total)
         if archive:
-            total += archive[2]
             print(f"Analysis archive: {archive[0]} links, {archive[1]} pages.", flush=True)
     except Exception as exc:
         print(f"Optional analysis archive skipped: {type(exc).__name__}", flush=True)
+    # Include even the optional archive in the actual size check. Never skip
+    # files, relax compression, or spend the reserve to make a build pass.
+    total = checked_staging_size(output, budget)
     print(f"Staged {len(files)} paths, including {count} generated PNGs ({hits} cache hits); {total:,} bytes.")
 
 if __name__ == "__main__":

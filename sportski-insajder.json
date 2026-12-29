@@ -14,6 +14,15 @@
         {
           "kind": "injury",
           "label": "Povrede i izostanci",
+          "subject": "Florian Lejeune / Augusto Batalla",
+          "summary": "Prema izveštaju novinara Tomyja Gavaldáe od 28.12, štoper Florian Lejeune i golman Augusto Batalla radili su odvojeno od grupe. Lejeune se oporavlja od povrede butine; njihova dostupnost za derbi nije potvrđena.",
+          "source_url": "https://www.futbolfantasy.com/laliga/noticias/158563-el-rayo-vuelve-al-trabajo-pendiente-de-lejeune",
+          "source_published_at": "2026-12-28T18:10:00Z",
+          "evidence_id": "editorial-564807-lejeune-batalla-training-20261228"
+        },
+        {
+          "kind": "injury",
+          "label": "Povrede i izostanci",
           "subject": "Julián Álvarez / Alexander Sørloth / Álex Baena",
           "summary": "Atletiko je u klupskom izveštaju sa treninga 28.12. potvrdio da je Julián Álvarez odradio ceo trening sa ekipom u pripremama za Rajo. Sørloth je radio individualno, a Baena vežbao sa loptom tokom oporavka. Njihov nastup 2.1. još nije potvrđen.",
           "source_url": "https://www.atleticodemadrid.com/galerias/vuelta-al-trabajo-tras-el-paron-navideno-2",
@@ -24,7 +33,8 @@
       "analysis": null,
       "sources": {
         "https://www.football-data.org/": "Football data provided by the Football-Data.org API",
-        "https://www.atleticodemadrid.com/galerias/vuelta-al-trabajo-tras-el-paron-navideno-2": "Atlético de Madrid"
+        "https://www.atleticodemadrid.com/galerias/vuelta-al-trabajo-tras-el-paron-navideno-2": "Atlético de Madrid",
+        "https://www.futbolfantasy.com/laliga/noticias/158563-el-rayo-vuelve-al-trabajo-pendiente-de-lejeune": "FútbolFantasy"
       },
       "region": "Svet",
       "social_description": "Povrede i izostanci: Atletiko je u klupskom izveštaju sa treninga 28.12. potvrdio da je Julián Álvarez odradio ceo trening sa ekipom u pripremama za Rajo. Sørloth je radio individualno, a Baena vežbao sa loptom tokom oporavka. Njihov nastup 2.1. još nije potvrđen."
@@ -43,6 +53,24 @@
         {
           "kind": "injury",
           "label": "Povrede i izostanci",
+          "subject": "Arnaut Danjuma / David Otorbi",
+          "summary": "Prema EFE-u, Valensija je saopštila da su Danjuma i Otorbi 28.12. radili odvojeno zbog tegoba. Jesús Vázquez nije učestvovao zbog povrede, kao ni Diego López; Dieng je radio individualno. Početni sastav nije potvrđen.",
+          "source_url": "https://www.infobae.com/america/agencias/2026/12/28/mas-de-21000-aficionados-acompanan-al-valencia-de-aguirre-en-su-entrenamiento-navideno/",
+          "source_published_date": "2026-12-28",
+          "evidence_id": "editorial-564800-valencia-training-20261228"
+        },
+        {
+          "kind": "injury",
+          "label": "Povrede i izostanci",
+          "subject": "Nacho Pérez",
+          "summary": "AS 28.12. navodi da Nacho Pérez odslužuje suspenziju posle isključenja protiv Getafea. Očekivani povratak Toljana još nije potvrđen.",
+          "source_url": "https://as.com/futbol/luis-casto-recupera-efectivos-f202612-n/",
+          "source_published_at": "2026-12-28T17:17:12Z",
+          "evidence_id": "editorial-564800-perez-suspension-20261228"
+        },
+        {
+          "kind": "injury",
+          "label": "Povrede i izostanci",
           "subject": "Oriol Rey / Jeremy Toljan",
           "summary": "Levante je potvrdio da su se Oriol Rey i Jeremy Toljan 27.12. uključili u prvi deo grupnog treninga. Opterećenje će povećavati prema napretku oporavka; klupski plan potvrđuje duel sa Valensijom 2.1, ali njihov nastup još nije potvrđen.",
           "source_url": "https://www.levanteud.com/en/news/el-levante-ud-retoma-los-entrenamientos-en-el-ciutat-de-valencia",
@@ -54,7 +82,9 @@
       "sources": {
         "https://www.football-data.org/": "Football data provided by the Football-Data.org API",
         "https://www.levanteud.com/en/news/el-levante-ud-retoma-los-entrenamientos-en-el-ciutat-de-valencia": "Levante UD",
-        "https://www.levanteud.com/en/news/plan-de-trabajo-del-levante-ud-27-de-diciembre-a-2-de-enero-2026": "Levante UD"
+        "https://www.levanteud.com/en/news/plan-de-trabajo-del-levante-ud-27-de-diciembre-a-2-de-enero-2026": "Levante UD",
+        "https://as.com/futbol/luis-casto-recupera-efectivos-f202612-n/": "AS",
+        "https://www.infobae.com/america/agencias/2026/12/28/mas-de-21000-aficionados-acompanan-al-valencia-de-aguirre-en-su-entrenamiento-navideno/": "EFE / Infobae"
       },
       "region": "Svet",
       "social_description": "Povrede i izostanci: Levante je potvrdio da su se Oriol Rey i Jeremy Toljan 27.12. uključili u prvi deo grupnog treninga. Opterećenje će povećavati prema napretku oporavka; klupski plan potvrđuje duel sa Valensijom 2.1, ali njihov nastup još nije potvrđen."
@@ -123,7 +153,8 @@
         "https://www.premierleague.com/en/news/4425344/which-players-are-suspended-or-close-to-a-ban-in-fantasy": "Premier League",
         "https://www.skysports.com/football/news/13628032/premier-league-talking-points-as-spurs-face-brighton-test-man-utd-chase-back-to-back-wins-aston-villa-and-liverpool-prepare-for-shoot-out": "Sky Sports",
         "https://www.brentfordfc.com/en/news/first-team-coventry-city-v-brentford-team-news-mathias-jensen-injury": "Brentford FC",
-        "https://www.fantasyfootballscout.co.uk/2026/12/29/fpl-gameweek-18-team-news-tuesdays-live-injury-updates": "Fantasy Football Scout"
+        "https://www.fantasyfootballscout.co.uk/2026/12/29/fpl-gameweek-18-team-news-tuesdays-live-injury-updates": "Fantasy Football Scout",
+        "https://www.brentfordfc.com/en/news/match-previews-coventry-city-v-brentford-premier-league-30-12-2026": "Brentford FC / Stephen Gillett"
       },
       "home": "Coventry City",
       "away": "Brentford",
@@ -131,6 +162,15 @@
       "kickoff": "2026-12-30T19:30:00+00:00",
       "published_at": "2026-12-27T21:27:32.830Z",
       "information": [
+        {
+          "kind": "tactics",
+          "label": "Taktičke najave",
+          "subject": "Prvi gol i dosadašnji učinak",
+          "summary": "U klupskoj najavi Brentforda od 28.12. analitičar Stephen Gillett navodi da je Koventri pobedio u pet od šest utakmica u kojima je poveo; Brentford nije pobedio ni u jednoj od osam u kojima je gubio, uz pet remija. Istorijski podatak, ne prognoza.",
+          "source_url": "https://www.brentfordfc.com/en/news/match-previews-coventry-city-v-brentford-premier-league-30-12-2026",
+          "source_published_date": "2026-12-28",
+          "evidence_id": "editorial-560713-first-goal-20261228"
+        },
         {
           "kind": "injury",
           "label": "Povrede i izostanci",
@@ -952,6 +992,15 @@
       ],
       "information": [
         {
+          "kind": "tactics",
+          "label": "Taktičke najave",
+          "subject": "Hal: učinak kod kuće",
+          "summary": "Zvanična najava Lidsa od 28.12. navodi da su Totenhem, Brajton i Aston Vila kod Hala stvorili ukupno 5,70 očekivanih golova, ali nisu postigli nijedan. Hal je iz tih utakmica osvojio sedam bodova; to nije garancija ponavljanja učinka.",
+          "source_url": "https://www.leedsunited.com/en/news/farke-on-hull-city-data-defiance-and-leeds-uniteds-big-challenge-in-derby",
+          "source_published_date": "2026-12-28",
+          "evidence_id": "editorial-560716-hull-xg-20261228"
+        },
+        {
           "kind": "injury",
           "label": "Povrede i izostanci",
           "subject": "Hull City and Leeds United",
@@ -1041,7 +1090,7 @@
         "https://www.wearehullcity.co.uk/news/2026/december/26/holden-post-liverpool-h-pleased-with-second-half-response/": "Hull City FC",
         "https://www.yorkshireeveningpost.co.uk/sport/football/leeds-united/leeds-united-hull-city-daniel-farke-9528937": "Yorkshire Evening Post",
         "https://www.bbc.com/sport/football/articles/c6pqql8xylldo": "BBC Sport",
-        "https://www.leedsunited.com/en/news/farke-on-hull-city-data-defiance-and-leeds-uniteds-big-challenge-in-derby": "Leeds United FC",
+        "https://www.leedsunited.com/en/news/farke-on-hull-city-data-defiance-and-leeds-uniteds-big-challenge-in-derby": "Leeds United",
         "https://www.sportsmole.co.uk/football/hull-city/injury-news/team-news/hull-vs-leeds-injury-suspension-list-predicted-xis_611881.html": "Sports Mole",
         "https://www.wearehullcity.co.uk/news/2026/december/28/match-preview-leeds-united-h/": "Hull City FC"
       },
@@ -1134,6 +1183,15 @@
         {
           "kind": "injury",
           "label": "Povrede i izostanci",
+          "subject": "Erling Haaland",
+          "summary": "The Standard 29.12. izveštava da je Erling Haaland učestvovao na treningu u ponedeljak 28.12. nakon što nije viđen na snimcima nedeljnog treninga. Odluka o njegovom nastupu protiv Evertona nije potvrđena.",
+          "source_url": "https://uk.sports.yahoo.com/news/man-city-xi-vs-everton-123610050.html",
+          "source_published_at": "2026-12-29T07:50:00Z",
+          "evidence_id": "editorial-560720-haaland-training-20261229"
+        },
+        {
+          "kind": "injury",
+          "label": "Povrede i izostanci",
           "subject": "James Garner",
           "summary": "James Garner će posle odslužene suspenzije od jedne utakmice ponovo imati pravo nastupa, prema zvaničnoj objavi kluba. Njegov nastup nije potvrđen.",
           "source_url": "https://www.evertonfc.com/news/2026/december/24/garner-misses-out-as-everton-team-news-revealed-for-sunderland-clash/",
@@ -1151,7 +1209,8 @@
         "https://www.evertonfc.com/news/2026/december/28/on-demand--moyes--man-city-pre-match-press-conference/": "Everton FC",
         "https://www.premierleague.com/en/news/4809279/on-demand-moyes-man-city-pre-match-press-conference": "Premier League",
         "https://www.mancity.com/citytv/mens/enzo-maresca-everton-man-city-premier-league-63933984": "Manchester City FC",
-        "https://www.mancity.com/news/mens/enzo-maresca-everton-man-city-press-conference-28-december-63933984": "Manchester City FC"
+        "https://www.mancity.com/news/mens/enzo-maresca-everton-man-city-press-conference-28-december-63933984": "Manchester City FC",
+        "https://uk.sports.yahoo.com/news/man-city-xi-vs-everton-123610050.html": "The Standard / Yahoo Sports"
       },
       "region": "Svet",
       "social_description": "Povrede i izostanci: James Garner će posle odslužene suspenzije od jedne utakmice ponovo imati pravo nastupa, prema zvaničnoj objavi kluba. Njegov nastup nije potvrđen.",

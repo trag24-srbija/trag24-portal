@@ -1535,6 +1535,7 @@ EXCISE_ACTION_TITLE = 'MUP: Akcija protiv nelegalnog prometa duvana i cigareta'
 EXCISE_ARREST_TITLE = 'Tužilaštvo u Novom Sadu: Hapšenje zbog sumnje na krijumčarenje cigareta'
 EXCISE_TITLES = {EXCISE_ACTION_TITLE, EXCISE_ARREST_TITLE}
 TRAFFIC_CONTROL_TITLE = 'Saobraćajna policija: Objavljeni rezultati pojačane kontrole vozača'
+CUSTOMS_GRADINA_TITLE = 'Gradina: Uprava carina saopštila da su zaplenjeni duvan i cigarete'
 # Verified identical case in two reports from 28 December. Do not
 # group unrelated tobacco cases merely because the headline matches.
 EXCISE_CASE_20261228 = {
@@ -1542,7 +1543,7 @@ EXCISE_CASE_20261228 = {
     'https://www.blic.rs/vesti/hronika/razbijen-bunker-u-autobusu-na-izlasku-iz-srbije-a-unutra-sok/ecfg676',
 }
 PUBLIC_CASE_STATIC = {
-    *EXCISE_TITLES, TRAFFIC_CONTROL_TITLE,
+    *EXCISE_TITLES, TRAFFIC_CONTROL_TITLE, CUSTOMS_GRADINA_TITLE,
     'Vršac: Policija najavila krivičnu prijavu u vezi sa slučajem držanja pasa',
     'Novi Pazar: Tužilaštvo formiralo predmet povodom kašnjenja otvaranja biračkih mesta',
     'Beograd: Najavljeno izricanje presude u postupku zbog sumnje na pranje novca',
@@ -1645,6 +1646,15 @@ def public_case_title(source, title, lead):
     # Nationwide official action, even when the RSS description is truncated:
     # both fields agree on the subject, do not infer a count or individual guilt.
     safe_action = not re.search(r'\b(?:nije|nisu|nece|mozda|moguc\w*|mogao|mogla|planira\w*|najav\w*|otkaz\w*)\b', h + ' ' + e)
+    # Local customs seizure: publish only the authority's completed action,
+    # not identities, quantities, transport or concealment details.
+    if (safe_action and source == 'Južne vesti – Hronika'
+            and re.search(r'\bzaplena na gradini\b', h)
+            and re.search(r'\bcigaret\w*\b', h) and re.search(r'\bduvan\w*\b', h)
+            and re.search(r'\bgranicnom prelazu [“"„]?gradina\b', e)
+            and re.search(r'\bcarinici su\b[^.!?]{0,180}\bnasli\b[^.!?]{0,180}\bcigaret\w*\b[^.!?]{0,100}\bduvan\w*\b[^.!?]{0,100}\bkazu iz uprave carina\b', e)
+            and re.search(r'\bpredata na dalju nadleznost mup-u\b[^.!?]{0,100}\bcigaret\w* i duvan\b', e)):
+        return CUSTOMS_GRADINA_TITLE
     if (safe_action and source == 'Blic'
             and re.search(r'\bpolicija otkrila vise od [0-9]+(?:\.[0-9]{3})* prekrsaja\b', h)
             and re.search(r'\bpojacane kontrole\b', h)

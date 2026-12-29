@@ -852,31 +852,109 @@
         "review_verified": false,
         "note": "Oznake se zasnivaju na dokumentovanim tekstovima, nisu dokaz uzroka niti koeficijenti modela."
       }
+    },
+    "si-4eb69a2d9fe6b7b0": {
+      "id": "si-4eb69a2d9fe6b7b0",
+      "league": "Premijer liga",
+      "home": "Everton",
+      "away": "Man City",
+      "kickoff": "2026-12-29T20:15:00+00:00",
+      "forecast_generated_at": "2026-12-28T00:30:15.840897+00:00",
+      "model_version": "TRAG-24-2.0",
+      "data_through": "2026-12-27",
+      "official_history": true,
+      "actual_score": [
+        0,
+        0
+      ],
+      "result_source": "https://www.football-data.org/",
+      "forecast_source": "https://www.football-data.org/",
+      "published_score": [
+        1,
+        2
+      ],
+      "published_top3": [
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "expected_goals": [
+        1.15,
+        1.7
+      ],
+      "outcome_probabilities": [
+        0.2546405714897275,
+        0.24621005160838955,
+        0.499149376901883
+      ],
+      "main_outcome": 2,
+      "balanced": false,
+      "actual_outcome": 1,
+      "exact_hit": false,
+      "top3_hit": false,
+      "outcome_hit": false,
+      "goal_residual": [
+        -1.15,
+        -1.7
+      ],
+      "score_error": [
+        -1,
+        -2
+      ],
+      "context": {
+        "pre_match_tags": [
+          "odmor",
+          "povreda_izostanak",
+          "sastav"
+        ],
+        "pre_match_sources": [
+          "https://www.theguardian.com/football/live/2026/dec/29/everton-v-manchester-city-premier-league-live#block-6b340de98f0848269f6e5b6b",
+          "https://www.theguardian.com/football/live/2026/dec/29/everton-v-manchester-city-premier-league-live#block-6b340c548f080826ee1d7003",
+          "https://www.theguardian.com/football/live/2026/dec/29/everton-v-manchester-city-premier-league-live",
+          "https://www.premierleague.com/en/news/4806175/moyes-reaction-to-sunderland-loss",
+          "https://www.premierleague.com/en/news/4809279/on-demand-moyes-man-city-pre-match-press-conference"
+        ],
+        "post_match_tags": [],
+        "post_match_sources": [],
+        "post_match_factors": [],
+        "review_verified": false,
+        "note": "Oznake se zasnivaju na dokumentovanim tekstovima, nisu dokaz uzroka niti koeficijenti modela."
+      }
     }
   },
   "candidates": [],
   "trials": {},
   "summary": {
-    "official_games": 5,
-    "historical_training_records": 12,
+    "official_games": 6,
+    "historical_training_records": 13,
     "official_exact_hits": 0,
     "official_top3_hits": 1,
-    "official_top3_n": 5,
+    "official_top3_n": 6,
     "official_decisive_hits": 1,
-    "official_decisive_n": 5,
+    "official_decisive_n": 6,
     "documented_pre_match_tags_in_exact_misses": {
       "forma": 2,
       "golman": 1,
       "odbrana": 1,
+      "odmor": 1,
       "podaci": 2,
       "povratak": 4,
-      "povreda_izostanak": 2,
+      "povreda_izostanak": 3,
       "prekidi": 2,
       "realizacija": 3,
       "remi": 1,
-      "sastav": 3
+      "sastav": 4
     },
-    "exact_miss_count": 5,
+    "exact_miss_count": 6,
     "train_min": 30,
     "test_min": 100,
     "cohort_limit": 120,

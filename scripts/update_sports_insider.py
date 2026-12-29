@@ -368,7 +368,8 @@ PREDICTED_CHANGES = re.compile(
 PREDICTION_COUNTS = dict(zip(("one", "two", "three", "four", "five", "six", "seven", "eight",
                              "nine", "ten", "eleven"), range(1, 12)))
 SERBIAN_UNCERTAINTY = re.compile(r"očekiv|očekuje|moguć|mogao|mogla|mogli|može|predviđ|prognoz|procen|verovat|pretpostav", re.I)
-SERBIAN_CERTAINTY = re.compile(r"\b(?:potvrdio|potvrdila|potvrdili|odlučio|odlučila|najavio|najavila|planira|planiraju|sigurno)\b", re.I)
+SERBIAN_CERTAINTY = re.compile(
+    r"\b(?:potvrdi\w*|potvrđu\w*|odluči\w*|najav\w*|planir\w*|sigurno|garant\w*|obelodani\w*|izabra\w*|odabra\w*|će)\b", re.I)
 CONFIRMED_HEADLINE = re.compile(
     r"\b(?:potvrđ\w*|zvaničn\w*|služben\w*)\b.{0,60}\b(?:sastav\w*|postav\w*)\b|"
     r"\b(?:sastav\w*|postav\w*)\b.{0,45}\b(?:potvrđ\w*|zvaničn\w*|služben\w*)\b", re.I)
@@ -390,12 +391,11 @@ def prediction_key(detail):
 
 def qualify_predicted_lineup(record, phrase, summary):
     """Never turn a journalist's predicted XI into a coach's confirmed decision."""
-    if SERBIAN_UNCERTAINTY.search(summary) and not SERBIAN_CERTAINTY.search(summary):
-        return f"Prema proceni izvora {record['source']}: {summary}"
-    # Recover only a literal, explicit hypothetical change count. Otherwise the
-    # model can retry with a properly attributed summary on its normal cycle.
+    # Prefer a literal, explicit hypothetical change count over model prose.
     hit = PREDICTED_CHANGES.search(phrase)
     if not hit:
+        if SERBIAN_UNCERTAINTY.search(summary) and not SERBIAN_CERTAINTY.search(summary):
+            return f"Prema proceni izvora {record['source']}: {summary}"
         return None
     count = hit.group("count").lower()
     n = int(count) if count.isdigit() else PREDICTION_COUNTS[count]
@@ -519,7 +519,19 @@ def candidate(item, records, now, fixtures=None):
         if isinstance(summary, str) and 45 <= len(summary.strip()) <= 480 and len(basis) >= 2:
             analysis = {"summary": summary.strip(), "source_urls": sorted(analysis_sources)}
     title = item["title"].strip()
-    if CONFIRMED_HEADLINE.search(title) and not any(x["kind"] == "lineup_confirmed" for x in information):
+    # A journalist's possible lineup is not an attributed statement or a
+    # confirmed coach plan. Do not let the unrestricted model headline or
+    # analysis reintroduce that claim into the website, latest_update or RSS.
+    prediction_only = bool(information) and not statements and all(
+        x["kind"] == "lineup_expected" and predicted_lineup_source(x["source_url"])
+        for x in information)
+    if prediction_only:
+        publishers = sorted({sources[x["source_url"]] for x in information})
+        title = f"{home} – {away}: očekivani sastav ({', '.join(publishers)}), bez zvanične potvrde"
+        analysis = None
+    elif analysis and all(predicted_lineup_source(url) for url in analysis["source_urls"]):
+        analysis = None
+    if not prediction_only and CONFIRMED_HEADLINE.search(title) and not any(x["kind"] == "lineup_confirmed" for x in information):
         if any(x["kind"] == "lineup_expected" for x in information):
             title = f"{home} – {away}: očekivani sastav, bez zvanične potvrde"
         else:

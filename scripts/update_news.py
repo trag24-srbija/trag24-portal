@@ -372,6 +372,21 @@ _ROAD_DYNAMIC = re.compile(
 )
 
 
+# Explicit ramp/junction notices use a different official formula from the
+# two-junction segment notices. Match complete status clauses, not inferred
+# locations or generic road works; directions are part of the proper name.
+_ROAD_JUNCTION_NAME = _ROAD_NAME + r"(?: (?:istok|zapad|sever|jug))?"
+_ROAD_RAMP = re.compile(
+    r"^(?P<accident>Saobraćajna nezgoda:\s*)?[Nn]a uključenju/isključenju na "
+    r"(?P<road>I|II)\s*(?P<kind>[AB])\s*br\.\s*(?P<number>\d{1,4})\s*,\s*u zoni petlje "
+    r"(?P<name>" + _ROAD_JUNCTION_NAME + r")\s*[-–—]\s*(?P<tail>.+)$"
+)
+_ROAD_RAMP_DYNAMIC = re.compile(
+    r"Putevi Srbije: (?:Naizmenično propuštanje vozila zbog nezgode|Normalizovan saobraćaj posle nezgode) kod petlje "
+    r"(?P<name>" + _ROAD_JUNCTION_NAME + r")"
+)
+
+
 def road_safety_key(item):
     title = item.get('title', '')
     if title in ROAD_SAFETY_KEYS:
@@ -379,6 +394,9 @@ def road_safety_key(item):
     match = _ROAD_DYNAMIC.fullmatch(title)
     if match and match['left'] != match['right']:
         return 'accident-segment:' + ':'.join(sorted(_normalized(match[k]) for k in ('left', 'right')))
+    ramp = _ROAD_RAMP_DYNAMIC.fullmatch(title)
+    if ramp:
+        return 'accident-junction:' + _normalized(ramp['name'])
     return None
 
 
@@ -389,6 +407,21 @@ def road_accident_label(lead):
     for line in re.split(r"[•\n]", str(lead or '').translate(_ROAD_CYR)):
         # Road designation A/B is written as Cyrillic А/Б in the official feed.
         line = re.sub(r"\s+", " ", line.strip())
+        ramp = _ROAD_RAMP.fullmatch(line)
+        if ramp:
+            tail = _normalized(ramp['tail'])
+            if re.fullmatch(r"normalizovan saobracaj nakon saobracajne nezgode\.?", tail):
+                prefix = 'Normalizovan saobraćaj posle nezgode'
+            elif ramp['accident'] and re.fullmatch(
+                    r"saobracaj se odvija naizmenicnim propustanjem vozila, dok se na drzavnom putu "
+                    + ramp['road'].lower() + r"\s+" + ramp['kind'].lower() + r" reda broj " + ramp['number']
+                    + r" saobracaj odvija normalno\.(?: javnost ce biti blagovremeno obavestena o normalizaciji saobracaja\.)?"
+                    + r"(?: molimo ucesnike u saobracaju da prilagode brzinu kretanja uslovima na putu\.)?", tail):
+                prefix = 'Naizmenično propuštanje vozila zbog nezgode'
+            else:
+                continue
+            found.append(f"Putevi Srbije: {prefix} kod petlje {ramp['name']}")
+            continue
         match = _ROAD_SEGMENT.match(line)
         if not match or match['left'] == match['right']:
             continue

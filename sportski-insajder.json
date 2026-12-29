@@ -1,6 +1,56 @@
 {
   "matches": [
     {
+      "id": "si-32ec84365e49e41a6",
+      "fixture_id": 564799,
+      "home": "Real Sociedad",
+      "away": "Osasuna",
+      "league": "La Liga",
+      "title": "Real Sosijedad – Osasuna: dva suspendovana startera, golman se vratio treningu",
+      "kickoff": "2027-01-02T17:30:00+00:00",
+      "published_at": "2026-12-29T18:02:25.348Z",
+      "updated_at": "2026-12-29T18:02:25.348Z",
+      "statements": [],
+      "information": [
+        {
+          "kind": "injury",
+          "label": "Povrede i izostanci",
+          "subject": "Carlos Soler / Job Ochieng / Jon Gorrotxategi",
+          "summary": "Mundo Deportivo izveštava 29.12. da Soler i Ochieng nisu učestvovali u ekipnom treningu Sosijedada, dok je Gorrotxategi trenirao sa zaštitnom maskom. Dostupnost za Osasunu nije potvrđena.",
+          "source_url": "https://www.mundodeportivo.com/futbol/real-sociedad/20261229/1004267912/soler-ochieng-siguen-ausentes-zubieta-cuatro-dias-duelo-osasuna.html",
+          "source_published_at": "2026-12-29T12:45:00Z",
+          "evidence_id": "editorial-564799-soler-ochieng-gorrotxategi-20261229"
+        },
+        {
+          "kind": "injury",
+          "label": "Povrede i izostanci",
+          "subject": "Enzo Boyomo / Jon Moncayola",
+          "summary": "Dopisnica AS-a 28.12. navodi da Boyomo zbog crvenog kartona i Moncayola zbog petog žutog kartona neće igrati protiv Sosijedada 2.1. Obojica su uobičajeni starteri Osasune; njihove zamene još nisu potvrđene.",
+          "source_url": "https://as.com/futbol/bajas-importantes-para-visitar-a-la-real-sociedad-f202612-n/",
+          "source_published_at": "2026-12-28T14:43:00Z",
+          "evidence_id": "editorial-564799-boyomo-moncayola-bans-20261228"
+        },
+        {
+          "kind": "injury",
+          "label": "Povrede i izostanci",
+          "subject": "Aitor Fernández",
+          "summary": "Osasuna je u klupskoj objavi 27.12. potvrdila da se golman Aitor Fernández posle oporavka vratio grupnom treningu pred utakmicu sa Sosijedadom 2.1. Početni sastav nije potvrđen.",
+          "source_url": "https://www.osasuna.es/entrenamiento-27-12-2026",
+          "source_published_date": "2026-12-27",
+          "evidence_id": "editorial-564799-aitor-fernandez-training-20261227"
+        }
+      ],
+      "analysis": null,
+      "sources": {
+        "https://www.football-data.org/": "Football data provided by the Football-Data.org API",
+        "https://www.mundodeportivo.com/futbol/real-sociedad/20261229/1004267912/soler-ochieng-siguen-ausentes-zubieta-cuatro-dias-duelo-osasuna.html": "Mundo Deportivo",
+        "https://as.com/futbol/bajas-importantes-para-visitar-a-la-real-sociedad-f202612-n/": "AS",
+        "https://www.osasuna.es/entrenamiento-27-12-2026": "CA Osasuna"
+      },
+      "region": "Svet",
+      "social_description": "Osasuna je potvrdila povratak golmana Aitora Fernándeza na trening, dok AS izveštava o suspenzijama Boyoma i Moncayole. Kod Sosijedada Soler i Ochieng nisu trenirali sa ekipom. Sastavi za meč 2. januara još nisu potvrđeni."
+    },
+    {
       "id": "si-3eacf61b2628b6af",
       "fixture_id": 564807,
       "home": "Rayo Vallecano",

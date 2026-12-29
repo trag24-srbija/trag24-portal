@@ -1863,17 +1863,6 @@ def sports_insider(title, lead):
 
 
 
-def raw_chronicle_fresh(item, now):
-    # Raw service cards must not remain many weeks in the daily Hronika list.
-    # Other rubrics and curated verified retention rules remain unchanged.
-    if item.get('category') != 'Hronika':
-        return True
-    try:
-        return now - dt.timedelta(days=3) <= dt.datetime.fromisoformat(item['published_at']) <= now + dt.timedelta(minutes=2)
-    except (KeyError, TypeError, ValueError):
-        return False
-
-
 def main():
     now = dt.datetime.now(dt.timezone.utc)
     try:
@@ -2110,7 +2099,7 @@ def main():
         elif x.get('region') not in ('Srbija', 'Svet'):
             x['region'] = region(original_title)
     
-    eligible = [x for x in items.values() if not hold_news(x, allow_service_chronicle=True) and raw_chronicle_fresh(x, now)]
+    eligible = [x for x in items.values() if not hold_news(x, allow_service_chronicle=True)]
     print(f'Nova ili reklasifikovana zadržavanja: {len(items) - len(eligible)}.')
     eligible.extend(notices.values())
     if road_items:

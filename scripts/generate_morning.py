@@ -19,7 +19,7 @@ KEYS=re.compile(r"srbij|beograd|zemun|smederev|novi sad|niš|kragujev|subotic|pa
 
 def recent(day):
     end=dt.datetime.combine(day,dt.time(8),TZ)
-    start=end-dt.timedelta(hours=25)
+    start=end-dt.timedelta(hours=24)
     data=json.loads(Path("analize.json").read_text(encoding="utf-8"))["analize"]
     found=[]
     for a in data:
@@ -31,21 +31,42 @@ def recent(day):
         urls=a.get("izvori",[])
         if not isinstance(urls,list): continue
         urls=[x for x in urls if isinstance(x,str) and x.startswith("https://")]
-        hosts=list(dict.fromkeys(urlparse(u).netloc.removeprefix("www.") for u in urls))
+        by_host={}
+        for u in urls:
+            try: host=(urlparse(u).hostname or "").removeprefix("www.")
+            except ValueError: continue
+            if host: by_host.setdefault(host,u)
+        hosts=list(by_host)
+        urls=list(by_host.values())
+        if stamp.date()!=day and re.search(r"\b(danas|sutra|večeras|jutros|sinoć)\b",title,re.I): continue
+        if re.search("izbor|glasan|birališt",title,re.I) and re.search("završen|zatvoren|pobedi|rezultat",title,re.I) and stamp.date()==day and re.search("danas|jutros",title,re.I): continue
         if a.get("status")!="objavljeno" or not start<=stamp<=end or len(hosts)<2 or not KEYS.search(title):
             continue
         body=a.get("tekst",[])
         if not isinstance(body,list):body=[body]
-        brief=next((str(t).split(": ",1)[-1] for t in body if len(str(t))>50),"")
-        brief=" ".join(brief.split())
-        if len(brief)>190:brief=brief[:190].rsplit(" ",1)[0].rstrip(".,;")+"…"
+        brief=""
+        for t in body:
+            if not isinstance(t,str) or not t.startswith("ŠTA SE DOGODILO:"): continue
+            sentence=re.split(r"(?<![0-9])(?<=[.!?])(?<![0-9]\.)\s+", " ".join(t.split(":",1)[1].split()))[0]
+            if not sentence.endswith((".","!","?")) or len(sentence.split())>43: continue
+            if stamp.date()!=day and re.search(r"\b(danas|sutra|večeras|jutros|sinoć)\b",sentence,re.I): continue
+            brief=sentence
+            break
         found.append((stamp,{"title":title,"summary":brief,"sources":hosts[:3],"urls":urls[:3]}))
     found.sort(key=lambda x:x[0],reverse=True)
     chosen=[]
     for _,x in found:
-        def words(y):return set(re.findall(r"[a-zčćžšđ0-9]{4,}",y.lower()))
-        w=words(x["title"])
-        if any(len(w&words(old["title"]))/max(1,len(w|words(old["title"])))>.48 for old in chosen):continue
+        def words(y):
+            return {w[:5] for w in re.findall(r"[a-zčćžšđ]{4,}",y.lower()) if not w.startswith(("srbij","prema","nakon","zbog"))}
+        def duplicate(old):
+            if set(old["urls"]) & set(x["urls"]): return True
+            election=r"\b(?:izbori|izbora|izborima|birališt|biračk|glasanj|izlaznost)"
+            if all(re.search(election,t["title"],re.I) for t in (old,x)): return True
+            names=lambda t:{w[:5] for w in re.findall(r"\b[A-ZČĆŽŠĐ][a-zčćžšđ]{3,}",t["title"])}
+            if len(names(old) & names(x))>=2: return True
+            a,b=words(old["title"]),words(x["title"])
+            return len(a&b)>=2 and len(a&b)>=.5*min(len(a),len(b))
+        if any(duplicate(old) for old in chosen): continue
         chosen.append(x)
         if len(chosen)==3:break
     return chosen
@@ -65,10 +86,13 @@ def gemini(path, body=None):
         return json.load(response)
 
 
-def narrate(topics, root):
+def narrate(topics, root, short=False):
     voice = "Aoede"
     for i, topic in enumerate(topics):
         script = topic["title"].rstrip(".!?") + "."
+        if not short and topic["summary"] and len(topic["summary"].split())>len(script.split()):
+            script=topic["summary"]
+        topic["narration"]=script
         result = gemini("/interactions", {
             "model": "gemini-3.8-flash-lite-tts",
             "input": [{"type": "user_input", "content": [{
@@ -136,6 +160,12 @@ Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
 
     if now > 86:
         raise RuntimeError("Naracija je preduga za odobreni studijski snimak.")
+    if now < 78:
+        interval=(85-now)/len(chosen)
+        for item in chosen:
+            label=item["title"]+" • "+", ".join(item["sources"][:2])
+            cues.append((now,now+interval,caption(label,face)))
+            now+=interval
     cues.append((now, 89.5, "Pratite TRAG 24"))
     ass = root / "studio.ass"
     content = [f"Dialogue: 0,{stamp(start)},{stamp(end)},Studio,,0,0,0,,"
@@ -171,6 +201,12 @@ def main():
     root = Path("morning_output")
     root.mkdir(exist_ok=True)
     narrate(chosen, root)
+    seconds=0
+    for i in range(len(chosen)):
+        with wave.open(str(root / f"voice-{i}.wav")) as wav:
+            seconds+=wav.getnframes()/wav.getframerate()
+    if seconds>86-INTRO:
+        narrate(chosen,root,short=True)
     render_studio(chosen, root)
     meta = {
         "program": "Srbija se budi", "datum": day.isoformat(),
@@ -182,3 +218,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

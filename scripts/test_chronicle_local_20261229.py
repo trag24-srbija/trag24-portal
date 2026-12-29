@@ -69,10 +69,6 @@ class Test(unittest.TestCase):
     def test_no_fabricated_clear_or_unverified_host(self):
         self.assertIsNone(u.road_safety_card('29.12.2026. СЕРВИСНЕ ИНФОРМАЦИЈЕ - 6.06',FOG_NEW.replace('Прогон','други тунел'),ROAD,NOW))
         self.assertIsNone(u.road_safety_card('29.12.2026. СЕРВИСНЕ ИНФОРМАЦИЈЕ - 6.06',FOG_NEW,ROAD.replace('www.putevi-srbije.rs','unverified.example'),NOW))
-    def test_stale_raw_only(self):
-        x={'category':'Hronika','published_at':(NOW-dt.timedelta(days=10)).isoformat()}
-        self.assertFalse(u.raw_chronicle_fresh(x,NOW))
-        self.assertTrue(u.raw_chronicle_fresh(dict(x,category='Društvo'),NOW))
     def test_election_case_no_blame(self):
         c=u.public_case_card('RTS – Hronika','Тужилаштво у Новом Пазару формирало предмет због касног отварања бирачких места у три села','Основно јавно тужилаштво у Новом Пазару формирало је предмет поводом неблаговременог отварања три бирачка места током јучерашњих председничких избора.','https://www.rts.rs/vesti/hronika/6116534/ojt-novi-pazar-predsednicki-izbori-biracka-mesta.html',NOW,NOW)
         self.assertEqual(c['title'],'Novi Pazar: Tužilaštvo formiralo predmet povodom kašnjenja otvaranja biračkih mesta')

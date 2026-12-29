@@ -230,6 +230,35 @@ class FreshCoverageTests(unittest.TestCase):
         self.assertIn("očekivani sastav",row["title"])
         self.assertNotIn("Potvrđeni sastav",row["title"])
 
+    def test_prediction_headline_and_social_are_attributed(self):
+        row = self.candidate(title="Arteta planira četiri promene u sastavu Arsenala")
+        self.assertIsNotNone(row)
+        self.assertNotIn("Arteta planira", row["title"])
+        self.assertIn("Sports Mole", row["title"])
+        self.assertNotIn("Arteta planira", si.social_description(row))
+        self.assertIn("Sports Mole predviđa", si.social_description(row))
+        old = dict(row, information=[], title="Fulham – Arsenal: najava",
+                   published_at="2026-12-27T10:00:00+00:00")
+        updated = si.merge(old, row)
+        self.assertNotIn("Arteta planira", updated["latest_update"]["title"])
+        self.assertIn("Sports Mole predviđa", updated["latest_update"]["summary"])
+        self.assertEqual(updated["published_at"], old["published_at"])
+
+    def test_prediction_only_cannot_supply_unverified_analysis(self):
+        rec2 = dict(self.record, url="https://www.sportsmole.co.uk/football/arsenal/predicted-lineups/second.html",
+                    description="Arsenal could make two changes against Fulham.")
+        raw = {"fixture_id":401,"home":"Fulham","away":"Arsenal","league":"Premijer liga",
+               "kickoff":self.fixtures[401]["kickoff"],"title":"Arteta planira promene", "statements":[],
+               "information":[{"source":i,"kind":"lineup_expected","subject":"Arsenal",
+                    "summary":"Mikel Arteta planira četiri promene u sastavu Arsenala.",
+                    "evidence":r["description"]} for i,r in enumerate([self.record,rec2])],
+               "analysis":{"summary":"Arteta je odlučio da izmeni tim i njegov novi plan je potvrđen.",
+                   "basis":[{"source":i,"evidence":r["description"]} for i,r in enumerate([self.record,rec2])]}}
+        row=si.candidate(raw,[self.record,rec2],self.now,self.fixtures)
+        self.assertIsNotNone(row)
+        self.assertIsNone(row["analysis"])
+        self.assertNotIn("odlučio",si.social_description(row))
+
     def test_prediction_cannot_be_confirmed_xi(self):
         rec=dict(self.record,description="Arsenal confirmed lineup vs Fulham.")
         self.assertIsNone(self.candidate(rec,kind="lineup_confirmed"))

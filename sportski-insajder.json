@@ -1296,6 +1296,14 @@
           "evidence_id": "db028d2fdadc1559"
         },
         {
+          "coach": "David Moyes",
+          "summary": "David Moyes očekuje dobar nastup protiv Mančester Sitija i ističe da Grealish ne može igrati zbog suspenzije.",
+          "source_url": "https://www.evertonfc.com/news/2026/december/28/on-demand--moyes--man-city-pre-match-press-conference/",
+          "statement_at": "2026-12-28T12:00:00+00:00",
+          "source_published_at": "2026-12-28T12:00:00+00:00",
+          "evidence_id": "9d7ee727514fde8e"
+        },
+        {
           "coach": "Enzo Maresca",
           "summary": "U predmeč konferenciji posle pobede nad Njukaslom 26.12, objavljenoj 28.12, Enzo Maresca najavio je da razmatra odmor više igrača zbog utakmica na svaka tri dana. Protiv Evertona očekuje težak duel; još nije potvrdio ko će biti u startnoj postavi.",
           "source_url": "https://www.mancity.com/citytv/mens/enzo-maresca-everton-man-city-premier-league-63933984",
@@ -1313,6 +1321,14 @@
         },
         {
           "coach": "Enzo Maresca",
+          "summary": "U predmeč konferenciji objavljenoj 28.12. Maresca je pohvalio taktičku fleksibilnost Joška Gvardiola i Nica O’Reillyja na levoj strani odbrane. Gvardiol je asistirao Haalandu protiv Hala i Njukasla; izbor levog beka protiv Evertona još nije potvrđen.",
+          "source_url": "https://www.mancity.com/news/mens/enzo-maresca-everton-man-city-press-conference-28-december-63933984",
+          "source_published_date": "2026-12-28",
+          "statement_date": "2026-12-26",
+          "evidence_id": "a76b351fe3711310"
+        },
+        {
+          "coach": "Enzo Maresca",
           "summary": "Posle utakmice sa Njukaslom 26.12. Maresca je rekao da razmatra odmor za golmana Gianluigija Donnarummu zbog grešaka. Promena golmana protiv Evertona nije potvrđena.",
           "source_url": "https://www.youtube.com/watch?v=4a6o_H1kDtc",
           "source_published_date": "2026-12-27",
@@ -1326,22 +1342,6 @@
           "source_published_date": "2026-12-27",
           "statement_date": "2026-12-26",
           "evidence_id": "8191bcc411e09cf7"
-        },
-        {
-          "coach": "David Moyes",
-          "summary": "Moyes je posle poraza od Sanderlenda 26.12. ocenio da je Everton bolje zaigrao u drugom poluvremenu, ali da je drugi primljeni gol bio posledica velike greške. Pred meč sa Mančester sitijem najavljuje rad na poboljšanju igre i prekidu loše serije.",
-          "source_url": "https://www.premierleague.com/en/news/4806175/moyes-reaction-to-sunderland-loss",
-          "source_published_date": "2026-12-26",
-          "statement_date": "2026-12-26",
-          "evidence_id": "editorial-everton-moyes-sunderland-review-20261226"
-        },
-        {
-          "coach": "Enzo Maresca",
-          "summary": "U predmeč konferenciji objavljenoj 28.12. Maresca je pohvalio taktičku fleksibilnost Joška Gvardiola i Nica O’Reillyja na levoj strani odbrane. Gvardiol je asistirao Haalandu protiv Hala i Njukasla; izbor levog beka protiv Evertona još nije potvrđen.",
-          "source_url": "https://www.mancity.com/news/mens/enzo-maresca-everton-man-city-press-conference-28-december-63933984",
-          "source_published_date": "2026-12-28",
-          "statement_date": "2026-12-26",
-          "evidence_id": "a76b351fe3711310"
         }
       ],
       "information": [
@@ -1364,15 +1364,6 @@
           "evidence_id": "editorial-560720-moyes-sky-20261229"
         },
         {
-          "kind": "lineup_confirmed",
-          "label": "Potvrđeni sastavi",
-          "subject": "Everton – Manchester City",
-          "summary": "Potvrđeni sastavi 29.12. prema Sky Sportsu: Gerónimo Rulli brani za Siti umesto Donnarumme (klupa); Haaland, Doku, Semenyo i Cherki počinju. Everton: Garner se vraća u startnu postavu, Johnson, Alcaraz i George počinju, Barry i Dibling su rezerve. Grealish nije u sastavu. Provereno u 20:07 po vremenu Srbije.",
-          "source_url": "https://www.skysports.com/football/everton-vs-manchester-city/teams/559617",
-          "source_published_date": "2026-12-29",
-          "evidence_id": "editorial-560720-confirmed-lineups-20261229"
-        },
-        {
           "kind": "injury",
           "label": "Povrede i izostanci",
           "subject": "Erling Haaland",
@@ -1380,6 +1371,15 @@
           "source_url": "https://uk.sports.yahoo.com/news/man-city-xi-vs-everton-123610050.html",
           "source_published_at": "2026-12-29T07:50:00Z",
           "evidence_id": "editorial-560720-haaland-training-20261229"
+        },
+        {
+          "kind": "lineup_confirmed",
+          "label": "Potvrđeni sastavi",
+          "subject": "Everton – Manchester City",
+          "summary": "Potvrđeni sastavi 29.12. prema Sky Sportsu: Gerónimo Rulli brani za Siti umesto Donnarumme (klupa); Haaland, Doku, Semenyo i Cherki počinju. Everton: Garner se vraća u startnu postavu, Johnson, Alcaraz i George počinju, Barry i Dibling su rezerve. Grealish nije u sastavu. Provereno u 20:07 po vremenu Srbije.",
+          "source_url": "https://www.skysports.com/football/everton-vs-manchester-city/teams/559617",
+          "source_published_date": "2026-12-29",
+          "evidence_id": "editorial-560720-confirmed-lineups-20261229"
         },
         {
           "kind": "injury",
@@ -2229,7 +2229,7 @@
     }
   ],
   "ai_check": {
-    "fingerprint": "dcd94fb8efb79aeac2105fa1f71efdd5eb6161938916a9f54d68947a747a2b40",
-    "checked_at": "2026-12-29T19:11:29+00:00"
+    "fingerprint": "0d7695432ad020f9bf17a1344797b8847303248f52fe7216cec107cffe423b71",
+    "checked_at": "2026-12-29T20:12:43+00:00"
   }
 }

@@ -1627,7 +1627,7 @@ def public_case_title(source, title, lead):
     if (source in {'RTS – Hronika', 'RTS'}
             and re.search(r'\btuzilastvo u novom pazaru formiralo predmet zbog kasnog otvaranja birackih mesta\b', h)
             and re.search(r'\bosnovno javno tuzilastvo u novom pazaru formiralo je predmet povodom neblagovremenog otvaranja\b', e)
-            and re.search(r'\bbirackih mesta\b', e)
+            and re.search(r'\bbirack\w* mesta\b', e)
             and not re.search(r'\b(?:nije|nisu|moguc\w*|mozda|navodno)\b', h + ' ' + e)):
         return 'Novi Pazar: Tužilaštvo formiralo predmet povodom kašnjenja otvaranja biračkih mesta'
     # Nationwide official action, even when the RSS description is truncated:

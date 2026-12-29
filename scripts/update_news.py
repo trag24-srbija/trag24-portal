@@ -335,6 +335,11 @@ ROAD_SAFETY_STATES = {
         'Putevi Srbije: Smanjena vidljivost zbog magle u zoni tunela Bancarevo',
         'Putevi Srbije: Vidljivost normalizovana u zoni tunela Bancarevo',
     },
+    'sarlah-przojna-progon-fog': {
+        'Putevi Srbije: Smanjena vidljivost zbog magle u zoni tunela Sarlah',
+        'Putevi Srbije: Smanjena vidljivost zbog magle u zoni tunela Pržojna padina i Progon',
+        'Putevi Srbije: Vidljivost normalizovana kod tunela Sarlah, Pržojna padina i Progon',
+    },
     'gostun-landslide': {
         'Putevi Srbije: Obustavljen saobraćaj kod graničnog prelaza Gostun zbog odrona',
         'Putevi Srbije: Naizmenično propuštanje vozila kod Gostuna posle odrona',
@@ -412,6 +417,18 @@ def road_safety_card(title, lead, link, now):
             label = 'Putevi Srbije: Vidljivost normalizovana u zoni tunela Bancarevo'
         elif re.search(r'\bzbog pojav\w* magle vidljivost smanjena\b', body) and not re.search(r'\b(?:nije|nisu|nema vise)\b', body):
             label = 'Putevi Srbije: Smanjena vidljivost zbog magle u zoni tunela Bancarevo'
+    elif re.search(r'\btunel\w*\b', body) and re.search(r'\bmagl\w*\b', body):
+        # Sarlah and the two neighbouring named tunnels are reported as
+        # individual warnings, then jointly cleared by the official operator.
+        if (all(re.search(r'\b' + x + r'\b', body) for x in ('sarlah', 'przojna padina', 'progon'))
+                and re.search(r'\bnema vise magle i vidljivost je normalna\b', body)):
+            label = 'Putevi Srbije: Vidljivost normalizovana kod tunela Sarlah, Pržojna padina i Progon'
+        elif (re.search(r'\bzbog pojav\w* magle (?:smanjena vidljivost|vidljivost smanjena)\b', body)
+                and not re.search(r'\b(?:nije|nisu|nema vise)\b', body)):
+            if re.search(r'\btunel\w* sarlah\b', body):
+                label = 'Putevi Srbije: Smanjena vidljivost zbog magle u zoni tunela Sarlah'
+            elif re.search(r'\btunel\w* przojna padina i progon\b', body):
+                label = 'Putevi Srbije: Smanjena vidljivost zbog magle u zoni tunela Pržojna padina i Progon'
     elif re.search(r'\b(?:granicn\w* prelaz\w*|gp) gostun\b', body) and re.search(r'\bodron\w*\b', body):
         if re.search(r'\b(?:nakon|posle) (?:obustav\w* zbog )?odron\w*[^.!?]{0,100}(?:normalizovan\w* saobracaj|saobracaj (?:je )?normalizovan)\b', body):
             label = 'Putevi Srbije: Normalizovan saobraćaj kod Gostuna posle odrona'
@@ -1144,7 +1161,9 @@ ROAD_VERGE_FIRE = 'Požar pored auto-puta Beograd–Niš kod Mihajlovca'
 SUBOTICA_ROAD_SIGNS = 'NPS Subotica: Policija utvrdila nepravilnosti u privremenoj signalizaciji na Majšanskom putu'
 SAJKAS_ACCIDENT = 'Saobraćajna nezgoda na putu između Šajkaša i Budisave'
 MIRIJEVO_EXTINGUISHED = 'Beograd: Ugašen požar u stanu u Mirijevu'
+PECINCI_TRAFFIC = 'Saobraćajna nezgoda kod Pećinaca'
 LOCAL_REPORT_TITLES = {
+    PECINCI_TRAFFIC: {'RTS – Hronika', 'RTS'},
     MIRIJEVO_EXTINGUISHED: {'Blic'},
     SAJKAS_ACCIDENT: {'Blic'},
     ROAD_VERGE_FIRE: {'Blic'},
@@ -1154,6 +1173,16 @@ LOCAL_REPORT_TITLES = {
 
 def local_report_title(source, head, body):
     # Require matching source headline and lead. The slug is not evidence.
+    # The verified public broadcaster's report confirms the same collision
+    # and place in both fields and a named health institution in the lead.
+    # Do not render any personal details, casualty count, diagnosis or cause.
+    if (source in {'RTS – Hronika', 'RTS'}
+            and re.search(r'\b(?:sudar\w*|saobracajn\w* (?:nezgod|nesrec)\w*) kod pecinaca\b', head)
+            and re.search(r'\bsaobracajn\w* nezgod\w* koja se dogodila kod pecinaca\b', body)
+            and re.search(r'\b(?:urgentni prijem zdravstvenog centra|urgentni centar opste bolnice) u sremskoj mitrovici\b', body)
+            and re.search(r'\bsaznaje rts\b', body)
+            and not re.search(r'\b(?:nije|nisu|moguc\w*|navodno|nezvanic\w*|pogin\w*|strad\w*|smrt\w*|pucnj\w*|bomb\w*|eksploz\w*|nasil\w*|malolet\w*|dete|dece|deca)\b', head + ' ' + body)):
+        return PECINCI_TRAFFIC
     # Corroborated in independent reporting (Tanjug and Kurir): only the
     # extinguished residential fire, not an address, person, injury or cause.
     if (source == 'Blic'
@@ -1260,7 +1289,7 @@ OVERNIGHT_TITLES = set(OVERNIGHT_TITLE_BY_COUNT.values()) | {'Beograd: Dve saobr
 
 
 def overnight_count_title(source, head, body):
-    if source not in {'B92', 'RTS – Hronika'} or not re.search(r'\bu beogradu\b', body):
+    if source not in {'B92', 'RTS – Hronika', 'Blic'} or not re.search(r'\bu beogradu\b', body):
         return ''
     # Explicit statements of absence of injuries/deaths do not imply harm.
     sanitized = MATERIAL_FIRE_NO_INJURY.sub('', head + ' ' + body)
@@ -1388,7 +1417,7 @@ def report_card(source, title, lead, link, date, now):
                 'published_at': date.isoformat(timespec='minutes'),
                 'verification_status': 'izvor_javna_bezbednost'}
     overnight = overnight_count_title(source, head, body)
-    if overnight:
+    if overnight and (source != 'Blic' or now - dt.timedelta(hours=24) <= date):
         return {'id': hashlib.sha256(url.encode()).hexdigest()[:20], 'title': overnight,
                 'summary': '', 'category': 'Hronika', 'region': 'Srbija', 'source': source, 'source_url': url,
                 'published_at': date.isoformat(timespec='minutes'), 'verification_status': 'izvor_javna_bezbednost'}
@@ -1409,7 +1438,7 @@ def report_card(source, title, lead, link, date, now):
                     'source_url': url, 'published_at': date.isoformat(timespec='minutes'),
                     'verification_status': 'izvor_javna_bezbednost'}
     detail = local_report_title(source, head, body)
-    if detail:
+    if detail and (detail != PECINCI_TRAFFIC or now - dt.timedelta(hours=24) <= date):
         return {'id': hashlib.sha256(url.encode()).hexdigest()[:20],
                 'title': detail, 'summary': '', 'category': 'Hronika',
                 'region': 'Srbija', 'source': source, 'source_url': url,
@@ -1502,6 +1531,8 @@ EXCISE_CASE_20261228 = {
 }
 PUBLIC_CASE_STATIC = {
     *EXCISE_TITLES,
+    'Vršac: Policija najavila krivičnu prijavu u vezi sa slučajem držanja pasa',
+    'Novi Pazar: Tužilaštvo formiralo predmet povodom kašnjenja otvaranja biračkih mesta',
     'Beograd: Najavljeno izricanje presude u postupku zbog sumnje na pranje novca',
     'Novi Sad: Vrhovni sud odbio zahteve odbrane u predmetu pada nadstrešnice',
     'Beograd: Sud odbio predlog za pritvor gradonačelnika',
@@ -1526,7 +1557,12 @@ PUBLIC_FINANCE_TITLES = {
     f'{city}: Zadržavanje rukovodilaca {institution} zbog sumnje na finansijske nepravilnosti'
     for city in PUBLIC_CASE_CITIES for institution in PUBLIC_FINANCE_INSTITUTIONS
 }
-PUBLIC_CASE_TITLES = PUBLIC_CASE_STATIC | PUBLIC_FINANCE_TITLES | {
+LOCAL_CUSTODY_TITLES = {f'{city}: Sud odredio pritvor predsedniku opštinskog veća' for city in PUBLIC_CASE_CITIES}
+NEW_LOCAL_PROCEDURES = LOCAL_CUSTODY_TITLES | {
+    'Vršac: Policija najavila krivičnu prijavu u vezi sa slučajem držanja pasa',
+    'Novi Pazar: Tužilaštvo formiralo predmet povodom kašnjenja otvaranja biračkih mesta',
+}
+PUBLIC_CASE_TITLES = PUBLIC_CASE_STATIC | PUBLIC_FINANCE_TITLES | LOCAL_CUSTODY_TITLES | {
     f'{city}: Nastavljeno suđenje bivšem gradonačelniku, svedočio aktuelni gradonačelnik'
     for city in PUBLIC_CASE_CITIES
 } | {
@@ -1546,6 +1582,18 @@ PUBLIC_CASE_RISK = re.compile(
 
 def public_case_title(source, title, lead):
     h, e = _normalized(title), _normalized(lead).split('the post ')[0]
+    # An announced police procedural step is not yet a filed complaint.
+    # Only the precise animal-related offense phrase is omitted from the
+    # risk scan; human harm and any other sensitive case remain blocked.
+    animal_safe = re.sub(r'\bubijanje i zlostavljanje zivotinja\b', '', h + ' ' + e)
+    if (source == '013info – Hronika' and '?' not in title
+            and re.search(r'\bkrivicna prijava protiv vrscanina\b', h)
+            and re.search(r'\bpasa\b', h)
+            and re.search(r'\bpripadnici ministarstva unutrasnjih poslova u pancevu podnece krivicnu prijavu osnovnom javnom tuzilastvu u vrscu\b', e)
+            and re.search(r'\bneovlasceno bavljenje odredjenom delatnoscu i ubijanje i zlostavljanje zivotinja\b', e)
+            and not PUBLIC_CASE_RISK.search(animal_safe)
+            and not re.search(r'\b(?:nije|nisu|nece|moguc\w*|mozda|odustal\w*)\b', animal_safe)):
+        return 'Vršac: Policija najavila krivičnu prijavu u vezi sa slučajem držanja pasa'
     if (source not in PUBLIC_CASE_SOURCES or not e
             or PUBLIC_CASE_RISK.search(h + ' ' + e)
             or re.search(r'\b(?:bez sumnje|ne postoji sumnja|nije osumnjic\w*|nije uhap\w*)\b', h + ' ' + e)
@@ -1565,6 +1613,23 @@ def public_case_title(source, title, lead):
         return 'Beograd: Najavljeno izricanje presude u postupku zbog sumnje na pranje novca'
     if '?' in title:
         return ''
+    # Court custody of a municipal public official: office and municipality
+    # must match in both fields; no private name, allegation, duration or guilt.
+    if (source in {'RTS – Hronika', 'RTS'}
+            and re.search(r'\bodredjen pritvor predsedniku opstinskog veca opstine\b', h)
+            and re.search(r'\bvisi sud u [a-z]+ odredio je(?: do \d+ dana)? pritvor predsedniku opstinskog veca opstine\b', e)
+            and not re.search(r'\b(?:nije|moguc\w*|mozda|predlozen\w*|trazi\w*)\b', h + ' ' + e)):
+        offices = [city for city, pattern in PUBLIC_CASE_CITIES.items()
+                   if all(re.search(r'\bpredsedniku opstinskog veca opstine (?:' + pattern + r')\b', t) for t in (h, e))]
+        if len(offices) == 1:
+            return f'{offices[0]}: Sud odredio pritvor predsedniku opštinskog veća'
+    # A prosecutor's formation of a case, not proof of election wrongdoing.
+    if (source in {'RTS – Hronika', 'RTS'}
+            and re.search(r'\btuzilastvo u novom pazaru formiralo predmet zbog kasnog otvaranja birackih mesta\b', h)
+            and re.search(r'\bosnovno javno tuzilastvo u novom pazaru formiralo je predmet povodom neblagovremenog otvaranja\b', e)
+            and re.search(r'\bbirack\w* mesta\b', e)
+            and not re.search(r'\b(?:nije|nisu|moguc\w*|mozda|navodno)\b', h + ' ' + e)):
+        return 'Novi Pazar: Tužilaštvo formiralo predmet povodom kašnjenja otvaranja biračkih mesta'
     # Nationwide official action, even when the RSS description is truncated:
     # both fields agree on the subject, do not infer a count or individual guilt.
     safe_action = not re.search(r'\b(?:nije|nisu|nece|mozda|moguc\w*|mogao|mogla|planira\w*|najav\w*|otkaz\w*)\b', h + ' ' + e)
@@ -1729,7 +1794,7 @@ def public_case_card(source, title, lead, link, date, now):
     if not url or not now - dt.timedelta(hours=48) <= date <= now:
         return None
     label = public_case_title(source, title, lead)
-    if not label:
+    if not label or (label in NEW_LOCAL_PROCEDURES and date < now - dt.timedelta(hours=24)):
         return None
     return {'id': hashlib.sha256(url.encode()).hexdigest()[:20], 'title': label,
             'summary': '', 'category': 'Hronika', 'region': 'Srbija', 'source': source,
@@ -2061,6 +2126,9 @@ def main():
     # Prefer a checked report to an unedited card with the same URL.
     # Suppress both raw copies even when the checked reports group into one.
     checked_local_ids = {x['id'] for x in reports.values() if x['title'] in LOCAL_REPORT_TITLES or x['title'] in MATERIAL_FIRE_TITLES | HIGHWAY_TITLES or x['title'] in PUBLIC_CASE_TITLES or x['title'] in OVERNIGHT_TITLES}
+    if any(x['title'] == PECINCI_TRAFFIC for x in reports.values()):
+        # The Insajder article is a follow-up of the exact same hospital report.
+        checked_local_ids.add('451632265a073df37f1a')
     if any(x['id'] == '9a1293b6e682225c06f8' for x in reports.values()):
         # This exact pair was checked against the publishers' article text.
         checked_local_ids.add('7fb643e25d1a79f640b8')
@@ -2078,6 +2146,10 @@ def main():
     def report_key(item):
         title = item['title']
         if title in MATERIAL_FIRE_TITLES:
+            if item['id'] in {'5a003b332e19f6c33fe2', '9b3ae5227524272a12b9'}:
+                # Both source articles describe the same 27 Dec parking fire;
+                # independent Dnevnik original verified, never group unrelated fires.
+                return 'novi-sad-parking-fire-20261227'
             return title, item['id']
         if title in OVERNIGHT_TITLES:
             report_day = dt.datetime.fromisoformat(item['published_at']).astimezone(ZoneInfo('Europe/Belgrade')).date()

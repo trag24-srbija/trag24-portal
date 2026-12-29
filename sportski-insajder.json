@@ -1,6 +1,65 @@
 {
   "matches": [
     {
+      "id": "si-3eacf61b2628b6af",
+      "fixture_id": 564807,
+      "home": "Rayo Vallecano",
+      "away": "Atleti",
+      "league": "La Liga",
+      "title": "Rajo Valjekano – Atletiko Madrid: Julián Álvarez završio trening sa ekipom",
+      "kickoff": "2027-01-02T13:00:00+00:00",
+      "published_at": "2026-12-29T17:04:03.248Z",
+      "statements": [],
+      "information": [
+        {
+          "kind": "injury",
+          "label": "Povrede i izostanci",
+          "subject": "Julián Álvarez / Alexander Sørloth / Álex Baena",
+          "summary": "Atletiko je u klupskom izveštaju sa treninga 28.12. potvrdio da je Julián Álvarez odradio ceo trening sa ekipom u pripremama za Rajo. Sørloth je radio individualno, a Baena vežbao sa loptom tokom oporavka. Njihov nastup 2.1. još nije potvrđen.",
+          "source_url": "https://www.atleticodemadrid.com/galerias/vuelta-al-trabajo-tras-el-paron-navideno-2",
+          "source_published_date": "2026-12-28",
+          "evidence_id": "editorial-564807-alvarez-training-20261228"
+        }
+      ],
+      "analysis": null,
+      "sources": {
+        "https://www.football-data.org/": "Football data provided by the Football-Data.org API",
+        "https://www.atleticodemadrid.com/galerias/vuelta-al-trabajo-tras-el-paron-navideno-2": "Atlético de Madrid"
+      },
+      "region": "Svet",
+      "social_description": "Povrede i izostanci: Atletiko je u klupskom izveštaju sa treninga 28.12. potvrdio da je Julián Álvarez odradio ceo trening sa ekipom u pripremama za Rajo. Sørloth je radio individualno, a Baena vežbao sa loptom tokom oporavka. Njihov nastup 2.1. još nije potvrđen."
+    },
+    {
+      "id": "si-4399bfd4b3ed8409",
+      "fixture_id": 564800,
+      "home": "Levante",
+      "away": "Valencia",
+      "league": "La Liga",
+      "title": "Levante – Valensija: Oriol Rey i Jeremy Toljan ponovo delimično treniraju sa ekipom",
+      "kickoff": "2027-01-02T15:15:00+00:00",
+      "published_at": "2026-12-29T17:04:03.248Z",
+      "statements": [],
+      "information": [
+        {
+          "kind": "injury",
+          "label": "Povrede i izostanci",
+          "subject": "Oriol Rey / Jeremy Toljan",
+          "summary": "Levante je potvrdio da su se Oriol Rey i Jeremy Toljan 27.12. uključili u prvi deo grupnog treninga. Opterećenje će povećavati prema napretku oporavka; klupski plan potvrđuje duel sa Valensijom 2.1, ali njihov nastup još nije potvrđen.",
+          "source_url": "https://www.levanteud.com/en/news/el-levante-ud-retoma-los-entrenamientos-en-el-ciutat-de-valencia",
+          "source_published_date": "2026-12-27",
+          "evidence_id": "editorial-564800-rey-toljan-training-20261227"
+        }
+      ],
+      "analysis": null,
+      "sources": {
+        "https://www.football-data.org/": "Football data provided by the Football-Data.org API",
+        "https://www.levanteud.com/en/news/el-levante-ud-retoma-los-entrenamientos-en-el-ciutat-de-valencia": "Levante UD",
+        "https://www.levanteud.com/en/news/plan-de-trabajo-del-levante-ud-27-de-diciembre-a-2-de-enero-2026": "Levante UD"
+      },
+      "region": "Svet",
+      "social_description": "Povrede i izostanci: Levante je potvrdio da su se Oriol Rey i Jeremy Toljan 27.12. uključili u prvi deo grupnog treninga. Opterećenje će povećavati prema napretku oporavka; klupski plan potvrđuje duel sa Valensijom 2.1, ali njihov nastup još nije potvrđen."
+    },
+    {
       "fixture_id": 560713,
       "id": "si-d2a68132db531d97",
       "title": "Koventri – Brentford: Andrews ukazuje na slabiju realizaciju posle remija",
@@ -99,13 +158,6 @@
       "title": "Njukasl – Notingem: Jaissle čeka procenu povrede Thiawa, Glasner traži bolju odbranu",
       "statements": [
         {
-          "coach": "Oliver Glasner",
-          "summary": "Glasner je u izjavi objavljenoj 29.12. upozorio na izgubljene lopte protiv Junajteda i brzinu Njukasla u napadu. Pred gostovanje traži sigurniji posed kako Forest ne bi ostavljao prostor za protivničke kontranapade.",
-          "source_url": "https://uk.sports.yahoo.com/news/oliver-glasner-fires-nottingham-forest-104656758.html",
-          "source_published_at": "2026-12-29T10:46:00Z",
-          "evidence_id": "389f2e95d843218f"
-        },
-        {
           "coach": "Matthias Jaissle",
           "summary": "U predmeč najavi snimljenoj posle duela sa Mančester sitijem 26.12. i objavljenoj 29.12, Jaissle je rekao da će o rotaciji odlučiti kada proceni fizičko i mentalno stanje igrača. Posebno vodi računa o Joelintonovoj minutaži zbog ranijih povreda; nije potvrdio konačan sastav protiv Notingema.",
           "source_url": "https://www.fantasyfootballscout.co.uk/2026/12/29/fpl-gameweek-18-team-news-tuesdays-live-injury-updates",
@@ -115,18 +167,25 @@
         },
         {
           "coach": "Oliver Glasner",
+          "summary": "Trener Nottingham Foresta Oliver Glasner najavio intenzivnu utakmicu i poželeo bolju partiju nakon poraza od Man Uniteda.",
+          "source_url": "https://www.nottinghamforest.co.uk/news/2026/december/29/glasner-ready-for--intense--newcastle-test/",
+          "statement_at": "2026-12-29T13:08:53+00:00",
+          "source_published_at": "2026-12-29T13:08:53+00:00",
+          "evidence_id": "fb2b46279cde3473"
+        },
+        {
+          "coach": "Oliver Glasner",
+          "summary": "Glasner je u izjavi objavljenoj 29.12. upozorio na izgubljene lopte protiv Junajteda i brzinu Njukasla u napadu. Pred gostovanje traži sigurniji posed kako Forest ne bi ostavljao prostor za protivničke kontranapade.",
+          "source_url": "https://uk.sports.yahoo.com/news/oliver-glasner-fires-nottingham-forest-104656758.html",
+          "source_published_at": "2026-12-29T10:46:00Z",
+          "evidence_id": "389f2e95d843218f"
+        },
+        {
+          "coach": "Oliver Glasner",
           "summary": "U izjavi objavljenoj 28.12, Oliver Glasner potvrdio je udarce u koleno kod Xavera Schlagera i Daniela Muñoza, uz ranije prijavljen problem Jaira Cunhe. Nicolás Domínguez je spreman posle deset nedelja pauze, McAtee se već vratio, ali početni sastav za Njukasl nije potvrđen.",
           "source_url": "https://www.nottinghampost.com/sport/football/football-news/nottingham-forest-injury-news-dominguez-11294549",
           "source_published_at": "2026-12-28T14:00:00Z",
           "evidence_id": "1b18b368c0297de2"
-        },
-        {
-          "coach": "Matthias Jaissle",
-          "summary": "Jaissle je 26.12. posle duela sa Mančester sitijem rekao da se nada da će Malick Thiaw biti spreman za Notingem 30.12. Odbrambeni igrač je povređen, a konačna procena njegovog nastupa još nije dostupna.",
-          "source_url": "https://hayters.com/jaissle-gives-update-on-thiaws-injury-and-insists-newcastle-are-on-the-right-track-despite-man-city-defeat/",
-          "source_published_at": "2026-12-26T23:09:00Z",
-          "statement_date": "2026-12-26",
-          "evidence_id": "2021414235ba2d76"
         },
         {
           "coach": "Oliver Glasner",
@@ -143,6 +202,14 @@
           "source_published_date": "2026-12-27",
           "statement_date": "2026-12-27",
           "evidence_id": "ae46246c0bbed888"
+        },
+        {
+          "coach": "Matthias Jaissle",
+          "summary": "Jaissle je 26.12. posle duela sa Mančester sitijem rekao da se nada da će Malick Thiaw biti spreman za Notingem 30.12. Odbrambeni igrač je povređen, a konačna procena njegovog nastupa još nije dostupna.",
+          "source_url": "https://hayters.com/jaissle-gives-update-on-thiaws-injury-and-insists-newcastle-are-on-the-right-track-despite-man-city-defeat/",
+          "source_published_at": "2026-12-26T23:09:00Z",
+          "statement_date": "2026-12-26",
+          "evidence_id": "2021414235ba2d76"
         }
       ],
       "sources": {
@@ -153,7 +220,8 @@
         "https://www.premierleague.com/en/news/4808533/glasners-man-utd-assessment-update-on-jair": "Premier League / Nottingham Forest",
         "https://www.nottinghampost.com/sport/football/football-news/nottingham-forest-injury-news-dominguez-11294549": "Nottingham Post",
         "https://www.fantasyfootballscout.co.uk/2026/12/29/fpl-gameweek-18-team-news-tuesdays-live-injury-updates": "Fantasy Football Scout",
-        "https://uk.sports.yahoo.com/news/oliver-glasner-fires-nottingham-forest-104656758.html": "The Northern Echo / Yahoo Sports"
+        "https://uk.sports.yahoo.com/news/oliver-glasner-fires-nottingham-forest-104656758.html": "The Northern Echo / Yahoo Sports",
+        "https://www.nottinghamforest.co.uk/news/2026/december/29/glasner-ready-for--intense--newcastle-test/": "Nottingham Forest FC"
       },
       "home": "Newcastle",
       "away": "Nottingham",
@@ -891,6 +959,15 @@
           "source_url": "https://www.sportsmole.co.uk/football/hull-city/injury-news/team-news/hull-vs-leeds-injury-suspension-list-predicted-xis_611881.html",
           "source_published_at": "2026-12-28T19:30:00+00:00",
           "evidence_id": "c1eb9e36c2c2d68a"
+        },
+        {
+          "kind": "injury",
+          "label": "Povrede i izostanci",
+          "subject": "Hull City",
+          "summary": "Hull City neće imati Brooke Nortona-Cuffyja i Lucasa Gournu zbog suspenzije.",
+          "source_url": "https://www.wearehullcity.co.uk/news/2026/december/28/match-preview-leeds-united-h/",
+          "source_published_at": "2026-12-28T11:00:00+00:00",
+          "evidence_id": "97255d77cce250e2"
         },
         {
           "kind": "injury",
@@ -1894,69 +1971,10 @@
       },
       "region": "Svet",
       "editorial_verified": true
-    },
-    {
-      "id": "si-3eacf61b2628b6af",
-      "fixture_id": 564807,
-      "home": "Rayo Vallecano",
-      "away": "Atleti",
-      "league": "La Liga",
-      "title": "Rajo Valjekano – Atletiko Madrid: Julián Álvarez završio trening sa ekipom",
-      "kickoff": "2027-01-02T13:00:00+00:00",
-      "published_at": "2026-12-29T17:04:03.248Z",
-      "statements": [],
-      "information": [
-        {
-          "kind": "injury",
-          "label": "Povrede i izostanci",
-          "subject": "Julián Álvarez / Alexander Sørloth / Álex Baena",
-          "summary": "Atletiko je u klupskom izveštaju sa treninga 28.12. potvrdio da je Julián Álvarez odradio ceo trening sa ekipom u pripremama za Rajo. Sørloth je radio individualno, a Baena vežbao sa loptom tokom oporavka. Njihov nastup 2.1. još nije potvrđen.",
-          "source_url": "https://www.atleticodemadrid.com/galerias/vuelta-al-trabajo-tras-el-paron-navideno-2",
-          "source_published_date": "2026-12-28",
-          "evidence_id": "editorial-564807-alvarez-training-20261228"
-        }
-      ],
-      "analysis": null,
-      "sources": {
-        "https://www.football-data.org/": "Football data provided by the Football-Data.org API",
-        "https://www.atleticodemadrid.com/galerias/vuelta-al-trabajo-tras-el-paron-navideno-2": "Atlético de Madrid"
-      },
-      "region": "Svet",
-      "social_description": "Povrede i izostanci: Atletiko je u klupskom izveštaju sa treninga 28.12. potvrdio da je Julián Álvarez odradio ceo trening sa ekipom u pripremama za Rajo. Sørloth je radio individualno, a Baena vežbao sa loptom tokom oporavka. Njihov nastup 2.1. još nije potvrđen."
-    },
-    {
-      "id": "si-4399bfd4b3ed8409",
-      "fixture_id": 564800,
-      "home": "Levante",
-      "away": "Valencia",
-      "league": "La Liga",
-      "title": "Levante – Valensija: Oriol Rey i Jeremy Toljan ponovo delimično treniraju sa ekipom",
-      "kickoff": "2027-01-02T15:15:00+00:00",
-      "published_at": "2026-12-29T17:04:03.248Z",
-      "statements": [],
-      "information": [
-        {
-          "kind": "injury",
-          "label": "Povrede i izostanci",
-          "subject": "Oriol Rey / Jeremy Toljan",
-          "summary": "Levante je potvrdio da su se Oriol Rey i Jeremy Toljan 27.12. uključili u prvi deo grupnog treninga. Opterećenje će povećavati prema napretku oporavka; klupski plan potvrđuje duel sa Valensijom 2.1, ali njihov nastup još nije potvrđen.",
-          "source_url": "https://www.levanteud.com/en/news/el-levante-ud-retoma-los-entrenamientos-en-el-ciutat-de-valencia",
-          "source_published_date": "2026-12-27",
-          "evidence_id": "editorial-564800-rey-toljan-training-20261227"
-        }
-      ],
-      "analysis": null,
-      "sources": {
-        "https://www.football-data.org/": "Football data provided by the Football-Data.org API",
-        "https://www.levanteud.com/en/news/el-levante-ud-retoma-los-entrenamientos-en-el-ciutat-de-valencia": "Levante UD",
-        "https://www.levanteud.com/en/news/plan-de-trabajo-del-levante-ud-27-de-diciembre-a-2-de-enero-2026": "Levante UD"
-      },
-      "region": "Svet",
-      "social_description": "Povrede i izostanci: Levante je potvrdio da su se Oriol Rey i Jeremy Toljan 27.12. uključili u prvi deo grupnog treninga. Opterećenje će povećavati prema napretku oporavka; klupski plan potvrđuje duel sa Valensijom 2.1, ali njihov nastup još nije potvrđen."
     }
   ],
   "ai_check": {
-    "fingerprint": "3cd2fc7247028843f2aff6093ab9713cc474f7d249c4192d03650b049ff53eca",
-    "checked_at": "2026-12-29T16:17:13+00:00"
+    "fingerprint": "65023cba1d0cb2caf08463b6a669c62a4680270bed819d64e1903ef0ad02f14b",
+    "checked_at": "2026-12-29T17:08:34+00:00"
   }
 }

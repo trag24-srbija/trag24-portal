@@ -3218,7 +3218,7 @@
         "generated_at": "2026-12-29T17:29:40.404006+00:00"
       },
       "pre_match_review": {
-        "checked_at": "2026-12-29T17:30:43.979Z",
+        "checked_at": "2026-12-29T18:01:19.810Z",
         "facts": [
           {
             "summary": "Atletiko je 28.12. potvrdio da je Álvarez odradio ceo trening sa ekipom; Sørloth radi individualno, a Baena vežba sa loptom. Sastav nije potvrđen.",
@@ -3231,12 +3231,12 @@
             "published_at": "2026-12-28"
           },
           {
-            "summary": "Prema AS-u, Hancko je 29.12. i dalje van grupnog treninga, a Álvarez trenira nakon problema sa stopalom. Izbor početnog sastava nije potvrđen.",
+            "summary": "AS 29.12. navodi da Hancko još trenira individualno, Lookman i Hjulmand nisu u grupi, dok se Musso vratio treningu. Álvarez je trenirao posle problema sa stopalom; početna postava nije potvrđena.",
             "url": "https://as.com/futbol/primera/musso-vuelve-julian-afina-y-baena-esta-muy-cerca-f202612-n/",
             "published_at": "2026-12-29T12:07:06Z"
           }
         ],
-        "assessment": "Statistika La Lige do 21.12: Rajo u poslednjih pet prosečno daje 1,20 i prima 2,00 gola, Atletiko daje 2,60 i prima 2,40. Sezonski je Atletiko bolji u napadu (2,17 prema 1,24) i odbrani (1,22 prema 1,88 primljenih). Ipak, nedavni odbrambeni učinak gosta i duža praznična pauza oba tima (oko 13 dana do meča) predstavljaju protivargumente. Nema uporedivih podataka o xG, šutevima, potvrđenom sastavu i numeričkom uticaju povratka Álvareza ili problema Lejeunea i Hancka; zato se rizik navodi odvojeno, bez ručne korekcije modela. Sastave ponovo proveriti pred početak."
+        "assessment": "Statistika La Lige do 21.12: Rajo u poslednjih pet prosečno daje 1,20 i prima 2,00 gola, Atletiko daje 2,60 i prima 2,40. Sezonski je Atletiko bolji u napadu (2,17 prema 1,24) i odbrani (1,22 prema 1,88 primljenih). Ipak, nedavni odbrambeni učinak gosta i duža praznična pauza oba tima (oko 13 dana do meča) predstavljaju protivargumente. Nema uporedivih podataka o xG, šutevima, potvrđenom sastavu i numeričkom uticaju povratka Álvareza ili problema Lejeunea i Hancka; zato se rizik navodi odvojeno, bez ručne korekcije modela. Sastave ponovo proveriti pred početak. Hancko, Lookman i Hjulmand još nisu u grupi, što zadržava neizvesnost raspoloživosti odbrambenih, napadačkih i veznih opcija gosta. Povratak golmana Mussa ne znači promenu startnog golmana."
       }
     },
     "si-4399bfd4b3ed8409": {
@@ -3404,7 +3404,7 @@
   "fixture_schedule": {
     "version": 1,
     "source": "Football data provided by the Football-Data.org API",
-    "generated_at": "2026-12-29T17:29:40.404006+00:00",
+    "generated_at": "2026-12-29T18:00:53.211909+00:00",
     "fixtures": [
       {
         "id": 560716,
@@ -3736,6 +3736,34 @@
         "away_keys": [
           "frosinone",
           "frosinone calcio"
+        ]
+      },
+      {
+        "id": 560722,
+        "league": "Premijer liga",
+        "kickoff": "2027-01-02T17:30:00+00:00",
+        "home": "Bournemouth",
+        "away": "Aston Villa",
+        "home_keys": [
+          "bournemouth"
+        ],
+        "away_keys": [
+          "aston villa"
+        ]
+      },
+      {
+        "id": 564799,
+        "league": "La Liga",
+        "kickoff": "2027-01-02T17:30:00+00:00",
+        "home": "Real Sociedad",
+        "away": "Osasuna",
+        "home_keys": [
+          "real sociedad",
+          "real sociedad de futbol"
+        ],
+        "away_keys": [
+          "ca osasuna",
+          "osasuna"
         ]
       }
     ]

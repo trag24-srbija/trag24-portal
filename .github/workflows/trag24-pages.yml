@@ -39,6 +39,7 @@ jobs:
         run: |
           python -u - <<'PY'
           import json, os, time, xml.etree.ElementTree as ET
+          from datetime import datetime
           from urllib.error import HTTPError
           from urllib.request import Request, urlopen
 
@@ -78,21 +79,42 @@ jobs:
                       return None
                   raise
 
-          # Ignore AI check timestamps and the fixture-only API cache.
-          # If the live file cannot be read, do not package speculatively; the
-          # normal news deployment still provides a separate fallback.
+          # Shared production concurrency can replace a pending news build
+          # with this sports completion check. Never skip an older public
+          # news snapshot when both current versions are verified.
+          def news_snapshot(body):
+              data = json.loads(body)
+              if not isinstance(data["articles"], list) or not data["articles"]:
+                  raise ValueError("Neispravan dokument vesti")
+              stamp = datetime.fromisoformat(data["updated_at"])
+              if stamp.tzinfo is None:
+                  raise ValueError("Nedostaje vremenska zona")
+              return stamp, data["articles"]
+
           changed = False
           try:
-              for path in PATHS:
-                  expected = projection(path, fetch(path, False))
-                  published = projection(path, fetch(path, True))
-                  if expected != published:
-                      print("Sportski sadržaj traži objavu:", path)
-                      changed = True
-              print("Sportski sadržaj promenjen:", changed)
-          except (OSError, ValueError, KeyError, TypeError, ET.ParseError) as error:
-              print("Ne mogu pouzdano proveriti sportske izmene:", type(error).__name__)
-              changed = False
+              expected_news, expected_articles = news_snapshot(fetch("news.json", False))
+              public_news, public_articles = news_snapshot(fetch("news.json", True))
+              if expected_news > public_news and expected_articles != public_articles:
+                  print("Vesti čekaju javnu objavu:", expected_news.isoformat())
+                  changed = True
+          except (OSError, ValueError, KeyError, TypeError) as error:
+              print("Ne mogu pouzdano proveriti verziju vesti:", type(error).__name__)
+
+          # A verified newer news snapshot already requires a build of main,
+          # which includes sports. Otherwise retain the original sports check.
+          if not changed:
+              try:
+                  for path in PATHS:
+                      expected = projection(path, fetch(path, False))
+                      published = projection(path, fetch(path, True))
+                      if expected != published:
+                          print("Sportski sadržaj traži objavu:", path)
+                          changed = True
+                  print("Sportski sadržaj promenjen:", changed)
+              except (OSError, ValueError, KeyError, TypeError, ET.ParseError) as error:
+                  print("Ne mogu pouzdano proveriti sportske izmene:", type(error).__name__)
+                  changed = False
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
               output.write("changed=" + str(changed).lower() + "\n")
           PY

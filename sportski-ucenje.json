@@ -693,27 +693,190 @@
         "review_verified": true,
         "note": "Oznake se zasnivaju na dokumentovanim tekstovima, nisu dokaz uzroka niti koeficijenti modela."
       }
+    },
+    "si-bba54bce3e864c92": {
+      "id": "si-bba54bce3e864c92",
+      "league": "Premijer liga",
+      "home": "Hull City",
+      "away": "Leeds United",
+      "kickoff": "2026-12-29T19:30:00+00:00",
+      "forecast_generated_at": "2026-12-28T00:30:15.840897+00:00",
+      "model_version": "TRAG-24-2.0",
+      "data_through": "2026-12-27",
+      "official_history": true,
+      "actual_score": [
+        0,
+        5
+      ],
+      "result_source": "https://www.football-data.org/",
+      "forecast_source": "https://www.football-data.org/",
+      "published_score": [
+        1,
+        0
+      ],
+      "published_top3": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "expected_goals": [
+        1.29,
+        1.02
+      ],
+      "outcome_probabilities": [
+        0.4228145259239903,
+        0.28706802887145794,
+        0.2901174452045517
+      ],
+      "main_outcome": 0,
+      "balanced": false,
+      "actual_outcome": 2,
+      "exact_hit": false,
+      "top3_hit": false,
+      "outcome_hit": false,
+      "goal_residual": [
+        -1.29,
+        3.98
+      ],
+      "score_error": [
+        -1,
+        5
+      ],
+      "context": {
+        "pre_match_tags": [
+          "forma",
+          "podaci",
+          "povratak",
+          "povreda_izostanak",
+          "prekidi",
+          "realizacija",
+          "remi"
+        ],
+        "pre_match_sources": [
+          "https://www.premierleague.com/en/news/4425344/which-players-are-suspended-or-close-to-a-ban-in-fantasy",
+          "https://www.leedsunited.com/en/news/farke-on-hull-city-data-defiance-and-leeds-uniteds-big-challenge-in-derby",
+          "https://www.wearehullcity.co.uk/news/2026/december/26/holden-post-liverpool-h-pleased-with-second-half-response/",
+          "https://www.wearehullcity.co.uk/news/2026/december/18/match-preview-manchester-city-a/"
+        ],
+        "post_match_tags": [],
+        "post_match_sources": [],
+        "post_match_factors": [],
+        "review_verified": false,
+        "note": "Oznake se zasnivaju na dokumentovanim tekstovima, nisu dokaz uzroka niti koeficijenti modela."
+      }
+    },
+    "si-6679e06f4a2e33fe": {
+      "id": "si-6679e06f4a2e33fe",
+      "league": "Premijer liga",
+      "home": "Tottenham",
+      "away": "Brighton Hove",
+      "kickoff": "2026-12-29T19:30:00+00:00",
+      "forecast_generated_at": "2026-12-28T00:30:15.840897+00:00",
+      "model_version": "TRAG-24-2.0",
+      "data_through": "2026-12-27",
+      "official_history": true,
+      "actual_score": [
+        1,
+        1
+      ],
+      "result_source": "https://www.football-data.org/",
+      "forecast_source": "https://www.football-data.org/",
+      "published_score": [
+        0,
+        1
+      ],
+      "published_top3": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "expected_goals": [
+        0.98,
+        1.43
+      ],
+      "outcome_probabilities": [
+        0.25481060534135985,
+        0.2744233346800679,
+        0.47076605997857224
+      ],
+      "main_outcome": 2,
+      "balanced": false,
+      "actual_outcome": 1,
+      "exact_hit": false,
+      "top3_hit": false,
+      "outcome_hit": false,
+      "goal_residual": [
+        0.020000000000000018,
+        -0.42999999999999994
+      ],
+      "score_error": [
+        1,
+        0
+      ],
+      "context": {
+        "pre_match_tags": [
+          "golman",
+          "podaci",
+          "povratak",
+          "prekidi",
+          "realizacija",
+          "sastav"
+        ],
+        "pre_match_sources": [
+          "https://www.brightonandhovealbion.com/media-article/fulham-team-news-update-on-dunk-mitoma-and-tzimas-december-2026",
+          "https://www.brightonandhovealbion.com/media-article/every-word-from-fabian-hurzelers-fulham-press-conference-december-26-2026",
+          "https://www.tottenhamhotspur.com/news/1272248/spurs-1-0-bournemouth-every-word-of-robertos-post-match-press-conference",
+          "https://www.tottenhamhotspur.com/news/1272309/spurs-vs-brighton-every-word-of-robertos-pre-match-press-conference"
+        ],
+        "post_match_tags": [],
+        "post_match_sources": [],
+        "post_match_factors": [],
+        "review_verified": false,
+        "note": "Oznake se zasnivaju na dokumentovanim tekstovima, nisu dokaz uzroka niti koeficijenti modela."
+      }
     }
   },
   "candidates": [],
   "trials": {},
   "summary": {
-    "official_games": 3,
-    "historical_training_records": 10,
+    "official_games": 5,
+    "historical_training_records": 12,
     "official_exact_hits": 0,
     "official_top3_hits": 1,
-    "official_top3_n": 3,
+    "official_top3_n": 5,
     "official_decisive_hits": 1,
-    "official_decisive_n": 3,
+    "official_decisive_n": 5,
     "documented_pre_match_tags_in_exact_misses": {
-      "forma": 1,
+      "forma": 2,
+      "golman": 1,
       "odbrana": 1,
-      "povratak": 2,
-      "povreda_izostanak": 1,
-      "realizacija": 1,
-      "sastav": 2
+      "podaci": 2,
+      "povratak": 4,
+      "povreda_izostanak": 2,
+      "prekidi": 2,
+      "realizacija": 3,
+      "remi": 1,
+      "sastav": 3
     },
-    "exact_miss_count": 3,
+    "exact_miss_count": 5,
     "train_min": 30,
     "test_min": 100,
     "cohort_limit": 120,

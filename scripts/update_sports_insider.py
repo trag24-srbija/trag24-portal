@@ -230,8 +230,31 @@ def record_fixture_ids(record, fixtures):
     return matches(title) or matches(lead)
 
 
-def select_records(batches, fixtures, existing_fixture_ids=()):
-    """Read all exact-match candidates, then balance each upcoming match within the unchanged AI limit."""
+def known_source_times(matches):
+    """A static, previously used article is lower priority, not discarded."""
+    seen = set()
+    for match in matches:
+        for detail in match.get("information", []) + match.get("statements", []):
+            source_time = detail.get("source_published_at")
+            try:
+                at = timestamp(source_time).isoformat()
+            except (TypeError, ValueError, AttributeError):
+                continue
+            if detail.get("source_url") and match.get("fixture_id") is not None:
+                seen.add((match["fixture_id"], detail["source_url"], at))
+    return seen
+
+
+def candidate_fingerprint(records, fixtures):
+    # Ranking can change after evidence is accepted, but order alone is not a
+    # changed source and must not spend another model call.
+    return hashlib.sha256(json.dumps({"schema": SCHEMA_VERSION,
+        "records": sorted(records, key=lambda r: (r["url"], r["published_at"])),
+        "fixtures": fixtures}, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
+
+
+def select_records(batches, fixtures, existing_fixture_ids=(), known_evidence=()):
+    """Balance upcoming fixtures, with unseen material and verified club reports first."""
     records, seen_urls = [], set()
     for n in range(max(map(len, batches), default=0)):
         for batch in batches:
@@ -254,10 +277,20 @@ def select_records(batches, fixtures, existing_fixture_ids=()):
             fallback.append(row)
     existing = set(existing_fixture_ids)
     order = sorted(grouped, key=lambda k: (k in existing, fixtures[k]["kickoff"], k))
-    strong = re.compile(r"injur|suspend|unavailable|fitness|ruled out|press conference|training|predicted lineup|confirmed lineup|povred|suspen|izosta|konferencij|trening", re.I)
-    for bucket in grouped.values():
-        bucket.sort(key=lambda r: (bool(strong.search(r["title"] + " " + r["description"][:600])),
-                                   r["source"] in OFFICIAL_SOURCES, r["published_at"]), reverse=True)
+    strong = re.compile(r"injur|suspend|unavailable|fitness|ruled out|press conference|pre-match|team news|head coach|training|line.?up|starting xi|povred|suspen|izosta|konferencij|trening|sastav", re.I)
+    guide = re.compile(r"matchday guide|how to watch|where to go|things to know|ticket information|on sale|fan village", re.I)
+    known = set(known_evidence)
+    for fixture_id, bucket in grouped.items():
+        def priority(r):
+            material = bool(strong.search(r["title"] + " " + r["description"][:600]))
+            official = official_club(r["source"], r["url"])
+            # A genuine newly published explicit report beats recycled candidates.
+            # Keep old records available so unique supporting evidence isn't lost.
+            fresh = (fixture_id, r["url"], r["published_at"]) not in known
+            return (not (guide.search(r["title"]) and not material),
+                    fresh and material and official, fresh and material,
+                    material and official, material, fresh, official, r["published_at"])
+        bucket.sort(key=priority, reverse=True)
     chosen = []
     limit = MAX_RECORDS - min(6, len(fallback))
     for depth in range(max(map(len, grouped.values()), default=0)):
@@ -328,6 +361,50 @@ def lookup(records, index):
     return records[index]
 
 
+PREDICTED_LINEUP_PATH = re.compile(r"/(?:predicted-lineups?|predicted-xi)(?:/|$)", re.I)
+PREDICTED_CHANGES = re.compile(
+    r"\b(?:could|may|might|is expected to|are expected to)\s+(?:make|name|ring)\s+(?:up to\s+)?"
+    r"(?P<count>one|two|three|four|five|six|seven|eight|nine|ten|eleven|\d{1,2})\s+changes\b", re.I)
+PREDICTION_COUNTS = dict(zip(("one", "two", "three", "four", "five", "six", "seven", "eight",
+                             "nine", "ten", "eleven"), range(1, 12)))
+SERBIAN_UNCERTAINTY = re.compile(r"očekiv|očekuje|moguć|mogao|mogla|mogli|može|predviđ|prognoz|procen|verovat|pretpostav", re.I)
+SERBIAN_CERTAINTY = re.compile(r"\b(?:potvrdio|potvrdila|potvrdili|odlučio|odlučila|najavio|najavila|planira|planiraju|sigurno)\b", re.I)
+CONFIRMED_HEADLINE = re.compile(
+    r"\b(?:potvrđ\w*|zvaničn\w*|služben\w*)\b.{0,60}\b(?:sastav\w*|postav\w*)\b|"
+    r"\b(?:sastav\w*|postav\w*)\b.{0,45}\b(?:potvrđ\w*|zvaničn\w*|služben\w*)\b", re.I)
+
+
+def predicted_lineup_source(url):
+    return bool(PREDICTED_LINEUP_PATH.search(urlsplit(url).path))
+
+
+def prediction_key(detail):
+    if detail.get("kind") != "lineup_expected" or not predicted_lineup_source(detail.get("source_url", "")):
+        return None
+    try:
+        published = timestamp(detail.get("source_published_at")).isoformat()
+    except (TypeError, ValueError, AttributeError):
+        return None
+    return (norm(detail["subject"]), detail["source_url"], published)
+
+
+def qualify_predicted_lineup(record, phrase, summary):
+    """Never turn a journalist's predicted XI into a coach's confirmed decision."""
+    if SERBIAN_UNCERTAINTY.search(summary) and not SERBIAN_CERTAINTY.search(summary):
+        return f"Prema proceni izvora {record['source']}: {summary}"
+    # Recover only a literal, explicit hypothetical change count. Otherwise the
+    # model can retry with a properly attributed summary on its normal cycle.
+    hit = PREDICTED_CHANGES.search(phrase)
+    if not hit:
+        return None
+    count = hit.group("count").lower()
+    n = int(count) if count.isdigit() else PREDICTION_COUNTS[count]
+    if not 1 <= n <= 11:
+        return None
+    unit = "izmena" if n == 1 or n >= 5 else "izmene"
+    return f"{record['source']} predviđa {n} {unit} u početnoj postavi; zvanični sastav nije potvrđen."
+
+
 def candidate(item, records, now, fixtures=None):
     kickoff = timestamp(item["kickoff"])
     if not now < kickoff <= now + WINDOW or item["league"] not in LEAGUES:
@@ -365,6 +442,12 @@ def candidate(item, records, now, fixtures=None):
         at = timestamp(row["at"])
         name, summary = row["coach"].strip(), row["summary"].strip()
         phrase = row["evidence"]
+        # A predicted lineup article is a journalist's proposal, not a quote.
+        # Permit a separate explicit coach attribution if literally in evidence.
+        if predicted_lineup_source(record["url"]) and not re.search(
+                r"\b" + re.escape(norm(name)) + r"\s+(?:has\s+)?(?:said|told|explained|confirmed|declared|stated|poručio|rekao|potvrdio)\b",
+                norm(phrase)):
+            continue
         source_at = timestamp(record["published_at"])
         if not kickoff - WINDOW <= at <= min(now, source_at + dt.timedelta(minutes=5)) or at >= kickoff:
             continue
@@ -397,15 +480,22 @@ def candidate(item, records, now, fixtures=None):
             continue
         if not INFO_SIGNALS[kind].search(phrase):
             continue
-        if kind == "lineup_confirmed" and (not INFO_SIGNALS["lineup_expected"].search(phrase) or
+        is_prediction = predicted_lineup_source(record["url"])
+        if kind == "lineup_confirmed" and (is_prediction or not INFO_SIGNALS["lineup_expected"].search(phrase) or
                 re.search(r"expected|predicted|could|likely|possible|očekivan|moguć|moguće|вероват|могућ", phrase, re.I)):
             continue
+        if kind == "lineup_expected" and is_prediction:
+            summary = qualify_predicted_lineup(record, phrase, summary)
+            if summary is None:
+                continue
         sources[record["url"]] = record["source"]
         detail = {"kind": kind, "label": INFO_LABELS[kind], "subject": subject,
                   "summary": summary, "source_url": record["url"],
                   "source_published_at": source_at.isoformat(),
                   "evidence_id": hashlib.sha256(norm(phrase).encode()).hexdigest()[:16]}
-        if not any(x["kind"] == kind and x["evidence_id"] == detail["evidence_id"] for x in information):
+        prediction = prediction_key(detail)
+        if not any((x["kind"] == kind and x["evidence_id"] == detail["evidence_id"]) or
+                   (prediction is not None and prediction_key(x) == prediction) for x in information):
             information.append(detail)
             accepted[(row["source"], norm(phrase))] = record["url"]
     if not statements and not information:
@@ -429,6 +519,11 @@ def candidate(item, records, now, fixtures=None):
         if isinstance(summary, str) and 45 <= len(summary.strip()) <= 480 and len(basis) >= 2:
             analysis = {"summary": summary.strip(), "source_urls": sorted(analysis_sources)}
     title = item["title"].strip()
+    if CONFIRMED_HEADLINE.search(title) and not any(x["kind"] == "lineup_confirmed" for x in information):
+        if any(x["kind"] == "lineup_expected" for x in information):
+            title = f"{home} – {away}: očekivani sastav, bez zvanične potvrde"
+        else:
+            return None
     if not 12 <= len(title) <= 140:
         return None
     fixture_key = "|".join((norm(item["league"]), kickoff.astimezone(LOCAL).date().isoformat(),
@@ -761,11 +856,17 @@ def merge(current, incoming):
     updated["statements"] = sorted(combined.values(), key=detail_time, reverse=True)[:8]
     extra = {(x["kind"], norm(x["subject"]), x["evidence_id"]): x
              for x in current.get("information", [])}
+    # Preserve all existing history, but repeated paraphrases of a static
+    # predicted lineup must not consume slots reserved for distinct new facts.
+    predictions = {k for x in current.get("information", []) if (k := prediction_key(x)) is not None}
     for detail in incoming.get("information", []):
         k = (detail["kind"], norm(detail["subject"]), detail["evidence_id"])
-        if k not in extra:
+        prediction = prediction_key(detail)
+        if k not in extra and (prediction is None or prediction not in predictions):
             added.append(detail)
             extra[k] = detail
+            if prediction is not None:
+                predictions.add(prediction)
     updated["information"] = sorted(extra.values(), key=detail_time, reverse=True)[:16]
     fresh = [x for x in added if detail_time(x) > old_latest]
     if fresh:
@@ -831,11 +932,17 @@ def main():
                                m["league"] == f["league"] and timestamp(m["kickoff"]) == timestamp(f["kickoff"])
                                and team_key(m["home"]) in f["home_keys"] and team_key(m["away"]) in f["away_keys"])
                                for m in matches.values())}
-    records = select_records([[r for r in batch if not r.get("direct_only")] for batch in batches], fixtures, existing_fixture_ids)
+    records = select_records([[r for r in batch if not r.get("direct_only")] for batch in batches], fixtures,
+                             existing_fixture_ids, known_source_times(matches.values()))
     records = enrich_official_short_reports(records, fixtures)
-    verified = verified_official_absences(records, fixtures, now)
-    # Check every official report for explicit future-fixture updates, outside the AI cap.
+    # The fixed AI input cap must not drop directly extractable official facts.
     all_records = [row for batch in batches for row in batch]
+    selected_urls = {row["url"] for row in records}
+    official_extra = [dict(row, fixture_ids=record_fixture_ids(row, fixtures))
+                      for row in all_records if row["url"] not in selected_urls
+                      and official_club(row["source"], row["url"])]
+    verified = verified_official_absences(records + official_extra, fixtures, now)
+    # Check every official report for explicit future-fixture updates, outside the AI cap.
     verified += verified_official_returns(all_records, fixtures, now)
     verified += verified_reported_coach_assessments(all_records, fixtures, now)
     seeded = 0
@@ -850,7 +957,7 @@ def main():
     key = os.getenv("OPENAI_API_KEY")
     # Revisit unchanged feeds periodically as matches enter the 96-hour window.
     # Any changed source record triggers normal processing on the next cycle.
-    fingerprint = hashlib.sha256(json.dumps({"schema": SCHEMA_VERSION, "records": records, "fixtures": fixtures}, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
+    fingerprint = candidate_fingerprint(records, fixtures)
     try:
         already_checked = (ai_check.get("fingerprint") == fingerprint
                            and now - AI_RECHECK <= timestamp(ai_check["checked_at"]) <= now)

@@ -1310,6 +1310,24 @@
       ],
       "information": [
         {
+          "kind": "club",
+          "label": "Izjave trenera pred meč",
+          "subject": "Enzo Maresca",
+          "summary": "Maresca je neposredno pred meč za Sky rekao da Donnarumma odmara zbog zgusnutog rasporeda. Razgovarao je s golmanom i smatra rotaciju neophodnom; protiv Evertona očekuje težak meč.",
+          "source_url": "https://www.theguardian.com/football/live/2026/dec/29/everton-v-manchester-city-premier-league-live#block-6b340de98f0848269f6e5b6b",
+          "source_published_at": "2026-12-29T19:58:13Z",
+          "evidence_id": "editorial-560720-maresca-sky-20261229"
+        },
+        {
+          "kind": "club",
+          "label": "Izjave trenera pred meč",
+          "subject": "David Moyes",
+          "summary": "Moyes je u izjavi za Sky neposredno pred meč rekao da je Everton u teškom periodu i da ima ograničene mogućnosti za promene sastava.",
+          "source_url": "https://www.theguardian.com/football/live/2026/dec/29/everton-v-manchester-city-premier-league-live#block-6b340c548f080826ee1d7003",
+          "source_published_at": "2026-12-29T19:45:43Z",
+          "evidence_id": "editorial-560720-moyes-sky-20261229"
+        },
+        {
           "kind": "lineup_confirmed",
           "label": "Potvrđeni sastavi",
           "subject": "Everton – Manchester City",
@@ -1350,16 +1368,18 @@
         "https://www.mancity.com/news/mens/enzo-maresca-everton-man-city-press-conference-28-december-63933984": "Manchester City FC",
         "https://uk.sports.yahoo.com/news/man-city-xi-vs-everton-123610050.html": "The Standard / Yahoo Sports",
         "https://www.skysports.com/football/everton-vs-manchester-city/teams/559617": "Sky Sports – potvrđeni sastavi",
-        "https://www.theguardian.com/football/live/2026/dec/29/everton-v-manchester-city-premier-league-live": "The Guardian – potvrđeni sastavi"
+        "https://www.theguardian.com/football/live/2026/dec/29/everton-v-manchester-city-premier-league-live": "The Guardian – potvrđeni sastavi",
+        "https://www.theguardian.com/football/live/2026/dec/29/everton-v-manchester-city-premier-league-live#block-6b340de98f0848269f6e5b6b": "The Guardian / Sky Sports – Maresca",
+        "https://www.theguardian.com/football/live/2026/dec/29/everton-v-manchester-city-premier-league-live#block-6b340c548f080826ee1d7003": "The Guardian / Sky Sports – Moyes"
       },
       "region": "Svet",
       "social_description": "Povrede i izostanci: James Garner će posle odslužene suspenzije od jedne utakmice ponovo imati pravo nastupa, prema zvaničnoj objavi kluba. Njegov nastup nije potvrđen.",
-      "updated_at": "2026-12-29T19:07:38.154Z",
+      "updated_at": "2026-12-29T20:02:21.861Z",
       "latest_update": {
-        "title": "Everton – Mančester siti: Rulli brani, Haaland i Garner počinju",
-        "summary": "Potvrđeni sastavi 29.12. prema Sky Sportsu: Gerónimo Rulli brani za Siti umesto Donnarumme (klupa); Haaland, Doku, Semenyo i Cherki počinju. Everton: Garner se vraća u startnu postavu, Johnson, Alcaraz i George počinju, Barry i Dibling su rezerve. Grealish nije u sastavu. Provereno u 20:07 po vremenu Srbije.",
-        "source_url": "https://www.skysports.com/football/everton-vs-manchester-city/teams/559617",
-        "source_published_at": "2026-12-29"
+        "title": "Everton – Mančester siti: Maresca potvrdio odmor Donnarumme, Moyes ograničene promene",
+        "summary": "Maresca je neposredno pred meč za Sky rekao da Donnarumma odmara zbog zgusnutog rasporeda. Razgovarao je s golmanom i smatra rotaciju neophodnom; protiv Evertona očekuje težak meč. Moyes je u izjavi za Sky neposredno pred meč rekao da je Everton u teškom periodu i da ima ograničene mogućnosti za promene sastava.",
+        "source_url": "https://www.theguardian.com/football/live/2026/dec/29/everton-v-manchester-city-premier-league-live#block-6b340de98f0848269f6e5b6b",
+        "source_published_at": "2026-12-29T19:58:13Z"
       }
     },
     {

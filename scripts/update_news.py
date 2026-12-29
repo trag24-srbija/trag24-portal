@@ -362,20 +362,20 @@ _ROAD_CYR = dict(zip("абвгдђежзијклљмнњопрстћуфхцчџ
 _ROAD_CYR.update({k.upper(): v.title() for k, v in list(_ROAD_CYR.items())})
 _ROAD_CYR = str.maketrans(_ROAD_CYR)
 _ROAD_NAME = r"[A-ZČĆŽŠĐ][A-Za-zČĆŽŠĐčćžšđ]{1,30}(?: [A-ZČĆŽŠĐ][A-Za-zČĆŽŠĐčćžšđ]{1,30}){0,3}"
+_ROAD_JUNCTION_NAME = _ROAD_NAME + r"(?: (?:istok|zapad|sever|jug))?"
 _ROAD_SEGMENT = re.compile(
-    r"^(?P<accident>Saobraćajna nezgoda:\s*)?(?:I|II)\s*[AB]\s*br\.\s*\d{1,4}\s*,\s*petlja\s+"
-    r"(?P<left>" + _ROAD_NAME + r")\s*[-–—]\s*petlja\s+(?P<right>" + _ROAD_NAME + r")\s*,\s*(?P<tail>.+)$"
+    r"^(?P<accident>Saobraćajna nezgoda:\s*)?(?:I|II)\s*[AB]\s*(?:br\.|reda broj)\s*\d{1,4}\s*,\s*petlja\s+"
+    r"(?P<left>" + _ROAD_JUNCTION_NAME + r")\s*[-–—]\s*petlja\s+(?P<right>" + _ROAD_JUNCTION_NAME + r")\s*,\s*(?P<tail>.+)$"
 )
 _ROAD_DYNAMIC = re.compile(
     r"Putevi Srbije: (?:Ograničen saobraćaj zbog nezgode|Normalizovan saobraćaj posle nezgode) na deonici "
-    r"(?P<left>" + _ROAD_NAME + r")–(?P<right>" + _ROAD_NAME + r")"
+    r"(?P<left>" + _ROAD_JUNCTION_NAME + r")–(?P<right>" + _ROAD_JUNCTION_NAME + r")"
 )
 
 
 # Explicit ramp/junction notices use a different official formula from the
 # two-junction segment notices. Match complete status clauses, not inferred
 # locations or generic road works; directions are part of the proper name.
-_ROAD_JUNCTION_NAME = _ROAD_NAME + r"(?: (?:istok|zapad|sever|jug))?"
 _ROAD_RAMP = re.compile(
     r"^(?P<accident>Saobraćajna nezgoda:\s*)?[Nn]a uključenju/isključenju na "
     r"(?P<road>I|II)\s*(?P<kind>[AB])\s*br\.\s*(?P<number>\d{1,4})\s*,\s*u zoni petlje "
@@ -392,7 +392,7 @@ _ROAD_APPROACH = re.compile(
     r"^(?P<accident>Saobraćajn(?:a nezgoda|e nezgode):\s*)?(?:I|II)\s*[AB]\s*br\.\s*\d{1,4}\s*,\s*"
     r"(?P<left>" + _ROAD_NAME + r")\s*[-–—]\s*(?P<right>" + _ROAD_NAME + r")\s*,\s*"
     r"na \d{1,2}(?:[,.]\d{1,3})?\s*km pre petlje\s+(?P<name>" + _ROAD_JUNCTION_NAME + r")\s*,\s*"
-    r"ka (?P<direction>" + _ROAD_NAME + r")\s*,\s*(?P<tail>.+)$"
+    r"ka (?P<direction>" + _ROAD_NAME + r")\s*[,–—-]\s*(?P<tail>.+)$"
 )
 _ROAD_APPROACH_DYNAMIC = re.compile(
     r"Putevi Srbije: (?:Ograničen saobraćaj zbog nezgode|Normalizovan saobraćaj posle nezgode) na deonici "
@@ -429,7 +429,7 @@ def road_accident_label(lead):
             if approach['left'] == approach['right']:
                 continue
             tail = _normalized(approach['tail'])
-            if re.fullmatch(r"normalizovan saobracaj nakon saobracajne nezgode\.?", tail):
+            if re.fullmatch(r"normalizovan saobracaj nakon saobracajn(?:e nezgode|ih nezgoda)\.?", tail):
                 prefix = 'Normalizovan saobraćaj posle nezgode'
             elif approach['accident'] and re.fullmatch(
                     r"za saobracaj zatvorena (?:preticajna|vozna|zaustavna) saobracajna traka\."
@@ -467,7 +467,7 @@ def road_accident_label(lead):
         if re.search(r'\bnormalizovan saobracaj nakon saobracajne nezgode\b', tail):
             prefix = 'Normalizovan saobraćaj posle nezgode'
         elif match['accident'] and re.search(
-                r'\b(?:zatvoren\w*|obustavljen\w*)\s+(?:vozna i zaustavna|zaustavna i vozna|preticajna(?: saobracajna)?|vozna(?: saobracajna)?|zaustavna(?: saobracajna)?)\s+trak\w*\b', tail):
+                r'\b(?:zatvoren\w*|obustavljen\w*)\s+(?:vozna i zaustavna|zaustavna i vozna|vozna i preticajna(?: saobracajna)?|preticajna i vozna(?: saobracajna)?|preticajna(?: saobracajna)?|vozna(?: saobracajna)?|zaustavna(?: saobracajna)?)\s+trak\w*\b', tail):
             prefix = 'Ograničen saobraćaj zbog nezgode'
         else:
             continue

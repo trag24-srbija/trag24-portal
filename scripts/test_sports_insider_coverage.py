@@ -197,5 +197,139 @@ class ReportedCoachTests(unittest.TestCase):
         self.assertEqual(len(si.merge(result,row)["information"]),1)
 
 
+class FreshCoverageTests(unittest.TestCase):
+    def setUp(self):
+        self.now = dt.datetime(2026, 12, 29, 6, tzinfo=dt.timezone.utc)
+        self.fixtures = {
+            401: {"id":401,"league":"Premijer liga","kickoff":"2026-12-30T19:30:00+00:00",
+                  "home":"Fulham","away":"Arsenal","home_keys":["fulham"],"away_keys":["arsenal"]},
+            402: {"id":402,"league":"Premijer liga","kickoff":"2026-12-30T20:15:00+00:00",
+                  "home":"Aston Villa","away":"Liverpool","home_keys":["aston villa"],"away_keys":["liverpool"]},
+        }
+        self.record = {
+            "source":"Sports Mole","title":"Arsenal predicted lineup vs Fulham",
+            "description":"Mikel Arteta could make four changes to his Arsenal XI for the game against Fulham.",
+            "url":"https://www.sportsmole.co.uk/football/arsenal/predicted-lineups/article.html",
+            "published_at":"2026-12-28T11:12:43+00:00",
+        }
+
+    def candidate(self, record=None, kind="lineup_expected", title="Potvrđeni sastav Arsenala protiv Fulama",
+                  summary="Mikel Arteta planira četiri promene u startnoj postavi Arsenala za duel sa Fulhamom."):
+        record = record or self.record
+        raw = {"fixture_id":401,"home":"Fulham","away":"Arsenal","league":"Premijer liga",
+               "kickoff":self.fixtures[401]["kickoff"],"title":title,"statements":[],
+               "information":[{"source":0,"kind":kind,"subject":"Arsenal","summary":summary,
+                               "evidence":record["description"]}]}
+        return si.candidate(raw,[record],self.now,self.fixtures)
+
+    def test_prediction_is_not_coach_decision(self):
+        row=self.candidate()
+        self.assertIsNotNone(row)
+        self.assertIn("Sports Mole predviđa 4 izmene", row["information"][0]["summary"])
+        self.assertNotIn("planira",row["information"][0]["summary"])
+        self.assertIn("očekivani sastav",row["title"])
+        self.assertNotIn("Potvrđeni sastav",row["title"])
+
+    def test_prediction_cannot_be_confirmed_xi(self):
+        rec=dict(self.record,description="Arsenal confirmed lineup vs Fulham.")
+        self.assertIsNone(self.candidate(rec,kind="lineup_confirmed"))
+
+    def test_real_confirmed_lineup_keeps_headline(self):
+        rec=dict(self.record,source="Arsenal FC",url="https://www.arsenal.com/news/team",
+                 description="Arsenal confirmed lineup vs Fulham.")
+        row=self.candidate(rec,kind="lineup_confirmed",
+                           summary="Arsenal je zvanično potvrdio sastav pred utakmicu sa Fulhamom.")
+        self.assertIsNotNone(row)
+        self.assertEqual(row["title"],"Potvrđeni sastav Arsenala protiv Fulama")
+
+    def test_recycled_prediction_dedup_without_history_deletion(self):
+        row=self.candidate()
+        first=row["information"][0]
+        other=dict(first,evidence_id="old-two",summary="Stari drugačiji opis istog teksta.")
+        old=dict(row,information=[first,other])
+        incoming=dict(row,information=[dict(first,evidence_id="new-variant")])
+        self.assertEqual(si.merge(old,incoming)["information"],[first,other])
+        distinct=dict(first,source_url="https://www.sportsmole.co.uk/football/arsenal/predicted-lineups/new.html",
+                      evidence_id="new-fact")
+        self.assertEqual(len(si.merge(old,dict(row,information=[distinct]))["information"]),3)
+        updated=dict(first,source_published_at="2026-12-29T05:00:00+00:00",evidence_id="newer-source")
+        self.assertEqual(len(si.merge(old,dict(row,information=[updated]))["information"]),3)
+
+    def test_new_material_and_other_fixture_preserved(self):
+        old=self.record
+        known={(401,old["url"],old["published_at"])}
+        fresh=dict(old,source="AFC Bournemouth",url="https://www.afcb.co.uk/news/fresh",
+                   title="Fulham v Arsenal: pre-match team news",
+                   description="Fulham v Arsenal head coach provides injury update.",
+                   published_at="2026-12-29T05:00:00+00:00")
+        guide=dict(old,url="https://www.sportsmole.co.uk/football/guide",
+                   title="Fulham vs Arsenal: how to watch",description="Fulham vs Arsenal TV coverage.",
+                   published_at="2026-12-29T05:10:00+00:00")
+        single=dict(old,url="https://www.sportsmole.co.uk/football/other",
+                    title="Aston Villa vs Liverpool: team news",description="Aston Villa vs Liverpool injury update.")
+        with patch.object(si,"MAX_RECORDS",2):
+            result=si.select_records([[old,guide,fresh,single]],self.fixtures,{401,402},known)
+        self.assertEqual({x["url"] for x in result},{fresh["url"],single["url"]})
+        self.assertEqual({x["fixture_ids"][0] for x in result},{401,402})
+
+    def test_predicted_xi_is_not_a_coach_quote(self):
+        rec=self.record
+        raw={"fixture_id":401,"home":"Fulham","away":"Arsenal","league":"Premijer liga",
+             "kickoff":self.fixtures[401]["kickoff"],"title":"Fulam – Arsenal: Arteta o sastavu",
+             "information":[],"statements":[{"source":0,"coach":"Mikel Arteta",
+                 "at":rec["published_at"],"evidence":rec["description"],
+                 "summary":"Arteta najavljuje četiri promene u sastavu Arsenala."}]}
+        self.assertIsNone(si.candidate(raw,[rec],self.now,self.fixtures))
+
+    def test_ranking_only_does_not_change_ai_fingerprint(self):
+        a=self.record
+        b=dict(a,url="https://www.sportsmole.co.uk/football/new")
+        self.assertEqual(si.candidate_fingerprint([a,b],self.fixtures),
+                         si.candidate_fingerprint([b,a],self.fixtures))
+        self.assertNotEqual(si.candidate_fingerprint([a,b],self.fixtures),
+                            si.candidate_fingerprint([a,dict(b,description="new detail")],self.fixtures))
+
+    def test_unchanged_source_remains_when_unique(self):
+        seen={(401,self.record["url"],self.record["published_at"])}
+        self.assertEqual(len(si.select_records([[self.record]],self.fixtures,{401},seen)),1)
+
+    def test_known_source_time_normalization(self):
+        row={"fixture_id":401,"information":[{"source_url":self.record["url"],
+                "source_published_at":"2026-12-28T11:12:43Z"}],"statements":[]}
+        self.assertEqual(si.known_source_times([row]),{(401,self.record["url"],self.record["published_at"])})
+
+
+class DirectOutsideCapTests(unittest.TestCase):
+    def test_main_retains_official_fact_outside_ai_cap(self):
+        now=dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
+        f1={"id":501,"league":"Premijer liga","kickoff":(now+dt.timedelta(hours=2)).isoformat(),
+            "home":"Aston Villa","away":"Liverpool","home_keys":["aston villa"],"away_keys":["liverpool"]}
+        f2={"id":502,"league":"Premijer liga","kickoff":(now+dt.timedelta(hours=3)).isoformat(),
+            "home":"Everton","away":"Sunderland","home_keys":["everton"],"away_keys":["sunderland"]}
+        published=(now-dt.timedelta(hours=1)).isoformat()
+        generic={"source":"Sports Mole","title":"Aston Villa vs Liverpool team news",
+                 "description":"Aston Villa vs Liverpool injury preview.",
+                 "url":"https://www.sportsmole.co.uk/football/a","published_at":published}
+        official={"source":"Everton FC","title":"Team news Everton vs Sunderland",
+                  "description":"James Garner will miss Everton's game against Sunderland due to suspension.",
+                  "url":"https://www.evertonfc.com/news/team","published_at":published}
+        feeds={"Sports Mole":[generic],"Everton FC":[official]}
+        saved={}
+        from unittest.mock import Mock
+        data=Mock()
+        data.is_file.return_value=False
+        with patch.object(si,"MAX_RECORDS",1), patch.object(si,"DATA",data), \
+             patch.object(si,"SOURCES",{"Sports Mole":"https://example.com/a","Everton FC":"https://example.com/b"}), \
+             patch.object(si,"fetch_source",side_effect=lambda pair,now:feeds[pair[0]]), \
+             patch.object(si,"fetch_fixtures",return_value={501:f1,502:f2}), \
+             patch.object(si.os,"getenv",return_value=None), patch.object(si,"render_feed",return_value="rss"), \
+             patch.object(si,"save",side_effect=lambda path,content:saved.update({str(path):content})):
+            si.main()
+        import json
+        data=json.loads(saved[str(data)])
+        self.assertEqual([x["fixture_id"] for x in data["matches"]],[502])
+        self.assertEqual(data["matches"][0]["information"][0]["subject"],"James Garner")
+
+
 if __name__ == "__main__":
     unittest.main()

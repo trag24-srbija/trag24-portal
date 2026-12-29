@@ -441,6 +441,15 @@
         {
           "kind": "injury",
           "label": "Povrede i izostanci",
+          "subject": "Lisandro Martínez",
+          "summary": "Mančester junajted je 29.12. potvrdio da se Lisandro Martínez vratio grupnom treningu pred duel sa Sanderlendom. Cunha i De Ligt još se nisu priključili, dok Mount i Zirkzee nisu viđeni u snimljenom delu treninga; početni sastav nije potvrđen.",
+          "source_url": "https://www.manutd.com/en/news/team-news-for-united-v-sunderland-30-dec-2026",
+          "source_published_date": "2026-12-29",
+          "evidence_id": "editorial-560717-martinez-training-20261229"
+        },
+        {
+          "kind": "injury",
+          "label": "Povrede i izostanci",
           "subject": "Nilson Angulo",
           "summary": "Prema zvaničnoj listi Premijer lige od 27.12, Nilson Angulo je suspendovan za gostovanje Sanderlenda Mančester junajtedu 30.12.",
           "source_url": "https://www.premierleague.com/en/news/4425344/which-players-are-suspended-or-close-to-a-ban-in-fantasy",
@@ -460,16 +469,17 @@
         "https://www.sunderlandecho.com/sport/football/sunderland-afc/sunderland-news-regis-le-bris-premier-league-9527824": "Sunderland Echo",
         "https://www.sunderlandecho.com/sport/football/sunderland-afc/sunderland-news-regis-le-bris-everton-news-premier-league-9527669": "Sunderland Echo",
         "https://sports.yahoo.com/soccer/articles/sunderland-given-huge-boost-ahead-084913923.html": "The Independent",
-        "https://www.thesun.co.uk/sport/41539730/pochettino-avoided-premier-league-table-man-utd/": "The Sun (Katherine Walsh)"
+        "https://www.thesun.co.uk/sport/41539730/pochettino-avoided-premier-league-table-man-utd/": "The Sun (Katherine Walsh)",
+        "https://www.manutd.com/en/news/team-news-for-united-v-sunderland-30-dec-2026": "Manchester United"
       },
       "region": "Svet",
       "social_description": "Mauricio Pochettino je 26.12. na konferenciji rekao da povratak Lisandra Martíneza i Matthijsa de Ligta za duel sa Sanderlendom 30.12. još nije potvrđen. Odluka zavisi od daljeg oporavka dvojice odbrambenih igrača.",
-      "updated_at": "2026-12-29T13:00:33.201Z",
+      "updated_at": "2026-12-29T17:04:03.248Z",
       "latest_update": {
-        "title": "Pochettino: odbrana Junajteda napreduje, ali jedna pobeda nije dovoljna",
-        "summary": "Pochettino je u izjavi koju je 29.12. objavila novinarka Katherine Walsh ocenio da je kolektivna odbrana Junajteda napredovala, ali da jedna pobeda nad Forestom 2:0 nije dokaz preokreta. Pred Sanderlend traži dalji rad na igri i fizičkoj spremi, bez potvrde sastava.",
-        "source_url": "https://www.thesun.co.uk/sport/41539730/pochettino-avoided-premier-league-table-man-utd/",
-        "source_published_at": "2026-12-29T11:58:43Z"
+        "title": "Martínez ponovo trenira sa Junajtedom",
+        "summary": "Mančester junajted je 29.12. potvrdio da se Lisandro Martínez vratio grupnom treningu pred duel sa Sanderlendom. Cunha i De Ligt još se nisu priključili, dok Mount i Zirkzee nisu viđeni u snimljenom delu treninga; početni sastav nije potvrđen.",
+        "source_url": "https://www.manutd.com/en/news/team-news-for-united-v-sunderland-30-dec-2026",
+        "source_published_at": "2026-12-29"
       }
     },
     {
@@ -1884,6 +1894,65 @@
       },
       "region": "Svet",
       "editorial_verified": true
+    },
+    {
+      "id": "si-3eacf61b2628b6af",
+      "fixture_id": 564807,
+      "home": "Rayo Vallecano",
+      "away": "Atleti",
+      "league": "La Liga",
+      "title": "Rajo Valjekano – Atletiko Madrid: Julián Álvarez završio trening sa ekipom",
+      "kickoff": "2027-01-02T13:00:00+00:00",
+      "published_at": "2026-12-29T17:04:03.248Z",
+      "statements": [],
+      "information": [
+        {
+          "kind": "injury",
+          "label": "Povrede i izostanci",
+          "subject": "Julián Álvarez / Alexander Sørloth / Álex Baena",
+          "summary": "Atletiko je u klupskom izveštaju sa treninga 28.12. potvrdio da je Julián Álvarez odradio ceo trening sa ekipom u pripremama za Rajo. Sørloth je radio individualno, a Baena vežbao sa loptom tokom oporavka. Njihov nastup 2.1. još nije potvrđen.",
+          "source_url": "https://www.atleticodemadrid.com/galerias/vuelta-al-trabajo-tras-el-paron-navideno-2",
+          "source_published_date": "2026-12-28",
+          "evidence_id": "editorial-564807-alvarez-training-20261228"
+        }
+      ],
+      "analysis": null,
+      "sources": {
+        "https://www.football-data.org/": "Football data provided by the Football-Data.org API",
+        "https://www.atleticodemadrid.com/galerias/vuelta-al-trabajo-tras-el-paron-navideno-2": "Atlético de Madrid"
+      },
+      "region": "Svet",
+      "social_description": "Povrede i izostanci: Atletiko je u klupskom izveštaju sa treninga 28.12. potvrdio da je Julián Álvarez odradio ceo trening sa ekipom u pripremama za Rajo. Sørloth je radio individualno, a Baena vežbao sa loptom tokom oporavka. Njihov nastup 2.1. još nije potvrđen."
+    },
+    {
+      "id": "si-4399bfd4b3ed8409",
+      "fixture_id": 564800,
+      "home": "Levante",
+      "away": "Valencia",
+      "league": "La Liga",
+      "title": "Levante – Valensija: Oriol Rey i Jeremy Toljan ponovo delimično treniraju sa ekipom",
+      "kickoff": "2027-01-02T15:15:00+00:00",
+      "published_at": "2026-12-29T17:04:03.248Z",
+      "statements": [],
+      "information": [
+        {
+          "kind": "injury",
+          "label": "Povrede i izostanci",
+          "subject": "Oriol Rey / Jeremy Toljan",
+          "summary": "Levante je potvrdio da su se Oriol Rey i Jeremy Toljan 27.12. uključili u prvi deo grupnog treninga. Opterećenje će povećavati prema napretku oporavka; klupski plan potvrđuje duel sa Valensijom 2.1, ali njihov nastup još nije potvrđen.",
+          "source_url": "https://www.levanteud.com/en/news/el-levante-ud-retoma-los-entrenamientos-en-el-ciutat-de-valencia",
+          "source_published_date": "2026-12-27",
+          "evidence_id": "editorial-564800-rey-toljan-training-20261227"
+        }
+      ],
+      "analysis": null,
+      "sources": {
+        "https://www.football-data.org/": "Football data provided by the Football-Data.org API",
+        "https://www.levanteud.com/en/news/el-levante-ud-retoma-los-entrenamientos-en-el-ciutat-de-valencia": "Levante UD",
+        "https://www.levanteud.com/en/news/plan-de-trabajo-del-levante-ud-27-de-diciembre-a-2-de-enero-2026": "Levante UD"
+      },
+      "region": "Svet",
+      "social_description": "Povrede i izostanci: Levante je potvrdio da su se Oriol Rey i Jeremy Toljan 27.12. uključili u prvi deo grupnog treninga. Opterećenje će povećavati prema napretku oporavka; klupski plan potvrđuje duel sa Valensijom 2.1, ali njihov nastup još nije potvrđen."
     }
   ],
   "ai_check": {

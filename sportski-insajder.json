@@ -1,6 +1,52 @@
 {
   "matches": [
     {
+      "id": "si-a6af212f42fa44af",
+      "fixture_id": 560724,
+      "home": "Leeds United",
+      "away": "Everton",
+      "league": "Premijer liga",
+      "kickoff": "2027-01-01T20:00:00+00:00",
+      "title": "Lids – Everton: Lids posle 5:0 i povratka kapitena",
+      "published_at": "2026-12-29T22:00:54.400Z",
+      "statements": [],
+      "information": [
+        {
+          "kind": "club",
+          "label": "Forma pred meč",
+          "subject": "Lids",
+          "summary": "Lids je 29.12. pobedio Hal 5:0 u gostima i stigao do 30 bodova na 18 utakmica, prema Reutersu.",
+          "source_url": "https://www.reuters.com/sports/soccer/leeds-go-fourth-with-big-win-hull-brighton-draw-spurs-2026-12-29/",
+          "source_published_at": "2026-12-29T21:40:45Z",
+          "evidence_id": "editorial-560724-leeds-hull-result-20261229"
+        },
+        {
+          "kind": "club",
+          "label": "Sastav prethodne utakmice",
+          "subject": "Lids",
+          "summary": "Zvanični sastav Lidsa protiv Hala 29.12. potvrdio je povratak Ampadua i Okafora u prvih 11, dok su Gudmundsson i Stach bili na klupi. Postava za Everton još nije potvrđena.",
+          "source_url": "https://www.leedsunited.com/en/news/captain-defender-and-attacker-all-return-to-daniel-farkes-side-for-hull-visit",
+          "source_published_date": "2026-12-29",
+          "evidence_id": "editorial-560724-leeds-hull-lineup-20261229"
+        }
+      ],
+      "analysis": null,
+      "sources": {
+        "https://www.leedsunited.com/en/news/captain-defender-and-attacker-all-return-to-daniel-farkes-side-for-hull-visit": "Leeds United",
+        "https://www.reuters.com/sports/soccer/leeds-go-fourth-with-big-win-hull-brighton-draw-spurs-2026-12-29/": "Reuters",
+        "https://www.football-data.org/": "Football data provided by the Football-Data.org API"
+      },
+      "region": "Svet",
+      "social_description": "Lids je 29.12. pobedio Hal 5:0 i prekinuo njegov niz bez domaćeg poraza. Kapiten Ampadu i Okafor vratili su se u startnu postavu tog meča; Gudmundsson i Stach bili su na klupi. To je kontekst za Everton, ne potvrđen sastav za 1. januar.",
+      "updated_at": "2026-12-29T22:00:54.400Z",
+      "latest_update": {
+        "title": "Lids – Everton: Lids posle 5:0 i povratka kapitena",
+        "summary": "Lids je 29.12. pobedio Hal 5:0 i prekinuo njegov niz bez domaćeg poraza. Kapiten Ampadu i Okafor vratili su se u startnu postavu tog meča; Gudmundsson i Stach bili su na klupi. To je kontekst za Everton, ne potvrđen sastav za 1. januar.",
+        "source_url": "https://www.reuters.com/sports/soccer/leeds-go-fourth-with-big-win-hull-brighton-draw-spurs-2026-12-29/",
+        "source_published_at": "2026-12-29T21:40:45Z"
+      }
+    },
+    {
       "id": "si-2ab91bb41c14b14d",
       "fixture_id": 558475,
       "home": "Monza",
@@ -11,6 +57,15 @@
       "published_at": "2026-12-29T21:29:42.555Z",
       "statements": [],
       "information": [
+        {
+          "kind": "injury",
+          "label": "Povrede i izostanci",
+          "subject": "Adrien Rabiot",
+          "summary": "Sky Sport je 28.12. izvestio da Rabiot nastavlja individualni trening nakon povrede butnog mišića i da je povratak protiv Monce neizvestan. Nema zvanične potvrde da će biti u sastavu.",
+          "source_url": "https://sport.sky.it/calcio/serie-a/2026/12/28/rabiot-milan-infortunio-news",
+          "source_published_date": "2026-12-28",
+          "evidence_id": "editorial-558475-rabiot-20261228"
+        },
         {
           "kind": "club",
           "label": "Provereni kontekst pred meč",
@@ -24,16 +79,17 @@
       "analysis": null,
       "sources": {
         "https://www.legaseriea.it/serie-a/news/le-prime-dieci-in-classifica-tra-certezze-e-ambizioni": "Lega Serie A – zvanični pregled",
-        "https://www.football-data.org/": "Football data provided by the Football-Data.org API"
+        "https://www.football-data.org/": "Football data provided by the Football-Data.org API",
+        "https://sport.sky.it/calcio/serie-a/2026/12/28/rabiot-milan-infortunio-news": "Sky Sport Italia"
       },
       "region": "Svet",
       "social_description": "Zvanični pregled lige od 27.12. navodi da Milan ima 35 bodova i jedan poraz u 16 kola; posle pet vezanih pobeda usledila su dva remija protiv Napolija i Koma. Početni sastav za Moncu još nije objavljen.",
-      "updated_at": "2026-12-29T21:29:42.555Z",
+      "updated_at": "2026-12-29T22:00:54.400Z",
       "latest_update": {
-        "title": "Monca – Milan: Milan posle dva remija želi povratak pobedama",
-        "summary": "Zvanični pregled lige od 27.12. navodi da Milan ima 35 bodova i jedan poraz u 16 kola; posle pet vezanih pobeda usledila su dva remija protiv Napolija i Koma. Početni sastav za Moncu još nije objavljen.",
-        "source_url": "https://www.legaseriea.it/serie-a/news/le-prime-dieci-in-classifica-tra-certezze-e-ambizioni",
-        "source_published_at": "2026-12-27"
+        "title": "Monca – Milan: Rabiot i dalje trenira individualno",
+        "summary": "Sky Sport je 28.12. izvestio da Rabiot nastavlja individualni trening nakon povrede butnog mišića i da je povratak protiv Monce neizvestan. Nema zvanične potvrde da će biti u sastavu.",
+        "source_url": "https://sport.sky.it/calcio/serie-a/2026/12/28/rabiot-milan-infortunio-news",
+        "source_published_at": "2026-12-28"
       }
     },
     {

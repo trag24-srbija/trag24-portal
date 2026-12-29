@@ -1663,7 +1663,14 @@
           }
         ],
         "assessment": "Presek do 27.12. Hal u poslednjih pet daje 1,4 i prima 0,8 gola, Lids po 1. Lids ima bolji sezonski bodovni prosek (1,59 prema 1,47) i odbranu (0,82 prema 1,00 primljenih), ali model očekuje više golova Hala (1,29 prema 1,02). Odmor oba kluba je tri dana. Potvrđeni sastavi: Giles se vraća i ublažava problem na bekovima, Mendy i McBurnie izostaju, a ranije suspendovani Norton-Cuffy i Gourna-Douath nisu u kadru. Lids počinje sa povratnikom Ampaduom i Okaforom; Gudmundsson, Stach i Wilson na klupi. Klupski podatak od 5,70 protivničkih xG bez primljenog gola u tri domaća meča Hala upozorava na varijabilnost realizacije, ne garantuje ponavljanje. Nedostaju uporedivi napredni pokazatelji i kalibrisan brojčani uticaj izmena sastava; model nije ručno menjan."
-      }
+      },
+      "actual_score": [
+        0,
+        5
+      ],
+      "result_source": "https://www.football-data.org/",
+      "exact_hit": false,
+      "baseline_exact_hit": false
     },
     "si-6679e06f4a2e33fe": {
       "home": "Tottenham",
@@ -1834,7 +1841,14 @@
           }
         ],
         "assessment": "Presek do 27.12: Brajton u poslednjih pet daje 2 i prima 0,2 gola, Totenhem 0,8 i 1,2; prednost gosta u sezonskim rezultatima, domaći teren i prethodna pobeda Totenhema su protivargumenti. Odmor jednak, tri dana. Potvrđeni sastavi: Marmoush počinje posle propuštenog meča, Maddison i Solanke na klupi, kao i Udogie; Robertson i Bergvall počinju. Dunk i Mitoma nisu u kadru Brajtona. Rotacija domaćina menja napadačke opcije i povećava neizvesnost, bez kalibrisanog brojčanog uticaja na očekivanih 0,98 prema 1,43 gola. Nedostaju uporedivi napredni podaci o xG; verovatnoće se ne menjaju na osnovu utiska."
-      }
+      },
+      "actual_score": [
+        1,
+        1
+      ],
+      "result_source": "https://www.football-data.org/",
+      "exact_hit": true,
+      "baseline_exact_hit": false
     },
     "si-f9832aacaf6cc6c2": {
       "home": "Ipswich Town",
@@ -3700,6 +3714,459 @@
           }
         ],
         "assessment": "Model koristi potvrđene ligaške rezultate do 2026-12-21. Barselona ima statističku prednost (0.96 : 2.5 očekivanih golova), ali lokalni derbi, duža pauza i nepotvrđen sastav povećavaju neizvesnost. Povratak Yamala i Garcíe je pozitivan signal, bez kalibrisanog brojčanog uticaja. Napredna statistika šuteva i potvrđeni sastavi još nisu dostupni."
+      }
+    },
+    "si-2ab91bb41c14b14d": {
+      "home": "Monza",
+      "away": "Milan",
+      "league": "Serija A",
+      "kickoff": "2027-01-02T19:45:00+00:00",
+      "first_forecast": {
+        "version": "TRAG-24-1.0",
+        "score": [
+          1,
+          1
+        ],
+        "model_version": "TRAG-24-2.0",
+        "score_correlation": -0.02836469834157168,
+        "baseline_score": [
+          1,
+          1
+        ],
+        "baseline_expected_goals": [
+          1.4,
+          1.44
+        ],
+        "expected_goals": [
+          1.26,
+          1.79
+        ],
+        "data_through": "2026-12-20",
+        "home_recent_goals": [
+          1.8,
+          1.2
+        ],
+        "away_recent_goals": [
+          1.8,
+          0.6
+        ],
+        "context": {
+          "version": 1,
+          "home": {
+            "played": 16,
+            "points_per_game": 1.19,
+            "last_five": [
+              "P",
+              "I",
+              "P",
+              "P",
+              "P"
+            ],
+            "scored_per_game": 1.62,
+            "conceded_per_game": 1.94,
+            "days_since_competition_match": 13
+          },
+          "away": {
+            "played": 16,
+            "points_per_game": 2.19,
+            "last_five": [
+              "P",
+              "P",
+              "P",
+              "N",
+              "N"
+            ],
+            "scored_per_game": 2,
+            "conceded_per_game": 1,
+            "days_since_competition_match": 14
+          },
+          "head_to_head_count": 0,
+          "last_head_to_head": null,
+          "scope": "same_competition_current_season"
+        },
+        "source": "Football data provided by the Football-Data.org API",
+        "source_url": "https://www.football-data.org/",
+        "generated_at": "2026-12-29T21:30:41.738975+00:00"
+      },
+      "last_forecast": {
+        "version": "TRAG-24-1.0",
+        "score": [
+          1,
+          1
+        ],
+        "model_version": "TRAG-24-2.0",
+        "score_correlation": -0.02836469834157168,
+        "baseline_score": [
+          1,
+          1
+        ],
+        "baseline_expected_goals": [
+          1.4,
+          1.44
+        ],
+        "expected_goals": [
+          1.26,
+          1.79
+        ],
+        "data_through": "2026-12-20",
+        "home_recent_goals": [
+          1.8,
+          1.2
+        ],
+        "away_recent_goals": [
+          1.8,
+          0.6
+        ],
+        "context": {
+          "version": 1,
+          "home": {
+            "played": 16,
+            "points_per_game": 1.19,
+            "last_five": [
+              "P",
+              "I",
+              "P",
+              "P",
+              "P"
+            ],
+            "scored_per_game": 1.62,
+            "conceded_per_game": 1.94,
+            "days_since_competition_match": 13
+          },
+          "away": {
+            "played": 16,
+            "points_per_game": 2.19,
+            "last_five": [
+              "P",
+              "P",
+              "P",
+              "N",
+              "N"
+            ],
+            "scored_per_game": 2,
+            "conceded_per_game": 1,
+            "days_since_competition_match": 14
+          },
+          "head_to_head_count": 0,
+          "last_head_to_head": null,
+          "scope": "same_competition_current_season"
+        },
+        "source": "Football data provided by the Football-Data.org API",
+        "source_url": "https://www.football-data.org/",
+        "generated_at": "2026-12-29T21:30:41.738975+00:00"
+      },
+      "pre_match_review": {
+        "checked_at": "2026-12-29T21:30:41.738975+00:00",
+        "facts": [
+          {
+            "summary": "Zvanični pregled lige od 27.12. navodi da Milan ima 35 bodova i jedan poraz u 16 kola; posle pet vezanih pobeda usledila su dva remija protiv Napolija i Koma. Početni sastav za Moncu još nije objavljen.",
+            "url": "https://www.legaseriea.it/serie-a/news/le-prime-dieci-in-classifica-tra-certezze-e-ambizioni",
+            "published_at": "2026-12-27"
+          }
+        ],
+        "assessment": "Milan je imao niz pobeda, ali dva uzastopna remija upozoravaju na neizvesnost. Nastup Rabiota nije zvanično potvrđen; sastav, xG i šutevi nisu potvrđeni."
+      }
+    },
+    "si-042d2c3a0e5bca7c": {
+      "home": "Roma",
+      "away": "Frosinone",
+      "league": "Serija A",
+      "kickoff": "2027-01-02T17:00:00+00:00",
+      "first_forecast": {
+        "version": "TRAG-24-1.0",
+        "score": [
+          2,
+          1
+        ],
+        "model_version": "TRAG-24-2.0",
+        "score_correlation": -0.02836469834157168,
+        "baseline_score": [
+          2,
+          1
+        ],
+        "baseline_expected_goals": [
+          2.38,
+          1.6
+        ],
+        "expected_goals": [
+          2.42,
+          1.38
+        ],
+        "data_through": "2026-12-20",
+        "home_recent_goals": [
+          2,
+          1.4
+        ],
+        "away_recent_goals": [
+          2.6,
+          3.4
+        ],
+        "context": {
+          "version": 1,
+          "home": {
+            "played": 16,
+            "points_per_game": 2.06,
+            "last_five": [
+              "P",
+              "P",
+              "I",
+              "I",
+              "I"
+            ],
+            "scored_per_game": 2.56,
+            "conceded_per_game": 1.06,
+            "days_since_competition_match": 14
+          },
+          "away": {
+            "played": 16,
+            "points_per_game": 1.69,
+            "last_five": [
+              "I",
+              "P",
+              "N",
+              "P",
+              "I"
+            ],
+            "scored_per_game": 2.31,
+            "conceded_per_game": 2,
+            "days_since_competition_match": 15
+          },
+          "head_to_head_count": 0,
+          "last_head_to_head": null,
+          "scope": "same_competition_current_season"
+        },
+        "source": "Football data provided by the Football-Data.org API",
+        "source_url": "https://www.football-data.org/",
+        "generated_at": "2026-12-29T21:30:41.738975+00:00"
+      },
+      "last_forecast": {
+        "version": "TRAG-24-1.0",
+        "score": [
+          2,
+          1
+        ],
+        "model_version": "TRAG-24-2.0",
+        "score_correlation": -0.02836469834157168,
+        "baseline_score": [
+          2,
+          1
+        ],
+        "baseline_expected_goals": [
+          2.38,
+          1.6
+        ],
+        "expected_goals": [
+          2.42,
+          1.38
+        ],
+        "data_through": "2026-12-20",
+        "home_recent_goals": [
+          2,
+          1.4
+        ],
+        "away_recent_goals": [
+          2.6,
+          3.4
+        ],
+        "context": {
+          "version": 1,
+          "home": {
+            "played": 16,
+            "points_per_game": 2.06,
+            "last_five": [
+              "P",
+              "P",
+              "I",
+              "I",
+              "I"
+            ],
+            "scored_per_game": 2.56,
+            "conceded_per_game": 1.06,
+            "days_since_competition_match": 14
+          },
+          "away": {
+            "played": 16,
+            "points_per_game": 1.69,
+            "last_five": [
+              "I",
+              "P",
+              "N",
+              "P",
+              "I"
+            ],
+            "scored_per_game": 2.31,
+            "conceded_per_game": 2,
+            "days_since_competition_match": 15
+          },
+          "head_to_head_count": 0,
+          "last_head_to_head": null,
+          "scope": "same_competition_current_season"
+        },
+        "source": "Football data provided by the Football-Data.org API",
+        "source_url": "https://www.football-data.org/",
+        "generated_at": "2026-12-29T21:30:41.738975+00:00"
+      },
+      "pre_match_review": {
+        "checked_at": "2026-12-29T21:30:41.738975+00:00",
+        "facts": [
+          {
+            "summary": "Prema zvaničnom pregledu lige od 27.12, Roma je izgubila tri ligaške utakmice zaredom, ali je u 16 kola postigla 41 gol. Frozinone ima 27 bodova i 37 postignutih golova; napad gostiju je važan kontekst za susret.",
+            "url": "https://www.legaseriea.it/serie-a/news/le-prime-dieci-in-classifica-tra-certezze-e-ambizioni",
+            "published_at": "2026-12-27"
+          }
+        ],
+        "assessment": "Roma ima jak sezonski napad, ali tri uzastopna poraza i 37 golova Frozinonea predstavljaju važan protivargument. Sastavi i napredni podaci nisu potvrđeni."
+      }
+    },
+    "si-ac637cd1a2b79d26": {
+      "home": "Fiorentina",
+      "away": "Lazio",
+      "league": "Serija A",
+      "kickoff": "2027-01-02T14:00:00+00:00",
+      "first_forecast": {
+        "version": "TRAG-24-1.0",
+        "score": [
+          0,
+          2
+        ],
+        "model_version": "TRAG-24-2.0",
+        "score_correlation": -0.02836469834157168,
+        "baseline_score": [
+          1,
+          2
+        ],
+        "baseline_expected_goals": [
+          1.19,
+          2.25
+        ],
+        "expected_goals": [
+          0.98,
+          2.52
+        ],
+        "data_through": "2026-12-20",
+        "home_recent_goals": [
+          0.8,
+          1.8
+        ],
+        "away_recent_goals": [
+          3,
+          1.2
+        ],
+        "context": {
+          "version": 1,
+          "home": {
+            "played": 16,
+            "points_per_game": 0.75,
+            "last_five": [
+              "I",
+              "I",
+              "P",
+              "I",
+              "I"
+            ],
+            "scored_per_game": 1.31,
+            "conceded_per_game": 2.12,
+            "days_since_competition_match": 13
+          },
+          "away": {
+            "played": 16,
+            "points_per_game": 2.62,
+            "last_five": [
+              "P",
+              "P",
+              "N",
+              "P",
+              "P"
+            ],
+            "scored_per_game": 2.5,
+            "conceded_per_game": 0.94,
+            "days_since_competition_match": 15
+          },
+          "head_to_head_count": 0,
+          "last_head_to_head": null,
+          "scope": "same_competition_current_season"
+        },
+        "source": "Football data provided by the Football-Data.org API",
+        "source_url": "https://www.football-data.org/",
+        "generated_at": "2026-12-29T21:30:41.738975+00:00"
+      },
+      "last_forecast": {
+        "version": "TRAG-24-1.0",
+        "score": [
+          0,
+          2
+        ],
+        "model_version": "TRAG-24-2.0",
+        "score_correlation": -0.02836469834157168,
+        "baseline_score": [
+          1,
+          2
+        ],
+        "baseline_expected_goals": [
+          1.19,
+          2.25
+        ],
+        "expected_goals": [
+          0.98,
+          2.52
+        ],
+        "data_through": "2026-12-20",
+        "home_recent_goals": [
+          0.8,
+          1.8
+        ],
+        "away_recent_goals": [
+          3,
+          1.2
+        ],
+        "context": {
+          "version": 1,
+          "home": {
+            "played": 16,
+            "points_per_game": 0.75,
+            "last_five": [
+              "I",
+              "I",
+              "P",
+              "I",
+              "I"
+            ],
+            "scored_per_game": 1.31,
+            "conceded_per_game": 2.12,
+            "days_since_competition_match": 13
+          },
+          "away": {
+            "played": 16,
+            "points_per_game": 2.62,
+            "last_five": [
+              "P",
+              "P",
+              "N",
+              "P",
+              "P"
+            ],
+            "scored_per_game": 2.5,
+            "conceded_per_game": 0.94,
+            "days_since_competition_match": 15
+          },
+          "head_to_head_count": 0,
+          "last_head_to_head": null,
+          "scope": "same_competition_current_season"
+        },
+        "source": "Football data provided by the Football-Data.org API",
+        "source_url": "https://www.football-data.org/",
+        "generated_at": "2026-12-29T21:30:41.738975+00:00"
+      },
+      "pre_match_review": {
+        "checked_at": "2026-12-29T21:30:41.738975+00:00",
+        "facts": [
+          {
+            "summary": "Zvanični pregled lige od 27.12. navodi da Lacio ima 42 boda, 13 pobeda i tri remija, bez ligaškog poraza, uz nedavno osvojen Superkup. U Firencu dolazi kao lider prvenstva.",
+            "url": "https://www.legaseriea.it/serie-a/news/le-prime-dieci-in-classifica-tra-certezze-e-ambizioni",
+            "published_at": "2026-12-27"
+          }
+        ],
+        "assessment": "Lacio je bez poraza u sezoni; serija pokazuje stabilnost, ali pauza i utakmica na gostovanju ostavljaju neizvesnost. Sastavi, izostanci i napredni podaci nisu potvrđeni."
       }
     }
   },

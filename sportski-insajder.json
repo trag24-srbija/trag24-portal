@@ -329,23 +329,35 @@
         "https://www.nottinghampost.com/sport/football/football-news/nottingham-forest-injury-news-dominguez-11294549": "Nottingham Post",
         "https://www.fantasyfootballscout.co.uk/2026/12/29/fpl-gameweek-18-team-news-tuesdays-live-injury-updates": "Fantasy Football Scout",
         "https://uk.sports.yahoo.com/news/oliver-glasner-fires-nottingham-forest-104656758.html": "The Northern Echo / Yahoo Sports",
-        "https://www.nottinghamforest.co.uk/news/2026/december/29/glasner-ready-for--intense--newcastle-test/": "Nottingham Forest FC"
+        "https://www.nottinghamforest.co.uk/news/2026/december/29/glasner-ready-for--intense--newcastle-test/": "Nottingham Forest FC",
+        "https://www.thetimes.com/sport/football/article/newcastle-st-james-park-home-away-form-premier-league-l2kkhrh5m": "The Times",
+        "https://www.premierleague.com/en/news/4803781/key-talking-points-from-saturdays-matches": "Premier League"
       },
       "home": "Newcastle",
       "away": "Nottingham",
       "league": "Premijer liga",
       "kickoff": "2026-12-30T19:30:00+00:00",
       "published_at": "2026-12-27T21:27:32.830Z",
-      "information": [],
+      "information": [
+        {
+          "kind": "club",
+          "label": "Forma i statistika",
+          "subject": "Njukasl",
+          "summary": "The Times 29.12. navodi da je Njukasl osvojio devet bodova iz devet domaćih ligaških utakmica (dve pobede). Premijer liga je 26.12. potvrdila samo jednu pobedu u poslednjih šest domaćih mečeva. Slabiji domaći učinak je važan kontraargument statističkoj prednosti pred Notingem.",
+          "source_url": "https://www.thetimes.com/sport/football/article/newcastle-st-james-park-home-away-form-premier-league-l2kkhrh5m",
+          "source_published_at": "2026-12-29T18:11:12Z",
+          "evidence_id": "editorial-560714-newcastle-home-form-20261229"
+        }
+      ],
       "analysis": null,
       "region": "Svet",
       "social_description": "Jaissle je 26.12. posle duela sa Mančester sitijem rekao da se nada da će Malick Thiaw biti spreman za Notingem 30.12. Odbrambeni igrač je povređen, a konačna procena njegovog nastupa još nije dostupna.",
-      "updated_at": "2026-12-29T15:01:51.970Z",
+      "updated_at": "2026-12-29T19:30:03.239Z",
       "latest_update": {
-        "title": "Jaissle: odluka o sastavu neposredno pred meč",
-        "summary": "U predmeč najavi snimljenoj posle duela sa Mančester sitijem 26.12. i objavljenoj 29.12, Jaissle je rekao da će o rotaciji odlučiti kada proceni fizičko i mentalno stanje igrača. Posebno vodi računa o Joelintonovoj minutaži zbog ranijih povreda; nije potvrdio konačan sastav protiv Notingema.",
-        "source_url": "https://www.fantasyfootballscout.co.uk/2026/12/29/fpl-gameweek-18-team-news-tuesdays-live-injury-updates",
-        "source_published_at": "2026-12-29T13:30:00Z"
+        "title": "Njukasl – Notingem: domaćin ima samo dve pobede iz devet",
+        "summary": "The Times 29.12. navodi da je Njukasl osvojio devet bodova iz devet domaćih ligaških utakmica (dve pobede). Premijer liga je 26.12. potvrdila samo jednu pobedu u poslednjih šest domaćih mečeva. Slabiji domaći učinak je važan kontraargument statističkoj prednosti pred Notingem.",
+        "source_url": "https://www.thetimes.com/sport/football/article/newcastle-st-james-park-home-away-form-premier-league-l2kkhrh5m",
+        "source_published_at": "2026-12-29T18:11:12Z"
       }
     },
     {

@@ -405,6 +405,61 @@ def qualify_predicted_lineup(record, phrase, summary):
     return f"{record['source']} predviđa {n} {unit} u početnoj postavi; zvanični sastav nije potvrđen."
 
 
+COMPETITION_PREFIXES = {
+    **{norm(league): league for league in LEAGUES},
+    "champions league": "Liga šampiona",
+    "uefa champions league": "Liga šampiona",
+    "europa league": "Liga Evrope",
+    "uefa europa league": "Liga Evrope",
+    "premier league": "Premijer liga",
+    "premier liga": "Premijer liga",
+    "serie a": "Serija A",
+    "ligue 1": "Liga 1",
+    "лига шампиона": "Liga šampiona",
+    "лига европе": "Liga Evrope",
+    "премијер лига": "Premijer liga",
+}
+
+
+def competition_title(title, fixture, details):
+    """A leading competition label must agree with an already verified fixture.
+
+    Do not rewrite a genuine reference to another competition in the body of a
+    headline. If its explicit prefix contradicts the fixture, use only the
+    fixture identities and the accepted type of information.
+    """
+    prefix, sep, _ = title.partition(":")
+    claimed = COMPETITION_PREFIXES.get(norm(prefix)) if sep else None
+    if claimed is None or claimed == fixture["league"]:
+        return title
+    kinds = {detail.get("kind") for detail in details}
+    if kinds == {"injury"}:
+        topic = "povrede i izostanci"
+    elif kinds == {"lineup_expected"}:
+        topic = "očekivani sastav, bez zvanične potvrde"
+    else:
+        topic = "vesti pred meč"
+    return f"{fixture['home']} – {fixture['away']}: {topic}"
+
+
+def correct_latest_competition(row, fixtures, now):
+    """Correct only the live website update label, never replay the original RSS."""
+    fixture = (fixtures or {}).get(row.get("fixture_id"))
+    latest = row.get("latest_update")
+    if not fixture or not isinstance(latest, dict) or not isinstance(latest.get("title"), str):
+        return row
+    if not (now < timestamp(row["kickoff"]) <= now + WINDOW and
+            fixture["league"] == row["league"] and timestamp(fixture["kickoff"]) == timestamp(row["kickoff"])
+            and team_key(row["home"]) in fixture["home_keys"] and team_key(row["away"]) in fixture["away_keys"]):
+        return row
+    details = [x for x in row.get("statements", []) + row.get("information", [])
+               if x.get("source_url") == latest.get("source_url")]
+    title = competition_title(latest["title"], fixture, details)
+    if title == latest["title"]:
+        return row
+    return dict(row, latest_update=dict(latest, title=title))
+
+
 def candidate(item, records, now, fixtures=None):
     kickoff = timestamp(item["kickoff"])
     if not now < kickoff <= now + WINDOW or item["league"] not in LEAGUES:
@@ -536,6 +591,8 @@ def candidate(item, records, now, fixtures=None):
             title = f"{home} – {away}: očekivani sastav, bez zvanične potvrde"
         else:
             return None
+    if verified:
+        title = competition_title(title, verified, statements + information)
     if not 12 <= len(title) <= 140:
         return None
     fixture_key = "|".join((norm(item["league"]), kickoff.astimezone(LOCAL).date().isoformat(),
@@ -1007,7 +1064,8 @@ def main():
                 raise SystemExit(1)
     elif records and not verified:
         raise SystemExit("Nedostaje OPENAI_API_KEY.")
-    rows = sorted(matches.values(), key=lambda row: row["published_at"], reverse=True)
+    rows = sorted((correct_latest_competition(row, fixtures, now) for row in matches.values()),
+                  key=lambda row: row["published_at"], reverse=True)
     save(DATA, json.dumps({"matches": rows, "ai_check": ai_check}, ensure_ascii=False, indent=2) + "\n")
     save(FEED, render_feed(rows, now))
     print(f"Aktivne najave: {sum(now < timestamp(x['kickoff']) <= now + WINDOW for x in rows)}")

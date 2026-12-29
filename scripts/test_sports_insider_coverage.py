@@ -271,6 +271,51 @@ class FreshCoverageTests(unittest.TestCase):
         self.assertIsNotNone(row)
         self.assertEqual(row["title"],"Potvrđeni sastav Arsenala protiv Fulama")
 
+    def test_wrong_competition_prefix_on_verified_candidate(self):
+        rec = dict(self.record, url="https://www.sportsmole.co.uk/football/arsenal/injury-news/team-news/article.html",
+                   description="Arsenal injury and suspension news for Fulham v Arsenal.")
+        row = self.candidate(rec, kind="injury",
+                             title="Liga šampiona: Fulham i Arsenal pred međusobni duel",
+                             summary="Sports Mole prenosi vesti o povredama Arsenala pred Fulham.")
+        self.assertIsNotNone(row)
+        self.assertNotIn("Liga šampiona", row["title"])
+        self.assertIn("Fulham – Arsenal", row["title"])
+
+    def test_correct_competition_and_context_not_changed(self):
+        rec = dict(self.record, url="https://www.sportsmole.co.uk/football/arsenal/injury-news/team-news/article.html",
+                   description="Arsenal injury and suspension news for Fulham v Arsenal.")
+        for title in ("Premijer liga: Fulham i Arsenal pred duel",
+                      "Arsenal protiv Fulama posle meča Lige šampiona"):
+            row = self.candidate(rec, kind="injury", title=title,
+                                 summary="Sports Mole prenosi vesti o povredama Arsenala pred Fulham.")
+            self.assertEqual(row["title"], title)
+
+    def test_mismatched_competition_does_not_bypass_evidence(self):
+        rec = dict(self.record, description="Arsenal could make four changes against Fulham.")
+        self.assertIsNone(self.candidate(rec, kind="lineup_confirmed",
+                                         title="Liga šampiona: potvrđeni sastav Arsenala"))
+
+    def test_legacy_latest_update_title_only_and_no_replay(self):
+        rec = dict(self.record, url="https://www.sportsmole.co.uk/football/arsenal/injury-news/team-news/article.html",
+                   description="Arsenal injury and suspension news for Fulham v Arsenal.")
+        row = self.candidate(rec, kind="injury", title="Premijer liga: Fulham i Arsenal pred duel",
+                             summary="Sports Mole prenosi vesti o povredama Arsenala pred Fulham.")
+        row.update(social_description="Zamrznuti opis",
+                   forecast={"score":[1, 1]},
+                   updated_at="2026-12-28T18:00:00Z",
+                   latest_update={"title":"Liga šampiona: Fulham i Arsenal pred duel",
+                                  "summary":row["information"][0]["summary"],
+                                  "source_url":rec["url"], "source_published_at":rec["published_at"]})
+        import copy
+        old = copy.deepcopy(row)
+        result = si.correct_latest_competition(row, self.fixtures, self.now)
+        self.assertEqual(row, old)
+        self.assertNotEqual(result["latest_update"]["title"], old["latest_update"]["title"])
+        result["latest_update"]["title"] = old["latest_update"]["title"]
+        self.assertEqual(result, old)
+        self.assertEqual(si.correct_latest_competition(row, {}, self.now), old)
+        self.assertEqual(si.correct_latest_competition(row, self.fixtures, self.now+dt.timedelta(days=3)), old)
+
     def test_recycled_prediction_dedup_without_history_deletion(self):
         row=self.candidate()
         first=row["information"][0]

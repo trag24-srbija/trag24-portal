@@ -304,6 +304,10 @@ def select_records(batches, fixtures, existing_fixture_ids=(), known_evidence=()
     return (chosen + fallback[:MAX_RECORDS - len(chosen)])[:MAX_RECORDS]
 
 
+class ModelOutputError(ValueError):
+    """Incomplete or invalid model output; never a source of accepted facts."""
+
+
 def ask_model(records, now, key, fixtures=None, missing_fixture_ids=()):
     source_text = [
         {"id": index, **row} for index, row in enumerate(records)
@@ -326,6 +330,7 @@ Return JSON object with key matches, at most 8. Each item:
 "information":[{"source":1,"kind":"injury|lineup_expected|lineup_confirmed|tactics|club","subject":"","evidence":"","summary":""}],
 "analysis":{"summary":"","basis":[{"source":0,"evidence":""},{"source":1,"evidence":""}]}}
 Use Serbian Latin script; statements and information can be empty arrays. Include only supported fields. Avoid duplicate details and distinguish reported from confirmed facts.
+Keep the JSON concise: short evidence spans containing the entire supported fact, summaries of at most 160 characters where possible, and omit optional analysis if space is limited. Prioritize complete objects across distinct matches; return fewer complete objects rather than risk an unfinished JSON document.
 Return {"matches":[]} if evidence is insufficient."""
     body = {
         "model": "gpt-4.1-mini",
@@ -340,9 +345,17 @@ Return {"matches":[]} if evidence is insufficient."""
                       headers={"Authorization": "Bearer " + key, "Content-Type": "application/json"})
     with urlopen(request, timeout=45) as response:
         result = json.load(response)
-    content = next(part["text"] for out in result["output"] for part in out.get("content", [])
-                   if part.get("type") == "output_text")
-    return json.loads(content)["matches"]
+    if result.get("status") == "incomplete":
+        raise ModelOutputError("AI odgovor nije potpun")
+    try:
+        content = next(part["text"] for out in result["output"] for part in out.get("content", [])
+                       if part.get("type") == "output_text")
+        parsed = json.loads(content)
+        if not isinstance(parsed, dict) or not isinstance(parsed.get("matches"), list):
+            raise ModelOutputError("AI odgovor nema listu najava")
+        return parsed["matches"]
+    except (json.JSONDecodeError, StopIteration, TypeError, KeyError, AttributeError) as error:
+        raise ModelOutputError("AI odgovor nije ispravan JSON") from error
 
 
 def norm(text):
@@ -1047,6 +1060,12 @@ def main():
                     if item:
                         matches[item["id"]] = merge(matches.get(item["id"]), item)
             ai_check = {"fingerprint": fingerprint, "checked_at": now.isoformat()}
+        except ModelOutputError as error:
+            # Keep the last validated fingerprint untouched and render only already
+            # accepted material. A malformed response must not block its RSS/images.
+            if not verified and not any(now < timestamp(row["kickoff"]) <= now + WINDOW for row in matches.values()):
+                raise SystemExit(str(error))
+            print(f"{error}; RSS osvežavam samo iz prethodno i direktno potvrđenih najava. AI provera ostaje nezavršena.")
         except HTTPError as error:
             detail = ""
             try:

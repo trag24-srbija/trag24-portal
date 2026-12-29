@@ -2338,12 +2338,12 @@
         "generated_at": "2026-12-28T00:30:15.840897+00:00"
       },
       "pre_match_review": {
-        "checked_at": "2026-12-29T11:01:49.792Z",
+        "checked_at": "2026-12-29T13:01:19.400Z",
         "facts": [
           {
-            "summary": "Pochettino je 26.12. rekao da za Sanderlend nije izvesno da li će se oporaviti Martínez i de Ligt.",
-            "url": "https://www.manutd.com/en/news/team-news-for-united-v-forest-27-dec-2027?t=y",
-            "published_at": "2026-12-26"
+            "summary": "Klub je 29.12. potvrdio da se Lisandro Martínez vratio ekipnom treningu; Matthijs de Ligt i Matheus Cunha još nisu trenirali sa ekipom. Mount i Zirkzee nisu bili na otvorenom delu treninga; nijedan nastup protiv Sanderlenda nije potvrđen.",
+            "url": "https://www.manutd.com/en/news/martinez-back-in-training-before-sunderland-dec-2026",
+            "published_at": "2026-12-29T11:45:00Z"
           },
           {
             "summary": "Nilson Angulo propušta duel na Old Trafordu zbog petog žutog kartona.",
@@ -2371,7 +2371,7 @@
             "published_at": "2026-12-27"
           }
         ],
-        "assessment": "Novi model obuhvata pobedu Junajteda 2:0 nad Forestom 27.12. Junajted u poslednjih pet daje 1,8 i prima 1,6, Sanderlend 1,6 i 1,2; gost i dalje ima bolji sezonski bodovni i odbrambeni učinak. Model očekuje 1,52 prema 1,34 gola. Junajted ima tri, Sanderlend četiri dana odmora; suspenzija Angula, potvrđeni izostanci Xhake, Brobbeyja i drugih igrača Sanderlenda prema najavi Junajteda i neizvesni povratci domaćih odbrambenih igrača povećavaju neizvesnost. Konačni sastavi i napredni podaci nedostaju. Cunhin zdravstveni status dodatno povećava neizvesnost napada Junajteda. Taktička prilagodljivost iz prethodnog meča je protivargument jednostavnom zaključku na osnovu izostanaka; nije potvrđen plan za Old Traford. Le Brisova najnovija izjava povećava dostupne napadačke i vezne opcije Sanderlenda u odnosu na raniju listu izostanaka; Isidor je kandidat za start, Le Fée još nije potvrđen, Rigg možda neće biti spreman. Brojčani uticaj nije kalibrisan."
+        "assessment": "Novi model obuhvata pobedu Junajteda 2:0 nad Forestom 27.12. Junajted u poslednjih pet daje 1,8 i prima 1,6, Sanderlend 1,6 i 1,2; gost i dalje ima bolji sezonski bodovni i odbrambeni učinak. Model očekuje 1,52 prema 1,34 gola. Junajted ima tri, Sanderlend četiri dana odmora; suspenzija Angula, potvrđeni izostanci Xhake, Brobbeyja i drugih igrača Sanderlenda prema najavi Junajteda i neizvesni povratci domaćih odbrambenih igrača povećavaju neizvesnost. Konačni sastavi i napredni podaci nedostaju. Cunhin zdravstveni status dodatno povećava neizvesnost napada Junajteda. Taktička prilagodljivost iz prethodnog meča je protivargument jednostavnom zaključku na osnovu izostanaka; nije potvrđen plan za Old Traford. Le Brisova najnovija izjava povećava dostupne napadačke i vezne opcije Sanderlenda u odnosu na raniju listu izostanaka; Isidor je kandidat za start, Le Fée još nije potvrđen, Rigg možda neće biti spreman. Brojčani uticaj nije kalibrisan. Zvanični trening 29.12. pokazuje napredak Martíneza i moguće dodatne odbrambene opcije, ali Cunha i De Ligt još nisu u grupi, a izostanak Mounta i Zirkzeeja sa otvorenog dela treninga povećava neizvesnost. Početna postava nije potvrđena."
       }
     },
     "si-56d10817c13428eb": {
@@ -3082,7 +3082,7 @@
   "fixture_schedule": {
     "version": 1,
     "source": "Football data provided by the Football-Data.org API",
-    "generated_at": "2026-12-29T12:00:11.934567+00:00",
+    "generated_at": "2026-12-29T13:00:54.973392+00:00",
     "fixtures": [
       {
         "id": 560716,
@@ -3246,6 +3246,36 @@
         "away_keys": [
           "genoa",
           "genoa cfc"
+        ]
+      },
+      {
+        "id": 560730,
+        "league": "Premijer liga",
+        "kickoff": "2027-01-02T12:30:00+00:00",
+        "home": "Brighton Hove",
+        "away": "Man United",
+        "home_keys": [
+          "brighton hove",
+          "brighton hove albion"
+        ],
+        "away_keys": [
+          "man united",
+          "manchester united"
+        ]
+      },
+      {
+        "id": 564807,
+        "league": "La Liga",
+        "kickoff": "2027-01-02T13:00:00+00:00",
+        "home": "Rayo Vallecano",
+        "away": "Atleti",
+        "home_keys": [
+          "rayo vallecano",
+          "rayo vallecano de madrid"
+        ],
+        "away_keys": [
+          "atleti",
+          "club atletico de madrid"
         ]
       }
     ]

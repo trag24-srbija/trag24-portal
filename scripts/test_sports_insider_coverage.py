@@ -405,5 +405,74 @@ class DirectOutsideCapTests(unittest.TestCase):
         self.assertEqual(data["matches"][0]["information"][0]["subject"],"James Garner")
 
 
+
+class ModelOutputRecoveryTests(unittest.TestCase):
+    def call(self, response):
+        import io, json
+        with patch.object(si, "urlopen", return_value=io.BytesIO(json.dumps(response).encode())) as request:
+            try:
+                return si.ask_model([], NOW, "test")
+            finally:
+                body=json.loads(request.call_args.args[0].data)
+                self.assertEqual(body["max_output_tokens"], 3200)
+                self.assertEqual(request.call_count, 1)
+
+    def test_incomplete_valid_looking_json_is_rejected(self):
+        with self.assertRaises(si.ModelOutputError):
+            self.call({"status":"incomplete","output":[{"content":[{"type":"output_text","text":"{\"matches\":[]}"}]}]})
+
+    def test_real_failure_shapes_rejected(self):
+        for content in ('{"matches":[{"title":"unfinished', r'{"matches":[{"title":"\u12xz"}]}', '{"matches":{}}'):
+            with self.subTest(content=content), self.assertRaises(si.ModelOutputError):
+                self.call({"status":"completed","output":[{"content":[{"type":"output_text","text":content}]}]})
+
+    def test_valid_json_still_accepted(self):
+        self.assertEqual(self.call({"status":"completed","output":[{"content":[{"type":"output_text","text":"{\"matches\":[]}"}]}]}), [])
+
+    def run_main(self, active):
+        import json, tempfile
+        from pathlib import Path
+        now=dt.datetime.now(dt.timezone.utc)
+        kickoff=(now+dt.timedelta(hours=2 if active else -2)).isoformat()
+        f={"id":501,"league":"Premijer liga","kickoff":kickoff,"home":"Everton","away":"Sunderland",
+           "home_keys":["everton"],"away_keys":["sunderland"]}
+        known={"id":"si-1234567890abcdef","fixture_id":501,"home":"Everton","away":"Sunderland",
+          "league":"Premijer liga","kickoff":kickoff,
+          "title":"Everton – Sanderlend: potvrđena informacija", "published_at":(now-dt.timedelta(hours=3)).isoformat(),
+          "statements":[],"information":[{"kind":"club","label":"Klub","subject":"Everton","summary":"Proverena činjenica",
+          "source_url":"https://www.evertonfc.com/news/test","source_published_at":(now-dt.timedelta(hours=3)).isoformat(),
+          "evidence_id":"existing"}],"sources":{},"social_description":"Originalni opis."}
+        original={"matches":[known],"ai_check":{"fingerprint":"old","checked_at":(now-dt.timedelta(hours=1)).isoformat()}}
+        record={"source":"Sports Mole","title":"Everton vs Sunderland: team news",
+                "description":"Everton vs Sunderland team news and preview.","url":"https://www.sportsmole.co.uk/football/a",
+                "published_at":(now-dt.timedelta(hours=1)).isoformat(),"fixture_ids":[501]}
+        with tempfile.TemporaryDirectory() as tmp:
+            data=Path(tmp)/"sports.json";feed=Path(tmp)/"sports.xml"
+            data.write_text(json.dumps(original));feed.write_text("old RSS")
+            with (patch.object(si,"DATA",data),patch.object(si,"FEED",feed),patch.object(si,"SOURCES",{"Sports Mole":"https://example.com"}),
+                 patch.object(si,"fetch_source",return_value=[record]),patch.object(si,"fetch_fixtures",return_value={501:f}),
+                 patch.object(si,"select_records",return_value=[record]),patch.object(si,"enrich_official_short_reports",return_value=[record]),
+                 patch.object(si,"verified_official_absences",return_value=[]),patch.object(si,"verified_official_returns",return_value=[]),
+                 patch.object(si,"verified_reported_coach_assessments",return_value=[]),patch.object(si.os,"getenv",return_value="test"),
+                 patch.object(si,"ask_model",side_effect=si.ModelOutputError("AI odgovor nije potpun")),
+                 patch.object(si,"render_card",return_value=("assets/sportski-insajder/test.jpg",123)) as render):
+                if active:
+                    si.main()
+                    self.assertEqual(json.loads(data.read_text()),original)
+                    self.assertIn("si-1234567890abcdef",feed.read_text())
+                    self.assertIn("Originalni opis.",feed.read_text())
+                    self.assertEqual(render.call_count,1)
+                else:
+                    with self.assertRaises(SystemExit):si.main()
+                    self.assertEqual(feed.read_text(),"old RSS")
+                    self.assertEqual(json.loads(data.read_text()),original)
+
+    def test_active_previously_validated_cards_still_render(self):
+        self.run_main(True)
+
+    def test_no_active_cards_fail_closed(self):
+        self.run_main(False)
+
+
 if __name__ == "__main__":
     unittest.main()

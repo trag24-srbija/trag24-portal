@@ -3082,7 +3082,7 @@
   "fixture_schedule": {
     "version": 1,
     "source": "Football data provided by the Football-Data.org API",
-    "generated_at": "2026-12-29T13:00:54.973392+00:00",
+    "generated_at": "2026-12-29T14:00:28.806295+00:00",
     "fixtures": [
       {
         "id": 560716,
@@ -3276,6 +3276,34 @@
         "away_keys": [
           "atleti",
           "club atletico de madrid"
+        ]
+      },
+      {
+        "id": 558474,
+        "league": "Serija A",
+        "kickoff": "2027-01-02T14:00:00+00:00",
+        "home": "Torino",
+        "away": "Venezia FC",
+        "home_keys": [
+          "torino"
+        ],
+        "away_keys": [
+          "venezia"
+        ]
+      },
+      {
+        "id": 558478,
+        "league": "Serija A",
+        "kickoff": "2027-01-02T14:00:00+00:00",
+        "home": "Fiorentina",
+        "away": "Lazio",
+        "home_keys": [
+          "acf fiorentina",
+          "fiorentina"
+        ],
+        "away_keys": [
+          "lazio",
+          "ss lazio"
         ]
       }
     ]

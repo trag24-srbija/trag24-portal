@@ -992,15 +992,6 @@
       ],
       "information": [
         {
-          "kind": "tactics",
-          "label": "Taktičke najave",
-          "subject": "Hal: učinak kod kuće",
-          "summary": "Zvanična najava Lidsa od 28.12. navodi da su Totenhem, Brajton i Aston Vila kod Hala stvorili ukupno 5,70 očekivanih golova, ali nisu postigli nijedan. Hal je iz tih utakmica osvojio sedam bodova; to nije garancija ponavljanja učinka.",
-          "source_url": "https://www.leedsunited.com/en/news/farke-on-hull-city-data-defiance-and-leeds-uniteds-big-challenge-in-derby",
-          "source_published_date": "2026-12-28",
-          "evidence_id": "editorial-560716-hull-xg-20261228"
-        },
-        {
           "kind": "injury",
           "label": "Povrede i izostanci",
           "subject": "Hull City and Leeds United",
@@ -1017,6 +1008,15 @@
           "source_url": "https://www.wearehullcity.co.uk/news/2026/december/28/match-preview-leeds-united-h/",
           "source_published_at": "2026-12-28T11:00:00+00:00",
           "evidence_id": "97255d77cce250e2"
+        },
+        {
+          "kind": "tactics",
+          "label": "Taktičke najave",
+          "subject": "Hal: učinak kod kuće",
+          "summary": "Zvanična najava Lidsa od 28.12. navodi da su Totenhem, Brajton i Aston Vila kod Hala stvorili ukupno 5,70 očekivanih golova, ali nisu postigli nijedan. Hal je iz tih utakmica osvojio sedam bodova; to nije garancija ponavljanja učinka.",
+          "source_url": "https://www.leedsunited.com/en/news/farke-on-hull-city-data-defiance-and-leeds-uniteds-big-challenge-in-derby",
+          "source_published_date": "2026-12-28",
+          "evidence_id": "editorial-560716-hull-xg-20261228"
         },
         {
           "kind": "injury",
@@ -2033,7 +2033,7 @@
     }
   ],
   "ai_check": {
-    "fingerprint": "65023cba1d0cb2caf08463b6a669c62a4680270bed819d64e1903ef0ad02f14b",
-    "checked_at": "2026-12-29T17:08:34+00:00"
+    "fingerprint": "bbc56327b7d31b35af630bf652670eaaab4e028f7cf02918184c59da8314a9cc",
+    "checked_at": "2026-12-29T17:39:37+00:00"
   }
 }

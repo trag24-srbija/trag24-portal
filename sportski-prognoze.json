@@ -1458,8 +1458,18 @@
         "generated_at": "2026-12-28T00:30:15.840897+00:00"
       },
       "pre_match_review": {
-        "checked_at": "2026-12-29T19:07:50.980Z",
+        "checked_at": "2026-12-29T20:02:57.426Z",
         "facts": [
+          {
+            "summary": "Maresca je izjavio za Sky neposredno pred meč da je Donnarumma na klupi zbog odmora i zgusnutog rasporeda, a ne zbog potvrđene povrede.",
+            "url": "https://www.theguardian.com/football/live/2026/dec/29/everton-v-manchester-city-premier-league-live#block-6b340de98f0848269f6e5b6b",
+            "published_at": "2026-12-29T19:58:13Z"
+          },
+          {
+            "summary": "Moyes je u predmeč izjavi za Sky naglasio da Everton ima ograničene mogućnosti za promene sastava.",
+            "url": "https://www.theguardian.com/football/live/2026/dec/29/everton-v-manchester-city-premier-league-live#block-6b340c548f080826ee1d7003",
+            "published_at": "2026-12-29T19:45:43Z"
+          },
           {
             "summary": "Potvrđeno 29.12. u 20:07: Rulli brani umesto Donnarumme, Haaland počinje uz Doku, Semenya i Cherkija. Foden i Gvardiol su na klupi.",
             "url": "https://www.skysports.com/football/everton-vs-manchester-city/teams/559617",
@@ -1469,16 +1479,6 @@
             "summary": "Everton vraća Garnera u početnu postavu; Johnson, Alcaraz i George počinju, Barry i Dibling su rezerve. Grealish nije u sastavu.",
             "url": "https://www.theguardian.com/football/live/2026/dec/29/everton-v-manchester-city-premier-league-live",
             "published_at": "2026-12-29T19:02:46Z"
-          },
-          {
-            "summary": "James Garner je odslužio suspenziju protiv Sanderlenda 26.12. i imaće pravo nastupa protiv Mančester Sitija. Start još nije potvrđen.",
-            "url": "https://www.evertonfc.com/news/2026/december/26/moyes-names-two-changes-for-boxing-day-clash/",
-            "published_at": "2026-12-26"
-          },
-          {
-            "summary": "Maresca je posle pobede u Njukaslu 26.12. rekao da razmatra odmor za Donnarummu nakon grešaka; nije odlučeno ko će braniti protiv Evertona.",
-            "url": "https://www.afp.com/en/donnarumma-be-rested-after-latest-howler-man-city-win",
-            "published_at": "2026-12-26"
           },
           {
             "summary": "Posle poraza od Sanderlenda 26.12. Moyes je ocenio da je Everton bio bolji nakon pauze, ali je skupo platio grešku pri drugom primljenom golu. Očekuje bolju igru protiv Sitija.",
@@ -1491,7 +1491,7 @@
             "published_at": "2026-12-28"
           }
         ],
-        "assessment": "Osveženi presek uključuje ligaške rezultate do 27.12. Oba kluba imaju tri kalendarska dana odmora. Siti je u poslednjih pet mečeva postizao 2 i primao 1,2 gola, Everton 1 i 2. Potvrđeno je da Haaland počinje, Rulli menja Donnarummu, a Garner se vraća u sredinu Evertona. Everton je promenio napadačku postavu u odnosu na prethodni meč: Barry i Dibling su rezerve, Johnson, George i Alcaraz počinju; Grealish ne može igrati protiv matičnog kluba. Siti ostaje statistički favorizovan, ali promena golmana i kadrovske promene povećavaju neizvesnost; uporedivi napredni pokazatelji i kalibrisan brojčani uticaj sastava nisu dostupni. Prognoza nije proizvoljno menjana."
+        "assessment": "Osveženi presek uključuje ligaške rezultate do 27.12. Oba kluba imaju tri kalendarska dana odmora. Siti je u poslednjih pet mečeva postizao 2 i primao 1,2 gola, Everton 1 i 2. Potvrđeno je da Haaland počinje, Rulli menja Donnarummu, a Garner se vraća u sredinu Evertona. Everton je promenio napadačku postavu u odnosu na prethodni meč: Barry i Dibling su rezerve, Johnson, George i Alcaraz počinju; Grealish ne može igrati protiv matičnog kluba. Siti ostaje statistički favorizovan, ali promena golmana i kadrovske promene povećavaju neizvesnost; uporedivi napredni pokazatelji i kalibrisan brojčani uticaj sastava nisu dostupni. Prognoza nije proizvoljno menjana. Maresca je u novoj izjavi pred meč potvrdio da Donnarumma odmara zbog gustog rasporeda; Moyes je naglasio ograničene opcije domaćina za promene. Nema kalibrisanog brojčanog uticaja ovih signala."
       }
     },
     "si-bba54bce3e864c92": {
@@ -3555,7 +3555,7 @@
   "fixture_schedule": {
     "version": 1,
     "source": "Football data provided by the Football-Data.org API",
-    "generated_at": "2026-12-29T19:30:42.069413+00:00",
+    "generated_at": "2026-12-29T20:02:34.584451+00:00",
     "fixtures": [
       {
         "id": 560720,
@@ -3887,6 +3887,91 @@
         "away_keys": [
           "ca osasuna",
           "osasuna"
+        ]
+      },
+      {
+        "id": 558475,
+        "league": "Serija A",
+        "kickoff": "2027-01-02T19:45:00+00:00",
+        "home": "Monza",
+        "away": "Milan",
+        "home_keys": [
+          "monza"
+        ],
+        "away_keys": [
+          "milan"
+        ]
+      },
+      {
+        "id": 559588,
+        "league": "Liga 1",
+        "kickoff": "2027-01-02T20:00:00+00:00",
+        "home": "Troyes",
+        "away": "Stade Rennais",
+        "home_keys": [
+          "es troyes",
+          "troyes"
+        ],
+        "away_keys": [
+          "stade rennais",
+          "stade rennais fc 1901"
+        ]
+      },
+      {
+        "id": 559589,
+        "league": "Liga 1",
+        "kickoff": "2027-01-02T20:00:00+00:00",
+        "home": "Toulouse",
+        "away": "Angers SCO",
+        "home_keys": [
+          "toulouse"
+        ],
+        "away_keys": [
+          "angers sco"
+        ]
+      },
+      {
+        "id": 559590,
+        "league": "Liga 1",
+        "kickoff": "2027-01-02T20:00:00+00:00",
+        "home": "Monaco",
+        "away": "Nice",
+        "home_keys": [
+          "as monaco",
+          "monaco"
+        ],
+        "away_keys": [
+          "nice",
+          "ogc nice"
+        ]
+      },
+      {
+        "id": 559592,
+        "league": "Liga 1",
+        "kickoff": "2027-01-02T20:00:00+00:00",
+        "home": "Lorient",
+        "away": "Auxerre",
+        "home_keys": [
+          "lorient"
+        ],
+        "away_keys": [
+          "aj auxerre",
+          "auxerre"
+        ]
+      },
+      {
+        "id": 564805,
+        "league": "La Liga",
+        "kickoff": "2027-01-02T20:00:00+00:00",
+        "home": "Espanyol",
+        "away": "Barça",
+        "home_keys": [
+          "espanyol",
+          "rcd espanyol de barcelona"
+        ],
+        "away_keys": [
+          "barca",
+          "barcelona"
         ]
       }
     ]

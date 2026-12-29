@@ -3077,12 +3077,334 @@
         ],
         "assessment": "Novi proračun obuhvata poraz Foresta 0:2 kod Junajteda. Njukasl u poslednjih pet daje 2 i prima 1 gol, Forest 1 i 1,2; očekivani golovi 1,65 prema 1,00. Domaćin ima četiri, Forest tri dana odmora. Stanje Thiawa i odbrana Foresta kod prekida su važne neizvesnosti; početni sastavi i uporedivi napredni podaci nisu potvrđeni. Povratak Murilla i McAteeja u prethodni sastav širi opcije Foresta, ali ne potvrđuje njihovu ulogu protiv Njukasla. Burnov povratak u prethodni sastav i istek Wissine suspenzije šire mogućnosti Njukasla; ne potvrđuju nastup protiv Foresta. Oporavak Wooda ostaje neizvestan, što ograničava izbor napadačkih alternativa Foresta. Problemi Cunhe, Schlagera i Muñoza povećavaju neizvesnost u odbrani i sredini Foresta, dok povratak Domíngueza i McAteeja širi mogućnosti rotacije. Nijedan konačan sastav još nije potvrđen. Najnovija najava Jaisslea ukazuje na mogućnost rotacije i kontrolu minutaže Joelintona, ali bez potvrđenog sastava ili kalibrisanog uticaja. Glasner dodatno upozorava na gubitke lopte i ranjivost u tranziciji; to je taktički rizik, ne kalibrisana brojčana korekcija."
       }
+    },
+    "si-3eacf61b2628b6af": {
+      "home": "Rayo Vallecano",
+      "away": "Atleti",
+      "league": "La Liga",
+      "kickoff": "2027-01-02T13:00:00+00:00",
+      "first_forecast": {
+        "version": "TRAG-24-1.0",
+        "score": [
+          1,
+          1
+        ],
+        "model_version": "TRAG-24-2.0",
+        "score_correlation": -0.02836469834157168,
+        "baseline_score": [
+          1,
+          1
+        ],
+        "baseline_expected_goals": [
+          1.51,
+          1.94
+        ],
+        "expected_goals": [
+          1.28,
+          1.95
+        ],
+        "data_through": "2026-12-21",
+        "home_recent_goals": [
+          1.2,
+          2
+        ],
+        "away_recent_goals": [
+          2.6,
+          2.4
+        ],
+        "context": {
+          "version": 1,
+          "home": {
+            "played": 17,
+            "points_per_game": 1.24,
+            "last_five": [
+              "P",
+              "P",
+              "I",
+              "I",
+              "P"
+            ],
+            "scored_per_game": 1.24,
+            "conceded_per_game": 1.88,
+            "days_since_competition_match": 13
+          },
+          "away": {
+            "played": 18,
+            "points_per_game": 2.11,
+            "last_five": [
+              "P",
+              "I",
+              "I",
+              "N",
+              "P"
+            ],
+            "scored_per_game": 2.17,
+            "conceded_per_game": 1.22,
+            "days_since_competition_match": 13
+          },
+          "head_to_head_count": 0,
+          "last_head_to_head": null,
+          "scope": "same_competition_current_season"
+        },
+        "source": "Football data provided by the Football-Data.org API",
+        "source_url": "https://www.football-data.org/",
+        "generated_at": "2026-12-29T17:29:40.404006+00:00"
+      },
+      "last_forecast": {
+        "version": "TRAG-24-1.0",
+        "score": [
+          1,
+          1
+        ],
+        "model_version": "TRAG-24-2.0",
+        "score_correlation": -0.02836469834157168,
+        "baseline_score": [
+          1,
+          1
+        ],
+        "baseline_expected_goals": [
+          1.51,
+          1.94
+        ],
+        "expected_goals": [
+          1.28,
+          1.95
+        ],
+        "data_through": "2026-12-21",
+        "home_recent_goals": [
+          1.2,
+          2
+        ],
+        "away_recent_goals": [
+          2.6,
+          2.4
+        ],
+        "context": {
+          "version": 1,
+          "home": {
+            "played": 17,
+            "points_per_game": 1.24,
+            "last_five": [
+              "P",
+              "P",
+              "I",
+              "I",
+              "P"
+            ],
+            "scored_per_game": 1.24,
+            "conceded_per_game": 1.88,
+            "days_since_competition_match": 13
+          },
+          "away": {
+            "played": 18,
+            "points_per_game": 2.11,
+            "last_five": [
+              "P",
+              "I",
+              "I",
+              "N",
+              "P"
+            ],
+            "scored_per_game": 2.17,
+            "conceded_per_game": 1.22,
+            "days_since_competition_match": 13
+          },
+          "head_to_head_count": 0,
+          "last_head_to_head": null,
+          "scope": "same_competition_current_season"
+        },
+        "source": "Football data provided by the Football-Data.org API",
+        "source_url": "https://www.football-data.org/",
+        "generated_at": "2026-12-29T17:29:40.404006+00:00"
+      },
+      "pre_match_review": {
+        "checked_at": "2026-12-29T17:30:43.979Z",
+        "facts": [
+          {
+            "summary": "Atletiko je 28.12. potvrdio da je Álvarez odradio ceo trening sa ekipom; Sørloth radi individualno, a Baena vežba sa loptom. Sastav nije potvrđen.",
+            "url": "https://www.atleticodemadrid.com/galerias/vuelta-al-trabajo-tras-el-paron-navideno-2",
+            "published_at": "2026-12-28"
+          },
+          {
+            "summary": "Rajo je 28.12. ponovo počeo pripreme; Lejeune se oporavlja od povrede zadnje lože, a dostupnost za Atletiko još nije potvrđena.",
+            "url": "https://unionrayo.es/el-rayo-vuelve-al-trabajo-preparando-el-duelo-ante-el-atleti/",
+            "published_at": "2026-12-28"
+          },
+          {
+            "summary": "Prema AS-u, Hancko je 29.12. i dalje van grupnog treninga, a Álvarez trenira nakon problema sa stopalom. Izbor početnog sastava nije potvrđen.",
+            "url": "https://as.com/futbol/primera/musso-vuelve-julian-afina-y-baena-esta-muy-cerca-f202612-n/",
+            "published_at": "2026-12-29T12:07:06Z"
+          }
+        ],
+        "assessment": "Statistika La Lige do 21.12: Rajo u poslednjih pet prosečno daje 1,20 i prima 2,00 gola, Atletiko daje 2,60 i prima 2,40. Sezonski je Atletiko bolji u napadu (2,17 prema 1,24) i odbrani (1,22 prema 1,88 primljenih). Ipak, nedavni odbrambeni učinak gosta i duža praznična pauza oba tima (oko 13 dana do meča) predstavljaju protivargumente. Nema uporedivih podataka o xG, šutevima, potvrđenom sastavu i numeričkom uticaju povratka Álvareza ili problema Lejeunea i Hancka; zato se rizik navodi odvojeno, bez ručne korekcije modela. Sastave ponovo proveriti pred početak."
+      }
+    },
+    "si-4399bfd4b3ed8409": {
+      "home": "Levante",
+      "away": "Valencia",
+      "league": "La Liga",
+      "kickoff": "2027-01-02T15:15:00+00:00",
+      "first_forecast": {
+        "version": "TRAG-24-1.0",
+        "score": [
+          1,
+          1
+        ],
+        "model_version": "TRAG-24-2.0",
+        "score_correlation": -0.02836469834157168,
+        "baseline_score": [
+          1,
+          1
+        ],
+        "baseline_expected_goals": [
+          1.44,
+          1.72
+        ],
+        "expected_goals": [
+          1.45,
+          1.36
+        ],
+        "data_through": "2026-12-21",
+        "home_recent_goals": [
+          1.2,
+          2
+        ],
+        "away_recent_goals": [
+          1.4,
+          1
+        ],
+        "context": {
+          "version": 1,
+          "home": {
+            "played": 17,
+            "points_per_game": 0.76,
+            "last_five": [
+              "N",
+              "I",
+              "I",
+              "N",
+              "I"
+            ],
+            "scored_per_game": 1.29,
+            "conceded_per_game": 1.82,
+            "days_since_competition_match": 13
+          },
+          "away": {
+            "played": 17,
+            "points_per_game": 1,
+            "last_five": [
+              "P",
+              "N",
+              "P",
+              "N",
+              "I"
+            ],
+            "scored_per_game": 0.88,
+            "conceded_per_game": 1.47,
+            "days_since_competition_match": 14
+          },
+          "head_to_head_count": 0,
+          "last_head_to_head": null,
+          "scope": "same_competition_current_season"
+        },
+        "source": "Football data provided by the Football-Data.org API",
+        "source_url": "https://www.football-data.org/",
+        "generated_at": "2026-12-29T17:29:40.404006+00:00"
+      },
+      "last_forecast": {
+        "version": "TRAG-24-1.0",
+        "score": [
+          1,
+          1
+        ],
+        "model_version": "TRAG-24-2.0",
+        "score_correlation": -0.02836469834157168,
+        "baseline_score": [
+          1,
+          1
+        ],
+        "baseline_expected_goals": [
+          1.44,
+          1.72
+        ],
+        "expected_goals": [
+          1.45,
+          1.36
+        ],
+        "data_through": "2026-12-21",
+        "home_recent_goals": [
+          1.2,
+          2
+        ],
+        "away_recent_goals": [
+          1.4,
+          1
+        ],
+        "context": {
+          "version": 1,
+          "home": {
+            "played": 17,
+            "points_per_game": 0.76,
+            "last_five": [
+              "N",
+              "I",
+              "I",
+              "N",
+              "I"
+            ],
+            "scored_per_game": 1.29,
+            "conceded_per_game": 1.82,
+            "days_since_competition_match": 13
+          },
+          "away": {
+            "played": 17,
+            "points_per_game": 1,
+            "last_five": [
+              "P",
+              "N",
+              "P",
+              "N",
+              "I"
+            ],
+            "scored_per_game": 0.88,
+            "conceded_per_game": 1.47,
+            "days_since_competition_match": 14
+          },
+          "head_to_head_count": 0,
+          "last_head_to_head": null,
+          "scope": "same_competition_current_season"
+        },
+        "source": "Football data provided by the Football-Data.org API",
+        "source_url": "https://www.football-data.org/",
+        "generated_at": "2026-12-29T17:29:40.404006+00:00"
+      },
+      "pre_match_review": {
+        "checked_at": "2026-12-29T17:30:43.979Z",
+        "facts": [
+          {
+            "summary": "Levante je 27.12. objavio da su Oriol Rey i Jeremy Toljan odradili prvi deo treninga sa ekipom. Nastup još nije potvrđen.",
+            "url": "https://www.levanteud.com/en/news/el-levante-ud-retoma-los-entrenamientos-en-el-ciutat-de-valencia",
+            "published_at": "2026-12-27"
+          },
+          {
+            "summary": "AS je 28.12. izvestio da se Toljan oporavlja, a Nacho Pérez odslužuje kaznu posle isključenja protiv Getafea.",
+            "url": "https://as.com/futbol/luis-casto-recupera-efectivos-f202612-n/",
+            "published_at": "2026-12-28T17:17:12Z"
+          },
+          {
+            "summary": "EFE je 28.12. prenela da su Danjuma i Otorbi zbog tegoba radili odvojeno, a Jesús Vázquez i Diego López nisu učestvovali zbog povreda. Dieng je radio odvojeno; dostupnost za derbi nije potvrđena.",
+            "url": "https://www.infobae.com/america/agencias/2026/12/28/mas-de-21000-aficionados-acompanan-al-valencia-de-aguirre-en-su-entrenamiento-navideno/",
+            "published_at": "2026-12-28"
+          }
+        ],
+        "assessment": "Presek podataka do 21.12. pokazuje da Levante u poslednjih pet daje 1,20 i prima 2,00 gola, a Valensija daje 1,40 i prima 1,00. Valensija ima bolju sezonsku odbranu i više bodova po meču; domaći teren i sezonski napadački učinak Levantea su protivargumenti. Oba tima dolaze posle duže pauze (13 i 14 dana od poslednjih ligaških mečeva do derbija). Povratak Reya i Toljana mogao bi proširiti izbor Levantea, dok izostanci i različite faze oporavka u oba tima povećavaju neizvesnost. Nema potvrđenih sastava, uporedivih naprednih statistika niti kalibrisanog brojčanog uticaja kadra; ne menjamo procente proizvoljno."
+      }
     }
   },
   "fixture_schedule": {
     "version": 1,
     "source": "Football data provided by the Football-Data.org API",
-    "generated_at": "2026-12-29T16:29:11.944813+00:00",
+    "generated_at": "2026-12-29T17:29:40.404006+00:00",
     "fixtures": [
       {
         "id": 560716,
@@ -3399,6 +3721,21 @@
         "away_keys": [
           "marseille",
           "olympique de marseille"
+        ]
+      },
+      {
+        "id": 558471,
+        "league": "Serija A",
+        "kickoff": "2027-01-02T17:00:00+00:00",
+        "home": "Roma",
+        "away": "Frosinone",
+        "home_keys": [
+          "as roma",
+          "roma"
+        ],
+        "away_keys": [
+          "frosinone",
+          "frosinone calcio"
         ]
       }
     ]

@@ -1,6 +1,127 @@
 {
   "matches": [
     {
+      "id": "si-5cf987768969b868",
+      "fixture_id": 564802,
+      "home": "Málaga",
+      "away": "Elche",
+      "league": "La Liga",
+      "kickoff": "2027-01-03T17:30:00+00:00",
+      "title": "Malaga – Elče: izostanci Malage i povratnici kod novog trenera Elčea",
+      "published_at": "2026-12-30T17:31:51.299Z",
+      "updated_at": "2026-12-30T17:31:51.299Z",
+      "statements": [],
+      "information": [
+        {
+          "kind": "injury",
+          "label": "Povrede i izostanci",
+          "subject": "Ramón, Dotor, Salinas, Dani Lorenzo, Lobete, Rafita, Aaron Ochoa",
+          "summary": "Malaga je 29.12. objavila da je Ramón predviđen za artroskopiju kolena, dok još šest igrača nije bilo u punom trenažnom procesu. Konačna postava nije potvrđena.",
+          "source_url": "https://www.malagacf.com/noticias/primera-de-dos-dobles-sesiones-en-el-anexo",
+          "source_published_date": "2026-12-29",
+          "evidence_id": "editorial-564802-malaga-20261229"
+        },
+        {
+          "kind": "club",
+          "label": "Novo pojačanje",
+          "subject": "Sergio Akieme",
+          "summary": "Malaga je 28.12. potvrdila da je novo pojačanje Sergio Akieme odradilo prvi trening sa klubom. Registracija i nastup protiv Elčea nisu potvrđeni.",
+          "source_url": "https://www.malagacf.com/noticias/regreso-al-trabajo-en-la-ultima-semana-de-2026",
+          "source_published_date": "2026-12-28",
+          "evidence_id": "editorial-564802-akieme-20261228"
+        },
+        {
+          "kind": "injury",
+          "label": "Povratak igrača",
+          "subject": "Thomas Lemar, Pedro Bigas",
+          "summary": "Novinar Óscar Manteca izvestio je 28.12. da su se Lemar i Bigas uključili u grupni trening Elčea posle zdravstvenih problema. Novi trener Eduardo Coudet priprema svoj debitantski meč; start povratnika još nije potvrđen.",
+          "source_url": "https://alicanteplaza.es/alicanteplaza/deportesalicante/coudet-sube-las-revoluciones-del-elche-cf",
+          "source_published_at": "2026-12-28T11:50:00Z",
+          "evidence_id": "editorial-564802-lemar-bigas-20261228"
+        },
+        {
+          "kind": "injury",
+          "label": "Povrede i izostanci",
+          "subject": "Gonzalo Villar",
+          "summary": "Prema izveštaju sa otvorenog treninga Elčea 29.12, Gonzalo Villar nije bio na terenu. Njegov nastup u Malagi ostaje neizvestan.",
+          "source_url": "https://www.vivirenelche.com/2026/12/29/la-aficion-del-elche-cf-conoce-de-cerca-a-coudet-en-el-entrenamiento-solidario-del-martinez-valero/",
+          "source_published_date": "2026-12-29",
+          "evidence_id": "editorial-564802-villar-20261229"
+        }
+      ],
+      "analysis": null,
+      "sources": {
+        "https://www.football-data.org/": "Football data provided by the Football-Data.org API",
+        "https://www.malagacf.com/noticias/primera-de-dos-dobles-sesiones-en-el-anexo": "Málaga CF",
+        "https://www.malagacf.com/noticias/regreso-al-trabajo-en-la-ultima-semana-de-2026": "Málaga CF",
+        "https://alicanteplaza.es/alicanteplaza/deportesalicante/coudet-sube-las-revoluciones-del-elche-cf": "Alicante Plaza – Óscar Manteca",
+        "https://www.vivirenelche.com/2026/12/29/la-aficion-del-elche-cf-conoce-de-cerca-a-coudet-en-el-entrenamiento-solidario-del-martinez-valero/": "Vivir en Elche"
+      },
+      "region": "Svet",
+      "social_description": "Malaga je 29.12. objavila da je Ramón predviđen za artroskopiju kolena, dok još šest igrača nije bilo u punom trenažnom procesu. Konačna postava nije potvrđena.",
+      "latest_update": {
+        "title": "Malaga – Elče: izostanci Malage i povratnici kod novog trenera Elčea",
+        "summary": "Malaga je 29.12. objavila da je Ramón predviđen za artroskopiju kolena, dok još šest igrača nije bilo u punom trenažnom procesu. Konačna postava nije potvrđena.",
+        "source_url": "https://www.malagacf.com/noticias/primera-de-dos-dobles-sesiones-en-el-anexo",
+        "source_published_at": "2026-12-29"
+      }
+    },
+    {
+      "id": "si-5c6620b52f62f708",
+      "fixture_id": 564801,
+      "home": "Santander",
+      "away": "Athletic",
+      "league": "La Liga",
+      "kickoff": "2027-01-03T17:30:00+00:00",
+      "title": "Santander – Atletik Bilbao: kadrovski problemi oba tima, Pitarch u grupi",
+      "published_at": "2026-12-30T17:31:51.299Z",
+      "updated_at": "2026-12-30T17:31:51.299Z",
+      "statements": [],
+      "information": [
+        {
+          "kind": "club",
+          "label": "Novo pojačanje",
+          "subject": "Thiago Pitarch",
+          "summary": "Santander je 29.12. potvrdio dolazak veziste Thiaga Pitarcha na pozajmicu iz Reala i njegov prvi trening sa ekipom. Registracija i nastup protiv Atletika nisu potvrđeni.",
+          "source_url": "https://www.realracingclub.es/noticias/segunda-sesion-para-el-racing-en-las-instalaciones-nando-yosu9",
+          "source_published_date": "2026-12-29",
+          "evidence_id": "editorial-564801-pitarch-20261229"
+        },
+        {
+          "kind": "injury",
+          "label": "Povrede i izostanci",
+          "subject": "Pablo Ramón, Andrés, Maguette, Pablo García",
+          "summary": "Santander 29.12. navodi da su četvorica povređenih i dalje trenirala odvojeno uz stručnjaka za oporavak. Njihov nastup nije potvrđen.",
+          "source_url": "https://www.realracingclub.es/noticias/segunda-sesion-para-el-racing-en-las-instalaciones-nando-yosu9",
+          "source_published_date": "2026-12-29",
+          "evidence_id": "editorial-564801-racing-injuries-20261229"
+        },
+        {
+          "kind": "injury",
+          "label": "Povrede i suspenzije",
+          "subject": "Iñaki Williams, Guruzeta, Prados, Yeray, Laporte, Gerenabarrena, Ruiz de Galarreta",
+          "summary": "Izveštač AS-a Alfonso Herrán je 30.12. sa treninga Atletika izvestio da Williams odslužuje suspenziju, dok navedenih šest igrača zbog fizičkih tegoba nije učestvovalo. Konačna dostupnost za nedelju još nije potvrđena.",
+          "source_url": "https://as.com/futbol/terzic-abre-la-puerta-de-san-mames-f202612-n/",
+          "source_published_at": "2026-12-30T11:20:10Z",
+          "evidence_id": "editorial-564801-athletic-20261230"
+        }
+      ],
+      "analysis": null,
+      "sources": {
+        "https://www.football-data.org/": "Football data provided by the Football-Data.org API",
+        "https://www.realracingclub.es/noticias/segunda-sesion-para-el-racing-en-las-instalaciones-nando-yosu9": "Real Racing Club",
+        "https://as.com/futbol/terzic-abre-la-puerta-de-san-mames-f202612-n/": "AS – Alfonso Herrán"
+      },
+      "region": "Svet",
+      "social_description": "Santander je 29.12. potvrdio dolazak veziste Thiaga Pitarcha na pozajmicu iz Reala i njegov prvi trening sa ekipom. Registracija i nastup protiv Atletika nisu potvrđeni.",
+      "latest_update": {
+        "title": "Santander – Atletik Bilbao: kadrovski problemi oba tima, Pitarch u grupi",
+        "summary": "Izveštač AS-a Alfonso Herrán je 30.12. sa treninga Atletika izvestio da Williams odslužuje suspenziju, dok navedenih šest igrača zbog fizičkih tegoba nije učestvovalo. Konačna dostupnost za nedelju još nije potvrđena.",
+        "source_url": "https://as.com/futbol/terzic-abre-la-puerta-de-san-mames-f202612-n/",
+        "source_published_at": "2026-12-30T11:20:10Z"
+      }
+    },
+    {
       "id": "si-fc314736b14e573e",
       "fixture_id": 558472,
       "home": "Parma",

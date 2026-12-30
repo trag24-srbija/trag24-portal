@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "entries": {
+    "2026-12-30": {
+      "date": "2026-12-30",
+      "created_at": "2026-12-30T08:00:38.932Z",
+      "odds_checked_at": "2026-12-30T07:54:00Z",
+      "odds_source": "Mozzart Sport, pregled kvota",
+      "odds_source_url": "https://www.mozzartsport.com/specijal/raspored",
+      "model": "TRAG-24-2.0",
+      "example_stake_rsd": 10000,
+      "picks": [
+        {
+          "id": "si-56d10817c13428eb",
+          "match": "Fulam – Arsenal",
+          "kickoff": "2026-12-30T19:30:00+00:00",
+          "outcome": "2",
+          "probability": 0.5900647212866129,
+          "odds": 1.55,
+          "fixed": true,
+          "forecast_at": "2026-12-28T00:30:15.840897+00:00"
+        },
+        {
+          "id": "si-3c39b2536cc46635",
+          "match": "Njukasl – Notingem Forest",
+          "kickoff": "2026-12-30T19:30:00+00:00",
+          "outcome": "1",
+          "probability": 0.522508311498893,
+          "odds": 2.1,
+          "fixed": true,
+          "forecast_at": "2026-12-28T00:30:15.840897+00:00"
+        },
+        {
+          "id": "si-d2a68132db531d97",
+          "match": "Koventri – Brentford",
+          "kickoff": "2026-12-30T19:30:00+00:00",
+          "outcome": "2",
+          "probability": 0.5085939334390003,
+          "odds": 1.8,
+          "fixed": false,
+          "forecast_at": "2026-12-28T00:30:15.840897+00:00"
+        },
+        {
+          "id": "si-f9832aacaf6cc6c2",
+          "match": "Ipsvič – Čelsi",
+          "kickoff": "2026-12-30T20:15:00+00:00",
+          "outcome": "2",
+          "probability": 0.4979260751364723,
+          "odds": 1.7,
+          "fixed": false,
+          "forecast_at": "2026-12-28T00:30:15.840897+00:00"
+        },
+        {
+          "id": "si-b4acd1de4943b1a4",
+          "match": "Aston Vila – Liverpul",
+          "kickoff": "2026-12-30T20:15:00+00:00",
+          "outcome": "1",
+          "probability": 0.4673338222572231,
+          "odds": 2.6,
+          "fixed": false,
+          "forecast_at": "2026-12-28T00:30:15.840897+00:00"
+        },
+        {
+          "id": "si-0f66146d9000f617",
+          "match": "Mančester junajted – Sanderlend",
+          "kickoff": "2026-12-30T19:30:00+00:00",
+          "outcome": "1",
+          "probability": 0.4127706993445317,
+          "odds": 1.63,
+          "fixed": false,
+          "forecast_at": "2026-12-28T00:30:15.840897+00:00"
+        },
+        {
+          "id": "si-0cd25eb917bc02fe",
+          "match": "Kristal Palas – Bornmut",
+          "kickoff": "2026-12-30T19:30:00+00:00",
+          "outcome": "2",
+          "probability": 0.39866704364163014,
+          "odds": 2.05,
+          "fixed": false,
+          "forecast_at": "2026-12-28T00:30:15.840897+00:00"
+        }
+      ]
+    }
+  }
+}

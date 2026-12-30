@@ -1,6 +1,51 @@
 {
   "matches": [
     {
+      "id": "si-43d9a7aa095fd161",
+      "fixture_id": 559591,
+      "home": "Paris FC",
+      "away": "Le Havre",
+      "league": "Liga 1",
+      "kickoff": "2027-01-03T16:15:00+00:00",
+      "title": "Pariz FC – Avr: čvrsta odbrana domaćina i značaj početka utakmice",
+      "published_at": "2026-12-30T19:01:45.055Z",
+      "updated_at": "2026-12-30T19:01:45.055Z",
+      "statements": [],
+      "information": [
+        {
+          "kind": "club",
+          "label": "Odbrambeni učinak",
+          "subject": "Paris FC i Le Havre",
+          "summary": "Pariz FC je u predmeč statističkoj najavi 30.12. naveo 41 protivnički šut u okvir gola i pet primljenih golova pre poluvremena ove ligaške sezone, dok je Avr primio pet golova u prvih 15 minuta. To su dosadašnji pokazatelji, ne garantovani ishod.",
+          "source_url": "https://parisfc.fr/equipe-pro/paris-fc-le-havre-j15-les-5-stats-a-connaitre-avant-le-match/",
+          "source_published_date": "2026-12-30",
+          "evidence_id": "editorial-559591-defense-20261230"
+        },
+        {
+          "kind": "tactics",
+          "label": "Statistika igre",
+          "subject": "Maxime Lopez i Diego Coppola",
+          "summary": "Klupski podaci navode 1.172 uspešna dodavanja Maximea Lopeza i 1.059 Diega Coppole u tekućoj sezoni Lige 1. Konačan sastav za Avr nije potvrđen.",
+          "source_url": "https://parisfc.fr/equipe-pro/paris-fc-le-havre-j15-les-5-stats-a-connaitre-avant-le-match/",
+          "source_published_date": "2026-12-30",
+          "evidence_id": "editorial-559591-passing-20261230"
+        }
+      ],
+      "analysis": null,
+      "sources": {
+        "https://www.football-data.org/": "Football data provided by the Football-Data.org API",
+        "https://parisfc.fr/equipe-pro/paris-fc-le-havre-j15-les-5-stats-a-connaitre-avant-le-match/": "Paris FC"
+      },
+      "region": "Svet",
+      "social_description": "Pariz FC je u predmeč statističkoj najavi 30.12. naveo 41 protivnički šut u okvir gola i pet primljenih golova pre poluvremena ove ligaške sezone, dok je Avr primio pet golova u prvih 15 minuta. To su dosadašnji pokazatelji, ne garantovani ishod.",
+      "latest_update": {
+        "title": "Pariz FC – Avr: čvrsta odbrana domaćina i značaj početka utakmice",
+        "summary": "Pariz FC je u predmeč statističkoj najavi 30.12. naveo 41 protivnički šut u okvir gola i pet primljenih golova pre poluvremena ove ligaške sezone, dok je Avr primio pet golova u prvih 15 minuta. To su dosadašnji pokazatelji, ne garantovani ishod.",
+        "source_url": "https://parisfc.fr/equipe-pro/paris-fc-le-havre-j15-les-5-stats-a-connaitre-avant-le-match/",
+        "source_published_at": "2026-12-30"
+      }
+    },
+    {
       "id": "si-3d18f36582ddd2ce",
       "fixture_id": 564798,
       "home": "Real Madrid",

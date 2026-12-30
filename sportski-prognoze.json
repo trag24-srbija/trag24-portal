@@ -3338,7 +3338,7 @@
       },
       "player_context": {
         "version": 1,
-        "checked_at": "2026-12-30T11:00:06.118Z",
+        "checked_at": "2026-12-30T14:29:17.862Z",
         "players": [
           {
             "player": "Jack Rudoni",
@@ -3387,6 +3387,46 @@
             "source_url": "https://www.premierleague.com/en/news/4809268",
             "source_published_at": "2026-12-29",
             "assessment": "Doprinos odbrani uz mogućnost golova iz prekida; početna postava za Koventri nije potvrđena."
+          },
+          {
+            "player": "Igor Thiago",
+            "team": "Brentford",
+            "role": "Centralni napadač",
+            "availability": "Start nepotvrđen",
+            "metrics": [
+              {
+                "label": "Ligaški golovi do 26.12. pre utakmice sa Ipsvičem",
+                "value": 3
+              },
+              {
+                "label": "Velike šanse do 26.12. pre utakmice sa Ipsvičem",
+                "value": 12
+              }
+            ],
+            "source_url": "https://www.premierleague.com/en/news/4803735",
+            "source_published_at": "2026-12-26",
+            "assessment": "Realizacija ispod broja velikih prilika; izvodi penale prema ligi. Protiv Ipsviča nije postigao gol; ne pretvaramo stariji uzorak u svežu statistiku."
+          },
+          {
+            "player": "Dango Ouattara",
+            "team": "Brentford",
+            "role": "Krilo / napadač",
+            "availability": "Start nepotvrđen",
+            "metrics": [
+              {
+                "label": "Golovi u pet kola pre 26.12.",
+                "value": 2,
+                "denominator": 5
+              },
+              {
+                "label": "Asistencije u pet kola pre 26.12.",
+                "value": 4,
+                "denominator": 5
+              }
+            ],
+            "source_url": "https://www.premierleague.com/en/news/4803735",
+            "source_published_at": "2026-12-26",
+            "assessment": "Važan doprinos kreaciji i realizaciji u ranijem uzorku; proveriti ulogu i eventualni izostanak u konačnom sastavu."
           }
         ]
       }

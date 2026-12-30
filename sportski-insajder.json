@@ -1,6 +1,74 @@
 {
   "matches": [
     {
+      "id": "si-e7c0b878fed97175",
+      "fixture_id": 564806,
+      "home": "Villarreal",
+      "away": "Sevilla FC",
+      "league": "La Liga",
+      "kickoff": "2027-01-03T13:00:00+00:00",
+      "title": "Viljareal – Sevilja: promene u sastavima i dve suspenzije",
+      "published_at": "2026-12-30T13:01:54.791Z",
+      "statements": [],
+      "information": [
+        {
+          "kind": "club",
+          "label": "Promene u sastavu",
+          "subject": "Ilyes Hamache",
+          "summary": "Viljareal je 28.12. zvanično objavio dolazak krilnog napadača Ilyesa Hamachea iz Cambuura. Istog dana odradio je prvi trening; njegova registracija i nastup protiv Sevilje još nisu potvrđeni.",
+          "source_url": "https://villarrealcf.es/es/la-aficion-disfruta-de-sus-idolos-y-da-la-bienvenida-a-hamache/",
+          "source_published_date": "2026-12-28",
+          "evidence_id": "editorial-564806-hamache-training-20261228"
+        },
+        {
+          "kind": "club",
+          "label": "Promene u sastavu",
+          "subject": "Ilias Akhomach",
+          "summary": "Viljareal je 29.12. potvrdio dogovor o pozajmici Iliasa Akhomacha Valensiji, uz obavezni otkup na kraju sezone.",
+          "source_url": "https://villarrealcf.es/es/ilias-akhomach-cedido-al-valencia-cf/",
+          "source_published_date": "2026-12-29",
+          "evidence_id": "editorial-564806-akhomach-transfer-20261229"
+        },
+        {
+          "kind": "injury",
+          "label": "Suspenzije",
+          "subject": "Santi Comesaña i Lucien Agoumé",
+          "summary": "RFEF je 23.12. izrekao Comesañi i Agouméu po jednu utakmicu suspenzije zbog akumuliranih opomena. AS je 30.12. ponovo potvrdio izostanak Agouméa, dok predmeč pregled FútbolFantasy od 30.12. navodi obe suspenzije za ovaj duel.",
+          "source_url": "https://www.futbolfantasy.com/laliga/noticias/158673-posibles-alineaciones-y-previa-fantasy-del-villarreal-sevilla",
+          "source_published_at": "2026-12-30T00:36:00Z",
+          "evidence_id": "editorial-564806-suspensions-20261230"
+        },
+        {
+          "kind": "injury",
+          "label": "Povratak i izostanci",
+          "subject": "Sevilja: Miguel Sierra, Fofana, Marcao",
+          "summary": "Novinar AS-a José María López je 30.12. izvestio da su Sierra, Fofana i Marcao 29.12. trenirali bez problema, dok Carmona, Alfon i Peque ostaju van grupe. Njihov nastup protiv Viljareala nije potvrđen.",
+          "source_url": "https://as.com/futbol/primera/luis-garcia-tiene-a-toda-la-tropa-a-su-disposicion-f202612-n/",
+          "source_published_at": "2026-12-30T00:40:27Z",
+          "evidence_id": "editorial-564806-sevilla-training-20261230"
+        }
+      ],
+      "analysis": null,
+      "sources": {
+        "https://www.football-data.org/": "Football data provided by the Football-Data.org API",
+        "https://rfef.es/sites/default/files/sanciones/Primera_Division_J17.pdf?cb=22e14655#page=2": "RFEF",
+        "https://as.com/futbol/la-vida-sin-agoume-f202612-n/": "AS",
+        "https://villarrealcf.es/es/la-aficion-disfruta-de-sus-idolos-y-da-la-bienvenida-a-hamache/": "Villarreal CF",
+        "https://villarrealcf.es/es/ilias-akhomach-cedido-al-valencia-cf/": "Villarreal CF",
+        "https://www.futbolfantasy.com/laliga/noticias/158673-posibles-alineaciones-y-previa-fantasy-del-villarreal-sevilla": "FútbolFantasy",
+        "https://as.com/futbol/primera/luis-garcia-tiene-a-toda-la-tropa-a-su-disposicion-f202612-n/": "AS"
+      },
+      "region": "Svet",
+      "social_description": "Pred duel Viljareala i Sevilje 3.1. potvrđene su promene u kadru domaćina i suspenzije Comesañe i Agouméa. Konačni sastavi još nisu poznati.",
+      "updated_at": "2026-12-30T13:01:54.791Z",
+      "latest_update": {
+        "title": "Sevilja: novi izveštaj o povratnicima na trening",
+        "summary": "Novinar AS-a José María López je 30.12. izvestio da su Sierra, Fofana i Marcao 29.12. trenirali bez problema, dok Carmona, Alfon i Peque ostaju van grupe. Njihov nastup protiv Viljareala nije potvrđen.",
+        "source_url": "https://as.com/futbol/primera/luis-garcia-tiene-a-toda-la-tropa-a-su-disposicion-f202612-n/",
+        "source_published_at": "2026-12-30T00:40:27Z"
+      }
+    },
+    {
       "id": "si-4caf74998a62cdcb7",
       "fixture_id": 558476,
       "home": "Inter",

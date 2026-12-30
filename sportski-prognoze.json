@@ -3712,15 +3712,25 @@
         "generated_at": "2026-12-29T20:30:24.525955+00:00"
       },
       "pre_match_review": {
-        "checked_at": "2026-12-29T20:31:02.761Z",
+        "checked_at": "2026-12-30T02:31:02.818Z",
         "facts": [
           {
             "summary": "Barselona je 29.12. potvrdila povratak Yamala grupnom treningu posle gotovo mesec dana pauze; Joan García trenirao je sa zaštitnom maskom posle preloma nosa. Start nije potvrđen.",
             "url": "https://www.fcbarcelona.es/es/noticias/4628984/el-minuto-a-minuto-del-entrenamiento-solidario-a-puerta-abierta",
             "published_at": "2026-12-29"
+          },
+          {
+            "summary": "U izveštajima novinara Mundo Deportiva i AS-a 29.12. zabeleženo je da De Jong i Christensen zbog povreda nisu trenirali sa ekipom; njihov nastup nije potvrđen.",
+            "url": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261229/1004267885/ausencias-novedades-barca-sesion-puerta-abierta.html?facet=amp",
+            "published_at": "2026-12-29"
+          },
+          {
+            "summary": "Roger Hinojo je 28.12. u klupskom intervjuu naglasio niz od sedam utakmica u kojima Espanyol osvaja bodove i dobru odbranu.",
+            "url": "https://www.rcdespanyol.com/es/noticia/comenzar-el-ano-con-una-victoria/21231",
+            "published_at": "2026-12-28T13:00:47Z"
           }
         ],
-        "assessment": "Model koristi potvrđene ligaške rezultate do 2026-12-21. Barselona ima statističku prednost (0.96 : 2.5 očekivanih golova), ali lokalni derbi, duža pauza i nepotvrđen sastav povećavaju neizvesnost. Povratak Yamala i Garcíe je pozitivan signal, bez kalibrisanog brojčanog uticaja. Napredna statistika šuteva i potvrđeni sastavi još nisu dostupni."
+        "assessment": "Model koristi potvrđene ligaške rezultate do 2026-12-21. Barselona ima statističku prednost (0.96 : 2.5 očekivanih golova), ali lokalni derbi, duža pauza i nepotvrđen sastav povećavaju neizvesnost. Povratak Yamala i Garcíe je pozitivan signal, bez kalibrisanog brojčanog uticaja. Napredna statistika šuteva i potvrđeni sastavi još nisu dostupni. Izostanak De Jonga i Christensena sa treninga i Hinojova ocena dobrog odbrambenog niza domaćina predstavljaju protivargumente; sastavi i brojčani uticaj ostaju nepotvrđeni."
       }
     },
     "si-2ab91bb41c14b14d": {

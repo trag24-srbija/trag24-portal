@@ -6545,7 +6545,7 @@
   "fixture_schedule": {
     "version": 1,
     "source": "Football data provided by the Football-Data.org API",
-    "generated_at": "2026-12-30T15:29:55.260232+00:00",
+    "generated_at": "2026-12-30T16:30:09.485698+00:00",
     "fixtures": [
       {
         "id": 560712,
@@ -7046,6 +7046,49 @@
         ],
         "away_keys": [
           "getafe"
+        ]
+      },
+      {
+        "id": 559591,
+        "league": "Liga 1",
+        "kickoff": "2027-01-03T16:15:00+00:00",
+        "home": "Paris FC",
+        "away": "Le Havre",
+        "home_keys": [
+          "paris"
+        ],
+        "away_keys": [
+          "le havre"
+        ]
+      },
+      {
+        "id": 559593,
+        "league": "Liga 1",
+        "kickoff": "2027-01-03T16:15:00+00:00",
+        "home": "Lille",
+        "away": "Strasbourg",
+        "home_keys": [
+          "lille",
+          "lille osc"
+        ],
+        "away_keys": [
+          "rc strasbourg alsace",
+          "strasbourg"
+        ]
+      },
+      {
+        "id": 560731,
+        "league": "Premijer liga",
+        "kickoff": "2027-01-03T16:30:00+00:00",
+        "home": "Man City",
+        "away": "Tottenham",
+        "home_keys": [
+          "man city",
+          "manchester city"
+        ],
+        "away_keys": [
+          "tottenham",
+          "tottenham hotspur"
         ]
       }
     ]

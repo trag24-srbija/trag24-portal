@@ -1300,15 +1300,6 @@
       ],
       "information": [
         {
-          "kind": "injury",
-          "label": "Povrede i izostanci",
-          "subject": "Anton Stach / Brenden Aaronson",
-          "summary": "Stach 30.12. nije trenirao po preporuci medicinskog tima; Farke najavljuje kontrolu minutaže naredne dve nedelje. Aaronson se i dalje oporavlja od povrede stopala. Početna postava nije potvrđena.",
-          "source_url": "https://www.leedsunited.com/en/news/late-calls-to-be-made-admits-daniel-farke-ahead-of-everton-clash",
-          "source_published_date": "2026-12-30",
-          "evidence_id": "editorial-560724-farke-everton-20261230-availability"
-        },
-        {
           "kind": "lineup_expected",
           "label": "Očekivani sastav",
           "subject": "Leeds United",
@@ -1325,6 +1316,15 @@
           "source_url": "https://www.sportsmole.co.uk/football/leeds-united/relegation-battle/predicted-lineups/grealish-barry-decisions-how-everton-could-line-up-vs-leeds_612105.html",
           "source_published_at": "2026-12-30T15:30:00+00:00",
           "evidence_id": "2165e3d08697cf09"
+        },
+        {
+          "kind": "injury",
+          "label": "Povrede i izostanci",
+          "subject": "Anton Stach / Brenden Aaronson",
+          "summary": "Stach 30.12. nije trenirao po preporuci medicinskog tima; Farke najavljuje kontrolu minutaže naredne dve nedelje. Aaronson se i dalje oporavlja od povrede stopala. Početna postava nije potvrđena.",
+          "source_url": "https://www.leedsunited.com/en/news/late-calls-to-be-made-admits-daniel-farke-ahead-of-everton-clash",
+          "source_published_date": "2026-12-30",
+          "evidence_id": "editorial-560724-farke-everton-20261230-availability"
         },
         {
           "kind": "club",
@@ -4577,7 +4577,7 @@
     }
   ],
   "ai_check": {
-    "fingerprint": "b8ecc8f3153e6007906bafcf1b1feed046d4a3635e18a16dfe7f2dc4c8b58f03",
-    "checked_at": "2026-12-30T22:14:43+00:00"
+    "fingerprint": "b76a3d131297c709b8d56f203c12645f946f81a2008162061bc9701dbfdc27d6",
+    "checked_at": "2026-12-30T23:04:13+00:00"
   }
 }

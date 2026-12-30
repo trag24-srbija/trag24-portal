@@ -1049,7 +1049,8 @@
         "https://uk.sports.yahoo.com/news/oliver-glasner-fires-nottingham-forest-104656758.html": "The Northern Echo / Yahoo Sports",
         "https://www.nottinghamforest.co.uk/news/2026/december/29/glasner-ready-for--intense--newcastle-test/": "Nottingham Forest FC",
         "https://www.thetimes.com/sport/football/article/newcastle-st-james-park-home-away-form-premier-league-l2kkhrh5m": "The Times",
-        "https://www.premierleague.com/en/news/4803781/key-talking-points-from-saturdays-matches": "Premier League"
+        "https://www.premierleague.com/en/news/4803781/key-talking-points-from-saturdays-matches": "Premier League",
+        "https://www.newcastleunited.com/en/news/man-city-h-team-news-26-27": "Newcastle United – zvanični sastav"
       },
       "home": "Newcastle",
       "away": "Nottingham",
@@ -1057,6 +1058,15 @@
       "kickoff": "2026-12-30T19:30:00+00:00",
       "published_at": "2026-12-27T21:27:32.830Z",
       "information": [
+        {
+          "kind": "club",
+          "label": "Povratak posle suspenzije",
+          "subject": "Yoane Wissa / Dan Burn",
+          "summary": "Njukasl je 26.12. potvrdio da je kapiten Dan Burn bio spreman za meč sa Sitijem, dok je Yoane Wissa propustio taj duel zbog suspenzije. Odslužio je kaznu od jedne utakmice; sastav protiv Foresta još nije potvrđen.",
+          "source_url": "https://www.newcastleunited.com/en/news/man-city-h-team-news-26-27",
+          "source_published_date": "2026-12-26",
+          "evidence_id": "editorial-560715-wissa-burn-20261226"
+        },
         {
           "kind": "club",
           "label": "Forma i statistika",
@@ -1244,6 +1254,15 @@
       "information": [
         {
           "kind": "injury",
+          "label": "Zvanična klupska najava",
+          "subject": "Benjamin Lecomte / Ryan Sessegnon / Josh King / Oscar Bobb",
+          "summary": "Fulam je 29.12. u zvaničnoj najavi potvrdio da Lecomte, Sessegnon, King i Bobb ostaju van ekipe za Arsenal; Charles i Robinson ponovo mogu da konkurišu posle suspenzija. Najava Fulama očekuje oporavak Bukaya Sake početkom 2027, ali konačni sastavi nisu potvrđeni.",
+          "source_url": "https://www.fulhamfc.com/news/2026/december/29/matchday-preview-arsenal/",
+          "source_published_date": "2026-12-29",
+          "evidence_id": "editorial-560712-fulham-official-absences-20261229"
+        },
+        {
+          "kind": "injury",
           "label": "Povrede i izostanci",
           "subject": "Arsenal",
           "summary": "Arsenal je dobio značajan podsticaj u vidu oporavka igrača pre meča sa Fulhamom.",
@@ -1322,7 +1341,8 @@
         "https://www.sportsmole.co.uk/football/fulham/news/under-pressure-arbeloa-insists-he-can-change-fulhams-fortunes-ahead-of-arsenal-clash_612045.html": "Sports Mole",
         "https://www.sportsmole.co.uk/football/arsenal/injury-news/news/pictured-arsenal-star-trains-in-major-injury-boost-before-fulham_612034.html": "Sports Mole",
         "https://www.aol.co.uk/articles/arsenal-injury-boost-confirmed-training-162224000.html": "Ryan Taylor / AOL",
-        "https://www.aol.co.uk/articles/every-word-mikel-arteta-said-223000000.html": "Tom Canton – Football London / AOL"
+        "https://www.aol.co.uk/articles/every-word-mikel-arteta-said-223000000.html": "Tom Canton – Football London / AOL",
+        "https://www.fulhamfc.com/news/2026/december/29/matchday-preview-arsenal/": "Fulham FC – zvanična najava"
       },
       "region": "Svet",
       "social_description": "Álvaro Arbeloa je posle poraza Fulama od Brajtona 0:4, 26.12, poručio da brojni izostanci nisu opravdanje za lošu igru. Najavio je da pripreme za Arsenal počinju narednog dana i da očekuje reakciju ekipe na terenu.",
@@ -1639,6 +1659,15 @@
       ],
       "information": [
         {
+          "kind": "injury",
+          "label": "Povrede i izostanci",
+          "subject": "João Pedro",
+          "summary": "Novinar Jack Rosser izvestio je 28.12. da snimanje kolena João Pedra nije pokazalo ozbiljno oštećenje. Čelsi još nije potvrdio njegov nastup protiv Ipsviča; reč je o medijskom izveštaju, ne zvaničnoj medicinskoj potvrdi kluba.",
+          "source_url": "https://www.thesun.co.uk/sport/41535501/joao-pedro-chelsea-injury-scan-xabi-alonso-coventry-ipswich/",
+          "source_published_at": "2026-12-28T20:20:37Z",
+          "evidence_id": "editorial-560718-pedro-scan-20261228"
+        },
+        {
           "kind": "club",
           "label": "Stanje sastava",
           "subject": "Cole Palmer / Maxence Lacroix",
@@ -1660,7 +1689,8 @@
         "https://www.fantasyfootballscout.co.uk/2026/12/29/fpl-gameweek-18-team-news-tuesdays-live-injury-updates": "Fantasy Football Scout",
         "https://www.chelseafc.com/en/news/article/match-report-coventry-city-1-3-chelsea": "Chelsea FC",
         "https://t.twtd.co.uk/ipswich-town-news/53503/aluko-emersonn-available-for-chelsea-clash": "TWTD",
-        "https://www.sportsmole.co.uk/football/chelsea/injury-news/news/alonso-reveals-another-chelsea-injury-blow-ahead-of-ipswich-game_612023.html": "Sports Mole"
+        "https://www.sportsmole.co.uk/football/chelsea/injury-news/news/alonso-reveals-another-chelsea-injury-blow-ahead-of-ipswich-game_612023.html": "Sports Mole",
+        "https://www.thesun.co.uk/sport/41535501/joao-pedro-chelsea-injury-scan-xabi-alonso-coventry-ipswich/": "The Sun / Jack Rosser"
       },
       "region": "Svet",
       "social_description": "Xabi Alonso je 26.12. objasnio da će se Emmanuel Emegha oporavljati još nekoliko nedelja, uz redovne procene stanja. Povratak očekuje kasnije u januaru ili februaru, pa napadač prema toj proceni neće biti spreman za gostovanje Ipsviču 30.12.",

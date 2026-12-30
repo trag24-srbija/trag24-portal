@@ -328,21 +328,43 @@
           "source_url": "https://ligue1.com/fr/articles/l1_article_6216-reprise-ou-et-quand-regarder-la-j15-ligue-1-2026-2027",
           "source_published_at": "2026-12-28T10:13:00Z",
           "evidence_id": "editorial-559592-ligue1-context-20261228"
+        },
+        {
+          "kind": "club",
+          "label": "Promena u klubu",
+          "subject": "Formose Mendy",
+          "summary": "Lorijen je 28.12. zvanično objavio da je štoper Formose Mendy pozajmljen Anžeu do kraja sezone.",
+          "source_url": "https://www.fclorient.bzh/formose-mendy-prete-au-angers-sco/",
+          "source_published_date": "2026-12-28",
+          "evidence_id": "editorial-559592-mendy-loan-20261228"
+        },
+        {
+          "kind": "injury",
+          "label": "Povrede, povratak i izostanci",
+          "subject": "Nathaniel Adjei / Ibrahima Baldé / Isak Jensen",
+          "summary": "Novinar Clément Poulet (Ouest-France) izvestio je 28.12. u 13:00 da su Adjei i Jensen trenirali s ekipom, dok je Baldé izostao i prema izveštaju neće igrati protiv Oksera. Isti novinar je 29.12. potvrdio da nije bilo novih izostanaka na treningu. Početni sastav nije potvrđen.",
+          "source_url": "https://www.ouest-france.fr/sport/football/fc-lorient/fc-lorient-trois-joueurs-absents-a-la-reprise-dont-un-attaquant-forfait-pour-la-reception-dauxerre-et-un-defenseur-sur-le-depart-60be0cde-02af-11f2-a58a-82dd8596aa49",
+          "source_published_at": "2026-12-28T12:00:00Z",
+          "evidence_id": "editorial-559592-adjei-balde-20261228"
         }
       ],
       "analysis": null,
       "sources": {
         "https://ligue1.com/fr/articles/l1_article_6216-reprise-ou-et-quand-regarder-la-j15-ligue-1-2026-2027": "Ligue 1 – zvanična najava",
-        "https://www.football-data.org/": "Football data provided by the Football-Data.org API"
+        "https://www.football-data.org/": "Football data provided by the Football-Data.org API",
+        "https://www.fclorient.bzh/formose-mendy-prete-au-angers-sco/": "FC Lorient – zvanično saopštenje",
+        "https://angers-sco.fr/formose-mendy-est-noirblanc/": "Angers SCO – zvanično saopštenje",
+        "https://www.ouest-france.fr/sport/football/fc-lorient/fc-lorient-trois-joueurs-absents-a-la-reprise-dont-un-attaquant-forfait-pour-la-reception-dauxerre-et-un-defenseur-sur-le-depart-60be0cde-02af-11f2-a58a-82dd8596aa49": "Ouest-France – Clément Poulet",
+        "https://www.ouest-france.fr/sport/football/fc-lorient/fc-lorient-pas-dabsence-majeure-a-lentrainement-des-merlus-a-quatre-jours-de-la-reception-de-laj-auxerre-159df080-037b-11f2-9efb-48a3d252f214": "Ouest-France – izveštaj 29.12."
       },
       "region": "Svet",
       "social_description": "Prema zvaničnoj najavi lige, Lorijen je primio 11 golova i osam puta sačuvao mrežu u prvih 14 kola. Okser, 16. na tabeli, nema pobedu na sedam uzastopnih susreta i poslednja dva su završena nerešeno.",
-      "updated_at": "2026-12-29T20:30:04.596Z",
+      "updated_at": "2026-12-30T05:29:53.878Z",
       "latest_update": {
-        "title": "Lorijen – Okser: domaćin ima najbolju odbranu lige",
-        "summary": "Prema zvaničnoj najavi lige, Lorijen je primio 11 golova i osam puta sačuvao mrežu u prvih 14 kola. Okser, 16. na tabeli, nema pobedu na sedam uzastopnih susreta i poslednja dva su završena nerešeno.",
-        "source_url": "https://ligue1.com/fr/articles/l1_article_6216-reprise-ou-et-quand-regarder-la-j15-ligue-1-2026-2027",
-        "source_published_at": "2026-12-28T10:13:00Z"
+        "title": "Lorijen – Okser: Adjei ponovo trenira, Baldé izostaje",
+        "summary": "Novinar Clément Poulet (Ouest-France) izvestio je 28.12. u 13:00 da su Adjei i Jensen trenirali s ekipom, dok je Baldé izostao i prema izveštaju neće igrati protiv Oksera. Isti novinar je 29.12. potvrdio da nije bilo novih izostanaka na treningu. Početni sastav nije potvrđen.",
+        "source_url": "https://www.ouest-france.fr/sport/football/fc-lorient/fc-lorient-trois-joueurs-absents-a-la-reprise-dont-un-attaquant-forfait-pour-la-reception-dauxerre-et-un-defenseur-sur-le-depart-60be0cde-02af-11f2-a58a-82dd8596aa49",
+        "source_published_at": "2026-12-28T12:00:00Z"
       }
     },
     {
@@ -400,12 +422,23 @@
           "source_url": "https://ligue1.com/fr/articles/l1_article_6216-reprise-ou-et-quand-regarder-la-j15-ligue-1-2026-2027",
           "source_published_at": "2026-12-28T10:13:00Z",
           "evidence_id": "editorial-559589-ligue1-context-20261228"
+        },
+        {
+          "kind": "club",
+          "label": "Promena u klubu",
+          "subject": "Formose Mendy",
+          "summary": "Anže i Lorijen su 28.12. zvanično objavili da je štoper Formose Mendy prešao u Anže na pozajmicu do kraja sezone. Njegova registracija i nastup protiv Tuluza još nisu potvrđeni.",
+          "source_url": "https://angers-sco.fr/formose-mendy-est-noirblanc/",
+          "source_published_date": "2026-12-28",
+          "evidence_id": "editorial-559589-mendy-loan-20261228"
         }
       ],
       "analysis": null,
       "sources": {
         "https://ligue1.com/fr/articles/l1_article_6216-reprise-ou-et-quand-regarder-la-j15-ligue-1-2026-2027": "Ligue 1 – zvanična najava",
-        "https://www.football-data.org/": "Football data provided by the Football-Data.org API"
+        "https://www.football-data.org/": "Football data provided by the Football-Data.org API",
+        "https://angers-sco.fr/formose-mendy-est-noirblanc/": "Angers SCO – zvanično saopštenje",
+        "https://www.fclorient.bzh/formose-mendy-prete-au-angers-sco/": "FC Lorient – zvanično saopštenje"
       },
       "region": "Svet",
       "social_description": "U zvaničnoj najavi 15. kola navodi se da je Tuluz na poslednjih pet domaćih ligaških mečeva poražen samo od PSŽ-a. Anže, pretposlednji na tabeli, dolazi posle pobede.",

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "reviewed_at": "2026-12-27T21:32:18.873Z",
+  "reviewed_at": "2026-12-30T06:31:54.148Z",
   "matches": {
     "si-a89132b4fea6ea2c": {
       "kickoff": "2026-12-26T12:30:00+00:00",
@@ -199,6 +199,83 @@
         {
           "name": "Guardian – sastavi i tok meča",
           "url": "https://www.theguardian.com/football/live/2026/dec/27/crystal-palace-v-arsenal-premier-league-live"
+        }
+      ]
+    },
+    "si-bba54bce3e864c92": {
+      "kickoff": "2026-12-29T19:30:00+00:00",
+      "score": [
+        0,
+        5
+      ],
+      "summary": "Objavljena prognoza 1:0 za Hal (42,3% za pobedu domaćina), a Lids je pobedio 5:0; domaćin je dao jedan gol manje, gost pet više od predloga. Pre meča su bili poznati izostanci McBurnieja i više defanzivaca Hala, suspenzije, povratak Ampadua i Okafora u start Lidsa i podatak da je Hal u tri domaća duela sačuvao mrežu uprkos 5,70 protivničkih xG; model je više vrednovao dotadašnje rezultate nego te nekalibrisane signale. Lids je poveo iz penala, na poluvremenu imao 3:0, a povratnik Stach sa klupe postigao dva gola; Jakirović je posle meča ukazao na slabu energiju i kadrovske probleme. Za proveru modela: testirati dostupnost igrača, stvaranje i dozvoljavanje šansi umesto samo primljenih golova, kao i neizvesnost u zgusnutom rasporedu.",
+      "factors": [
+        "Izostanci i povratnici poznati pre meča",
+        "Prethodni xG ukazivao na ranjivost Hala",
+        "Rani penal i realizacija Lidsa"
+      ],
+      "sources": [
+        {
+          "name": "Leeds United – zvanični izveštaj",
+          "url": "https://www.leedsunited.com/en/news/five-star-whites-finish-2026-with-ruthless-win-over-hull-city"
+        },
+        {
+          "name": "Leeds United – najava i prethodni xG",
+          "url": "https://www.leedsunited.com/en/news/farke-on-hull-city-data-defiance-and-leeds-uniteds-big-challenge-in-derby"
+        },
+        {
+          "name": "Press Association – izjava Jakirovića",
+          "url": "https://uk.irishnews.com/sport/soccer/sergej-jakirovic-admits-hull-were-far-below-required-level-in-leeds-hammering-LTDK6MY46FJXPJSITALY224AKU/"
+        }
+      ]
+    },
+    "si-6679e06f4a2e33fe": {
+      "kickoff": "2026-12-29T19:30:00+00:00",
+      "score": [
+        1,
+        1
+      ],
+      "summary": "Objavljeno 0:1 za Brajton (47,1% za pobedu gosta); završeno 1:1, uz jedan gol domaćina više, dok je odvojeni globalno najverovatniji pojedinačni rezultat 1:1 (12,9%) bio pogođen, ali nije ulazio u tri objavljena predloga. Pre meča bio je poznat povratak Marmousha u start Totenhema i izostanak Dunka i Mitome; pred sam meč Brajton je potvrdio i manju povredu Boscaglija, koji nije bio posebno zabeležen u premeč proceni. Marmoush je pogodio u četvrtom minutu, Kostoulas izjednačio nakon brzo izvedenog slobodnog udarca, a u nastavku su Totenhemovi pokušaji završavali na okviru gola; Hürzeler je priznao pad intenziteta i greške u posedu. Za proveru modela: efekat potvrđene postave, razlika u intenzitetu i kalibracija verovatnoće remija.",
+      "factors": [
+        "Povratak Marmousha u početni sastav",
+        "Izostanci u odbrani Brajtona",
+        "Pad intenziteta i propuštene prilike"
+      ],
+      "sources": [
+        {
+          "name": "Tottenham Hotspur – zvanični izveštaj",
+          "url": "https://www.tottenhamhotspur.com/news/1272376/spurs-vs-brighton-match-report"
+        },
+        {
+          "name": "Brighton – Hürzeler posle utakmice",
+          "url": "https://www.brightonandhovealbion.com/media-article/hurzeler-we-showed-character-to-earn-a-point"
+        },
+        {
+          "name": "Brighton – izjava pred utakmicu o Boscagliju",
+          "url": "https://www.brightonandhovealbion.com/media-article/hurzeler-we-have-the-belief-and-confidence-to-win-december-2026"
+        }
+      ]
+    },
+    "si-4eb69a2d9fe6b7b0": {
+      "kickoff": "2026-12-29T20:15:00+00:00",
+      "score": [
+        0,
+        0
+      ],
+      "summary": "Objavljena prognoza 1:2 za Siti (49,9% za pobedu gosta), a meč je završen 0:0; promašaj je jedan gol domaćina i dva gola gosta. Pre meča su bile poznate četiri promene u postavi Sitija, uključujući Rullija umesto Donnarumme, i promena Evertonovog napada, ali njihov uticaj nije numerički kalibrisan; oba tima imala su tri dana odmora. Evertonova kompaktna odbrana ograničila je šanse, Tarkowski je sprečio Haalandov pogodak na gol-liniji, a Rulli je odbranio uzastopne pokušaje Georgea i Alcaraza i sačuvao mrežu. Za proveru modela: testirati efikasnost protiv niskog bloka, kvalitet šansi, promene golmana i rotaciju, bez zaključka da su same po sebi uzrok promašaja.",
+      "factors": [
+        "Promene sastava i golmana poznate pre meča",
+        "Organizovana odbrana Evertona",
+        "Neiskorišćene prilike i odbrane"
+      ],
+      "sources": [
+        {
+          "name": "Manchester City – zvanični izveštaj i reakcije",
+          "url": "https://live.mancity.com/news/mens/everton-v-city-29-december-2026-63934169"
+        },
+        {
+          "name": "Manchester City – potvrđeni sastav",
+          "url": "https://live.mancity.com/news/mens/everton-v-city-team-news-december-29-63934163"
         }
       ]
     }

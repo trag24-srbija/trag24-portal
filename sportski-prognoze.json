@@ -3698,7 +3698,7 @@
       },
       "player_context": {
         "version": 1,
-        "checked_at": "2026-12-30T11:00:06.118Z",
+        "checked_at": "2026-12-30T15:31:17.951Z",
         "players": [
           {
             "player": "Harvey Barnes",
@@ -3760,6 +3760,93 @@
             "source_url": "https://www.premierleague.com/en/news/4809268",
             "source_published_at": "2026-12-29",
             "assessment": "Po zvaničnoj analizi lige oba pokazatelja su najbolja u ekipi na domaćem terenu. Dodatak ranijoj evidenciji golova i asistencija."
+          },
+          {
+            "player": "Dan Ndoye",
+            "team": "Nottingham",
+            "role": "krilni napadač",
+            "availability": "Startovao 27.12; sastav za Njukasl nije potvrđen.",
+            "metrics": [
+              {
+                "label": "Uzastopni mečevi sa golom pre Junajteda",
+                "value": 2
+              },
+              {
+                "label": "Šutevi u okvir protiv Junajteda, najmanje",
+                "value": 1
+              }
+            ],
+            "source_url": "https://www.nottinghamforest.co.uk/news/2026/december/27/man-utd-report/",
+            "source_published_at": "2026-12-27",
+            "assessment": "Rano je proverio golmana Junajteda posle dva prethodna meča sa golom; konkretan napadački signal, bez procene broja golova protiv Njukasla."
+          },
+          {
+            "player": "Liam Delap",
+            "team": "Nottingham",
+            "role": "centralni napadač",
+            "availability": "Startovao 27.12; novi sastav nije potvrđen.",
+            "metrics": [
+              {
+                "label": "Odbranjeni udarci glavom protiv Junajteda, najmanje",
+                "value": 1
+              },
+              {
+                "label": "Šutevi van okvira protiv Junajteda, najmanje",
+                "value": 1
+              }
+            ],
+            "source_url": "https://www.nottinghamforest.co.uk/news/2026/december/27/man-utd-report/",
+            "source_published_at": "2026-12-27",
+            "assessment": "Došao je do šansi i u vazduhu; realizacija prethodnog meča bila je neuspešna. Izveštaj nije potpuna statistika."
+          },
+          {
+            "player": "Morgan Gibbs-White",
+            "team": "Nottingham",
+            "role": "ofanzivni vezni",
+            "availability": "Kapiten i starter 27.12; novi start nije potvrđen.",
+            "metrics": [
+              {
+                "label": "Udarci blokirani na gol-liniji protiv Junajteda",
+                "value": 1
+              },
+              {
+                "label": "Šutevi van okvira protiv Junajteda, najmanje",
+                "value": 1
+              }
+            ],
+            "source_url": "https://www.nottinghamforest.co.uk/news/2026/december/27/man-utd-report/",
+            "source_published_at": "2026-12-27",
+            "assessment": "Došao je do konkretne prilike nakon Delapovog udarca; završnica je ostala bez gola. Ne znači da će naredna šansa biti realizovana."
+          },
+          {
+            "player": "Murillo",
+            "team": "Nottingham",
+            "role": "centralni odbrambeni",
+            "availability": "Vratio se u početnu postavu 27.12 posle suspenzije; sastav za Njukasl nije potvrđen.",
+            "metrics": [
+              {
+                "label": "Start protiv Junajteda",
+                "value": 1
+              }
+            ],
+            "source_url": "https://www.nottinghamforest.co.uk/news/2026/december/27/team-news--murillo-restored-to-starting-xi/",
+            "source_published_at": "2026-12-27",
+            "assessment": "Povratak u centralnu odbranu povećava izbor trenera; ne predstavlja dokaz numeričkog poboljšanja odbrane."
+          },
+          {
+            "player": "Matz Sels",
+            "team": "Nottingham",
+            "role": "golman",
+            "availability": "Startovao 27.12; sastav za Njukasl nije potvrđen.",
+            "metrics": [
+              {
+                "label": "Start protiv Junajteda",
+                "value": 1
+              }
+            ],
+            "source_url": "https://www.nottinghamforest.co.uk/news/2026/december/27/team-news--murillo-restored-to-starting-xi/",
+            "source_published_at": "2026-12-27",
+            "assessment": "Klub navodi da je do tog meča počeo svaku utakmicu sezone; kontinuitet na golu, bez pretpostavke o narednoj postavi."
           }
         ]
       }

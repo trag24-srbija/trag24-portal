@@ -4180,6 +4180,474 @@
         ],
         "assessment": "Lacio je bez poraza u sezoni; serija pokazuje stabilnost, ali pauza i utakmica na gostovanju ostavljaju neizvesnost. Sastavi, izostanci i napredni podaci nisu potvrđeni."
       }
+    },
+    "si-653c7a3c746985f5": {
+      "home": "Brighton Hove",
+      "away": "Man United",
+      "league": "Premijer liga",
+      "kickoff": "2027-01-02T12:30:00+00:00",
+      "first_forecast": {
+        "version": "TRAG-24-1.0",
+        "score": [
+          2,
+          0
+        ],
+        "model_version": "TRAG-24-2.0",
+        "score_correlation": -0.02836469834157168,
+        "baseline_score": [
+          2,
+          0
+        ],
+        "baseline_expected_goals": [
+          2.03,
+          0.92
+        ],
+        "expected_goals": [
+          2.41,
+          0.79
+        ],
+        "data_through": "2026-12-29",
+        "home_recent_goals": [
+          2.2,
+          0.4
+        ],
+        "away_recent_goals": [
+          1.8,
+          1.6
+        ],
+        "context": {
+          "version": 1,
+          "home": {
+            "played": 18,
+            "points_per_game": 1.89,
+            "last_five": [
+              "N",
+              "P",
+              "P",
+              "P",
+              "N"
+            ],
+            "scored_per_game": 2.06,
+            "conceded_per_game": 0.67,
+            "days_since_competition_match": 4
+          },
+          "away": {
+            "played": 17,
+            "points_per_game": 0.82,
+            "last_five": [
+              "I",
+              "P",
+              "I",
+              "I",
+              "P"
+            ],
+            "scored_per_game": 1.35,
+            "conceded_per_game": 2.06,
+            "days_since_competition_match": 6
+          },
+          "head_to_head_count": 0,
+          "last_head_to_head": null,
+          "scope": "same_competition_current_season"
+        },
+        "source": "Football data provided by the Football-Data.org API",
+        "source_url": "https://www.football-data.org/",
+        "generated_at": "2026-12-30T00:00:31.564338+00:00"
+      },
+      "last_forecast": {
+        "version": "TRAG-24-1.0",
+        "score": [
+          2,
+          0
+        ],
+        "model_version": "TRAG-24-2.0",
+        "score_correlation": -0.02836469834157168,
+        "baseline_score": [
+          2,
+          0
+        ],
+        "baseline_expected_goals": [
+          2.03,
+          0.92
+        ],
+        "expected_goals": [
+          2.41,
+          0.79
+        ],
+        "data_through": "2026-12-29",
+        "home_recent_goals": [
+          2.2,
+          0.4
+        ],
+        "away_recent_goals": [
+          1.8,
+          1.6
+        ],
+        "context": {
+          "version": 1,
+          "home": {
+            "played": 18,
+            "points_per_game": 1.89,
+            "last_five": [
+              "N",
+              "P",
+              "P",
+              "P",
+              "N"
+            ],
+            "scored_per_game": 2.06,
+            "conceded_per_game": 0.67,
+            "days_since_competition_match": 4
+          },
+          "away": {
+            "played": 17,
+            "points_per_game": 0.82,
+            "last_five": [
+              "I",
+              "P",
+              "I",
+              "I",
+              "P"
+            ],
+            "scored_per_game": 1.35,
+            "conceded_per_game": 2.06,
+            "days_since_competition_match": 6
+          },
+          "head_to_head_count": 0,
+          "last_head_to_head": null,
+          "scope": "same_competition_current_season"
+        },
+        "source": "Football data provided by the Football-Data.org API",
+        "source_url": "https://www.football-data.org/",
+        "generated_at": "2026-12-30T00:00:31.564338+00:00"
+      },
+      "pre_match_review": {
+        "checked_at": "2026-12-30T00:00:31.564338+00:00",
+        "facts": [
+          {
+            "summary": "Fabian Hürzeler je 29.12. pred prethodnim mečem s Totenhemom potvrdio manju povredu važnog defanzivca Oliviera Boscaglija; zamenio ga je Jaouen Hadjam. Nastup Boscaglija protiv Mančester junajteda 2. januara još nije potvrđen.",
+            "url": "https://www.brightonandhovealbion.com/media-article/hurzeler-we-have-the-belief-and-confidence-to-win-december-2026",
+            "published_at": "2026-12-29T18:45:00Z"
+          }
+        ],
+        "assessment": "Brajton je 29.12. remizirao 1:1 sa Totenhemom, uz promenu u odbrani zbog povrede Boscaglija. Junajted tek igra meč 30.12. pa prognozu ponovo proveriti kada rezultat bude potvrđen. Konačni sastavi, povratak Boscaglija i uporedivi xG/šutevi još nisu dostupni; promenu brojčane procene zbog povrede ne izmišljamo."
+      }
+    },
+    "si-a6af212f42fa44af": {
+      "home": "Leeds United",
+      "away": "Everton",
+      "league": "Premijer liga",
+      "kickoff": "2027-01-01T20:00:00+00:00",
+      "first_forecast": {
+        "version": "TRAG-24-1.0",
+        "score": [
+          1,
+          0
+        ],
+        "model_version": "TRAG-24-2.0",
+        "score_correlation": -0.02836469834157168,
+        "baseline_score": [
+          1,
+          0
+        ],
+        "baseline_expected_goals": [
+          1.73,
+          0.79
+        ],
+        "expected_goals": [
+          1.8,
+          0.76
+        ],
+        "data_through": "2026-12-29",
+        "home_recent_goals": [
+          2,
+          0.6
+        ],
+        "away_recent_goals": [
+          0.8,
+          1.6
+        ],
+        "context": {
+          "version": 1,
+          "home": {
+            "played": 18,
+            "points_per_game": 1.67,
+            "last_five": [
+              "P",
+              "N",
+              "P",
+              "I",
+              "P"
+            ],
+            "scored_per_game": 1.5,
+            "conceded_per_game": 0.78,
+            "days_since_competition_match": 3
+          },
+          "away": {
+            "played": 18,
+            "points_per_game": 1.06,
+            "last_five": [
+              "N",
+              "I",
+              "I",
+              "I",
+              "N"
+            ],
+            "scored_per_game": 1,
+            "conceded_per_game": 1.39,
+            "days_since_competition_match": 3
+          },
+          "head_to_head_count": 0,
+          "last_head_to_head": null,
+          "scope": "same_competition_current_season"
+        },
+        "source": "Football data provided by the Football-Data.org API",
+        "source_url": "https://www.football-data.org/",
+        "generated_at": "2026-12-30T00:00:31.564338+00:00"
+      },
+      "last_forecast": {
+        "version": "TRAG-24-1.0",
+        "score": [
+          1,
+          0
+        ],
+        "model_version": "TRAG-24-2.0",
+        "score_correlation": -0.02836469834157168,
+        "baseline_score": [
+          1,
+          0
+        ],
+        "baseline_expected_goals": [
+          1.73,
+          0.79
+        ],
+        "expected_goals": [
+          1.8,
+          0.76
+        ],
+        "data_through": "2026-12-29",
+        "home_recent_goals": [
+          2,
+          0.6
+        ],
+        "away_recent_goals": [
+          0.8,
+          1.6
+        ],
+        "context": {
+          "version": 1,
+          "home": {
+            "played": 18,
+            "points_per_game": 1.67,
+            "last_five": [
+              "P",
+              "N",
+              "P",
+              "I",
+              "P"
+            ],
+            "scored_per_game": 1.5,
+            "conceded_per_game": 0.78,
+            "days_since_competition_match": 3
+          },
+          "away": {
+            "played": 18,
+            "points_per_game": 1.06,
+            "last_five": [
+              "N",
+              "I",
+              "I",
+              "I",
+              "N"
+            ],
+            "scored_per_game": 1,
+            "conceded_per_game": 1.39,
+            "days_since_competition_match": 3
+          },
+          "head_to_head_count": 0,
+          "last_head_to_head": null,
+          "scope": "same_competition_current_season"
+        },
+        "source": "Football data provided by the Football-Data.org API",
+        "source_url": "https://www.football-data.org/",
+        "generated_at": "2026-12-30T00:00:31.564338+00:00"
+      },
+      "pre_match_review": {
+        "checked_at": "2026-12-30T00:00:31.564338+00:00",
+        "facts": [
+          {
+            "summary": "Zvanični izveštaj Lidsa potvrđuje da je Anton Stach 29.12. ušao sa klupe i postigao dva gola u pobedi nad Halom 5:0, nakon izostanka protiv Aston Vile zbog povrede. Start protiv Evertona još nije potvrđen.",
+            "url": "https://www.leedsunited.com/en/news/five-star-whites-finish-2026-with-ruthless-win-over-hull-city",
+            "published_at": "2026-12-29"
+          },
+          {
+            "summary": "Lids je 29.12. pobedio Hal 5:0 u gostima i stigao do 30 bodova na 18 utakmica, prema Reutersu.",
+            "url": "https://www.reuters.com/sports/soccer/leeds-go-fourth-with-big-win-hull-brighton-draw-spurs-2026-12-29/",
+            "published_at": "2026-12-29T21:40:45Z"
+          },
+          {
+            "summary": "Zvanični sastav Lidsa protiv Hala 29.12. potvrdio je povratak Ampadua i Okafora u prvih 11, dok su Gudmundsson i Stach bili na klupi. Postava za Everton još nije potvrđena.",
+            "url": "https://www.leedsunited.com/en/news/captain-defender-and-attacker-all-return-to-daniel-farkes-side-for-hull-visit",
+            "published_at": "2026-12-29"
+          },
+          {
+            "summary": "Posle remija Evertona sa Mančester sitijem 0:0 29.12, David Moyes je za Sky pohvalio odbrambeni učinak i objasnio da je Thierna Barryja ostavio na klupi radi odmora. Alcaraz i Johnson dobili su pohvale; sastav za Lids još nije poznat.",
+            "url": "https://www.theguardian.com/football/live/2026/dec/29/everton-v-manchester-city-premier-league-live",
+            "published_at": "2026-12-29T22:44:00Z"
+          }
+        ],
+        "assessment": "Proračun uključuje oba završena meča 29.12: Lids 5:0 u Halu i Everton 0:0 protiv Sitija. Stachov povratak i dva gola sa klupe podržavaju napadačke opcije Lidsa, dok Evertonova odbrana protiv Sitija ukazuje na protivargument. Moyes je odmorio Barryja. Proveriti konačne sastave i izostanke; brojčani uticaj povratka nije kalibrisan, uporedive napredne statistike nisu dostupne."
+      }
+    },
+    "si-088d9deb4193625c": {
+      "home": "Sunderland",
+      "away": "Hull City",
+      "league": "Premijer liga",
+      "kickoff": "2027-01-02T15:00:00+00:00",
+      "first_forecast": {
+        "version": "TRAG-24-1.0",
+        "score": [
+          1,
+          1
+        ],
+        "model_version": "TRAG-24-2.0",
+        "score_correlation": -0.02836469834157168,
+        "baseline_score": [
+          1,
+          1
+        ],
+        "baseline_expected_goals": [
+          1.31,
+          1.24
+        ],
+        "expected_goals": [
+          1.23,
+          1.27
+        ],
+        "data_through": "2026-12-29",
+        "home_recent_goals": [
+          1.6,
+          1.2
+        ],
+        "away_recent_goals": [
+          1.2,
+          1.6
+        ],
+        "context": {
+          "version": 1,
+          "home": {
+            "played": 17,
+            "points_per_game": 1,
+            "last_five": [
+              "I",
+              "P",
+              "N",
+              "N",
+              "P"
+            ],
+            "scored_per_game": 0.94,
+            "conceded_per_game": 1.47,
+            "days_since_competition_match": 7
+          },
+          "away": {
+            "played": 18,
+            "points_per_game": 1.39,
+            "last_five": [
+              "P",
+              "P",
+              "I",
+              "N",
+              "I"
+            ],
+            "scored_per_game": 1.28,
+            "conceded_per_game": 1.22,
+            "days_since_competition_match": 4
+          },
+          "head_to_head_count": 0,
+          "last_head_to_head": null,
+          "scope": "same_competition_current_season"
+        },
+        "source": "Football data provided by the Football-Data.org API",
+        "source_url": "https://www.football-data.org/",
+        "generated_at": "2026-12-30T00:00:31.564338+00:00"
+      },
+      "last_forecast": {
+        "version": "TRAG-24-1.0",
+        "score": [
+          1,
+          1
+        ],
+        "model_version": "TRAG-24-2.0",
+        "score_correlation": -0.02836469834157168,
+        "baseline_score": [
+          1,
+          1
+        ],
+        "baseline_expected_goals": [
+          1.31,
+          1.24
+        ],
+        "expected_goals": [
+          1.23,
+          1.27
+        ],
+        "data_through": "2026-12-29",
+        "home_recent_goals": [
+          1.6,
+          1.2
+        ],
+        "away_recent_goals": [
+          1.2,
+          1.6
+        ],
+        "context": {
+          "version": 1,
+          "home": {
+            "played": 17,
+            "points_per_game": 1,
+            "last_five": [
+              "I",
+              "P",
+              "N",
+              "N",
+              "P"
+            ],
+            "scored_per_game": 0.94,
+            "conceded_per_game": 1.47,
+            "days_since_competition_match": 7
+          },
+          "away": {
+            "played": 18,
+            "points_per_game": 1.39,
+            "last_five": [
+              "P",
+              "P",
+              "I",
+              "N",
+              "I"
+            ],
+            "scored_per_game": 1.28,
+            "conceded_per_game": 1.22,
+            "days_since_competition_match": 4
+          },
+          "head_to_head_count": 0,
+          "last_head_to_head": null,
+          "scope": "same_competition_current_season"
+        },
+        "source": "Football data provided by the Football-Data.org API",
+        "source_url": "https://www.football-data.org/",
+        "generated_at": "2026-12-30T00:00:31.564338+00:00"
+      },
+      "pre_match_review": {
+        "checked_at": "2026-12-30T00:00:31.564338+00:00",
+        "facts": [
+          {
+            "summary": "Posle poraza Hala od Lidsa 0:5 29.12, Sergej Jakirović je ocenio da je ekipi nedostajalo energije i intenziteta i da su kadrovski problemi otežali pripremu. To je osvrt na prethodnu utakmicu, a ne potvrda sastava za gostovanje Sanderlendu.",
+            "url": "https://www.expressandstar.com/uk-sports/sergej-jakirovic-admits-hull-were-far-below-required-level-in-leeds-hammering-9531505",
+            "published_at": "2026-12-29T22:55:00Z"
+          }
+        ],
+        "assessment": "Hal je 29.12. ubedljivo izgubio od Lidsa, uz brojne kadrovske probleme i nizak intenzitet prema Jakiroviću. Sanderlend tek igra 30.12. pa ponoviti proračun posle potvrde tog ishoda. Proveriti koji će se igrači Hala oporaviti i konačne sastave; napredne statistike i brojčani uticaj izostanaka nisu pouzdano dostupni."
+      }
     }
   },
   "fixture_schedule": {

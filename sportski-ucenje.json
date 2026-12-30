@@ -767,10 +767,22 @@
           "https://www.wearehullcity.co.uk/news/2026/december/26/holden-post-liverpool-h-pleased-with-second-half-response/",
           "https://www.wearehullcity.co.uk/news/2026/december/18/match-preview-manchester-city-a/"
         ],
-        "post_match_tags": [],
-        "post_match_sources": [],
-        "post_match_factors": [],
-        "review_verified": false,
+        "post_match_tags": [
+          "povratak",
+          "povreda_izostanak",
+          "realizacija"
+        ],
+        "post_match_sources": [
+          "https://www.leedsunited.com/en/news/five-star-whites-finish-2026-with-ruthless-win-over-hull-city",
+          "https://www.leedsunited.com/en/news/farke-on-hull-city-data-defiance-and-leeds-uniteds-big-challenge-in-derby",
+          "https://uk.irishnews.com/sport/soccer/sergej-jakirovic-admits-hull-were-far-below-required-level-in-leeds-hammering-LTDK6MY46FJXPJSITALY224AKU/"
+        ],
+        "post_match_factors": [
+          "Izostanci i povratnici poznati pre meča",
+          "Prethodni xG ukazivao na ranjivost Hala",
+          "Rani penal i realizacija Lidsa"
+        ],
+        "review_verified": true,
         "note": "Oznake se zasnivaju na dokumentovanim tekstovima, nisu dokaz uzroka niti koeficijenti modela."
       }
     },
@@ -846,10 +858,23 @@
           "https://www.tottenhamhotspur.com/news/1272248/spurs-1-0-bournemouth-every-word-of-robertos-post-match-press-conference",
           "https://www.tottenhamhotspur.com/news/1272309/spurs-vs-brighton-every-word-of-robertos-pre-match-press-conference"
         ],
-        "post_match_tags": [],
-        "post_match_sources": [],
-        "post_match_factors": [],
-        "review_verified": false,
+        "post_match_tags": [
+          "odbrana",
+          "povratak",
+          "povreda_izostanak",
+          "sastav"
+        ],
+        "post_match_sources": [
+          "https://www.tottenhamhotspur.com/news/1272376/spurs-vs-brighton-match-report",
+          "https://www.brightonandhovealbion.com/media-article/hurzeler-we-showed-character-to-earn-a-point",
+          "https://www.brightonandhovealbion.com/media-article/hurzeler-we-have-the-belief-and-confidence-to-win-december-2026"
+        ],
+        "post_match_factors": [
+          "Povratak Marmousha u početni sastav",
+          "Izostanci u odbrani Brajtona",
+          "Pad intenziteta i propuštene prilike"
+        ],
+        "review_verified": true,
         "note": "Oznake se zasnivaju na dokumentovanim tekstovima, nisu dokaz uzroka niti koeficijenti modela."
       }
     },
@@ -923,10 +948,22 @@
           "https://www.premierleague.com/en/news/4806175/moyes-reaction-to-sunderland-loss",
           "https://www.premierleague.com/en/news/4809279/on-demand-moyes-man-city-pre-match-press-conference"
         ],
-        "post_match_tags": [],
-        "post_match_sources": [],
-        "post_match_factors": [],
-        "review_verified": false,
+        "post_match_tags": [
+          "forma",
+          "golman",
+          "odbrana",
+          "sastav"
+        ],
+        "post_match_sources": [
+          "https://live.mancity.com/news/mens/everton-v-city-29-december-2026-63934169",
+          "https://live.mancity.com/news/mens/everton-v-city-team-news-december-29-63934163"
+        ],
+        "post_match_factors": [
+          "Promene sastava i golmana poznate pre meča",
+          "Organizovana odbrana Evertona",
+          "Neiskorišćene prilike i odbrane"
+        ],
+        "review_verified": true,
         "note": "Oznake se zasnivaju na dokumentovanim tekstovima, nisu dokaz uzroka niti koeficijenti modela."
       }
     }

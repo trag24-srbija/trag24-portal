@@ -49,6 +49,24 @@ class SportCardTests(unittest.TestCase):
                 img.verify()
         self.assertEqual(len(urls), 2)
 
+    def test_legacy_inter_fixture_guid_is_preserved_in_feed(self):
+        row = dict(self.rows[0], id="si-4caf74998a62cdcb7", fixture_id=558476,
+                   title="Inter – Sasuolo: Dimarco povređen, nastup neizvestan",
+                   league="Serija A")
+        with patch.object(insider, "ROOT", self.root):
+            items = ET.fromstring(insider.render_feed([row], self.now)).findall("./channel/item")
+        self.assertEqual(len(items), 1)
+        self.assertEqual(items[0].findtext("guid"), row["id"])
+        self.assertTrue(items[0].findtext("link").endswith("#" + row["id"]))
+        path = self.root / items[0].find("enclosure").get("url").removeprefix(insider.BASE)
+        with Image.open(path) as image:
+            self.assertEqual(image.size, (1080, 1080))
+            image.verify()
+        for invalid in (dict(row, fixture_id=1), dict(row, id="si-4caf74998a62cdcb8"),
+                        dict(row, id="../unsafe")):
+            with self.assertRaises(ValueError):
+                render_card(invalid, self.root)
+
     def test_missing_art_is_not_logo(self):
         (self.root / "assets/rubrike/sport.webp").unlink()
         with patch.object(insider, "ROOT", self.root):

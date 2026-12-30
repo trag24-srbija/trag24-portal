@@ -1917,33 +1917,490 @@
         "review_verified": true,
         "note": "Oznake se zasnivaju na dokumentovanim tekstovima, nisu dokaz uzroka niti koeficijenti modela."
       }
+    },
+    "si-f9832aacaf6cc6c2": {
+      "id": "si-f9832aacaf6cc6c2",
+      "league": "Premijer liga",
+      "home": "Ipswich Town",
+      "away": "Chelsea",
+      "kickoff": "2026-12-30T20:15:00+00:00",
+      "forecast_generated_at": "2026-12-28T00:30:15.840897+00:00",
+      "model_version": "TRAG-24-2.0",
+      "data_through": "2026-12-27",
+      "official_history": true,
+      "actual_score": [
+        0,
+        4
+      ],
+      "result_source": "https://www.football-data.org/",
+      "forecast_source": "https://www.football-data.org/",
+      "published_score": [
+        1,
+        2
+      ],
+      "published_top3": [
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "expected_goals": [
+        1.27,
+        1.81
+      ],
+      "outcome_probabilities": [
+        0.26580942710564626,
+        0.23626449775788141,
+        0.4979260751364723
+      ],
+      "main_outcome": 2,
+      "balanced": false,
+      "actual_outcome": 2,
+      "exact_hit": false,
+      "top3_hit": false,
+      "outcome_hit": true,
+      "goal_residual": [
+        -1.27,
+        2.19
+      ],
+      "score_error": [
+        -1,
+        2
+      ],
+      "context": {
+        "player_context": {
+          "version": 1,
+          "checked_at": "2026-12-30T19:14:48.010Z",
+          "players": [
+            {
+              "player": "João Pedro",
+              "team": "Chelsea",
+              "role": "Napadač",
+              "availability": "Neizvestan",
+              "assessment": "Različiti protivnici, sastavi i mali uzorak; ne može se izvesti uzročni koeficijent.",
+              "source_url": "https://www.premierleague.com/en/news/4809284/ten-key-questions-for-matchweek-18-fixtures-including-aston-villa-v-liverpool",
+              "source_published_at": "2026-12-28",
+              "metrics": [
+                {
+                  "label": "Pobede kada je starter",
+                  "value": 5,
+                  "denominator": 7
+                },
+                {
+                  "label": "Pobede kada nije starter",
+                  "value": 3,
+                  "denominator": 10
+                }
+              ]
+            },
+            {
+              "player": "Morgan Rogers",
+              "team": "Chelsea",
+              "role": "Ofanzivni vezni / napad",
+              "availability": "Početni sastav još nije potvrđen",
+              "assessment": "Najviše minuta u Čelsiju ove ligaške sezone; njegov doprinos ulasku u kazneni prostor bitan je u odnosu na defanzivne duele Ipsviča.",
+              "source_url": "https://www.chelseafc.com/en/news/article/ipswich-vs-chelsea-key-statistics-and-facts",
+              "source_published_at": "2026-12-29",
+              "metrics": [
+                {
+                  "label": "Minuta u ligi",
+                  "value": 1513
+                },
+                {
+                  "label": "Golovi u ligi",
+                  "value": 6
+                },
+                {
+                  "label": "Asistencije u ligi",
+                  "value": 3
+                },
+                {
+                  "label": "Dodiri u protivničkom kaznenom prostoru",
+                  "value": 96
+                },
+                {
+                  "label": "Dobijeni dueli",
+                  "value": 104
+                }
+              ]
+            },
+            {
+              "player": "Cole Palmer",
+              "team": "Chelsea",
+              "role": "Ofanzivni vezni",
+              "availability": "Početni sastav još nije potvrđen",
+              "assessment": "Doprinos kreiranju napada; start zavisi od zvanične postave.",
+              "source_url": "https://www.chelseafc.com/en/news/article/ipswich-vs-chelsea-key-statistics-and-facts",
+              "source_published_at": "2026-12-29",
+              "metrics": [
+                {
+                  "label": "Minuta u ligi",
+                  "value": 1440
+                },
+                {
+                  "label": "Golovi u ligi",
+                  "value": 4
+                },
+                {
+                  "label": "Asistencije u ligi",
+                  "value": 4
+                },
+                {
+                  "label": "Dodiri u protivničkom kaznenom prostoru",
+                  "value": 71
+                }
+              ]
+            },
+            {
+              "player": "Issa Diop",
+              "team": "Ipswich Town",
+              "role": "Centralni odbrambeni",
+              "availability": "Početni sastav još nije potvrđen",
+              "assessment": "Klupska statistika ističe presretanja kao pokazatelj odbrambenog doprinosa, ali ne meri samostalno kvalitet odbrane.",
+              "source_url": "https://www.chelseafc.com/en/news/article/ipswich-vs-chelsea-key-statistics-and-facts",
+              "source_published_at": "2026-12-29",
+              "metrics": [
+                {
+                  "label": "Minuta u ligi",
+                  "value": 1485
+                },
+                {
+                  "label": "Presretanja",
+                  "value": 31
+                }
+              ]
+            },
+            {
+              "player": "Dara O’Shea",
+              "team": "Ipswich Town",
+              "role": "Centralni odbrambeni",
+              "availability": "Početni sastav još nije potvrđen",
+              "assessment": "Važan duel-igrač u dosadašnjim utakmicama; konačan sastav nije objavljen.",
+              "source_url": "https://www.chelseafc.com/en/news/article/ipswich-vs-chelsea-key-statistics-and-facts",
+              "source_published_at": "2026-12-29",
+              "metrics": [
+                {
+                  "label": "Minuta u ligi",
+                  "value": 1530
+                },
+                {
+                  "label": "Dobijeni dueli",
+                  "value": 107
+                },
+                {
+                  "label": "Presretanja",
+                  "value": 23
+                }
+              ]
+            },
+            {
+              "player": "João Pedro",
+              "team": "Chelsea",
+              "role": "Napadač",
+              "availability": "Početni sastav još nije potvrđen",
+              "assessment": "Potencijal napada je visok kada nastupa, ali njegov oporavak kolena i start još nisu potvrđeni.",
+              "source_url": "https://www.chelseafc.com/en/news/article/ipswich-vs-chelsea-key-statistics-and-facts",
+              "source_published_at": "2026-12-29",
+              "metrics": [
+                {
+                  "label": "Golovi u ligi",
+                  "value": 8
+                },
+                {
+                  "label": "Asistencije u ligi",
+                  "value": 3
+                },
+                {
+                  "label": "Minuta po golu ili asistenciji",
+                  "value": 56
+                }
+              ]
+            }
+          ]
+        },
+        "pre_match_tags": [
+          "kartoni",
+          "podaci",
+          "povratak",
+          "povreda_izostanak",
+          "sastav"
+        ],
+        "pre_match_sources": [
+          "https://www.chelseafc.com/en/news/article/xabi-alonso-updates-on-marco-palestra-reece-james-and-jorrel-hato",
+          "https://www.chelseafc.com/en/news/article/xabi-alonso-on-a-solid-serious-and-very-professional-win-at-coventry",
+          "https://www.thesun.co.uk/sport/41535501/joao-pedro-chelsea-injury-scan-xabi-alonso-coventry-ipswich/",
+          "https://t.twtd.co.uk/ipswich-town-news/53489/aluko-until-im-told-otherwise-ill-be-preparing-for-chelsea",
+          "https://www.chelseafc.com/en/news/article/confirmed-chelsea-line-up-vs-coventry-city-271226",
+          "https://t.twtd.co.uk/ipswich-town-news/53503/aluko-emersonn-available-for-chelsea-clash"
+        ],
+        "post_match_tags": [
+          "prekidi",
+          "realizacija"
+        ],
+        "post_match_sources": [
+          "https://www.chelseafc.com/en/news/article/match-report-ipswich-town-0-4-chelsea",
+          "https://www.chelseafc.com/en/news/article/confirmed-chelsea-line-up-vs-ipswich-town-301226"
+        ],
+        "post_match_factors": [
+          "Slaba realizacija Ipsviča poznata pre meča",
+          "Dva gola Caiceda iz prekida",
+          "Pogodak João Pedra sa klupe"
+        ],
+        "review_verified": true,
+        "note": "Oznake se zasnivaju na dokumentovanim tekstovima, nisu dokaz uzroka niti koeficijenti modela."
+      }
+    },
+    "si-b4acd1de4943b1a4": {
+      "id": "si-b4acd1de4943b1a4",
+      "league": "Premijer liga",
+      "home": "Aston Villa",
+      "away": "Liverpool",
+      "kickoff": "2026-12-30T20:15:00+00:00",
+      "forecast_generated_at": "2026-12-28T00:30:15.840897+00:00",
+      "model_version": "TRAG-24-2.0",
+      "data_through": "2026-12-27",
+      "official_history": true,
+      "actual_score": [
+        2,
+        5
+      ],
+      "result_source": "https://www.football-data.org/",
+      "forecast_source": "https://www.football-data.org/",
+      "published_score": [
+        1,
+        0
+      ],
+      "published_top3": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "expected_goals": [
+        1.58,
+        1.16
+      ],
+      "outcome_probabilities": [
+        0.4673338222572231,
+        0.25625925310719005,
+        0.2764069246355869
+      ],
+      "main_outcome": 0,
+      "balanced": false,
+      "actual_outcome": 2,
+      "exact_hit": false,
+      "top3_hit": false,
+      "outcome_hit": false,
+      "goal_residual": [
+        0.41999999999999993,
+        3.84
+      ],
+      "score_error": [
+        1,
+        5
+      ],
+      "context": {
+        "player_context": {
+          "version": 1,
+          "checked_at": "2026-12-30T19:14:48.010Z",
+          "players": [
+            {
+              "player": "Nicolas Jackson",
+              "team": "Aston Villa",
+              "role": "Napadač",
+              "availability": "Sastav nepotvrđen",
+              "assessment": "Realizacija domaćina; proveriti početnu postavu.",
+              "source_url": "https://www.liverpoolfc.com/en-us/news/the-opposition-lowdown-aston-villa",
+              "source_published_at": "2026-12-29",
+              "metrics": [
+                {
+                  "label": "Ligaški golovi ove sezone",
+                  "value": 10
+                }
+              ]
+            },
+            {
+              "player": "Johan Manzambi",
+              "team": "Aston Villa",
+              "role": "Kreator igre",
+              "availability": "Sastav nepotvrđen",
+              "assessment": "Rizik za odbranu Liverpula u završnoj trećini.",
+              "source_url": "https://www.liverpoolfc.com/en-us/news/the-opposition-lowdown-aston-villa",
+              "source_published_at": "2026-12-29",
+              "metrics": [
+                {
+                  "label": "Ligaške asistencije ove sezone",
+                  "value": 8
+                },
+                {
+                  "label": "Asistencije u poslednja 3 meča",
+                  "value": 4,
+                  "denominator": 3
+                }
+              ]
+            },
+            {
+              "player": "Florian Wirtz",
+              "team": "Liverpool",
+              "role": "Kreator igre",
+              "availability": "Sastav nepotvrđen",
+              "assessment": "Kreativni potencijal gosta; proveriti sastav.",
+              "source_url": "https://www.premierleague.com/en/news/4809284/ten-key-questions-for-matchweek-18-fixtures-including-aston-villa-v-liverpool",
+              "source_published_at": "2026-12-28",
+              "metrics": [
+                {
+                  "label": "Stvorene prilike iz otvorene igre",
+                  "value": 48
+                },
+                {
+                  "label": "Očekivane asistencije iz otvorene igre",
+                  "value": 3.6
+                }
+              ]
+            },
+            {
+              "player": "John McGinn",
+              "team": "Aston Villa",
+              "role": "Vezni / izvođenje prekida",
+              "availability": "Početni sastav još nije potvrđen",
+              "assessment": "Najviše kreiranih prilika u Vili po ovoj klupskoj najavi; prekidi su važna uloga, ali uticaj na broj golova nije kalibrisan.",
+              "source_url": "https://www.avfc.co.uk/news/2026/december/29/prematch-liverpool-fpl-preview/",
+              "source_published_at": "2026-12-29",
+              "metrics": [
+                {
+                  "label": "Golovi u ligi",
+                  "value": 2,
+                  "denominator": 17
+                },
+                {
+                  "label": "Asistencije u ligi",
+                  "value": 5,
+                  "denominator": 17
+                },
+                {
+                  "label": "Kreirane prilike",
+                  "value": 39,
+                  "denominator": 17
+                },
+                {
+                  "label": "Minuta u ligi",
+                  "value": 1331
+                }
+              ]
+            },
+            {
+              "player": "Florian Wirtz",
+              "team": "Liverpool",
+              "role": "Ofanzivni vezni",
+              "availability": "Početni sastav još nije potvrđen",
+              "assessment": "Kreativni učinak je dodatni signal za Liverpul ako bude u sastavu; prethodni klupski i ligaški podaci su kontekst, ne garancija.",
+              "source_url": "https://www.avfc.co.uk/news/2026/december/29/prematch-liverpool-fpl-preview/",
+              "source_published_at": "2026-12-29",
+              "metrics": [
+                {
+                  "label": "Golovi u ligi",
+                  "value": 3
+                },
+                {
+                  "label": "Asistencije u ligi",
+                  "value": 8
+                }
+              ]
+            },
+            {
+              "player": "Dominik Szoboszlai",
+              "team": "Liverpool",
+              "role": "Vezni / prekidi",
+              "availability": "Početni sastav još nije potvrđen",
+              "assessment": "Klupska statistika izdvaja njegov učinak iz prekida; relevantan napadački pokazatelj protiv Viline odbrane, bez numeričke korekcije.",
+              "source_url": "https://www.liverpoolfc.com/news/aston-villa-v-liverpool-pre-match-stats-to-know",
+              "source_published_at": "2026-12-29",
+              "metrics": [
+                {
+                  "label": "Asistencije iz prekida u Premijer ligi tokom 2026.",
+                  "value": 7
+                }
+              ]
+            }
+          ]
+        },
+        "pre_match_tags": [
+          "golman",
+          "kartoni",
+          "podaci",
+          "povratak",
+          "povreda_izostanak",
+          "realizacija"
+        ],
+        "pre_match_sources": [
+          "https://www.liverpoolfc.com/news/milos-kerkez-suspended-for-aston-villa-v-liverpool",
+          "https://www.theguardian.com/football/2026/dec/29/premier-league-news-mauricio-pochettino-premier-league-table-anoni-iraola-liverpool-finishing",
+          "https://www.avfc.co.uk/news/2026/december/26/prematch-villa-v-leeds-team-news/",
+          "https://www.independent.co.uk/sport/football/alysson-injury-aston-villa-leeds-b3108592.html",
+          "https://www.avfc.co.uk/news/2026/december/29/prematch-team-news-for-liverpool-encounter/",
+          "https://www.fantasyfootballscout.co.uk/2026/12/29/fpl-gameweek-18-team-news-tuesdays-live-injury-updates"
+        ],
+        "post_match_tags": [
+          "kartoni",
+          "povratak",
+          "realizacija"
+        ],
+        "post_match_sources": [
+          "https://www.liverpoolfc.com/news/aston-villa-2-5-liverpool-premier-league-match-report",
+          "https://www.avfc.co.uk/news/2026/december/30/report-aston-villa-liverpool-premier-league/",
+          "https://www.liverpoolfc.com/news/team-news-confirmed-liverpool-line-up-v-aston-villa"
+        ],
+        "post_match_factors": [
+          "Premeč povratnici Liverpula",
+          "Crveni karton Mingsa pre poluvremena",
+          "Realizacija i golovi rezervista"
+        ],
+        "review_verified": true,
+        "note": "Oznake se zasnivaju na dokumentovanim tekstovima, nisu dokaz uzroka niti koeficijenti modela."
+      }
     }
   },
   "candidates": [],
   "trials": {},
   "summary": {
-    "official_games": 11,
-    "historical_training_records": 18,
+    "official_games": 13,
+    "historical_training_records": 20,
     "official_exact_hits": 0,
     "official_top3_hits": 4,
-    "official_top3_n": 11,
-    "official_decisive_hits": 5,
-    "official_decisive_n": 11,
+    "official_top3_n": 13,
+    "official_decisive_hits": 6,
+    "official_decisive_n": 13,
     "documented_pre_match_tags_in_exact_misses": {
       "forma": 5,
-      "golman": 3,
-      "kartoni": 2,
+      "golman": 4,
+      "kartoni": 4,
       "odbrana": 4,
       "odmor": 2,
-      "podaci": 7,
-      "povratak": 8,
-      "povreda_izostanak": 8,
+      "podaci": 9,
+      "povratak": 10,
+      "povreda_izostanak": 10,
       "prekidi": 3,
-      "realizacija": 3,
+      "realizacija": 4,
       "remi": 4,
-      "sastav": 7
+      "sastav": 8
     },
-    "exact_miss_count": 11,
+    "exact_miss_count": 13,
     "train_min": 30,
     "test_min": 100,
     "cohort_limit": 120,

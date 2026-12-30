@@ -2031,6 +2031,33 @@
           }
         ],
         "assessment": "Novi proračun uključuje pobedu Čelsija 3:1 od 27.12. Ipsvič u poslednjih pet daje 0,2 i prima 2,2 gola, Čelsi 2,2 i 1,4. Model očekuje 1,27 prema 1,81 golova. Ipsvič ima četiri dana odmora, Čelsi tri. Emegha izostaje, stanje kolena João Pedra je neizvesno; nema potvrđene početne postave ili uporedivih naprednih podataka, te ne pripisujemo brojčani uticaj povratku ili povredi. Prvi ligaški meč bez primljenog gola pod privremenim trenerom Alukom i nejasan status stručnog štaba su dodatni signali neizvesnosti za procenu odbrane domaćina. Povratak Lacroixa i dostupnost Colwilla posle suspenzije proširuju odbrambene opcije Čelsija, uz povratak Palmera; nova povreda Pedra ostaje nezavisna neizvesnost. Alukova promena veznog reda i prvi meč bez primljenog gola ukazuju na moguć drugačiji taktički pristup Ipsviča; Emersonn je u međuvremenu dobio potvrdu dostupnosti; sastav za Čelsi još je neizvestan. Alonso je 27.12. objasnio da zamena Caiceda nije bila posledica prijavljene povrede; njegov nastup od početka još nije potvrđen. Medijski izveštaj Jacka Rossera od 28.12. o snimanju kolena Pedra umanjuje zabrinutost za tešku povredu, ali ne potvrđuje dostupnost ili početni sastav. Brojčana prognoza nije menjana. Dodatna odsustva Palestra, Jamesa i Hata ograničavaju širinu izbora na bokovima Čelsija. Bez brojčane korekcije; João Pedro ostaje neizvestan. Aluko je potvrdio da Emersonn ponovo može da konkuriše, dok Palacios i Furlong još nisu spremni. Oporavak proširuje napadačke opcije domaćina, ali brojčani uticaj nije kalibrisan."
+      },
+      "player_context": {
+        "version": 1,
+        "checked_at": "2026-12-30T07:18:53.940Z",
+        "players": [
+          {
+            "player": "João Pedro",
+            "team": "Chelsea",
+            "role": "Napadač",
+            "availability": "Neizvestan",
+            "metrics": [
+              {
+                "label": "Pobede kada je starter",
+                "value": 5,
+                "denominator": 7
+              },
+              {
+                "label": "Pobede kada nije starter",
+                "value": 3,
+                "denominator": 10
+              }
+            ],
+            "source_url": "https://www.premierleague.com/en/news/4809284/ten-key-questions-for-matchweek-18-fixtures-including-aston-villa-v-liverpool",
+            "source_published_at": "2026-12-28",
+            "assessment": "Različiti protivnici, sastavi i mali uzorak; ne može se izvesti uzročni koeficijent."
+          }
+        ]
       }
     },
     "si-b4acd1de4943b1a4": {
@@ -2207,6 +2234,66 @@
           }
         ],
         "assessment": "Presek je osvežen do 27.12. Vila u poslednjih pet daje 3 i prima 0,8 gola, Liverpul 1 i 1,2. Model daje nešto veću očekivanu realizaciju domaćinu, iako Liverpul ima bolji sezonski prosek bodova i odbrane. Odmor oba tima četiri dana; Kerkez i Gomes izostaju po prethodnim izvorima, konačni sastavi i stvarni xG/šutevi još nisu potvrđeni. Oporavak Goretzke i neizvestan povratak Lindelöfa dodatno utiču na procenu kadra Vile; čeka se nova potvrda. Stanje kapitenovog kolena i mogući povratak napadača Liverpula zahtevaju novu proveru sastava. Dodatni rizik je nepoznata dostupnost Alyssona (osam ligaških golova), koji nije igrao protiv Lidsa; bez potvrde njegovog povratka nema brojčane korekcije. Emeryjeva nova zvanična procena potvrđuje neizvesnost Alyssona i Lindelöfa. Araújovo pravo nastupa širi mogućnosti Liverpula u odbrani, ali ne potvrđuje njegovo mesto u sastavu; ostali oporavci ostaju neizvesni. Iraola želi poboljšanje realizacije bez smanjenja stvorenih prilika; još nema mere efekta na očekivane golove."
+      },
+      "player_context": {
+        "version": 1,
+        "checked_at": "2026-12-30T07:18:53.940Z",
+        "players": [
+          {
+            "player": "Nicolas Jackson",
+            "team": "Aston Villa",
+            "role": "Napadač",
+            "availability": "Sastav nepotvrđen",
+            "metrics": [
+              {
+                "label": "Ligaški golovi ove sezone",
+                "value": 10
+              }
+            ],
+            "source_url": "https://www.liverpoolfc.com/en-us/news/the-opposition-lowdown-aston-villa",
+            "source_published_at": "2026-12-29",
+            "assessment": "Realizacija domaćina; proveriti početnu postavu."
+          },
+          {
+            "player": "Johan Manzambi",
+            "team": "Aston Villa",
+            "role": "Kreator igre",
+            "availability": "Sastav nepotvrđen",
+            "metrics": [
+              {
+                "label": "Ligaške asistencije ove sezone",
+                "value": 8
+              },
+              {
+                "label": "Asistencije u poslednja 3 meča",
+                "value": 4,
+                "denominator": 3
+              }
+            ],
+            "source_url": "https://www.liverpoolfc.com/en-us/news/the-opposition-lowdown-aston-villa",
+            "source_published_at": "2026-12-29",
+            "assessment": "Rizik za odbranu Liverpula u završnoj trećini."
+          },
+          {
+            "player": "Florian Wirtz",
+            "team": "Liverpool",
+            "role": "Kreator igre",
+            "availability": "Sastav nepotvrđen",
+            "metrics": [
+              {
+                "label": "Stvorene prilike iz otvorene igre",
+                "value": 48
+              },
+              {
+                "label": "Očekivane asistencije iz otvorene igre",
+                "value": 3.6
+              }
+            ],
+            "source_url": "https://www.premierleague.com/en/news/4809284/ten-key-questions-for-matchweek-18-fixtures-including-aston-villa-v-liverpool",
+            "source_published_at": "2026-12-28",
+            "assessment": "Kreativni potencijal gosta; proveriti sastav."
+          }
+        ]
       }
     },
     "si-0f66146d9000f617": {

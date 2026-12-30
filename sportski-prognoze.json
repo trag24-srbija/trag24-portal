@@ -6324,7 +6324,7 @@
   "fixture_schedule": {
     "version": 1,
     "source": "Football data provided by the Football-Data.org API",
-    "generated_at": "2026-12-30T14:29:59.553763+00:00",
+    "generated_at": "2026-12-30T15:29:55.260232+00:00",
     "fixtures": [
       {
         "id": 560712,
@@ -6812,6 +6812,19 @@
         "away_keys": [
           "newcastle",
           "newcastle united"
+        ]
+      },
+      {
+        "id": 564798,
+        "league": "La Liga",
+        "kickoff": "2027-01-03T15:15:00+00:00",
+        "home": "Real Madrid",
+        "away": "Getafe",
+        "home_keys": [
+          "real madrid"
+        ],
+        "away_keys": [
+          "getafe"
         ]
       }
     ]

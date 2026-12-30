@@ -2281,7 +2281,14 @@
             "assessment": "Nije starter."
           }
         ]
-      }
+      },
+      "actual_score": [
+        0,
+        4
+      ],
+      "result_source": "https://www.football-data.org/",
+      "exact_hit": false,
+      "baseline_exact_hit": false
     },
     "si-b4acd1de4943b1a4": {
       "home": "Aston Villa",
@@ -2711,7 +2718,14 @@
             "assessment": "Nije u početnoj postavi."
           }
         ]
-      }
+      },
+      "actual_score": [
+        2,
+        5
+      ],
+      "result_source": "https://www.football-data.org/",
+      "exact_hit": false,
+      "baseline_exact_hit": false
     },
     "si-0f66146d9000f617": {
       "home": "Man United",
@@ -8842,6 +8856,990 @@
           }
         ],
         "assessment": "Procena očekuje 1,39 prema 1,29 gola na rezultatima do 20.12. Bolonja u poslednjih pet daje 1,2 i prima 0,8, Juventus 2,4 i 1; zvanični pokazatelj dozvoljenih šuteva i čiste mreže Juventusa predstavljaju protivargument blagoj prednosti domaćina. Obe ekipe imaju dužu pauzu u ligi, sastavi, kadrovske promene i uporedivi napredni podaci nisu potvrđeni. Brojčani model nije menjan."
+      }
+    },
+    "si-5683014c88f6e5d9": {
+      "home": "Brentford",
+      "away": "Crystal Palace",
+      "league": "Premijer liga",
+      "kickoff": "2027-01-02T15:00:00+00:00",
+      "first_forecast": {
+        "version": "TRAG-24-1.0",
+        "score": [
+          2,
+          0
+        ],
+        "model_version": "TRAG-24-2.0",
+        "score_correlation": -0.02836469834157168,
+        "baseline_score": [
+          1,
+          1
+        ],
+        "baseline_expected_goals": [
+          1.74,
+          1.28
+        ],
+        "expected_goals": [
+          2.13,
+          0.98
+        ],
+        "data_through": "2026-12-29",
+        "home_recent_goals": [
+          1,
+          1.2
+        ],
+        "away_recent_goals": [
+          1.8,
+          1.8
+        ],
+        "context": {
+          "version": 1,
+          "home": {
+            "played": 17,
+            "points_per_game": 1.53,
+            "last_five": [
+              "N",
+              "N",
+              "P",
+              "I",
+              "N"
+            ],
+            "scored_per_game": 1.71,
+            "conceded_per_game": 1,
+            "days_since_competition_match": 7
+          },
+          "away": {
+            "played": 17,
+            "points_per_game": 0.76,
+            "last_five": [
+              "I",
+              "N",
+              "P",
+              "N",
+              "N"
+            ],
+            "scored_per_game": 1.35,
+            "conceded_per_game": 2.29,
+            "days_since_competition_match": 6
+          },
+          "head_to_head_count": 0,
+          "last_head_to_head": null,
+          "scope": "same_competition_current_season"
+        },
+        "source": "Football data provided by the Football-Data.org API",
+        "source_url": "https://www.football-data.org/",
+        "generated_at": "2026-12-30T22:29:31.114604+00:00"
+      },
+      "last_forecast": {
+        "version": "TRAG-24-1.0",
+        "score": [
+          2,
+          0
+        ],
+        "model_version": "TRAG-24-2.0",
+        "score_correlation": -0.02836469834157168,
+        "baseline_score": [
+          1,
+          1
+        ],
+        "baseline_expected_goals": [
+          1.74,
+          1.28
+        ],
+        "expected_goals": [
+          2.13,
+          0.98
+        ],
+        "data_through": "2026-12-29",
+        "home_recent_goals": [
+          1,
+          1.2
+        ],
+        "away_recent_goals": [
+          1.8,
+          1.8
+        ],
+        "context": {
+          "version": 1,
+          "home": {
+            "played": 17,
+            "points_per_game": 1.53,
+            "last_five": [
+              "N",
+              "N",
+              "P",
+              "I",
+              "N"
+            ],
+            "scored_per_game": 1.71,
+            "conceded_per_game": 1,
+            "days_since_competition_match": 7
+          },
+          "away": {
+            "played": 17,
+            "points_per_game": 0.76,
+            "last_five": [
+              "I",
+              "N",
+              "P",
+              "N",
+              "N"
+            ],
+            "scored_per_game": 1.35,
+            "conceded_per_game": 2.29,
+            "days_since_competition_match": 6
+          },
+          "head_to_head_count": 0,
+          "last_head_to_head": null,
+          "scope": "same_competition_current_season"
+        },
+        "source": "Football data provided by the Football-Data.org API",
+        "source_url": "https://www.football-data.org/",
+        "generated_at": "2026-12-30T22:29:31.114604+00:00"
+      },
+      "pre_match_review": {
+        "checked_at": "2026-12-30T22:30:44.702Z",
+        "facts": [
+          {
+            "summary": "Brentford je 30.12. pobedio 3:1; Kelleher se vratio na gol, Schade počeo, Anthony, Thiago i Carvalho strelci.",
+            "url": "https://www.brentfordfc.com/en/news/match-reports-coventry-city-1-brentford-3-premier-league-30-12-2026",
+            "published_at": "2026-12-30"
+          },
+          {
+            "summary": "Palas je poražen 0:2, prekinut niz od šest utakmica bez poraza; Strand Larsen startovao, golovi primljeni u nastavku.",
+            "url": "https://www.cpfc.co.uk/news/match-reports/report-palace-v-bournemouth/",
+            "published_at": "2026-12-30"
+          }
+        ],
+        "assessment": "Prvi proračun očekuje 2,13 prema 0,98 gola; ligaški podaci do 2026-12-29, pre današnjih završenih mečeva. Brentford u poslednjih pet daje 1 i prima 1.2, Crystal Palace daje 1.8 i prima 1.8. Današnji izveštaji su dodatni kontekst, proračun treba osvežiti kada dnevni presek obuhvati sve potvrđene rezultate. Sastavi i uporedivi napredni pokazatelji za novi meč još nisu dostupni; nema proizvoljne brojčane korekcije."
+      }
+    },
+    "si-42d25e94154b041b": {
+      "home": "Arsenal",
+      "away": "Ipswich Town",
+      "league": "Premijer liga",
+      "kickoff": "2027-01-02T15:00:00+00:00",
+      "first_forecast": {
+        "version": "TRAG-24-1.0",
+        "score": [
+          2,
+          0
+        ],
+        "model_version": "TRAG-24-2.0",
+        "score_correlation": -0.02836469834157168,
+        "baseline_score": [
+          2,
+          0
+        ],
+        "baseline_expected_goals": [
+          2.15,
+          0.95
+        ],
+        "expected_goals": [
+          2.5,
+          0.71
+        ],
+        "data_through": "2026-12-29",
+        "home_recent_goals": [
+          2,
+          1.2
+        ],
+        "away_recent_goals": [
+          0.2,
+          2.2
+        ],
+        "context": {
+          "version": 1,
+          "home": {
+            "played": 17,
+            "points_per_game": 2.24,
+            "last_five": [
+              "N",
+              "N",
+              "P",
+              "P",
+              "N"
+            ],
+            "scored_per_game": 1.71,
+            "conceded_per_game": 0.88,
+            "days_since_competition_match": 6
+          },
+          "away": {
+            "played": 17,
+            "points_per_game": 0.76,
+            "last_five": [
+              "I",
+              "I",
+              "I",
+              "I",
+              "N"
+            ],
+            "scored_per_game": 1.06,
+            "conceded_per_game": 2.06,
+            "days_since_competition_match": 7
+          },
+          "head_to_head_count": 0,
+          "last_head_to_head": null,
+          "scope": "same_competition_current_season"
+        },
+        "source": "Football data provided by the Football-Data.org API",
+        "source_url": "https://www.football-data.org/",
+        "generated_at": "2026-12-30T22:29:31.114604+00:00"
+      },
+      "last_forecast": {
+        "version": "TRAG-24-1.0",
+        "score": [
+          2,
+          0
+        ],
+        "model_version": "TRAG-24-2.0",
+        "score_correlation": -0.02836469834157168,
+        "baseline_score": [
+          2,
+          0
+        ],
+        "baseline_expected_goals": [
+          2.15,
+          0.95
+        ],
+        "expected_goals": [
+          2.5,
+          0.71
+        ],
+        "data_through": "2026-12-29",
+        "home_recent_goals": [
+          2,
+          1.2
+        ],
+        "away_recent_goals": [
+          0.2,
+          2.2
+        ],
+        "context": {
+          "version": 1,
+          "home": {
+            "played": 17,
+            "points_per_game": 2.24,
+            "last_five": [
+              "N",
+              "N",
+              "P",
+              "P",
+              "N"
+            ],
+            "scored_per_game": 1.71,
+            "conceded_per_game": 0.88,
+            "days_since_competition_match": 6
+          },
+          "away": {
+            "played": 17,
+            "points_per_game": 0.76,
+            "last_five": [
+              "I",
+              "I",
+              "I",
+              "I",
+              "N"
+            ],
+            "scored_per_game": 1.06,
+            "conceded_per_game": 2.06,
+            "days_since_competition_match": 7
+          },
+          "head_to_head_count": 0,
+          "last_head_to_head": null,
+          "scope": "same_competition_current_season"
+        },
+        "source": "Football data provided by the Football-Data.org API",
+        "source_url": "https://www.football-data.org/",
+        "generated_at": "2026-12-30T22:29:31.114604+00:00"
+      },
+      "pre_match_review": {
+        "checked_at": "2026-12-30T22:30:44.702Z",
+        "facts": [
+          {
+            "summary": "Arsenal je 30.12. savladao Fulam 2:1 posle preokreta; Hincapié i Tzolis strelci.",
+            "url": "https://www.theguardian.com/football/live/2026/dec/30/manchester-united-v-sunderland-fulham-v-arsenal-and-more-premier-league-live",
+            "published_at": "2026-12-30"
+          },
+          {
+            "summary": "Ipsvič je 30.12. primio četiri gola protiv Čelsija; Chelsea je postizao iz prekida, domaćin nije dao gol.",
+            "url": "https://www.chelseafc.com/en/news/article/match-report-ipswich-town-0-4-chelsea",
+            "published_at": "2026-12-30"
+          }
+        ],
+        "assessment": "Prvi proračun očekuje 2,50 prema 0,71 gola; ligaški podaci do 2026-12-29, pre današnjih završenih mečeva. Arsenal u poslednjih pet daje 2 i prima 1.2, Ipswich Town daje 0.2 i prima 2.2. Današnji izveštaji su dodatni kontekst, proračun treba osvežiti kada dnevni presek obuhvati sve potvrđene rezultate. Sastavi i uporedivi napredni pokazatelji za novi meč još nisu dostupni; nema proizvoljne brojčane korekcije."
+      }
+    },
+    "si-0b25f817da4d9954": {
+      "home": "Liverpool",
+      "away": "Coventry City",
+      "league": "Premijer liga",
+      "kickoff": "2027-01-02T15:00:00+00:00",
+      "first_forecast": {
+        "version": "TRAG-24-1.0",
+        "score": [
+          2,
+          0
+        ],
+        "model_version": "TRAG-24-2.0",
+        "score_correlation": -0.02836469834157168,
+        "baseline_score": [
+          1,
+          0
+        ],
+        "baseline_expected_goals": [
+          1.71,
+          0.98
+        ],
+        "expected_goals": [
+          2.07,
+          0.84
+        ],
+        "data_through": "2026-12-29",
+        "home_recent_goals": [
+          1,
+          1.2
+        ],
+        "away_recent_goals": [
+          1,
+          2.6
+        ],
+        "context": {
+          "version": 1,
+          "home": {
+            "played": 17,
+            "points_per_game": 1.76,
+            "last_five": [
+              "P",
+              "I",
+              "N",
+              "P",
+              "N"
+            ],
+            "scored_per_game": 1.41,
+            "conceded_per_game": 1,
+            "days_since_competition_match": 7
+          },
+          "away": {
+            "played": 17,
+            "points_per_game": 0.94,
+            "last_five": [
+              "P",
+              "I",
+              "I",
+              "N",
+              "I"
+            ],
+            "scored_per_game": 1.06,
+            "conceded_per_game": 2.18,
+            "days_since_competition_match": 6
+          },
+          "head_to_head_count": 0,
+          "last_head_to_head": null,
+          "scope": "same_competition_current_season"
+        },
+        "source": "Football data provided by the Football-Data.org API",
+        "source_url": "https://www.football-data.org/",
+        "generated_at": "2026-12-30T22:29:31.114604+00:00"
+      },
+      "last_forecast": {
+        "version": "TRAG-24-1.0",
+        "score": [
+          2,
+          0
+        ],
+        "model_version": "TRAG-24-2.0",
+        "score_correlation": -0.02836469834157168,
+        "baseline_score": [
+          1,
+          0
+        ],
+        "baseline_expected_goals": [
+          1.71,
+          0.98
+        ],
+        "expected_goals": [
+          2.07,
+          0.84
+        ],
+        "data_through": "2026-12-29",
+        "home_recent_goals": [
+          1,
+          1.2
+        ],
+        "away_recent_goals": [
+          1,
+          2.6
+        ],
+        "context": {
+          "version": 1,
+          "home": {
+            "played": 17,
+            "points_per_game": 1.76,
+            "last_five": [
+              "P",
+              "I",
+              "N",
+              "P",
+              "N"
+            ],
+            "scored_per_game": 1.41,
+            "conceded_per_game": 1,
+            "days_since_competition_match": 7
+          },
+          "away": {
+            "played": 17,
+            "points_per_game": 0.94,
+            "last_five": [
+              "P",
+              "I",
+              "I",
+              "N",
+              "I"
+            ],
+            "scored_per_game": 1.06,
+            "conceded_per_game": 2.18,
+            "days_since_competition_match": 6
+          },
+          "head_to_head_count": 0,
+          "last_head_to_head": null,
+          "scope": "same_competition_current_season"
+        },
+        "source": "Football data provided by the Football-Data.org API",
+        "source_url": "https://www.football-data.org/",
+        "generated_at": "2026-12-30T22:29:31.114604+00:00"
+      },
+      "pre_match_review": {
+        "checked_at": "2026-12-30T22:30:44.702Z",
+        "facts": [
+          {
+            "summary": "Liverpul je 30.12. preokrenuo 0:2 u 5:2 protiv Vile, nakon Mingsovog isključenja. Chiesa i Koumas pogodili sa klupe.",
+            "url": "https://www.liverpoolfc.com/news/aston-villa-2-5-liverpool-premier-league-match-report",
+            "published_at": "2026-12-30"
+          },
+          {
+            "summary": "Koventri je izgubio 1:3 od Brentforda, Frank Onyeka dobio drugi žuti karton; očekuje se suspenzija, konačna lista se proverava.",
+            "url": "https://www.brentfordfc.com/en/news/match-reports-coventry-city-1-brentford-3-premier-league-30-12-2026",
+            "published_at": "2026-12-30"
+          }
+        ],
+        "assessment": "Prvi proračun očekuje 2,07 prema 0,84 gola; ligaški podaci do 2026-12-29, pre današnjih završenih mečeva. Liverpool u poslednjih pet daje 1 i prima 1.2, Coventry City daje 1 i prima 2.6. Današnji izveštaji su dodatni kontekst, proračun treba osvežiti kada dnevni presek obuhvati sve potvrđene rezultate. Sastavi i uporedivi napredni pokazatelji za novi meč još nisu dostupni; nema proizvoljne brojčane korekcije."
+      },
+      "player_context": {
+        "version": 1,
+        "checked_at": "2026-12-30T22:30:44.702Z",
+        "players": [
+          {
+            "player": "Frank Onyeka",
+            "team": "Coventry City",
+            "role": "Vezni igrač",
+            "availability": "Isključen 30.12; suspenzija se proverava",
+            "metrics": [],
+            "source_url": "https://www.brentfordfc.com/en/news/match-reports-coventry-city-1-brentford-3-premier-league-30-12-2026",
+            "source_published_at": "2026-12-30",
+            "assessment": "Drugi žuti i isključenje; očekivana suspenzija, lista još nije proverena."
+          }
+        ]
+      }
+    },
+    "si-34713b8d388efb1f": {
+      "home": "Nottingham",
+      "away": "Fulham",
+      "league": "Premijer liga",
+      "kickoff": "2027-01-02T15:00:00+00:00",
+      "first_forecast": {
+        "version": "TRAG-24-1.0",
+        "score": [
+          1,
+          0
+        ],
+        "model_version": "TRAG-24-2.0",
+        "score_correlation": -0.02836469834157168,
+        "baseline_score": [
+          1,
+          0
+        ],
+        "baseline_expected_goals": [
+          1.4,
+          0.94
+        ],
+        "expected_goals": [
+          1.54,
+          0.94
+        ],
+        "data_through": "2026-12-29",
+        "home_recent_goals": [
+          1,
+          1.2
+        ],
+        "away_recent_goals": [
+          0.6,
+          2.4
+        ],
+        "context": {
+          "version": 1,
+          "home": {
+            "played": 17,
+            "points_per_game": 1.06,
+            "last_five": [
+              "N",
+              "N",
+              "N",
+              "P",
+              "I"
+            ],
+            "scored_per_game": 1,
+            "conceded_per_game": 1.35,
+            "days_since_competition_match": 6
+          },
+          "away": {
+            "played": 17,
+            "points_per_game": 0.76,
+            "last_five": [
+              "N",
+              "N",
+              "I",
+              "I",
+              "I"
+            ],
+            "scored_per_game": 0.88,
+            "conceded_per_game": 1.59,
+            "days_since_competition_match": 7
+          },
+          "head_to_head_count": 0,
+          "last_head_to_head": null,
+          "scope": "same_competition_current_season"
+        },
+        "source": "Football data provided by the Football-Data.org API",
+        "source_url": "https://www.football-data.org/",
+        "generated_at": "2026-12-30T22:29:31.114604+00:00"
+      },
+      "last_forecast": {
+        "version": "TRAG-24-1.0",
+        "score": [
+          1,
+          0
+        ],
+        "model_version": "TRAG-24-2.0",
+        "score_correlation": -0.02836469834157168,
+        "baseline_score": [
+          1,
+          0
+        ],
+        "baseline_expected_goals": [
+          1.4,
+          0.94
+        ],
+        "expected_goals": [
+          1.54,
+          0.94
+        ],
+        "data_through": "2026-12-29",
+        "home_recent_goals": [
+          1,
+          1.2
+        ],
+        "away_recent_goals": [
+          0.6,
+          2.4
+        ],
+        "context": {
+          "version": 1,
+          "home": {
+            "played": 17,
+            "points_per_game": 1.06,
+            "last_five": [
+              "N",
+              "N",
+              "N",
+              "P",
+              "I"
+            ],
+            "scored_per_game": 1,
+            "conceded_per_game": 1.35,
+            "days_since_competition_match": 6
+          },
+          "away": {
+            "played": 17,
+            "points_per_game": 0.76,
+            "last_five": [
+              "N",
+              "N",
+              "I",
+              "I",
+              "I"
+            ],
+            "scored_per_game": 0.88,
+            "conceded_per_game": 1.59,
+            "days_since_competition_match": 7
+          },
+          "head_to_head_count": 0,
+          "last_head_to_head": null,
+          "scope": "same_competition_current_season"
+        },
+        "source": "Football data provided by the Football-Data.org API",
+        "source_url": "https://www.football-data.org/",
+        "generated_at": "2026-12-30T22:29:31.114604+00:00"
+      },
+      "pre_match_review": {
+        "checked_at": "2026-12-30T22:30:44.702Z",
+        "facts": [
+          {
+            "summary": "Forest je 30.12. nadoknadio zaostatak 0:2 protiv Njukasla, Delap i Gibbs-White strelci.",
+            "url": "https://www.newcastleunited.com/en/news/nottingham-forest-h-report-26-27",
+            "published_at": "2026-12-30"
+          },
+          {
+            "summary": "Fulam je 30.12. izgubio 1:2 od Arsenala uprkos vođstvu.",
+            "url": "https://www.theguardian.com/football/live/2026/dec/30/manchester-united-v-sunderland-fulham-v-arsenal-and-more-premier-league-live",
+            "published_at": "2026-12-30"
+          }
+        ],
+        "assessment": "Prvi proračun očekuje 1,54 prema 0,94 gola; ligaški podaci do 2026-12-29, pre današnjih završenih mečeva. Nottingham u poslednjih pet daje 1 i prima 1.2, Fulham daje 0.6 i prima 2.4. Današnji izveštaji su dodatni kontekst, proračun treba osvežiti kada dnevni presek obuhvati sve potvrđene rezultate. Sastavi i uporedivi napredni pokazatelji za novi meč još nisu dostupni; nema proizvoljne brojčane korekcije."
+      }
+    },
+    "si-eb4f6f87f8984330": {
+      "home": "Bournemouth",
+      "away": "Aston Villa",
+      "league": "Premijer liga",
+      "kickoff": "2027-01-02T17:30:00+00:00",
+      "first_forecast": {
+        "version": "TRAG-24-1.0",
+        "score": [
+          1,
+          1
+        ],
+        "model_version": "TRAG-24-2.0",
+        "score_correlation": -0.02836469834157168,
+        "baseline_score": [
+          1,
+          1
+        ],
+        "baseline_expected_goals": [
+          1.1,
+          1.74
+        ],
+        "expected_goals": [
+          1.27,
+          1.51
+        ],
+        "data_through": "2026-12-29",
+        "home_recent_goals": [
+          0.4,
+          1.6
+        ],
+        "away_recent_goals": [
+          3,
+          0.8
+        ],
+        "context": {
+          "version": 1,
+          "home": {
+            "played": 17,
+            "points_per_game": 1.35,
+            "last_five": [
+              "N",
+              "I",
+              "I",
+              "N",
+              "I"
+            ],
+            "scored_per_game": 1.29,
+            "conceded_per_game": 1.35,
+            "days_since_competition_match": 7
+          },
+          "away": {
+            "played": 17,
+            "points_per_game": 1.65,
+            "last_five": [
+              "P",
+              "N",
+              "P",
+              "P",
+              "P"
+            ],
+            "scored_per_game": 1.82,
+            "conceded_per_game": 1.35,
+            "days_since_competition_match": 7
+          },
+          "head_to_head_count": 0,
+          "last_head_to_head": null,
+          "scope": "same_competition_current_season"
+        },
+        "source": "Football data provided by the Football-Data.org API",
+        "source_url": "https://www.football-data.org/",
+        "generated_at": "2026-12-30T22:29:31.114604+00:00"
+      },
+      "last_forecast": {
+        "version": "TRAG-24-1.0",
+        "score": [
+          1,
+          1
+        ],
+        "model_version": "TRAG-24-2.0",
+        "score_correlation": -0.02836469834157168,
+        "baseline_score": [
+          1,
+          1
+        ],
+        "baseline_expected_goals": [
+          1.1,
+          1.74
+        ],
+        "expected_goals": [
+          1.27,
+          1.51
+        ],
+        "data_through": "2026-12-29",
+        "home_recent_goals": [
+          0.4,
+          1.6
+        ],
+        "away_recent_goals": [
+          3,
+          0.8
+        ],
+        "context": {
+          "version": 1,
+          "home": {
+            "played": 17,
+            "points_per_game": 1.35,
+            "last_five": [
+              "N",
+              "I",
+              "I",
+              "N",
+              "I"
+            ],
+            "scored_per_game": 1.29,
+            "conceded_per_game": 1.35,
+            "days_since_competition_match": 7
+          },
+          "away": {
+            "played": 17,
+            "points_per_game": 1.65,
+            "last_five": [
+              "P",
+              "N",
+              "P",
+              "P",
+              "P"
+            ],
+            "scored_per_game": 1.82,
+            "conceded_per_game": 1.35,
+            "days_since_competition_match": 7
+          },
+          "head_to_head_count": 0,
+          "last_head_to_head": null,
+          "scope": "same_competition_current_season"
+        },
+        "source": "Football data provided by the Football-Data.org API",
+        "source_url": "https://www.football-data.org/",
+        "generated_at": "2026-12-30T22:29:31.114604+00:00"
+      },
+      "pre_match_review": {
+        "checked_at": "2026-12-30T22:30:44.702Z",
+        "facts": [
+          {
+            "summary": "Bornmut je pobedio Palas 2:0 golovima Brooksa i Kluiverta; protivnik je propustio prilike.",
+            "url": "https://www.cpfc.co.uk/news/match-reports/report-palace-v-bournemouth/",
+            "published_at": "2026-12-30"
+          },
+          {
+            "summary": "Vila je izgubila 2:5 od Liverpula posle vođstva 2:0; Tyrone Mings isključen, status suspenzije pred Bornmut treba proveriti.",
+            "url": "https://www.avfc.co.uk/news/2026/december/30/report-aston-villa-liverpool-premier-league/",
+            "published_at": "2026-12-30"
+          }
+        ],
+        "assessment": "Prvi proračun očekuje 1,27 prema 1,51 gola; ligaški podaci do 2026-12-29, pre današnjih završenih mečeva. Bournemouth u poslednjih pet daje 0.4 i prima 1.6, Aston Villa daje 3 i prima 0.8. Današnji izveštaji su dodatni kontekst, proračun treba osvežiti kada dnevni presek obuhvati sve potvrđene rezultate. Sastavi i uporedivi napredni pokazatelji za novi meč još nisu dostupni; nema proizvoljne brojčane korekcije."
+      },
+      "player_context": {
+        "version": 1,
+        "checked_at": "2026-12-30T22:30:44.702Z",
+        "players": [
+          {
+            "player": "Tyrone Mings",
+            "team": "Aston Villa",
+            "role": "Odbrana",
+            "availability": "Isključen 30.12; suspenzija se proverava",
+            "metrics": [],
+            "source_url": "https://www.avfc.co.uk/news/2026/december/30/report-aston-villa-liverpool-premier-league/",
+            "source_published_at": "2026-12-30",
+            "assessment": "Direktan crveni karton; rizik suspenzije za naredni meč."
+          }
+        ]
+      }
+    },
+    "si-3f64898de699d169": {
+      "home": "Chelsea",
+      "away": "Newcastle",
+      "league": "Premijer liga",
+      "kickoff": "2027-01-03T14:00:00+00:00",
+      "first_forecast": {
+        "version": "TRAG-24-1.0",
+        "score": [
+          1,
+          1
+        ],
+        "model_version": "TRAG-24-2.0",
+        "score_correlation": -0.02836469834157168,
+        "baseline_score": [
+          1,
+          1
+        ],
+        "baseline_expected_goals": [
+          1.62,
+          1.65
+        ],
+        "expected_goals": [
+          1.69,
+          1.39
+        ],
+        "data_through": "2026-12-29",
+        "home_recent_goals": [
+          2.2,
+          1.4
+        ],
+        "away_recent_goals": [
+          2,
+          1
+        ],
+        "context": {
+          "version": 1,
+          "home": {
+            "played": 17,
+            "points_per_game": 1.53,
+            "last_five": [
+              "P",
+              "P",
+              "N",
+              "I",
+              "P"
+            ],
+            "scored_per_game": 1.94,
+            "conceded_per_game": 1.76,
+            "days_since_competition_match": 7
+          },
+          "away": {
+            "played": 17,
+            "points_per_game": 1.47,
+            "last_five": [
+              "P",
+              "I",
+              "P",
+              "P",
+              "I"
+            ],
+            "scored_per_game": 1.53,
+            "conceded_per_game": 1.35,
+            "days_since_competition_match": 8
+          },
+          "head_to_head_count": 0,
+          "last_head_to_head": null,
+          "scope": "same_competition_current_season"
+        },
+        "source": "Football data provided by the Football-Data.org API",
+        "source_url": "https://www.football-data.org/",
+        "generated_at": "2026-12-30T22:29:31.114604+00:00"
+      },
+      "last_forecast": {
+        "version": "TRAG-24-1.0",
+        "score": [
+          1,
+          1
+        ],
+        "model_version": "TRAG-24-2.0",
+        "score_correlation": -0.02836469834157168,
+        "baseline_score": [
+          1,
+          1
+        ],
+        "baseline_expected_goals": [
+          1.62,
+          1.65
+        ],
+        "expected_goals": [
+          1.69,
+          1.39
+        ],
+        "data_through": "2026-12-29",
+        "home_recent_goals": [
+          2.2,
+          1.4
+        ],
+        "away_recent_goals": [
+          2,
+          1
+        ],
+        "context": {
+          "version": 1,
+          "home": {
+            "played": 17,
+            "points_per_game": 1.53,
+            "last_five": [
+              "P",
+              "P",
+              "N",
+              "I",
+              "P"
+            ],
+            "scored_per_game": 1.94,
+            "conceded_per_game": 1.76,
+            "days_since_competition_match": 7
+          },
+          "away": {
+            "played": 17,
+            "points_per_game": 1.47,
+            "last_five": [
+              "P",
+              "I",
+              "P",
+              "P",
+              "I"
+            ],
+            "scored_per_game": 1.53,
+            "conceded_per_game": 1.35,
+            "days_since_competition_match": 8
+          },
+          "head_to_head_count": 0,
+          "last_head_to_head": null,
+          "scope": "same_competition_current_season"
+        },
+        "source": "Football data provided by the Football-Data.org API",
+        "source_url": "https://www.football-data.org/",
+        "generated_at": "2026-12-30T22:29:31.114604+00:00"
+      },
+      "pre_match_review": {
+        "checked_at": "2026-12-30T22:30:44.702Z",
+        "facts": [
+          {
+            "summary": "Čelsi je 30.12. pobedio 4:0 u Ipsviču; Caicedo dva gola iz prekida, Rogers i rezervista João Pedro po jedan.",
+            "url": "https://www.chelseafc.com/en/news/article/match-report-ipswich-town-0-4-chelsea",
+            "published_at": "2026-12-30"
+          },
+          {
+            "summary": "Njukasl je remizirao 2:2 s Forestom posle vođstva 2:0; kapiten Dan Burn dobio direktan crveni karton posle izjednačenja, status suspenzije se proverava.",
+            "url": "https://www.newcastleunited.com/en/news/nottingham-forest-h-report-26-27",
+            "published_at": "2026-12-30"
+          }
+        ],
+        "assessment": "Prvi proračun očekuje 1,69 prema 1,39 gola; ligaški podaci do 2026-12-29, pre današnjih završenih mečeva. Chelsea u poslednjih pet daje 2.2 i prima 1.4, Newcastle daje 2 i prima 1. Današnji izveštaji su dodatni kontekst, proračun treba osvežiti kada dnevni presek obuhvati sve potvrđene rezultate. Sastavi i uporedivi napredni pokazatelji za novi meč još nisu dostupni; nema proizvoljne brojčane korekcije."
+      },
+      "player_context": {
+        "version": 1,
+        "checked_at": "2026-12-30T22:30:44.702Z",
+        "players": [
+          {
+            "player": "Dan Burn",
+            "team": "Newcastle",
+            "role": "Odbrana",
+            "availability": "Isključen 30.12; suspenzija se proverava",
+            "metrics": [],
+            "source_url": "https://www.newcastleunited.com/en/news/nottingham-forest-h-report-26-27",
+            "source_published_at": "2026-12-30",
+            "assessment": "Direktan crveni karton; rizik suspenzije za naredni meč."
+          }
+        ]
       }
     }
   },

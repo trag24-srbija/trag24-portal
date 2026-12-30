@@ -1603,6 +1603,7 @@ EXCISE_ARREST_TITLE = 'Tužilaštvo u Novom Sadu: Hapšenje zbog sumnje na kriju
 EXCISE_TITLES = {EXCISE_ACTION_TITLE, EXCISE_ARREST_TITLE}
 TRAFFIC_CONTROL_TITLE = 'Saobraćajna policija: Objavljeni rezultati pojačane kontrole vozača'
 CUSTOMS_GRADINA_TITLE = 'Gradina: Uprava carina saopštila da su zaplenjeni duvan i cigarete'
+NIS_REVIEW_TITLE = 'Niš: Komisija Vrhovnog javnog tužilaštva najavila uvid u predmete'
 # Verified identical case in two reports from 28 December. Do not
 # group unrelated tobacco cases merely because the headline matches.
 EXCISE_CASE_20261228 = {
@@ -1610,7 +1611,7 @@ EXCISE_CASE_20261228 = {
     'https://www.blic.rs/vesti/hronika/razbijen-bunker-u-autobusu-na-izlasku-iz-srbije-a-unutra-sok/ecfg676',
 }
 PUBLIC_CASE_STATIC = {
-    *EXCISE_TITLES, TRAFFIC_CONTROL_TITLE, CUSTOMS_GRADINA_TITLE,
+    *EXCISE_TITLES, TRAFFIC_CONTROL_TITLE, CUSTOMS_GRADINA_TITLE, NIS_REVIEW_TITLE,
     'Vršac: Policija najavila krivičnu prijavu u vezi sa slučajem držanja pasa',
     'Novi Pazar: Tužilaštvo formiralo predmet povodom kašnjenja otvaranja biračkih mesta',
     'Beograd: Najavljeno izricanje presude u postupku zbog sumnje na pranje novca',
@@ -1639,6 +1640,7 @@ PUBLIC_FINANCE_TITLES = {
 }
 LOCAL_CUSTODY_TITLES = {f'{city}: Sud odredio pritvor predsedniku opštinskog veća' for city in PUBLIC_CASE_CITIES}
 NEW_LOCAL_PROCEDURES = LOCAL_CUSTODY_TITLES | {
+    NIS_REVIEW_TITLE,
     'Vršac: Policija najavila krivičnu prijavu u vezi sa slučajem držanja pasa',
     'Novi Pazar: Tužilaštvo formiralo predmet povodom kašnjenja otvaranja biračkih mesta',
 }
@@ -1662,6 +1664,16 @@ PUBLIC_CASE_RISK = re.compile(
 
 def public_case_title(source, title, lead):
     h, e = _normalized(title), _normalized(lead).split('the post ')[0]
+    # Local source's attributed announcement of an institutional audit, not
+    # a claim of criminal conduct or a completed inspection. Both fields
+    # must identify the same commission, location and future action.
+    if (source == 'Južne vesti'
+            and re.fullmatch(r'komisija vrhovnog javnog tuzilastva ce u januaru proveravati predmete viseg tuzilastva u nisu', h)
+            and re.search(r'\bkomisija vrhovnog javnog tuzilastva,? ce u januaru pristupiti u vise javno tuzilastvo u nisu radi vrsenja uvida u predmete\b', e)
+            and re.search(r'\bu saopstenju objavljenom na sajtu vrhovnog javnog tuzilastva\b', e)
+            and not PUBLIC_CASE_RISK.search(h + ' ' + e)
+            and not re.search(r'\b(?:nije|nisu|nece|mozda|moguc\w*|odloz\w*|otkaz\w*)\b', re.sub(r'\bu nisu\b', '', h + ' ' + e))):
+        return NIS_REVIEW_TITLE
     # An announced police procedural step is not yet a filed complaint.
     # Only the precise animal-related offense phrase is omitted from the
     # risk scan; human harm and any other sensitive case remain blocked.
@@ -1904,7 +1916,8 @@ def keep_public_case(item, now):
     try:
         url = item['source_url']
         return (item.get('verification_status') == 'izvor_javni_postupak'
-                and item['source'] in PUBLIC_CASE_SOURCES
+                and ((item['source'] in PUBLIC_CASE_SOURCES and item['title'] != NIS_REVIEW_TITLE)
+                     or (item['source'] == 'Južne vesti' and item['title'] == NIS_REVIEW_TITLE))
                 and judicial_url(item['source'], url) == url
                 and item['id'] == hashlib.sha256(url.encode()).hexdigest()[:20]
                 and item['title'] in PUBLIC_CASE_TITLES and item['category'] == 'Hronika'

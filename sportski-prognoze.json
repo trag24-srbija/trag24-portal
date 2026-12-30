@@ -2660,7 +2660,7 @@
       },
       "player_context": {
         "version": 1,
-        "checked_at": "2026-12-30T07:23:14.713Z",
+        "checked_at": "2026-12-30T11:00:06.118Z",
         "players": [
           {
             "player": "Bruno Fernandes",
@@ -2699,6 +2699,27 @@
             "source_url": "https://www.manutd.com/en/news/fpl-tips-ahead-of-sunderland-game-dec-2026",
             "source_published_at": "2026-12-29",
             "assessment": "Doprinos kontroli i distribuciji u sredini."
+          },
+          {
+            "player": "Marcus Rashford",
+            "team": "Man United",
+            "role": "Napadač / krilo",
+            "availability": "Sastav nepotvrđen",
+            "metrics": [
+              {
+                "label": "Golovi u tri nastupa pod Pochettinom",
+                "value": 1,
+                "denominator": 3
+              },
+              {
+                "label": "Asistencije u tri nastupa pod Pochettinom",
+                "value": 2,
+                "denominator": 3
+              }
+            ],
+            "source_url": "https://www.premierleague.com/en/news/4809268",
+            "source_published_at": "2026-12-29",
+            "assessment": "Igrao u vrhu napada protiv Forest-a i dao gol; doprinos u sva tri nastupa pod novim trenerom. Mali uzorak; uloga protiv Sanderlenda još nije potvrđena."
           }
         ]
       }
@@ -3282,7 +3303,7 @@
       },
       "player_context": {
         "version": 1,
-        "checked_at": "2026-12-30T07:23:14.713Z",
+        "checked_at": "2026-12-30T11:00:06.118Z",
         "players": [
           {
             "player": "Jack Rudoni",
@@ -3306,6 +3327,31 @@
             "source_url": "https://www.brentfordfc.com/en/news/match-previews-coventry-city-v-brentford-premier-league-30-12-2026",
             "source_published_at": "2026-12-28",
             "assessment": "Kreativni doprinos domaćina, potvrda nastupa posebno bitna."
+          },
+          {
+            "player": "Kristoffer Ajer",
+            "team": "Brentford",
+            "role": "Centralni bek",
+            "availability": "Sastav nepotvrđen",
+            "metrics": [
+              {
+                "label": "Ligaški nastupi",
+                "value": 16
+              },
+              {
+                "label": "Ligaški golovi",
+                "value": 2,
+                "denominator": 16
+              },
+              {
+                "label": "Mečevi bez primljenog gola",
+                "value": 6,
+                "denominator": 16
+              }
+            ],
+            "source_url": "https://www.premierleague.com/en/news/4809268",
+            "source_published_at": "2026-12-29",
+            "assessment": "Doprinos odbrani uz mogućnost golova iz prekida; početna postava za Koventri nije potvrđena."
           }
         ]
       }
@@ -3487,7 +3533,7 @@
       },
       "player_context": {
         "version": 1,
-        "checked_at": "2026-12-30T07:23:14.714Z",
+        "checked_at": "2026-12-30T11:00:06.118Z",
         "players": [
           {
             "player": "Harvey Barnes",
@@ -3507,6 +3553,48 @@
             "source_url": "https://www.premierleague.com/en/news/4809227",
             "source_published_at": "2026-12-28",
             "assessment": "Važan doprinos Njukaslu kod kuće; Forest nije imao gostujući meč bez primljenog gola."
+          },
+          {
+            "player": "Lewis Hall",
+            "team": "Newcastle",
+            "role": "Levi bek / izvođač prekida",
+            "availability": "Sastav nepotvrđen",
+            "metrics": [
+              {
+                "label": "Ligaški golovi ove sezone",
+                "value": 1
+              },
+              {
+                "label": "Ligaške asistencije ove sezone",
+                "value": 2
+              },
+              {
+                "label": "Mečevi bez primljenog gola",
+                "value": 4
+              }
+            ],
+            "source_url": "https://www.premierleague.com/en/news/4809268",
+            "source_published_at": "2026-12-29",
+            "assessment": "Liga navodi da izvodi znatan deo slobodnih udaraca i kornera. Važan dodatni napadački put iz prekida, sastav još nije potvrđen."
+          },
+          {
+            "player": "Harvey Barnes",
+            "team": "Newcastle",
+            "role": "Krilni napadač",
+            "availability": "Sastav nepotvrđen",
+            "metrics": [
+              {
+                "label": "Šutevi iz kaznenog prostora kod kuće",
+                "value": 17
+              },
+              {
+                "label": "Stvorene prilike kod kuće",
+                "value": 16
+              }
+            ],
+            "source_url": "https://www.premierleague.com/en/news/4809268",
+            "source_published_at": "2026-12-29",
+            "assessment": "Po zvaničnoj analizi lige oba pokazatelja su najbolja u ekipi na domaćem terenu. Dodatak ranijoj evidenciji golova i asistencija."
           }
         ]
       }

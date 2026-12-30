@@ -5146,7 +5146,7 @@
         "generated_at": "2026-12-29T20:30:24.525955+00:00"
       },
       "pre_match_review": {
-        "checked_at": "2026-12-30T12:30:09.920Z",
+        "checked_at": "2026-12-30T20:30:37.751Z",
         "facts": [
           {
             "summary": "Barselona je 29.12. potvrdila povratak Yamala grupnom treningu posle gotovo mesec dana pauze; Joan García trenirao je sa zaštitnom maskom posle preloma nosa. Start nije potvrđen.",
@@ -5167,9 +5167,14 @@
             "summary": "AS (Javier Miguel) 30.12. u 13:25 navodi da García posle novog treninga i dalje ima probleme sa zaštitnom maskom. Konačna odluka očekuje se 1.1, a Livaković je moguća zamena; klub još nije potvrdio sastav.",
             "url": "https://as.com/futbol/joan-garcia-se-empantana-f202612-n/",
             "published_at": "2026-12-30T12:25:20Z"
+          },
+          {
+            "summary": "Klupski izveštaj 30.12. potvrđuje da je Yamal drugi dan uzastopno radio sa ekipom i povećao aktivnost; nastup nije potvrđen.",
+            "url": "https://www.fcbarcelona.es/es/futbol/primer-equipo/noticias/4629432/concentrados-en-el-derbi-con-lamine-yamal-repitiendo-con-el-grupo",
+            "published_at": "2026-12-30"
           }
         ],
-        "assessment": "Model koristi potvrđene ligaške rezultate do 2026-12-21. Barselona ima statističku prednost (0.96 : 2.5 očekivanih golova), ali lokalni derbi, duža pauza i nepotvrđen sastav povećavaju neizvesnost. Povratak Yamala i Garcíe je pozitivan signal, bez kalibrisanog brojčanog uticaja. Napredna statistika šuteva i potvrđeni sastavi još nisu dostupni. Izostanak De Jonga i Christensena sa treninga i Hinojova ocena dobrog odbrambenog niza domaćina predstavljaju protivargumente; sastavi i brojčani uticaj ostaju nepotvrđeni. Noviji izveštaj od 30.12. pokazuje da povratak Garcíe na trening ne znači spremnost za meč. Moguća promena golmana predstavlja dodatnu neizvesnost; ne menjamo procente bez dokazanog brojčanog uticaja."
+        "assessment": "Model koristi potvrđene ligaške rezultate do 2026-12-21. Barselona ima statističku prednost (0.96 : 2.5 očekivanih golova), ali lokalni derbi, duža pauza i nepotvrđen sastav povećavaju neizvesnost. Povratak Yamala i Garcíe je pozitivan signal, bez kalibrisanog brojčanog uticaja. Napredna statistika šuteva i potvrđeni sastavi još nisu dostupni. Izostanak De Jonga i Christensena sa treninga i Hinojova ocena dobrog odbrambenog niza domaćina predstavljaju protivargumente; sastavi i brojčani uticaj ostaju nepotvrđeni. Noviji izveštaj od 30.12. pokazuje da povratak Garcíe na trening ne znači spremnost za meč. Moguća promena golmana predstavlja dodatnu neizvesnost; ne menjamo procente bez dokazanog brojčanog uticaja. Drugi grupni trening Yamala 30.12. potvrđuje napredak oporavka, ali ne i konačnu spremnost."
       },
       "player_context": {
         "version": 1,
@@ -5245,9 +5250,19 @@
             "source_url": "https://www.fcbarcelona.com/en/football/first-team/news/4627471/even-better-year-for-fermin",
             "source_published_at": "2026-12-23",
             "assessment": "Dodatna pretnja iz veznog reda; početne uloge i suparnički sistem još nisu potvrđeni."
+          },
+          {
+            "player": "Lamine Yamal",
+            "team": "Barça",
+            "role": "Desno krilo",
+            "availability": "Drugi uzastopni grupni trening 30.12; start nepotvrđen",
+            "metrics": [],
+            "source_url": "https://www.fcbarcelona.es/es/futbol/primer-equipo/noticias/4629432/concentrados-en-el-derbi-con-lamine-yamal-repitiendo-con-el-grupo",
+            "source_published_at": "2026-12-30",
+            "assessment": "Povećanje aktivnosti potvrđuje napredak, ali ne dokazuje spremnost za punu minutažu."
           }
         ],
-        "checked_at": "2026-12-30T12:59:58.564Z"
+        "checked_at": "2026-12-30T20:30:37.751Z"
       }
     },
     "si-2ab91bb41c14b14d": {

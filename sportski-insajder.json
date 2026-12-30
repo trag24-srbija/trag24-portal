@@ -1096,7 +1096,7 @@
       "kickoff": "2027-01-02T12:30:00+00:00",
       "title": "Brajton – Mančester junajted: Boscagli je propustio prethodni meč zbog povrede",
       "published_at": "2026-12-29T23:29:46.573Z",
-      "updated_at": "2026-12-30T05:59:51.777Z",
+      "updated_at": "2026-12-30T22:14:43+00:00",
       "statements": [
         {
           "coach": "Fabian Hürzeler",
@@ -1111,6 +1111,15 @@
         {
           "kind": "injury",
           "label": "Povrede i izostanci",
+          "subject": "Andrey Santos",
+          "summary": "Andrey Santos je suspendovan i neće igrati protiv Brighton & Hove Albiona.",
+          "source_url": "https://www.sportsmole.co.uk/football/man-utd/relegation-battle/news/not-all-good-news-man-utd-suffer-huge-blow-as-important-midfielder-is-ruled-out-of-brighton-contest_612129.html",
+          "source_published_at": "2026-12-30T21:44:00+00:00",
+          "evidence_id": "cf5634f48d0ea4c1"
+        },
+        {
+          "kind": "injury",
+          "label": "Povrede i izostanci",
           "subject": "Olivier Boscagli",
           "summary": "Fabian Hürzeler je 29.12. pred prethodnim mečem s Totenhemom potvrdio manju povredu važnog defanzivca Oliviera Boscaglija; zamenio ga je Jaouen Hadjam. Nastup Boscaglija protiv Mančester junajteda 2. januara još nije potvrđen.",
           "source_url": "https://www.brightonandhovealbion.com/media-article/hurzeler-we-have-the-belief-and-confidence-to-win-december-2026",
@@ -1122,15 +1131,16 @@
       "sources": {
         "https://www.brightonandhovealbion.com/media-article/hurzeler-we-have-the-belief-and-confidence-to-win-december-2026": "Brighton & Hove Albion – zvanična izjava",
         "https://www.football-data.org/": "Football data provided by the Football-Data.org API",
-        "https://www.brightonandhovealbion.com/media-article/hurzeler-we-showed-character-to-earn-a-point": "Brighton & Hove Albion – zvanična izjava"
+        "https://www.brightonandhovealbion.com/media-article/hurzeler-we-showed-character-to-earn-a-point": "Brighton & Hove Albion – zvanična izjava",
+        "https://www.sportsmole.co.uk/football/man-utd/relegation-battle/news/not-all-good-news-man-utd-suffer-huge-blow-as-important-midfielder-is-ruled-out-of-brighton-contest_612129.html": "Sports Mole"
       },
       "region": "Svet",
       "social_description": "Fabian Hürzeler je 29.12. pred prethodnim mečem s Totenhemom potvrdio manju povredu važnog defanzivca Oliviera Boscaglija; zamenio ga je Jaouen Hadjam. Nastup Boscaglija protiv Mančester junajteda 2. januara još nije potvrđen.",
       "latest_update": {
-        "title": "Brajton – Mančester junajted: Hürzeler upozorava na pad intenziteta",
-        "summary": "Posle remija 1:1 s Totenhemom 29.12, Hürzeler je rekao da je Brajton u drugom poluvremenu izgubio intenzitet i pravio greške u posedu; gust raspored može uticati na energiju ekipe. Najavio je analizu i pripremu za Junajted 2.1; nije potvrdio novi sastav.",
-        "source_url": "https://www.brightonandhovealbion.com/media-article/hurzeler-we-showed-character-to-earn-a-point",
-        "source_published_at": "2026-12-29T21:50:00Z"
+        "title": "Brighton Hove - Man United: Mančester Junajted bez Sansosa zbog suspenzije",
+        "summary": "Andrey Santos je suspendovan i neće igrati protiv Brighton & Hove Albiona.",
+        "source_url": "https://www.sportsmole.co.uk/football/man-utd/relegation-battle/news/not-all-good-news-man-utd-suffer-huge-blow-as-important-midfielder-is-ruled-out-of-brighton-contest_612129.html",
+        "source_published_at": "2026-12-30T21:44:00+00:00"
       }
     },
     {
@@ -4429,7 +4439,7 @@
     }
   ],
   "ai_check": {
-    "fingerprint": "8350d93b74e65ca1796c1c1cb25ad02341f94e739505aa327bd06d91b9168ed9",
-    "checked_at": "2026-12-30T21:39:30+00:00"
+    "fingerprint": "b8ecc8f3153e6007906bafcf1b1feed046d4a3635e18a16dfe7f2dc4c8b58f03",
+    "checked_at": "2026-12-30T22:14:43+00:00"
   }
 }

@@ -1,6 +1,51 @@
 {
   "matches": [
     {
+      "id": "si-e5dafa2c53d342f9",
+      "fixture_id": 558474,
+      "home": "Torino",
+      "away": "Venezia FC",
+      "league": "Serija A",
+      "kickoff": "2027-01-02T14:00:00+00:00",
+      "title": "Torino – Venecija: domaćin u boljoj formi, gosti četiri putovanja bez gola",
+      "published_at": "2026-12-30T19:31:38.135Z",
+      "updated_at": "2026-12-30T19:31:38.135Z",
+      "statements": [],
+      "information": [
+        {
+          "kind": "club",
+          "label": "Forma i teren",
+          "subject": "Torino i Venezia FC",
+          "summary": "Serija A je 30.12. objavila da je Torino osvojio pet bodova u prethodna tri kola i postigao devet golova na šest uzastopnih domaćih mečeva. Venecija je u sedam gostovanja osvojila jedan bod, a na poslednja četiri nije postigla gol. To je istorijski pokazatelj, ne garancija ishoda.",
+          "source_url": "https://en.legaseriea.it/serie-a/news/torino-and-venezia-look-to-start-the-year-on-the-right-foot",
+          "source_published_date": "2026-12-30",
+          "evidence_id": "editorial-558474-form-20261230"
+        },
+        {
+          "kind": "club",
+          "label": "Ofanzivni učinak",
+          "subject": "Venezia FC",
+          "summary": "Prema zvaničnoj ligi, Venecija je u sezoni postigla samo 11 golova, od kojih tri na strani. Nema potvrđenih početnih postava.",
+          "source_url": "https://en.legaseriea.it/serie-a/news/torino-and-venezia-look-to-start-the-year-on-the-right-foot",
+          "source_published_date": "2026-12-30",
+          "evidence_id": "editorial-558474-goals-20261230"
+        }
+      ],
+      "analysis": null,
+      "sources": {
+        "https://www.football-data.org/": "Football data provided by the Football-Data.org API",
+        "https://en.legaseriea.it/serie-a/news/torino-and-venezia-look-to-start-the-year-on-the-right-foot": "Lega Serie A"
+      },
+      "region": "Svet",
+      "social_description": "Serija A je 30.12. objavila da je Torino osvojio pet bodova u prethodna tri kola i postigao devet golova na šest uzastopnih domaćih mečeva. Venecija je u sedam gostovanja osvojila jedan bod, a na poslednja četiri nije postigla gol. To je istorijski pokazatelj, ne garancija ishoda.",
+      "latest_update": {
+        "title": "Torino – Venecija: domaćin u boljoj formi, gosti četiri putovanja bez gola",
+        "summary": "Serija A je 30.12. objavila da je Torino osvojio pet bodova u prethodna tri kola i postigao devet golova na šest uzastopnih domaćih mečeva. Venecija je u sedam gostovanja osvojila jedan bod, a na poslednja četiri nije postigla gol. To je istorijski pokazatelj, ne garancija ishoda.",
+        "source_url": "https://en.legaseriea.it/serie-a/news/torino-and-venezia-look-to-start-the-year-on-the-right-foot",
+        "source_published_at": "2026-12-30"
+      }
+    },
+    {
       "id": "si-43d9a7aa095fd161",
       "fixture_id": 559591,
       "home": "Paris FC",

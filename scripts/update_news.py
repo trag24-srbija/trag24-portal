@@ -1264,8 +1264,10 @@ SUBOTICA_ROAD_SIGNS = 'NPS Subotica: Policija utvrdila nepravilnosti u privremen
 SAJKAS_ACCIDENT = 'Saobraćajna nezgoda na putu između Šajkaša i Budisave'
 MIRIJEVO_EXTINGUISHED = 'Beograd: Ugašen požar u stanu u Mirijevu'
 PECINCI_TRAFFIC = 'Saobraćajna nezgoda kod Pećinaca'
+SMEDEREVO_BYPASS_TRAFFIC = 'Saobraćajna nesreća na obilaznici kod Smedereva'
 LOCAL_REPORT_TITLES = {
     PECINCI_TRAFFIC: {'RTS – Hronika', 'RTS'},
+    SMEDEREVO_BYPASS_TRAFFIC: {'RTS – Hronika', 'RTS'},
     MIRIJEVO_EXTINGUISHED: {'Blic'},
     SAJKAS_ACCIDENT: {'Blic'},
     ROAD_VERGE_FIRE: {'Blic'},
@@ -1274,6 +1276,14 @@ LOCAL_REPORT_TITLES = {
 
 
 def local_report_title(source, head, body):
+    # A verified broadcaster report of a domestic road accident: both fields
+    # agree on the accident and Smederevo, with the precise bypass in the lead.
+    # Render only the occurrence and locality, never counts, people or cause.
+    if (source in {'RTS – Hronika', 'RTS'}
+            and re.search(r'\bsaobracajn\w* nesrec\w* kod smedereva\b', head)
+            and re.search(r'\bsaobracajn\w* nesrec\w* koja se dogodila(?: kasno sinoc)? na obilaznici oko smedereva,? u blizini kovinskog mosta\b', body)
+            and not re.search(r'\b(?:nije|nisu|mozda|moguc\w*|navodno|nezvanic\w*|stari|arhivsk\w*|vezba\w*|simulacij\w*|nasil\w*|pucnj\w*|bomb\w*|eksploz\w*|malolet\w*|dete|dece|deca|beba\w*)\b', head + ' ' + body)):
+        return SMEDEREVO_BYPASS_TRAFFIC
     # Require matching source headline and lead. The slug is not evidence.
     # The verified public broadcaster's report confirms the same collision
     # and place in both fields and a named health institution in the lead.
@@ -2294,7 +2304,7 @@ def main():
             if item.get('source_url') in EXCISE_CASE_20261228:
                 return 'excise-case-20261228'
             return title, item['id']
-        if title in {ROAD_VERGE_FIRE} | HIGHWAY_TITLES | PUBLIC_FINANCE_TITLES | {EXCISE_ACTION_TITLE, TRAFFIC_CONTROL_TITLE}:
+        if title in {ROAD_VERGE_FIRE, SMEDEREVO_BYPASS_TRAFFIC} | HIGHWAY_TITLES | PUBLIC_FINANCE_TITLES | {EXCISE_ACTION_TITLE, TRAFFIC_CONTROL_TITLE}:
             report_day = dt.datetime.fromisoformat(item['published_at']).astimezone(ZoneInfo('Europe/Belgrade')).date()
             return title, report_day
         return title

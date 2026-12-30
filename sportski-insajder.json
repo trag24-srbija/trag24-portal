@@ -1,6 +1,244 @@
 {
   "matches": [
     {
+      "id": "si-8e16879f24c135b0",
+      "fixture_id": 559585,
+      "home": "RC Lens",
+      "away": "PSG",
+      "league": "Liga 1",
+      "kickoff": "2027-01-03T19:45:00+00:00",
+      "title": "Lans – PSŽ: liga navodi izostanke Kvaratskhelije i Douéa",
+      "published_at": "2026-12-30T22:01:59.254Z",
+      "updated_at": "2026-12-30T22:01:59.254Z",
+      "statements": [],
+      "information": [
+        {
+          "kind": "injury",
+          "label": "Povrede i izostanci",
+          "subject": "Kvaratskhelia / Doué / Nawrocki / Édouard",
+          "summary": "U pregledu kadrova od 27.12. liga navodi četiri odsutna igrača; nema potvrđenog novog statusa ni početnih postava.",
+          "source_url": "https://ligue1.com/fr/articles/l1_article_5732-mpp-les-infos-de-la-journee-l1",
+          "source_published_date": "2026-12-27",
+          "evidence_id": "editorial-559585-verified-20261227-0"
+        }
+      ],
+      "analysis": null,
+      "sources": {
+        "https://ligue1.com/fr/articles/l1_article_5732-mpp-les-infos-de-la-journee-l1": "Ligue 1",
+        "https://www.football-data.org/": "Football data provided by the Football-Data.org API"
+      },
+      "region": "Svet",
+      "social_description": "Zvanična najava francuske lige od 27.12. navodi Kvaratskheliju i Douéa među odsutnima PSŽ-a, a Nawrockog i Édouarda kod Lansa. PSŽ ima 11 uzastopnih pobeda, dok je Lans dobio četiri od poslednjih pet mečeva u svim takmičenjima; konačne postave još nisu poznate.",
+      "latest_update": {
+        "title": "Lans – PSŽ: liga navodi izostanke Kvaratskhelije i Douéa",
+        "summary": "Zvanična najava francuske lige od 27.12. navodi Kvaratskheliju i Douéa među odsutnima PSŽ-a, a Nawrockog i Édouarda kod Lansa. PSŽ ima 11 uzastopnih pobeda, dok je Lans dobio četiri od poslednjih pet mečeva u svim takmičenjima; konačne postave još nisu poznate.",
+        "source_url": "https://ligue1.com/fr/articles/l1_article_5732-mpp-les-infos-de-la-journee-l1",
+        "source_published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "si-b76af90fd5f04a48",
+      "fixture_id": 558477,
+      "home": "Bologna",
+      "away": "Juventus",
+      "league": "Serija A",
+      "kickoff": "2027-01-03T19:45:00+00:00",
+      "title": "Bolonja – Juventus: čvrsta odbrana gostiju i bolji učinak Bolonje na strani",
+      "published_at": "2026-12-30T22:01:59.254Z",
+      "updated_at": "2026-12-30T22:01:59.254Z",
+      "statements": [],
+      "information": [
+        {
+          "kind": "club",
+          "label": "Provereni kontekst pred meč",
+          "subject": "Bolonja / Juventus",
+          "summary": "Liga navodi da Bolonja zaostaje dva boda za Juventusom, ima dve pobede na sedam domaćih mečeva, a Juventus je do sada osam puta sačuvao mrežu. U najavi nema suspendovanih igrača.",
+          "source_url": "https://en.legaseriea.it/serie-a/news/bologna-vs-juventus-rounds-off-matchday-17",
+          "source_published_date": "2026-12-30",
+          "evidence_id": "editorial-558477-verified-20261230-0"
+        }
+      ],
+      "analysis": null,
+      "sources": {
+        "https://en.legaseriea.it/serie-a/news/bologna-vs-juventus-rounds-off-matchday-17": "Lega Serie A",
+        "https://www.football-data.org/": "Football data provided by the Football-Data.org API"
+      },
+      "region": "Svet",
+      "social_description": "Zvanična najava Serije A od 30.12. navodi da Juventus ima osam mečeva bez primljenog gola i dopušta prosečno 9,8 šuteva po utakmici, dok je Bolonja kod kuće osvojila devet od svojih 25 bodova. Nema suspendovanih igrača prema najavi; sastavi nisu potvrđeni.",
+      "latest_update": {
+        "title": "Bolonja – Juventus: čvrsta odbrana gostiju i bolji učinak Bolonje na strani",
+        "summary": "Zvanična najava Serije A od 30.12. navodi da Juventus ima osam mečeva bez primljenog gola i dopušta prosečno 9,8 šuteva po utakmici, dok je Bolonja kod kuće osvojila devet od svojih 25 bodova. Nema suspendovanih igrača prema najavi; sastavi nisu potvrđeni.",
+        "source_url": "https://en.legaseriea.it/serie-a/news/bologna-vs-juventus-rounds-off-matchday-17",
+        "source_published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "si-34713b8d388efb1f",
+      "fixture_id": 560729,
+      "home": "Nottingham",
+      "away": "Fulham",
+      "league": "Premijer liga",
+      "kickoff": "2027-01-02T15:00:00+00:00",
+      "title": "Notingem – Fulam: Forest stigao do boda nakon zaostatka",
+      "published_at": "2026-12-30T22:01:59.254Z",
+      "updated_at": "2026-12-30T22:01:59.254Z",
+      "statements": [],
+      "information": [
+        {
+          "kind": "club",
+          "label": "Forma i sastav",
+          "subject": "Nottingham",
+          "summary": "Delap i Gibbs-White doneli su Forestu remi 2:2 posle zaostatka od dva gola; klub domaćin potvrdio je tok i konačni rezultat 30.12. Novi sastav nije potvrđen.",
+          "source_url": "https://www.newcastleunited.com/en/news/nottingham-forest-h-report-26-27",
+          "source_published_date": "2026-12-30",
+          "evidence_id": "editorial-560729-verified-20261230-0"
+        },
+        {
+          "kind": "club",
+          "label": "Forma i sastav",
+          "subject": "Fulham",
+          "summary": "Fulam je 30.12. poveo preko Basseyja protiv Arsenala ali izgubio 1:2; Robinson i Charles bili su starteri nakon suspenzija. Očekuje se nova kadrovska provera pre meča.",
+          "source_url": "https://www.theguardian.com/football/live/2026/dec/30/manchester-united-v-sunderland-fulham-v-arsenal-and-more-premier-league-live",
+          "source_published_date": "2026-12-30",
+          "evidence_id": "editorial-560729-verified-20261230-1"
+        }
+      ],
+      "analysis": null,
+      "sources": {
+        "https://www.newcastleunited.com/en/news/nottingham-forest-h-report-26-27": "Newcastle United",
+        "https://www.theguardian.com/football/live/2026/dec/30/manchester-united-v-sunderland-fulham-v-arsenal-and-more-premier-league-live": "The Guardian",
+        "https://www.football-data.org/": "Football data provided by the Football-Data.org API"
+      },
+      "region": "Svet",
+      "social_description": "Forest je 30.12. nadoknadio dva gola zaostatka protiv Njukasla i osvojio bod, dok je Fulam izgubio 1:2 od Arsenala. Pred meč 2.1. važni su oporavak kadra i kratki odmor.",
+      "latest_update": {
+        "title": "Notingem – Fulam: Forest stigao do boda nakon zaostatka",
+        "summary": "Forest je 30.12. nadoknadio dva gola zaostatka protiv Njukasla i osvojio bod, dok je Fulam izgubio 1:2 od Arsenala. Pred meč 2.1. važni su oporavak kadra i kratki odmor.",
+        "source_url": "https://www.newcastleunited.com/en/news/nottingham-forest-h-report-26-27",
+        "source_published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "si-3f64898de699d169",
+      "fixture_id": 560728,
+      "home": "Chelsea",
+      "away": "Newcastle",
+      "league": "Premijer liga",
+      "kickoff": "2027-01-03T14:00:00+00:00",
+      "title": "Čelsi – Njukasl: Burn dobio direktan crveni karton",
+      "published_at": "2026-12-30T22:01:59.254Z",
+      "updated_at": "2026-12-30T22:01:59.254Z",
+      "statements": [],
+      "information": [
+        {
+          "kind": "suspension",
+          "label": "Suspenzije i forma",
+          "subject": "Dan Burn",
+          "summary": "Zvanični izveštaj kluba potvrđuje isključenje kapitena posle VAR provere, nakon izjednačenja Foresta. Barnes je postigao oba gola Njukasla, ali ekipa nije sačuvala prednost; početna postava za Čelsi nije objavljena.",
+          "source_url": "https://www.newcastleunited.com/en/news/nottingham-forest-h-report-26-27",
+          "source_published_date": "2026-12-30",
+          "evidence_id": "editorial-560728-verified-20261230-0"
+        }
+      ],
+      "analysis": null,
+      "sources": {
+        "https://www.newcastleunited.com/en/news/nottingham-forest-h-report-26-27": "Newcastle United",
+        "https://www.football-data.org/": "Football data provided by the Football-Data.org API",
+        "https://www.premierleague.com/en/news/4425344/which-players-are-suspended-or-close-to-a-ban-in-fantasy": "Premier League – disciplinska pravila"
+      },
+      "region": "Svet",
+      "social_description": "Kapiten Njukasla Dan Burn isključen je u nadoknadi u remiju 2:2 sa Forestom 30.12; klub potvrđuje da je VAR promenio žuti u direktni crveni karton. Pre gostovanja Čelsiju 3.1. treba proveriti zvaničnu suspenziju i odbrambenu postavu.",
+      "latest_update": {
+        "title": "Čelsi – Njukasl: Burn dobio direktan crveni karton",
+        "summary": "Kapiten Njukasla Dan Burn isključen je u nadoknadi u remiju 2:2 sa Forestom 30.12; klub potvrđuje da je VAR promenio žuti u direktni crveni karton. Pre gostovanja Čelsiju 3.1. treba proveriti zvaničnu suspenziju i odbrambenu postavu.",
+        "source_url": "https://www.newcastleunited.com/en/news/nottingham-forest-h-report-26-27",
+        "source_published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "si-0b25f817da4d9954",
+      "fixture_id": 560727,
+      "home": "Liverpool",
+      "away": "Coventry City",
+      "league": "Premijer liga",
+      "kickoff": "2027-01-02T15:00:00+00:00",
+      "title": "Liverpul – Koventri: Onyeka isključen u prethodnom meču",
+      "published_at": "2026-12-30T22:01:59.254Z",
+      "updated_at": "2026-12-30T22:01:59.254Z",
+      "statements": [],
+      "information": [
+        {
+          "kind": "suspension",
+          "label": "Suspenzije i forma",
+          "subject": "Frank Onyeka",
+          "summary": "U zvaničnom izveštaju Brentforda potvrđeno je da je vezista Koventrija isključen u 66. minutu zbog drugog žutog kartona. Rudoni se vratio u startnu postavu i postigao gol; sastav za Liverpul još nije potvrđen.",
+          "source_url": "https://www.brentfordfc.com/en/news/match-reports-coventry-city-1-brentford-3-premier-league-30-12-2026",
+          "source_published_date": "2026-12-30",
+          "evidence_id": "editorial-560727-verified-20261230-0"
+        }
+      ],
+      "analysis": null,
+      "sources": {
+        "https://www.brentfordfc.com/en/news/match-reports-coventry-city-1-brentford-3-premier-league-30-12-2026": "Brentford FC",
+        "https://www.football-data.org/": "Football data provided by the Football-Data.org API",
+        "https://www.premierleague.com/en/news/4425344/which-players-are-suspended-or-close-to-a-ban-in-fantasy": "Premier League – disciplinska pravila"
+      },
+      "region": "Svet",
+      "social_description": "Koventri je 30.12. izgubio 1:3 od Brentforda; Frank Onyeka je dobio drugi žuti karton. To znači rizik suspenzije za naredni meč sa Liverpulom 2.1, uz proveru zvanične disciplinske liste.",
+      "latest_update": {
+        "title": "Liverpul – Koventri: Onyeka isključen u prethodnom meču",
+        "summary": "Koventri je 30.12. izgubio 1:3 od Brentforda; Frank Onyeka je dobio drugi žuti karton. To znači rizik suspenzije za naredni meč sa Liverpulom 2.1, uz proveru zvanične disciplinske liste.",
+        "source_url": "https://www.brentfordfc.com/en/news/match-reports-coventry-city-1-brentford-3-premier-league-30-12-2026",
+        "source_published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "si-5683014c88f6e5d9",
+      "fixture_id": 560723,
+      "home": "Brentford",
+      "away": "Crystal Palace",
+      "league": "Premijer liga",
+      "kickoff": "2027-01-02T15:00:00+00:00",
+      "title": "Brentford – Palas: različit učinak u poslednjem meču",
+      "published_at": "2026-12-30T22:01:59.254Z",
+      "updated_at": "2026-12-30T22:01:59.254Z",
+      "statements": [],
+      "information": [
+        {
+          "kind": "club",
+          "label": "Forma i sastav",
+          "subject": "Brentford",
+          "summary": "Kelleher se vratio na gol, Schade je počeo protiv Koventrija; Anthony, Thiago i Carvalho postigli su golove u pobedi 3:1 30.12. Novi sastav nije potvrđen.",
+          "source_url": "https://www.brentfordfc.com/en/news/match-reports-coventry-city-1-brentford-3-premier-league-30-12-2026",
+          "source_published_date": "2026-12-30",
+          "evidence_id": "editorial-560723-verified-20261230-0"
+        },
+        {
+          "kind": "club",
+          "label": "Forma i sastav",
+          "subject": "Crystal Palace",
+          "summary": "Klub je 30.12. potvrdio poraz 0:2 od Bornmuta i kraj niza od šest mečeva bez poraza. Strand Larsen je bio starter, a Palas je propustio nekoliko prilika; sastav za Brentford još nije poznat.",
+          "source_url": "https://www.cpfc.co.uk/news/match-reports/report-palace-v-bournemouth/",
+          "source_published_date": "2026-12-30",
+          "evidence_id": "editorial-560723-verified-20261230-1"
+        }
+      ],
+      "analysis": null,
+      "sources": {
+        "https://www.brentfordfc.com/en/news/match-reports-coventry-city-1-brentford-3-premier-league-30-12-2026": "Brentford FC",
+        "https://www.cpfc.co.uk/news/match-reports/report-palace-v-bournemouth/": "Crystal Palace",
+        "https://www.football-data.org/": "Football data provided by the Football-Data.org API"
+      },
+      "region": "Svet",
+      "social_description": "Brentford je 30.12. pobedio Koventri 3:1 uz povratak golmana Kellehera i start Schadea; Palas je izgubio 0:2 od Bornmuta i završio niz od šest utakmica bez poraza. Oba tima okreću se duelu 2.1; konačne postave nisu potvrđene.",
+      "latest_update": {
+        "title": "Brentford – Palas: različit učinak u poslednjem meču",
+        "summary": "Brentford je 30.12. pobedio Koventri 3:1 uz povratak golmana Kellehera i start Schadea; Palas je izgubio 0:2 od Bornmuta i završio niz od šest utakmica bez poraza. Oba tima okreću se duelu 2.1; konačne postave nisu potvrđene.",
+        "source_url": "https://www.brentfordfc.com/en/news/match-reports-coventry-city-1-brentford-3-premier-league-30-12-2026",
+        "source_published_date": "2026-12-30"
+      }
+    },
+    {
       "id": "si-197a6f10404f086d",
       "fixture_id": 564804,
       "home": "Celta",

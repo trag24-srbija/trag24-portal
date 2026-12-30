@@ -2360,7 +2360,7 @@
       },
       "player_context": {
         "version": 1,
-        "checked_at": "2026-12-30T07:18:53.940Z",
+        "checked_at": "2026-12-30T09:00:47.251Z",
         "players": [
           {
             "player": "Nicolas Jackson",
@@ -2415,6 +2415,55 @@
             "source_url": "https://www.premierleague.com/en/news/4809284/ten-key-questions-for-matchweek-18-fixtures-including-aston-villa-v-liverpool",
             "source_published_at": "2026-12-28",
             "assessment": "Kreativni potencijal gosta; proveriti sastav."
+          },
+          {
+            "player": "John McGinn",
+            "team": "Aston Villa",
+            "role": "Vezni / izvođenje prekida",
+            "availability": "Početni sastav još nije potvrđen",
+            "metrics": [
+              {
+                "label": "Golovi u ligi",
+                "value": 2,
+                "denominator": 17
+              },
+              {
+                "label": "Asistencije u ligi",
+                "value": 5,
+                "denominator": 17
+              },
+              {
+                "label": "Kreirane prilike",
+                "value": 39,
+                "denominator": 17
+              },
+              {
+                "label": "Minuta u ligi",
+                "value": 1331
+              }
+            ],
+            "source_url": "https://www.avfc.co.uk/news/2026/december/29/prematch-liverpool-fpl-preview/",
+            "source_published_at": "2026-12-29",
+            "assessment": "Najviše kreiranih prilika u Vili po ovoj klupskoj najavi; prekidi su važna uloga, ali uticaj na broj golova nije kalibrisan."
+          },
+          {
+            "player": "Florian Wirtz",
+            "team": "Liverpool",
+            "role": "Ofanzivni vezni",
+            "availability": "Početni sastav još nije potvrđen",
+            "metrics": [
+              {
+                "label": "Golovi u ligi",
+                "value": 3
+              },
+              {
+                "label": "Asistencije u ligi",
+                "value": 8
+              }
+            ],
+            "source_url": "https://www.avfc.co.uk/news/2026/december/29/prematch-liverpool-fpl-preview/",
+            "source_published_at": "2026-12-29",
+            "assessment": "Kreativni učinak je dodatni signal za Liverpul ako bude u sastavu; prethodni klupski i ligaški podaci su kontekst, ne garancija."
           }
         ]
       }

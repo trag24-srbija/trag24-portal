@@ -5856,7 +5856,7 @@
         "generated_at": "2026-12-29T21:30:41.738975+00:00"
       },
       "pre_match_review": {
-        "checked_at": "2026-12-30T03:31:42.262Z",
+        "checked_at": "2026-12-30T21:01:08.537Z",
         "facts": [
           {
             "summary": "Zvanični pregled lige od 27.12. navodi da Lacio ima 42 boda, 13 pobeda i tri remija, bez ligaškog poraza, uz nedavno osvojen Superkup. U Firencu dolazi kao lider prvenstva.",
@@ -5882,9 +5882,30 @@
             "summary": "Giovanni Zecchi je 27.12. izvestio da su Pongračić i Njie završili ceo grupni trening, dok je Gonçalves delimično trenirao uz terapiju. Konačna postava nije potvrđena.",
             "url": "https://www.violanews.com/news-viola/fiorentina-ripresa-al-viola-park-pongracic-in-gruppo-dopo-oltre-due-mesi/",
             "published_at": "2026-12-27T15:04:00Z"
+          },
+          {
+            "summary": "Zvanična najava Serije A od 30.12. navodi da je Oulai suspendovan za utakmicu 2.1. Lacio je osvojio 22 od 24 moguća boda na gostovanjima uz 23 gola, dok Fiorentina ima jednu pobedu na osam domaćih mečeva. Sastavi nisu potvrđeni.",
+            "url": "https://en.legaseriea.it/serie-a/news/top-meets-bottom-as-lazio-travel-to-florence",
+            "published_at": "2026-12-30"
           }
         ],
-        "assessment": "Lacio je bez poraza u sezoni; serija pokazuje stabilnost, ali pauza i utakmica na gostovanju ostavljaju neizvesnost. Sastavi, izostanci i napredni podaci nisu potvrđeni. U dodatnoj proveri pronađena je ranije potvrđena suspenzija Oulaïja, što sužava izbor u veznom redu Fiorentine. Sastavi ostaju nepotvrđeni i brojčani model nije menjan. Kadrovski problemi Lacija i povratak Pongračića na trening predstavljaju moguće protivargumente jasnoj statističkoj prednosti gosta. Taylor je ponovo u grupi, ali početni sastavi i uticaj na brojčanu prognozu nisu potvrđeni."
+        "assessment": "Lacio je bez poraza u sezoni; serija pokazuje stabilnost, ali pauza i utakmica na gostovanju ostavljaju neizvesnost. Sastavi, izostanci i napredni podaci nisu potvrđeni. U dodatnoj proveri pronađena je ranije potvrđena suspenzija Oulaïja, što sužava izbor u veznom redu Fiorentine. Sastavi ostaju nepotvrđeni i brojčani model nije menjan. Kadrovski problemi Lacija i povratak Pongračića na trening predstavljaju moguće protivargumente jasnoj statističkoj prednosti gosta. Taylor je ponovo u grupi, ali početni sastavi i uticaj na brojčanu prognozu nisu potvrđeni. Zvanična liga sada dodatno potvrđuje ranije zabeleženu suspenziju Oulaïja; izuzetno jak gostujući učinak Lacija dopunjuje procenu. Brojčana prognoza ostaje nepromenjena."
+      },
+      "player_context": {
+        "version": 1,
+        "checked_at": "2026-12-30T21:01:08.537Z",
+        "players": [
+          {
+            "player": "Christ Inao Oulaï",
+            "team": "Fiorentina",
+            "role": "Vezni igrač",
+            "availability": "suspended",
+            "metrics": [],
+            "source_url": "https://en.legaseriea.it/serie-a/news/top-meets-bottom-as-lazio-travel-to-florence",
+            "source_published_at": "2026-12-30",
+            "assessment": "Zvanična potvrda ranije evidentirane suspenzije; Fiorentina ima manje opcija u veznom redu."
+          }
+        ]
       }
     },
     "si-653c7a3c746985f5": {
@@ -6667,7 +6688,7 @@
         "generated_at": "2026-12-30T11:31:49+00:00"
       },
       "pre_match_review": {
-        "checked_at": "2026-12-30T11:32:13.042Z",
+        "checked_at": "2026-12-30T21:01:08.537Z",
         "facts": [
           {
             "summary": "Inter je 28.12. potvrdio povredu primicača desne butine Federica Dimarca. Njegov nastup protiv Sasuola nije potvrđen.",
@@ -6678,9 +6699,30 @@
             "summary": "Inter je 22.12. izgubio finale Superkupa od Lacija 1:2; odmor u ligaškim podacima ne obuhvata ovu utakmicu.",
             "url": "https://www.inter.it/it/match_center/5417",
             "published_at": "2026-12-22"
+          },
+          {
+            "summary": "Zvanična najava Serije A od 30.12. navodi da je Domenico Berardi suspendovan za duel sa Interom 3.1. Inter je osvojio 22 od 24 moguća boda kod kuće i postigao 26 golova; Sasuolo je dobio poslednja dva ligaška meča i dao gol u poslednjih šest gostovanja Interu.",
+            "url": "https://en.legaseriea.it/serie-a/news/inter-host-sassuolo-in-lunchtime-kick-off",
+            "published_at": "2026-12-30"
           }
         ],
-        "assessment": "Ligaški pokazatelji daju prednost Interu: 3,0 gola po meču prema 1,38, ali Inter u poslednjih pet prima 2,4 gola po meču, a Sasuolo je dobio poslednja dva ligaška duela. Povreda Dimarca i poraz u Superkupu dodaju neizvesnost; potvrđeni sastavi i uporedivi napredni podaci nisu dostupni. Brojčana korekcija nije primenjena."
+        "assessment": "Ligaški pokazatelji daju prednost Interu: 3,0 gola po meču prema 1,38, ali Inter u poslednjih pet prima 2,4 gola po meču, a Sasuolo je dobio poslednja dva ligaška duela. Povreda Dimarca i poraz u Superkupu dodaju neizvesnost; potvrđeni sastavi i uporedivi napredni podaci nisu dostupni. Brojčana korekcija nije primenjena. Zvanična liga potvrđuje suspenziju Berardija, što smanjuje napadačke opcije Sasuola; domaći učinak Intera je snažan, ali gosti su u uzlaznoj formi. Brojčana prognoza ostaje nepromenjena."
+      },
+      "player_context": {
+        "version": 1,
+        "checked_at": "2026-12-30T21:01:08.537Z",
+        "players": [
+          {
+            "player": "Domenico Berardi",
+            "team": "Sassuolo",
+            "role": "Napadač",
+            "availability": "suspended",
+            "metrics": [],
+            "source_url": "https://en.legaseriea.it/serie-a/news/inter-host-sassuolo-in-lunchtime-kick-off",
+            "source_published_at": "2026-12-30",
+            "assessment": "Potvrđena suspenzija; Sasuolo ima manje napadačkih opcija."
+          }
+        ]
       }
     },
     "si-e7c0b878fed97175": {

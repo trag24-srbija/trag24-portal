@@ -5452,6 +5452,220 @@
         ],
         "assessment": "Ligaški pokazatelji daju prednost Interu: 3,0 gola po meču prema 1,38, ali Inter u poslednjih pet prima 2,4 gola po meču, a Sasuolo je dobio poslednja dva ligaška duela. Povreda Dimarca i poraz u Superkupu dodaju neizvesnost; potvrđeni sastavi i uporedivi napredni podaci nisu dostupni. Brojčana korekcija nije primenjena."
       }
+    },
+    "si-e7c0b878fed97175": {
+      "home": "Villarreal",
+      "away": "Sevilla FC",
+      "league": "La Liga",
+      "kickoff": "2027-01-03T13:00:00+00:00",
+      "first_forecast": {
+        "version": "TRAG-24-1.0",
+        "score": [
+          1,
+          1
+        ],
+        "model_version": "TRAG-24-2.0",
+        "score_correlation": -0.02836469834157168,
+        "baseline_score": [
+          1,
+          1
+        ],
+        "baseline_expected_goals": [
+          1.64,
+          1.64
+        ],
+        "expected_goals": [
+          1.63,
+          1.43
+        ],
+        "data_through": "2026-12-21",
+        "home_recent_goals": [
+          2.4,
+          1.2
+        ],
+        "away_recent_goals": [
+          3,
+          0.8
+        ],
+        "context": {
+          "version": 1,
+          "home": {
+            "played": 17,
+            "points_per_game": 1.59,
+            "last_five": [
+              "I",
+              "P",
+              "P",
+              "P",
+              "P"
+            ],
+            "scored_per_game": 1.71,
+            "conceded_per_game": 1.24,
+            "days_since_competition_match": 15
+          },
+          "away": {
+            "played": 17,
+            "points_per_game": 1.71,
+            "last_five": [
+              "N",
+              "P",
+              "P",
+              "N",
+              "P"
+            ],
+            "scored_per_game": 1.88,
+            "conceded_per_game": 1.35,
+            "days_since_competition_match": 15
+          },
+          "head_to_head_count": 0,
+          "last_head_to_head": null,
+          "scope": "same_competition_current_season"
+        },
+        "source": "Football data provided by the Football-Data.org API",
+        "source_url": "https://www.football-data.org/",
+        "generated_at": "2026-12-30T13:02:06.616494+00:00"
+      },
+      "last_forecast": {
+        "version": "TRAG-24-1.0",
+        "score": [
+          1,
+          1
+        ],
+        "model_version": "TRAG-24-2.0",
+        "score_correlation": -0.02836469834157168,
+        "baseline_score": [
+          1,
+          1
+        ],
+        "baseline_expected_goals": [
+          1.64,
+          1.64
+        ],
+        "expected_goals": [
+          1.63,
+          1.43
+        ],
+        "data_through": "2026-12-21",
+        "home_recent_goals": [
+          2.4,
+          1.2
+        ],
+        "away_recent_goals": [
+          3,
+          0.8
+        ],
+        "context": {
+          "version": 1,
+          "home": {
+            "played": 17,
+            "points_per_game": 1.59,
+            "last_five": [
+              "I",
+              "P",
+              "P",
+              "P",
+              "P"
+            ],
+            "scored_per_game": 1.71,
+            "conceded_per_game": 1.24,
+            "days_since_competition_match": 15
+          },
+          "away": {
+            "played": 17,
+            "points_per_game": 1.71,
+            "last_five": [
+              "N",
+              "P",
+              "P",
+              "N",
+              "P"
+            ],
+            "scored_per_game": 1.88,
+            "conceded_per_game": 1.35,
+            "days_since_competition_match": 15
+          },
+          "head_to_head_count": 0,
+          "last_head_to_head": null,
+          "scope": "same_competition_current_season"
+        },
+        "source": "Football data provided by the Football-Data.org API",
+        "source_url": "https://www.football-data.org/",
+        "generated_at": "2026-12-30T13:02:06.616494+00:00"
+      },
+      "pre_match_review": {
+        "checked_at": "2026-12-30T13:02:39.958Z",
+        "facts": [
+          {
+            "summary": "RFEF je 23.12. izrekao Comesañi i Agouméu po utakmicu suspenzije zbog opomena, a izveštaji od 30.12. potvrđuju izostanke u ovom duelu.",
+            "url": "https://rfef.es/sites/default/files/sanciones/Primera_Division_J17.pdf?cb=22e14655#page=2",
+            "published_at": "2026-12-23"
+          },
+          {
+            "summary": "AS 29.12. navodi da je Agoumé počeo svih 17 dosadašnjih ligaških utakmica Sevilje; zbog suspenzije prvi put ove sezone neće igrati u prvenstvu.",
+            "url": "https://as.com/futbol/la-vida-sin-agoume-f202612-n/",
+            "published_at": "2026-12-29T09:21:27Z"
+          },
+          {
+            "summary": "Viljareal je 28.12. objavio potpis i prvi trening Hamachea; 29.12. potvrdio pozajmicu Akhomacha Valensiji.",
+            "url": "https://villarrealcf.es/es/ilyes-hamache-ya-es-groguet-26-27/",
+            "published_at": "2026-12-28"
+          },
+          {
+            "summary": "AS 30.12. navodi da su Miguel Sierra, Fofana i Marcao trenirali 29.12, dok Carmona, Alfon i Peque ostaju van grupe. Sastav nije potvrđen.",
+            "url": "https://as.com/futbol/primera/luis-garcia-tiene-a-toda-la-tropa-a-su-disposicion-f202612-n/",
+            "published_at": "2026-12-30T00:40:27Z"
+          },
+          {
+            "summary": "Zvanična objava Viljareala 29.12. potvrđuje dogovor o pozajmici Iliasa Akhomacha Valensiji.",
+            "url": "https://villarrealcf.es/es/ilias-akhomach-cedido-al-valencia-cf/",
+            "published_at": "2026-12-29"
+          }
+        ],
+        "assessment": "Zvanični ligaški podaci do 21.12; očekivani golovi 1,63 prema 1,43 ukazuju na blisku procenu. Obe ekipe imaju značajne promene u sredini zbog suspenzija. Povratnici Sevilje proširuju opcije, ali konačni sastav i moguć nastup novog krilnog igrača Viljareala nisu potvrđeni. Praznična pauza povećava neizvesnost forme; ne pripisujemo nekalibrisan brojčani uticaj sastavima ili transferima."
+      },
+      "player_context": {
+        "version": 1,
+        "checked_at": "2026-12-30T13:02:39.958Z",
+        "players": [
+          {
+            "player": "Ilyes Hamache",
+            "team": "Villarreal",
+            "role": "Levo krilo",
+            "availability": "Prvi trening 28.12; registracija i nastup nepotvrđeni",
+            "metrics": [
+              {
+                "label": "Golovi u Eredivisie 2026/27 pre transfera",
+                "value": 7,
+                "denominator": 15
+              },
+              {
+                "label": "Asistencije u Eredivisie 2026/27 pre transfera",
+                "value": 3,
+                "denominator": 15
+              }
+            ],
+            "source_url": "https://villarrealcf.es/es/ilyes-hamache-ya-es-groguet-26-27/",
+            "source_published_at": "2026-12-28",
+            "assessment": "Dodatna napadačka opcija, ali različito takmičenje i adaptacija ograničavaju poređenje."
+          },
+          {
+            "player": "Lucien Agoumé",
+            "team": "Sevilla FC",
+            "role": "Vezni igrač",
+            "availability": "Suspendovan",
+            "metrics": [
+              {
+                "label": "Startovi u ligi 2026/27 do 29.12.",
+                "value": 17,
+                "denominator": 17
+              }
+            ],
+            "source_url": "https://as.com/futbol/la-vida-sin-agoume-f202612-n/",
+            "source_published_at": "2026-12-29T09:21:27Z",
+            "assessment": "Izostanak stalnog startera menja sredinu terena; učinak zamene nije kalibrisan."
+          }
+        ]
+      }
     }
   },
   "fixture_schedule": {

@@ -2034,7 +2034,7 @@
       },
       "player_context": {
         "version": 1,
-        "checked_at": "2026-12-30T07:18:53.940Z",
+        "checked_at": "2026-12-30T08:31:15.157Z",
         "players": [
           {
             "player": "João Pedro",
@@ -2056,6 +2056,129 @@
             "source_url": "https://www.premierleague.com/en/news/4809284/ten-key-questions-for-matchweek-18-fixtures-including-aston-villa-v-liverpool",
             "source_published_at": "2026-12-28",
             "assessment": "Različiti protivnici, sastavi i mali uzorak; ne može se izvesti uzročni koeficijent."
+          },
+          {
+            "player": "Morgan Rogers",
+            "team": "Chelsea",
+            "role": "Ofanzivni vezni / napad",
+            "availability": "Početni sastav još nije potvrđen",
+            "metrics": [
+              {
+                "label": "Minuta u ligi",
+                "value": 1513
+              },
+              {
+                "label": "Golovi u ligi",
+                "value": 6
+              },
+              {
+                "label": "Asistencije u ligi",
+                "value": 3
+              },
+              {
+                "label": "Dodiri u protivničkom kaznenom prostoru",
+                "value": 96
+              },
+              {
+                "label": "Dobijeni dueli",
+                "value": 104
+              }
+            ],
+            "source_url": "https://www.chelseafc.com/en/news/article/ipswich-vs-chelsea-key-statistics-and-facts",
+            "source_published_at": "2026-12-29",
+            "assessment": "Najviše minuta u Čelsiju ove ligaške sezone; njegov doprinos ulasku u kazneni prostor bitan je u odnosu na defanzivne duele Ipsviča."
+          },
+          {
+            "player": "Cole Palmer",
+            "team": "Chelsea",
+            "role": "Ofanzivni vezni",
+            "availability": "Početni sastav još nije potvrđen",
+            "metrics": [
+              {
+                "label": "Minuta u ligi",
+                "value": 1440
+              },
+              {
+                "label": "Golovi u ligi",
+                "value": 4
+              },
+              {
+                "label": "Asistencije u ligi",
+                "value": 4
+              },
+              {
+                "label": "Dodiri u protivničkom kaznenom prostoru",
+                "value": 71
+              }
+            ],
+            "source_url": "https://www.chelseafc.com/en/news/article/ipswich-vs-chelsea-key-statistics-and-facts",
+            "source_published_at": "2026-12-29",
+            "assessment": "Doprinos kreiranju napada; start zavisi od zvanične postave."
+          },
+          {
+            "player": "Issa Diop",
+            "team": "Ipswich Town",
+            "role": "Centralni odbrambeni",
+            "availability": "Početni sastav još nije potvrđen",
+            "metrics": [
+              {
+                "label": "Minuta u ligi",
+                "value": 1485
+              },
+              {
+                "label": "Presretanja",
+                "value": 31
+              }
+            ],
+            "source_url": "https://www.chelseafc.com/en/news/article/ipswich-vs-chelsea-key-statistics-and-facts",
+            "source_published_at": "2026-12-29",
+            "assessment": "Klupska statistika ističe presretanja kao pokazatelj odbrambenog doprinosa, ali ne meri samostalno kvalitet odbrane."
+          },
+          {
+            "player": "Dara O’Shea",
+            "team": "Ipswich Town",
+            "role": "Centralni odbrambeni",
+            "availability": "Početni sastav još nije potvrđen",
+            "metrics": [
+              {
+                "label": "Minuta u ligi",
+                "value": 1530
+              },
+              {
+                "label": "Dobijeni dueli",
+                "value": 107
+              },
+              {
+                "label": "Presretanja",
+                "value": 23
+              }
+            ],
+            "source_url": "https://www.chelseafc.com/en/news/article/ipswich-vs-chelsea-key-statistics-and-facts",
+            "source_published_at": "2026-12-29",
+            "assessment": "Važan duel-igrač u dosadašnjim utakmicama; konačan sastav nije objavljen."
+          },
+          {
+            "player": "João Pedro",
+            "team": "Chelsea",
+            "role": "Napadač",
+            "availability": "Početni sastav još nije potvrđen",
+            "metrics": [
+              {
+                "label": "Golovi u ligi",
+                "value": 8
+              },
+              {
+                "label": "Asistencije u ligi",
+                "value": 3
+              },
+              {
+                "label": "Minuta po golu ili asistenciji",
+                "value": 56
+              }
+            ],
+            "source_url": "https://www.chelseafc.com/en/news/article/ipswich-vs-chelsea-key-statistics-and-facts",
+            "source_published_at": "2026-12-29",
+            "assessment": "Potencijal napada je visok kada nastupa, ali njegov oporavak kolena i start još nisu potvrđeni."
           }
         ]
       }

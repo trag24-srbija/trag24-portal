@@ -1,6 +1,88 @@
 {
   "matches": [
     {
+      "id": "si-eb4f6f87f8984330",
+      "fixture_id": 560722,
+      "home": "Bournemouth",
+      "away": "Aston Villa",
+      "league": "Premijer liga",
+      "kickoff": "2027-01-02T17:30:00+00:00",
+      "title": "Bornmut – Aston Vila: Mings isključen u prethodnom meču",
+      "published_at": "2026-12-30T22:31:36.324Z",
+      "updated_at": "2026-12-30T22:31:36.324Z",
+      "statements": [],
+      "information": [
+        {
+          "kind": "suspension",
+          "label": "Suspenzije i forma",
+          "subject": "Tyrone Mings",
+          "summary": "Klupski izveštaj potvrđuje da je Mings isključen pri rezultatu 2:0 za Vilu i da je ekipa kasnije primila pet golova. Status za narednu utakmicu protiv Bornmuta još treba proveriti.",
+          "source_url": "https://www.avfc.co.uk/news/2026/december/30/report-aston-villa-liverpool-premier-league/",
+          "source_published_date": "2026-12-30",
+          "evidence_id": "editorial-560722-verified-20261230-0"
+        }
+      ],
+      "analysis": null,
+      "sources": {
+        "https://www.avfc.co.uk/news/2026/december/30/report-aston-villa-liverpool-premier-league/": "Aston Villa",
+        "https://www.football-data.org/": "Football data provided by the Football-Data.org API"
+      },
+      "region": "Svet",
+      "social_description": "Aston Vila je 30.12. izgubila 2:5 od Liverpula posle prednosti 2:0. Tyrone Mings je dobio direktan crveni karton pre poluvremena; pred meč sa Bornmutom 2.1. proverava se zvanična suspenzija.",
+      "latest_update": {
+        "title": "Bornmut – Aston Vila: Mings isključen u prethodnom meču",
+        "summary": "Aston Vila je 30.12. izgubila 2:5 od Liverpula posle prednosti 2:0. Tyrone Mings je dobio direktan crveni karton pre poluvremena; pred meč sa Bornmutom 2.1. proverava se zvanična suspenzija.",
+        "source_url": "https://www.avfc.co.uk/news/2026/december/30/report-aston-villa-liverpool-premier-league/",
+        "source_published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "si-42d25e94154b041b",
+      "fixture_id": 560725,
+      "home": "Arsenal",
+      "away": "Ipswich Town",
+      "league": "Premijer liga",
+      "kickoff": "2027-01-02T15:00:00+00:00",
+      "title": "Arsenal – Ipsvič: različit kraj 2026. godine",
+      "published_at": "2026-12-30T22:31:36.324Z",
+      "updated_at": "2026-12-30T22:31:36.324Z",
+      "statements": [],
+      "information": [
+        {
+          "kind": "club",
+          "label": "Forma i prethodni meč",
+          "subject": "Arsenal",
+          "summary": "Hincapié i Tzolis su postigli golove u Arsenalovoj pobedi 2:1 nad Fulamom 30.12.",
+          "source_url": "https://www.theguardian.com/football/live/2026/dec/30/manchester-united-v-sunderland-fulham-v-arsenal-and-more-premier-league-live",
+          "source_published_date": "2026-12-30",
+          "evidence_id": "editorial-560725-verified-20261230-0"
+        },
+        {
+          "kind": "club",
+          "label": "Forma i prethodni meč",
+          "subject": "Ipswich Town",
+          "summary": "Zvanični izveštaj Čelsija potvrđuje poraz Ipsviča 0:4; Caicedo je dva puta pogodio iz akcija nakon prekida. Nova postava nije potvrđena.",
+          "source_url": "https://www.chelseafc.com/en/news/article/match-report-ipswich-town-0-4-chelsea",
+          "source_published_date": "2026-12-30",
+          "evidence_id": "editorial-560725-verified-20261230-1"
+        }
+      ],
+      "analysis": null,
+      "sources": {
+        "https://www.theguardian.com/football/live/2026/dec/30/manchester-united-v-sunderland-fulham-v-arsenal-and-more-premier-league-live": "The Guardian",
+        "https://www.chelseafc.com/en/news/article/match-report-ipswich-town-0-4-chelsea": "Chelsea FC",
+        "https://www.football-data.org/": "Football data provided by the Football-Data.org API"
+      },
+      "region": "Svet",
+      "social_description": "Arsenal je 30.12. preokrenuo protiv Fulama i pobedio 2:1, dok je Ipsvič izgubio 0:4 od Čelsija. Ipsvič je primio dva gola posle prekida; početne postave za meč 2.1. još nisu potvrđene.",
+      "latest_update": {
+        "title": "Arsenal – Ipsvič: različit kraj 2026. godine",
+        "summary": "Arsenal je 30.12. preokrenuo protiv Fulama i pobedio 2:1, dok je Ipsvič izgubio 0:4 od Čelsija. Ipsvič je primio dva gola posle prekida; početne postave za meč 2.1. još nisu potvrđene.",
+        "source_url": "https://www.theguardian.com/football/live/2026/dec/30/manchester-united-v-sunderland-fulham-v-arsenal-and-more-premier-league-live",
+        "source_published_date": "2026-12-30"
+      }
+    },
+    {
       "id": "si-8e16879f24c135b0",
       "fixture_id": 559585,
       "home": "RC Lens",
@@ -127,7 +209,7 @@
       "kickoff": "2027-01-03T14:00:00+00:00",
       "title": "Čelsi – Njukasl: Burn dobio direktan crveni karton",
       "published_at": "2026-12-30T22:01:59.254Z",
-      "updated_at": "2026-12-30T22:01:59.254Z",
+      "updated_at": "2026-12-30T22:31:36.324Z",
       "statements": [],
       "information": [
         {
@@ -138,20 +220,30 @@
           "source_url": "https://www.newcastleunited.com/en/news/nottingham-forest-h-report-26-27",
           "source_published_date": "2026-12-30",
           "evidence_id": "editorial-560728-verified-20261230-0"
+        },
+        {
+          "kind": "club",
+          "label": "Forma i prethodni meč",
+          "subject": "Chelsea",
+          "summary": "Čelsi je 30.12. pobedio Ipsvič 4:0 uz dva gola Caiceda iz prekida, pogodak Rogersa i João Pedra sa klupe. Njukasl je remizirao s Forestom, a Burn je isključen; nova postava za 3.1. nije potvrđena.",
+          "source_url": "https://www.chelseafc.com/en/news/article/match-report-ipswich-town-0-4-chelsea",
+          "source_published_date": "2026-12-30",
+          "evidence_id": "editorial-560728-chelsea-four-20261230"
         }
       ],
       "analysis": null,
       "sources": {
         "https://www.newcastleunited.com/en/news/nottingham-forest-h-report-26-27": "Newcastle United",
         "https://www.football-data.org/": "Football data provided by the Football-Data.org API",
-        "https://www.premierleague.com/en/news/4425344/which-players-are-suspended-or-close-to-a-ban-in-fantasy": "Premier League – disciplinska pravila"
+        "https://www.premierleague.com/en/news/4425344/which-players-are-suspended-or-close-to-a-ban-in-fantasy": "Premier League – disciplinska pravila",
+        "https://www.chelseafc.com/en/news/article/match-report-ipswich-town-0-4-chelsea": "Chelsea FC"
       },
       "region": "Svet",
       "social_description": "Kapiten Njukasla Dan Burn isključen je u nadoknadi u remiju 2:2 sa Forestom 30.12; klub potvrđuje da je VAR promenio žuti u direktni crveni karton. Pre gostovanja Čelsiju 3.1. treba proveriti zvaničnu suspenziju i odbrambenu postavu.",
       "latest_update": {
-        "title": "Čelsi – Njukasl: Burn dobio direktan crveni karton",
-        "summary": "Kapiten Njukasla Dan Burn isključen je u nadoknadi u remiju 2:2 sa Forestom 30.12; klub potvrđuje da je VAR promenio žuti u direktni crveni karton. Pre gostovanja Čelsiju 3.1. treba proveriti zvaničnu suspenziju i odbrambenu postavu.",
-        "source_url": "https://www.newcastleunited.com/en/news/nottingham-forest-h-report-26-27",
+        "title": "Čelsi – Njukasl: četiri gola Čelsija, Burn isključen",
+        "summary": "Čelsi je 30.12. pobedio Ipsvič 4:0 uz dva gola Caiceda iz prekida, pogodak Rogersa i João Pedra sa klupe. Njukasl je remizirao s Forestom, a Burn je isključen; nova postava za 3.1. nije potvrđena.",
+        "source_url": "https://www.chelseafc.com/en/news/article/match-report-ipswich-town-0-4-chelsea",
         "source_published_date": "2026-12-30"
       }
     },
@@ -164,7 +256,7 @@
       "kickoff": "2027-01-02T15:00:00+00:00",
       "title": "Liverpul – Koventri: Onyeka isključen u prethodnom meču",
       "published_at": "2026-12-30T22:01:59.254Z",
-      "updated_at": "2026-12-30T22:01:59.254Z",
+      "updated_at": "2026-12-30T22:31:36.324Z",
       "statements": [],
       "information": [
         {
@@ -175,20 +267,30 @@
           "source_url": "https://www.brentfordfc.com/en/news/match-reports-coventry-city-1-brentford-3-premier-league-30-12-2026",
           "source_published_date": "2026-12-30",
           "evidence_id": "editorial-560727-verified-20261230-0"
+        },
+        {
+          "kind": "club",
+          "label": "Forma i prethodni meč",
+          "subject": "Liverpool",
+          "summary": "Liverpul je 30.12. preokrenuo 0:2 u 5:2 protiv Vile, koja je ostala sa igračem manje. Chiesa i Koumas pogodili su sa klupe, Wirtz je postigao poslednji gol; nova postava za Koventri nije potvrđena.",
+          "source_url": "https://www.liverpoolfc.com/news/aston-villa-2-5-liverpool-premier-league-match-report",
+          "source_published_date": "2026-12-30",
+          "evidence_id": "editorial-560727-liverpool-comeback-20261230"
         }
       ],
       "analysis": null,
       "sources": {
         "https://www.brentfordfc.com/en/news/match-reports-coventry-city-1-brentford-3-premier-league-30-12-2026": "Brentford FC",
         "https://www.football-data.org/": "Football data provided by the Football-Data.org API",
-        "https://www.premierleague.com/en/news/4425344/which-players-are-suspended-or-close-to-a-ban-in-fantasy": "Premier League – disciplinska pravila"
+        "https://www.premierleague.com/en/news/4425344/which-players-are-suspended-or-close-to-a-ban-in-fantasy": "Premier League – disciplinska pravila",
+        "https://www.liverpoolfc.com/news/aston-villa-2-5-liverpool-premier-league-match-report": "Liverpool FC"
       },
       "region": "Svet",
       "social_description": "Koventri je 30.12. izgubio 1:3 od Brentforda; Frank Onyeka je dobio drugi žuti karton. To znači rizik suspenzije za naredni meč sa Liverpulom 2.1, uz proveru zvanične disciplinske liste.",
       "latest_update": {
-        "title": "Liverpul – Koventri: Onyeka isključen u prethodnom meču",
-        "summary": "Koventri je 30.12. izgubio 1:3 od Brentforda; Frank Onyeka je dobio drugi žuti karton. To znači rizik suspenzije za naredni meč sa Liverpulom 2.1, uz proveru zvanične disciplinske liste.",
-        "source_url": "https://www.brentfordfc.com/en/news/match-reports-coventry-city-1-brentford-3-premier-league-30-12-2026",
+        "title": "Liverpul – Koventri: pet golova Liverpula posle isključenja protivnika",
+        "summary": "Liverpul je 30.12. preokrenuo 0:2 u 5:2 protiv Vile, koja je ostala sa igračem manje. Chiesa i Koumas pogodili su sa klupe, Wirtz je postigao poslednji gol; nova postava za Koventri nije potvrđena.",
+        "source_url": "https://www.liverpoolfc.com/news/aston-villa-2-5-liverpool-premier-league-match-report",
         "source_published_date": "2026-12-30"
       }
     },

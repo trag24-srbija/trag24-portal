@@ -852,13 +852,13 @@
       ],
       "information": [
         {
-          "kind": "club",
-          "label": "Povratak igrača u prethodnom meču",
-          "subject": "Anton Stach",
-          "summary": "Zvanični izveštaj Lidsa potvrđuje da je Anton Stach 29.12. ušao sa klupe i postigao dva gola u pobedi nad Halom 5:0, nakon izostanka protiv Aston Vile zbog povrede. Start protiv Evertona još nije potvrđen.",
-          "source_url": "https://www.leedsunited.com/en/news/five-star-whites-finish-2026-with-ruthless-win-over-hull-city",
-          "source_published_date": "2026-12-29",
-          "evidence_id": "editorial-560724-stach-two-goals-20261229"
+          "kind": "lineup_expected",
+          "label": "Očekivani sastav",
+          "subject": "Leeds United",
+          "summary": "Prema proceni izvora Sports Mole: Očekuje se da Leeds unese dve promene u sastavu protiv Evertona.",
+          "source_url": "https://www.sportsmole.co.uk/football/everton/top-four-race/predicted-lineups/farke-to-make-two-changes-how-leeds-could-line-up-vs-everton_612106.html",
+          "source_published_at": "2026-12-30T15:30:00+00:00",
+          "evidence_id": "c0197bb8a53846d1"
         },
         {
           "kind": "club",
@@ -868,6 +868,15 @@
           "source_url": "https://www.reuters.com/sports/soccer/leeds-go-fourth-with-big-win-hull-brighton-draw-spurs-2026-12-29/",
           "source_published_at": "2026-12-29T21:40:45Z",
           "evidence_id": "editorial-560724-leeds-hull-result-20261229"
+        },
+        {
+          "kind": "club",
+          "label": "Povratak igrača u prethodnom meču",
+          "subject": "Anton Stach",
+          "summary": "Zvanični izveštaj Lidsa potvrđuje da je Anton Stach 29.12. ušao sa klupe i postigao dva gola u pobedi nad Halom 5:0, nakon izostanka protiv Aston Vile zbog povrede. Start protiv Evertona još nije potvrđen.",
+          "source_url": "https://www.leedsunited.com/en/news/five-star-whites-finish-2026-with-ruthless-win-over-hull-city",
+          "source_published_date": "2026-12-29",
+          "evidence_id": "editorial-560724-stach-two-goals-20261229"
         },
         {
           "kind": "club",
@@ -896,16 +905,17 @@
         "https://www.leedsunited.com/en/news/five-star-whites-finish-2026-with-ruthless-win-over-hull-city": "Leeds United – zvanični izveštaj",
         "https://www.theguardian.com/football/live/2026/dec/29/everton-v-manchester-city-premier-league-live": "The Guardian / Sky Sports",
         "https://uk.irishnews.com/sport/soccer/sergej-jakirovic-admits-hull-were-far-below-required-level-in-leeds-hammering-LTDK6MY46FJXPJSITALY224AKU/": "Press Association / Irish News",
-        "https://www.leedsunited.com/en/news/anton-stach-makes-health-admission-after-two-goal-cameo-in-rout-of-hull-city": "Leeds United – razgovor sa igračem"
+        "https://www.leedsunited.com/en/news/anton-stach-makes-health-admission-after-two-goal-cameo-in-rout-of-hull-city": "Leeds United – razgovor sa igračem",
+        "https://www.sportsmole.co.uk/football/everton/top-four-race/predicted-lineups/farke-to-make-two-changes-how-leeds-could-line-up-vs-everton_612106.html": "Sports Mole"
       },
       "region": "Svet",
       "social_description": "Lids je 29.12. pobedio Hal 5:0 i prekinuo njegov niz bez domaćeg poraza. Kapiten Ampadu i Okafor vratili su se u startnu postavu tog meča; Gudmundsson i Stach bili su na klupi. To je kontekst za Everton, ne potvrđen sastav za 1. januar.",
-      "updated_at": "2026-12-30T05:59:51.777Z",
+      "updated_at": "2026-12-30T20:40:06+00:00",
       "latest_update": {
-        "title": "Lids – Everton: Farke pohvalio igru i sačuvanu mrežu",
-        "summary": "Farke je posle pobede Lidsa nad Halom 5:0 29.12. pohvalio igru ekipe, realizaciju i sačuvanu mrežu protiv dotad neporaženog domaćina. Ovo je osvrt na prethodni meč, kao kontekst za Everton 1.1; sastav još nije potvrđen.",
-        "source_url": "https://uk.irishnews.com/sport/soccer/sergej-jakirovic-admits-hull-were-far-below-required-level-in-leeds-hammering-LTDK6MY46FJXPJSITALY224AKU/",
-        "source_published_at": "2026-12-29T22:55:00Z"
+        "title": "Leeds United – Everton: očekivani sastav (Sports Mole), bez zvanične potvrde",
+        "summary": "Prema proceni izvora Sports Mole: Očekuje se da Leeds unese dve promene u sastavu protiv Evertona.",
+        "source_url": "https://www.sportsmole.co.uk/football/everton/top-four-race/predicted-lineups/farke-to-make-two-changes-how-leeds-could-line-up-vs-everton_612106.html",
+        "source_published_at": "2026-12-30T15:30:00+00:00"
       }
     },
     {
@@ -4089,7 +4099,7 @@
     }
   ],
   "ai_check": {
-    "fingerprint": "b22777da87d7719cab980b3a38f591cbf1ee7c866a30208ae065658c05915a32",
-    "checked_at": "2026-12-30T20:09:32+00:00"
+    "fingerprint": "4c151e9184e4961f0464bb26f5f2aa30736f2d6b5d6226328ba7c70da55ab963",
+    "checked_at": "2026-12-30T20:40:06+00:00"
   }
 }

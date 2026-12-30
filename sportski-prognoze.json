@@ -4742,6 +4742,81 @@
           }
         ],
         "assessment": "Milan je imao niz pobeda, ali dva uzastopna remija upozoravaju na neizvesnost. Nastup Rabiota nije zvanično potvrđen; sastav, xG i šutevi nisu potvrđeni. Rabiotovo odsustvo sa grupnog treninga je konkretan signal neizvesnosti, ne potvrđen izostanak ili kalibrisana promena očekivanih golova. Najnoviji izveštaj neizvesnost proširuje na još petoricu igrača Milana, posebno u odbrani i rotaciji. Bez potvrđenog sastava i kalibrisanih podataka brojčana procena ostaje ista."
+      },
+      "player_context": {
+        "version": 1,
+        "checked_at": "2026-12-30T16:00:11.190Z",
+        "players": [
+          {
+            "player": "Gustavo Varela",
+            "team": "Monza",
+            "role": "centralni napadač",
+            "availability": "Igrao i pogodio protiv Venecije 20.12; start protiv Milana nije potvrđen.",
+            "metrics": [
+              {
+                "label": "Ligaški golovi do 20.12",
+                "value": 13
+              }
+            ],
+            "source_url": "https://www.acmonza.com/en/news/venezia-monza-match-report-20122026/",
+            "source_published_at": "2026-12-20",
+            "assessment": "Monca je preokrenula meč u Veneciji; Varelin 13. ligaški gol pokazuje važnu napadačku opasnost po Milan."
+          },
+          {
+            "player": "Christian Pulisic",
+            "team": "Milan",
+            "role": "ofanzivni vezni / krilo",
+            "availability": "Startovao i pogodio protiv Koma 19.12; sastav za Moncu nije potvrđen.",
+            "metrics": [
+              {
+                "label": "Ligaški golovi do 19.12",
+                "value": 7,
+                "denominator": 13
+              },
+              {
+                "label": "Uzastopni ligaški mečevi sa golom",
+                "value": 2
+              }
+            ],
+            "source_url": "https://www.acmilan.com/en/news/articles/awards/2026-12-20/pulisic-is-the-mvp-from-ac-milan-vs-como",
+            "source_published_at": "2026-12-20",
+            "assessment": "Pulisic je pogodio u dve uzastopne ligaške utakmice, ali ni njegov gol nije bio dovoljan za pobedu nad Komom."
+          },
+          {
+            "player": "Fikayo Tomori",
+            "team": "Milan",
+            "role": "centralni odbrambeni",
+            "availability": "Uveden 19.12 umesto povređenog Gile; naredni start nije potvrđen.",
+            "metrics": [
+              {
+                "label": "Asistencije protiv Koma",
+                "value": 1
+              }
+            ],
+            "source_url": "https://www.acmilan.com/en/news/articles/serie_a/2026-12-19/ac-milan-held-by-como-at-san-siro",
+            "source_published_at": "2026-12-19",
+            "assessment": "Asistirao je posle ulaska umesto Gile; daje treneru dodatnu mogućnost u odbrani, ali nema potvrde sastava."
+          },
+          {
+            "player": "Adrien Rabiot",
+            "team": "Milan",
+            "role": "centralni vezni",
+            "availability": "Prema izveštaju Sky Sporta 28.12 radio individualno; nastup protiv Monce neizvestan.",
+            "metrics": [
+              {
+                "label": "Ligaški golovi u preseku 6.12",
+                "value": 6
+              },
+              {
+                "label": "Ligaške asistencije u preseku 6.12",
+                "value": 6
+              }
+            ],
+            "source_url": "https://www.acmilan.com/it/news/articoli/serie-a/2026-12-06/milan-parma-match-preview",
+            "source_published_at": "2026-12-06",
+            "assessment": "Klupski presek od 6.12 pokazuje njegov dvostruki doprinos u realizaciji i kreaciji; ne mešamo sa kasnijim neusklađenim brojkama. Povreda je zasebno dokumentovana u predmeč proceni."
+          }
+        ]
       }
     },
     "si-042d2c3a0e5bca7c": {
@@ -4898,6 +4973,65 @@
           }
         ],
         "assessment": "Roma ima jak sezonski napad, ali tri uzastopna poraza i 37 golova Frozinonea predstavljaju važan protivargument. Sastavi i napredni podaci nisu potvrđeni. Povratak Pellegrinija na trening proširuje izbor u sredini, ali problemi u odbrani i dalje povećavaju neizvesnost; bez potvrđenog sastava i kalibrisanih podataka brojčana prognoza ostaje ista."
+      },
+      "player_context": {
+        "version": 1,
+        "checked_at": "2026-12-30T16:00:11.190Z",
+        "players": [
+          {
+            "player": "Donyell Malen",
+            "team": "Roma",
+            "role": "napadač",
+            "availability": "Novi sastav nije potvrđen.",
+            "metrics": [
+              {
+                "label": "Ligaški golovi do 16.12",
+                "value": 14
+              },
+              {
+                "label": "Golovi iz penala do 16.12",
+                "value": 0
+              }
+            ],
+            "source_url": "https://images.legaseriea.it/image/private/fl_attachment/prd/wftn5ctagrv8erbwglgv.pdf#page=7",
+            "source_published_at": "2026-12-16",
+            "assessment": "Zvanična liga ga je navela kao prvog strelca u preseku pred 16. kolo; značajan napadački signal, ali ne garancija realizacije."
+          },
+          {
+            "player": "Antonio Raimondo",
+            "team": "Frosinone",
+            "role": "napadač",
+            "availability": "Vratio se na teren kao rezerva 18.12; sastav za Romu nije potvrđen.",
+            "metrics": [
+              {
+                "label": "Ligaški golovi do 16.12",
+                "value": 8
+              },
+              {
+                "label": "Golovi iz penala do 16.12",
+                "value": 0
+              }
+            ],
+            "source_url": "https://images.legaseriea.it/image/private/fl_attachment/prd/wftn5ctagrv8erbwglgv.pdf#page=7",
+            "source_published_at": "2026-12-16",
+            "assessment": "U preseku lige je imao osam golova bez penala; može predstavljati rizik po odbranu Rome ako bude spreman."
+          },
+          {
+            "player": "Antonio Raimondo",
+            "team": "Frosinone",
+            "role": "napadač",
+            "availability": "Ušao u 55. minutu protiv Lacija 18.12; početna postava protiv Rome nije potvrđena.",
+            "metrics": [
+              {
+                "label": "Minuti u regularnom vremenu protiv Lacija posle ulaska",
+                "value": 35
+              }
+            ],
+            "source_url": "https://www.frosinonecalcio.com/frosinone-lazio-2-6/",
+            "source_published_at": "2026-12-18",
+            "assessment": "Zvanični zapisnik potvrđuje nastup u poslednjem meču; to nije potvrda da će biti starter u Rimu."
+          }
+        ]
       }
     },
     "si-ac637cd1a2b79d26": {

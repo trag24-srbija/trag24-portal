@@ -346,6 +346,15 @@
           "source_url": "https://www.ouest-france.fr/sport/football/fc-lorient/fc-lorient-trois-joueurs-absents-a-la-reprise-dont-un-attaquant-forfait-pour-la-reception-dauxerre-et-un-defenseur-sur-le-depart-60be0cde-02af-11f2-a58a-82dd8596aa49",
           "source_published_at": "2026-12-28T12:00:00Z",
           "evidence_id": "editorial-559592-adjei-balde-20261228"
+        },
+        {
+          "kind": "lineup_expected",
+          "label": "Očekivani sastav – procena redakcije lige",
+          "subject": "Kadrovski status",
+          "summary": "Prema redakcijskoj proceni Ligue 1 od 28.12, Okser bi mogao da računa na povratak Okoha, dok su Faivre i Danois neizvesni. Dioussé i Sékou Fofana navedeni su kao odsutni. Ovo je medijska procena, ne potvrđen sastav.",
+          "source_url": "https://ligue1.com/fr/articles/l1_article_5704-les-compositions-probables-l1-2026-2027",
+          "source_published_at": "2026-12-28T06:30:00Z",
+          "evidence_id": "editorial-559592-ligue1-expected-20261228"
         }
       ],
       "analysis": null,
@@ -355,7 +364,8 @@
         "https://www.fclorient.bzh/formose-mendy-prete-au-angers-sco/": "FC Lorient – zvanično saopštenje",
         "https://angers-sco.fr/formose-mendy-est-noirblanc/": "Angers SCO – zvanično saopštenje",
         "https://www.ouest-france.fr/sport/football/fc-lorient/fc-lorient-trois-joueurs-absents-a-la-reprise-dont-un-attaquant-forfait-pour-la-reception-dauxerre-et-un-defenseur-sur-le-depart-60be0cde-02af-11f2-a58a-82dd8596aa49": "Ouest-France – Clément Poulet",
-        "https://www.ouest-france.fr/sport/football/fc-lorient/fc-lorient-pas-dabsence-majeure-a-lentrainement-des-merlus-a-quatre-jours-de-la-reception-de-laj-auxerre-159df080-037b-11f2-9efb-48a3d252f214": "Ouest-France – izveštaj 29.12."
+        "https://www.ouest-france.fr/sport/football/fc-lorient/fc-lorient-pas-dabsence-majeure-a-lentrainement-des-merlus-a-quatre-jours-de-la-reception-de-laj-auxerre-159df080-037b-11f2-9efb-48a3d252f214": "Ouest-France – izveštaj 29.12.",
+        "https://ligue1.com/fr/articles/l1_article_5704-les-compositions-probables-l1-2026-2027": "Ligue 1 – redakcijska prognoza sastava"
       },
       "region": "Svet",
       "social_description": "Prema zvaničnoj najavi lige, Lorijen je primio 11 golova i osam puta sačuvao mrežu u prvih 14 kola. Okser, 16. na tabeli, nema pobedu na sedam uzastopnih susreta i poslednja dva su završena nerešeno.",
@@ -386,12 +396,22 @@
           "source_url": "https://ligue1.com/fr/articles/l1_article_6216-reprise-ou-et-quand-regarder-la-j15-ligue-1-2026-2027",
           "source_published_at": "2026-12-28T10:13:00Z",
           "evidence_id": "editorial-559590-ligue1-context-20261228"
+        },
+        {
+          "kind": "lineup_expected",
+          "label": "Očekivani sastav – procena redakcije lige",
+          "subject": "Kadrovski status",
+          "summary": "Redakcijska najava Ligue 1 od 28.12. očekuje povratak Golovina kod Monaka i Diopa i Boudaouija kod Nice; Vanderson je označen kao neizvestan. Ovo nije potvrda klubova o spremnosti ili startu.",
+          "source_url": "https://ligue1.com/fr/articles/l1_article_5704-les-compositions-probables-l1-2026-2027",
+          "source_published_at": "2026-12-28T06:30:00Z",
+          "evidence_id": "editorial-559590-ligue1-expected-20261228"
         }
       ],
       "analysis": null,
       "sources": {
         "https://ligue1.com/fr/articles/l1_article_6216-reprise-ou-et-quand-regarder-la-j15-ligue-1-2026-2027": "Ligue 1 – zvanična najava",
-        "https://www.football-data.org/": "Football data provided by the Football-Data.org API"
+        "https://www.football-data.org/": "Football data provided by the Football-Data.org API",
+        "https://ligue1.com/fr/articles/l1_article_5704-les-compositions-probables-l1-2026-2027": "Ligue 1 – redakcijska prognoza sastava"
       },
       "region": "Svet",
       "social_description": "Zvanična ligaška najava navodi da između Monaka (5. mesto) i Nice (11. mesto) postoje samo tri boda razlike. Obe ekipe su usporile posle bolje serije; sastavi za derbi još nisu potvrđeni.",
@@ -431,6 +451,15 @@
           "source_url": "https://angers-sco.fr/formose-mendy-est-noirblanc/",
           "source_published_date": "2026-12-28",
           "evidence_id": "editorial-559589-mendy-loan-20261228"
+        },
+        {
+          "kind": "lineup_expected",
+          "label": "Očekivani sastav – procena redakcije lige",
+          "subject": "Kadrovski status",
+          "summary": "Redakcija Ligue 1 u najavi od 28.12. navodi Nicolaisena kao odsutnog kod Tuluza i očekuje da novi štoper Mendy bude među opcijama Anžea. Biumla, Gernigon i Allevinah označeni su kao neizvesni; ovo nije potvrđen sastav.",
+          "source_url": "https://ligue1.com/fr/articles/l1_article_5704-les-compositions-probables-l1-2026-2027",
+          "source_published_at": "2026-12-28T06:30:00Z",
+          "evidence_id": "editorial-559589-ligue1-expected-20261228"
         }
       ],
       "analysis": null,
@@ -438,7 +467,8 @@
         "https://ligue1.com/fr/articles/l1_article_6216-reprise-ou-et-quand-regarder-la-j15-ligue-1-2026-2027": "Ligue 1 – zvanična najava",
         "https://www.football-data.org/": "Football data provided by the Football-Data.org API",
         "https://angers-sco.fr/formose-mendy-est-noirblanc/": "Angers SCO – zvanično saopštenje",
-        "https://www.fclorient.bzh/formose-mendy-prete-au-angers-sco/": "FC Lorient – zvanično saopštenje"
+        "https://www.fclorient.bzh/formose-mendy-prete-au-angers-sco/": "FC Lorient – zvanično saopštenje",
+        "https://ligue1.com/fr/articles/l1_article_5704-les-compositions-probables-l1-2026-2027": "Ligue 1 – redakcijska prognoza sastava"
       },
       "region": "Svet",
       "social_description": "U zvaničnoj najavi 15. kola navodi se da je Tuluz na poslednjih pet domaćih ligaških mečeva poražen samo od PSŽ-a. Anže, pretposlednji na tabeli, dolazi posle pobede.",
@@ -469,13 +499,23 @@
           "source_url": "https://ligue1.com/fr/articles/l1_article_6216-reprise-ou-et-quand-regarder-la-j15-ligue-1-2026-2027",
           "source_published_at": "2026-12-28T10:13:00Z",
           "evidence_id": "editorial-559588-ligue1-context-20261228"
+        },
+        {
+          "kind": "lineup_expected",
+          "label": "Očekivani sastav – procena redakcije lige",
+          "subject": "Kadrovski status",
+          "summary": "U prognozi sastava redakcije Ligue 1 od 28.12. Belazzoug je očekivani golman Rena umesto Sambe. Za Troa su navedeni brojni neizvesni igrači, uključujući Riparta i Le Douarona. Konačne postave nisu potvrđene.",
+          "source_url": "https://ligue1.com/fr/articles/l1_article_5704-les-compositions-probables-l1-2026-2027",
+          "source_published_at": "2026-12-28T06:30:00Z",
+          "evidence_id": "editorial-559588-ligue1-expected-20261228"
         }
       ],
       "analysis": null,
       "sources": {
         "https://ligue1.com/fr/articles/l1_article_6216-reprise-ou-et-quand-regarder-la-j15-ligue-1-2026-2027": "Ligue 1 – zvanična najava",
         "https://www.football-data.org/": "Football data provided by the Football-Data.org API",
-        "https://www.staderennais.com/en/news/walid-regragui-nomme-entraineur-general-du-stade-rennais-fc": "Stade Rennais FC – imenovanje trenera"
+        "https://www.staderennais.com/en/news/walid-regragui-nomme-entraineur-general-du-stade-rennais-fc": "Stade Rennais FC – imenovanje trenera",
+        "https://ligue1.com/fr/articles/l1_article_5704-les-compositions-probables-l1-2026-2027": "Ligue 1 – redakcijska prognoza sastava"
       },
       "region": "Svet",
       "social_description": "Ligue 1 je najavila prvi ligaški meč novog trenera Rena Valida Regragija. Ren je pobedio na tri prethodna meča u svim takmičenjima posle smene prethodnog trenera; Troa je dobila tri od šest poslednjih ligaških susreta.",
@@ -506,12 +546,22 @@
           "source_url": "https://ligue1.com/fr/articles/l1_article_6216-reprise-ou-et-quand-regarder-la-j15-ligue-1-2026-2027",
           "source_published_at": "2026-12-28T10:13:00Z",
           "evidence_id": "editorial-559587-ligue1-context-20261228"
+        },
+        {
+          "kind": "lineup_expected",
+          "label": "Očekivani sastav – procena redakcije lige",
+          "subject": "Kadrovski status",
+          "summary": "Redakcija Ligue 1 je 28.12. u predviđenim postavama navela da očekuje povratke Le Guena kod Bresta i Emersona kod Marseja. Za Mboupa navodi suspenziju, a za Ulissesa Garciju neizvesnost; konačno stanje treba potvrditi zvaničnim sastavima i disciplinskim saopštenjem.",
+          "source_url": "https://ligue1.com/fr/articles/l1_article_5704-les-compositions-probables-l1-2026-2027",
+          "source_published_at": "2026-12-28T06:30:00Z",
+          "evidence_id": "editorial-559587-ligue1-expected-20261228"
         }
       ],
       "analysis": null,
       "sources": {
         "https://ligue1.com/fr/articles/l1_article_6216-reprise-ou-et-quand-regarder-la-j15-ligue-1-2026-2027": "Ligue 1 – zvanična najava",
-        "https://www.football-data.org/": "Football data provided by the Football-Data.org API"
+        "https://www.football-data.org/": "Football data provided by the Football-Data.org API",
+        "https://ligue1.com/fr/articles/l1_article_5704-les-compositions-probables-l1-2026-2027": "Ligue 1 – redakcijska prognoza sastava"
       },
       "region": "Svet",
       "social_description": "Zvanična najava lige ističe da je Marsej dobio osam od prethodnih devet ligaških utakmica, uključujući tri uzastopne pobede, dok je Brest izgubio poslednje dve. To je kontekst forme, ne potvrda ishoda.",

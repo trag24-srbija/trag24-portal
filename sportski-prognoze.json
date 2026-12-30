@@ -4152,7 +4152,7 @@
         "generated_at": "2026-12-29T17:29:40.404006+00:00"
       },
       "pre_match_review": {
-        "checked_at": "2026-12-29T17:30:43.979Z",
+        "checked_at": "2026-12-30T17:32:49.868Z",
         "facts": [
           {
             "summary": "Levante je 27.12. objavio da su Oriol Rey i Jeremy Toljan odradili prvi deo treninga sa ekipom. Nastup još nije potvrđen.",
@@ -4168,9 +4168,106 @@
             "summary": "EFE je 28.12. prenela da su Danjuma i Otorbi zbog tegoba radili odvojeno, a Jesús Vázquez i Diego López nisu učestvovali zbog povreda. Dieng je radio odvojeno; dostupnost za derbi nije potvrđena.",
             "url": "https://www.infobae.com/america/agencias/2026/12/28/mas-de-21000-aficionados-acompanan-al-valencia-de-aguirre-en-su-entrenamiento-navideno/",
             "published_at": "2026-12-28"
+          },
+          {
+            "summary": "Aguirre je 30.12. potvrdio spremnost Danjume i Otorbija za derbi, a novo krilo Akhomach je treniralo i trener očekuje da bude spremno. Start i registracija novajlije još nisu potvrđeni.",
+            "url": "https://www.valenciacf.com/javier-aguirre-es-un-derbi-en-el-que-nos-van-a-acompanar-muchos-valencianistas-pelearemos-por-el-triunfo",
+            "published_at": "2026-12-30"
           }
         ],
-        "assessment": "Presek podataka do 21.12. pokazuje da Levante u poslednjih pet daje 1,20 i prima 2,00 gola, a Valensija daje 1,40 i prima 1,00. Valensija ima bolju sezonsku odbranu i više bodova po meču; domaći teren i sezonski napadački učinak Levantea su protivargumenti. Oba tima dolaze posle duže pauze (13 i 14 dana od poslednjih ligaških mečeva do derbija). Povratak Reya i Toljana mogao bi proširiti izbor Levantea, dok izostanci i različite faze oporavka u oba tima povećavaju neizvesnost. Nema potvrđenih sastava, uporedivih naprednih statistika niti kalibrisanog brojčanog uticaja kadra; ne menjamo procente proizvoljno."
+        "assessment": "Presek podataka do 21.12. pokazuje da Levante u poslednjih pet daje 1,20 i prima 2,00 gola, a Valensija daje 1,40 i prima 1,00. Valensija ima bolju sezonsku odbranu i više bodova po meču; domaći teren i sezonski napadački učinak Levantea su protivargumenti. Oba tima dolaze posle duže pauze (13 i 14 dana od poslednjih ligaških mečeva do derbija). Povratak Reya i Toljana mogao bi proširiti izbor Levantea, dok izostanci i različite faze oporavka u oba tima povećavaju neizvesnost. Nema potvrđenih sastava, uporedivih naprednih statistika niti kalibrisanog brojčanog uticaja kadra; ne menjamo procente proizvoljno. Najnovija konferencija smanjuje neizvesnost oko Danjume i Otorbija; Akhomach je dodatna moguća opcija u napadu. Najveća kategorija ishoda je pobeda domaćina sa 39,1%, dok drugi ishodi zajedno imaju 60,9%. Nema izrazitog favorita."
+      },
+      "player_context": {
+        "version": 1,
+        "players": [
+          {
+            "player": "Ilias Akhomach",
+            "team": "Valencia",
+            "role": "Krilo",
+            "availability": "Novo pojačanje; registracija i nastup nisu potvrđeni",
+            "metrics": [
+              {
+                "label": "Zvanične utakmice u sezoni pre transfera",
+                "value": 11
+              },
+              {
+                "label": "Asistencije pre transfera",
+                "value": 2,
+                "denominator": 11
+              }
+            ],
+            "source_url": "https://www.valenciacf.com/comunicado-oficial-ilias-akhomach",
+            "source_published_at": "2026-12-29",
+            "assessment": "Potencijalna dodatna opcija u napadu Valensije; brojke su iz prethodnog kluba."
+          },
+          {
+            "player": "Arnaut Danjuma",
+            "team": "Valencia",
+            "role": "Napadač / krilo",
+            "availability": "Trener potvrdio spremnost za derbi; start nije potvrđen",
+            "metrics": [],
+            "source_url": "https://www.valenciacf.com/javier-aguirre-es-un-derbi-en-el-que-nos-van-a-acompanar-muchos-valencianistas-pelearemos-por-el-triunfo",
+            "source_published_at": "2026-12-30",
+            "assessment": "Povratak posle tegoba proširuje kadrovski izbor."
+          },
+          {
+            "player": "Arnaut Danjuma",
+            "team": "Valencia",
+            "role": "Napadač / krilo",
+            "availability": "Počeo raniji meč sa Espanjolom",
+            "metrics": [
+              {
+                "label": "Opisani pokušaji šuta protiv Espanjola",
+                "value": 2,
+                "denominator": 1
+              }
+            ],
+            "source_url": "https://www.valenciacf.com/match-report-valencia-cf-beaten-by-rcd-espanyol",
+            "source_published_at": "2026-12-19",
+            "assessment": "Najmanje dva opisana pokušaja; nije potpuna statistika šuteva."
+          },
+          {
+            "player": "David Otorbi",
+            "team": "Valencia",
+            "role": "Krilo",
+            "availability": "Trener potvrdio spremnost za derbi; start nije potvrđen",
+            "metrics": [],
+            "source_url": "https://www.valenciacf.com/javier-aguirre-es-un-derbi-en-el-que-nos-van-a-acompanar-muchos-valencianistas-pelearemos-por-el-triunfo",
+            "source_published_at": "2026-12-30",
+            "assessment": "Moguća dodatna opcija na krilu; minutaža nije poznata."
+          },
+          {
+            "player": "Oriol Rey",
+            "team": "Levante",
+            "role": "Vezni igrač",
+            "availability": "Delimični grupni trening 27.12; nastup neizvestan",
+            "metrics": [],
+            "source_url": "https://www.levanteud.com/en/news/el-levante-ud-retoma-los-entrenamientos-en-el-ciutat-de-valencia",
+            "source_published_at": "2026-12-27",
+            "assessment": "Oporavak može proširiti izbor u sredini, ali nema potvrde nastupa."
+          },
+          {
+            "player": "Jeremy Toljan",
+            "team": "Levante",
+            "role": "Bek",
+            "availability": "Delimični grupni trening 27.12; nastup neizvestan",
+            "metrics": [],
+            "source_url": "https://www.levanteud.com/en/news/el-levante-ud-retoma-los-entrenamientos-en-el-ciutat-de-valencia",
+            "source_published_at": "2026-12-27",
+            "assessment": "Postepeno povećanje opterećenja; konačan sastav nije potvrđen."
+          },
+          {
+            "player": "Dominik Prpić",
+            "team": "Levante",
+            "role": "Centralni odbrambeni",
+            "availability": "Trenirao sa ekipom 27.12. kao novo pojačanje",
+            "metrics": [],
+            "source_url": "https://www.levanteud.com/en/news/el-levante-ud-retoma-los-entrenamientos-en-el-ciutat-de-valencia",
+            "source_published_at": "2026-12-27",
+            "assessment": "Registracija i nastup nisu potvrđeni."
+          }
+        ],
+        "checked_at": "2026-12-30T17:32:49.868Z"
       }
     },
     "si-32ec84365e49e41a": {
@@ -7056,12 +7153,334 @@
         ],
         "assessment": "Parma u poslednjih pet ligaških utakmica u proseku daje 0,6 i prima 2,6 golova, Napoli daje i prima po 0,8. Model sa podacima do 20.12. očekuje 1,05 prema 1,58 golova; gost ima statističku prednost, ali nedovoljno pouzdanu za sigurnost. Povratak Di Lorenza i Britschgija proširuje mogućnosti u odbrani, ne potvrđuje start; Buongiorno i drugi povređeni još su neizvesni ili van punog treninga. Bez arbitrarne brojčane korekcije."
       }
+    },
+    "si-5c6620b52f62f708": {
+      "home": "Santander",
+      "away": "Athletic",
+      "league": "La Liga",
+      "kickoff": "2027-01-03T17:30:00+00:00",
+      "first_forecast": {
+        "version": "TRAG-24-1.0",
+        "score": [
+          1,
+          1
+        ],
+        "model_version": "TRAG-24-2.0",
+        "score_correlation": -0.02836469834157168,
+        "baseline_score": [
+          1,
+          1
+        ],
+        "baseline_expected_goals": [
+          1.52,
+          1.91
+        ],
+        "expected_goals": [
+          1.37,
+          1.8
+        ],
+        "data_through": "2026-12-21",
+        "home_recent_goals": [
+          1.6,
+          2
+        ],
+        "away_recent_goals": [
+          2.6,
+          1.2
+        ],
+        "context": {
+          "version": 1,
+          "home": {
+            "played": 17,
+            "points_per_game": 1.24,
+            "last_five": [
+              "P",
+              "P",
+              "I",
+              "N",
+              "I"
+            ],
+            "scored_per_game": 1.47,
+            "conceded_per_game": 2.35,
+            "days_since_competition_match": 15
+          },
+          "away": {
+            "played": 17,
+            "points_per_game": 1.59,
+            "last_five": [
+              "P",
+              "N",
+              "P",
+              "N",
+              "P"
+            ],
+            "scored_per_game": 1.65,
+            "conceded_per_game": 1.06,
+            "days_since_competition_match": 13
+          },
+          "head_to_head_count": 0,
+          "last_head_to_head": null,
+          "scope": "same_competition_current_season"
+        },
+        "source": "Football data provided by the Football-Data.org API",
+        "source_url": "https://www.football-data.org/",
+        "generated_at": "2026-12-30T17:31:59.353499+00:00"
+      },
+      "last_forecast": {
+        "version": "TRAG-24-1.0",
+        "score": [
+          1,
+          1
+        ],
+        "model_version": "TRAG-24-2.0",
+        "score_correlation": -0.02836469834157168,
+        "baseline_score": [
+          1,
+          1
+        ],
+        "baseline_expected_goals": [
+          1.52,
+          1.91
+        ],
+        "expected_goals": [
+          1.37,
+          1.8
+        ],
+        "data_through": "2026-12-21",
+        "home_recent_goals": [
+          1.6,
+          2
+        ],
+        "away_recent_goals": [
+          2.6,
+          1.2
+        ],
+        "context": {
+          "version": 1,
+          "home": {
+            "played": 17,
+            "points_per_game": 1.24,
+            "last_five": [
+              "P",
+              "P",
+              "I",
+              "N",
+              "I"
+            ],
+            "scored_per_game": 1.47,
+            "conceded_per_game": 2.35,
+            "days_since_competition_match": 15
+          },
+          "away": {
+            "played": 17,
+            "points_per_game": 1.59,
+            "last_five": [
+              "P",
+              "N",
+              "P",
+              "N",
+              "P"
+            ],
+            "scored_per_game": 1.65,
+            "conceded_per_game": 1.06,
+            "days_since_competition_match": 13
+          },
+          "head_to_head_count": 0,
+          "last_head_to_head": null,
+          "scope": "same_competition_current_season"
+        },
+        "source": "Football data provided by the Football-Data.org API",
+        "source_url": "https://www.football-data.org/",
+        "generated_at": "2026-12-30T17:31:59.353499+00:00"
+      },
+      "pre_match_review": {
+        "checked_at": "2026-12-30T17:32:49.868Z",
+        "facts": [
+          {
+            "summary": "Santander 29.12. potvrdio prvi trening Pitarcha; Pablo Ramón, Andrés, Maguette i Pablo García radili odvojeno. Registracija i nastup novajlije nisu potvrđeni.",
+            "url": "https://www.realracingclub.es/noticias/segunda-sesion-para-el-racing-en-las-instalaciones-nando-yosu9",
+            "published_at": "2026-12-29"
+          },
+          {
+            "summary": "AS 30.12. navodi suspenziju Iñakija Williamsa i izostanak šestorice igrača sa treninga Atletika zbog fizičkih problema.",
+            "url": "https://as.com/futbol/terzic-abre-la-puerta-de-san-mames-f202612-n/",
+            "published_at": "2026-12-30T11:20:10Z"
+          }
+        ],
+        "assessment": "Atletik u poslednjih pet ligaških mečeva daje 2,6 i prima 1,2 gola; Santander 1,6 i 2,0. Model očekuje 1,37 prema 1,80 gola i daje gostu 47,4%, ostalim ishodima ukupno 52,6%. Veliki broj izostanaka na treningu Atletika je protivargument; kadrovski ishodi nisu svi potvrđeni niti numerički kalibrisani."
+      }
+    },
+    "si-5cf987768969b868": {
+      "home": "Málaga",
+      "away": "Elche",
+      "league": "La Liga",
+      "kickoff": "2027-01-03T17:30:00+00:00",
+      "first_forecast": {
+        "version": "TRAG-24-1.0",
+        "score": [
+          1,
+          1
+        ],
+        "model_version": "TRAG-24-2.0",
+        "score_correlation": -0.02836469834157168,
+        "baseline_score": [
+          1,
+          1
+        ],
+        "baseline_expected_goals": [
+          1.34,
+          1.98
+        ],
+        "expected_goals": [
+          1.34,
+          1.7
+        ],
+        "data_through": "2026-12-21",
+        "home_recent_goals": [
+          1.2,
+          4
+        ],
+        "away_recent_goals": [
+          0.6,
+          1.6
+        ],
+        "context": {
+          "version": 1,
+          "home": {
+            "played": 17,
+            "points_per_game": 0.29,
+            "last_five": [
+              "I",
+              "I",
+              "I",
+              "I",
+              "I"
+            ],
+            "scored_per_game": 0.88,
+            "conceded_per_game": 2.53,
+            "days_since_competition_match": 14
+          },
+          "away": {
+            "played": 17,
+            "points_per_game": 0.71,
+            "last_five": [
+              "N",
+              "I",
+              "I",
+              "N",
+              "I"
+            ],
+            "scored_per_game": 1,
+            "conceded_per_game": 1.65,
+            "days_since_competition_match": 14
+          },
+          "head_to_head_count": 0,
+          "last_head_to_head": null,
+          "scope": "same_competition_current_season"
+        },
+        "source": "Football data provided by the Football-Data.org API",
+        "source_url": "https://www.football-data.org/",
+        "generated_at": "2026-12-30T17:31:59.353499+00:00"
+      },
+      "last_forecast": {
+        "version": "TRAG-24-1.0",
+        "score": [
+          1,
+          1
+        ],
+        "model_version": "TRAG-24-2.0",
+        "score_correlation": -0.02836469834157168,
+        "baseline_score": [
+          1,
+          1
+        ],
+        "baseline_expected_goals": [
+          1.34,
+          1.98
+        ],
+        "expected_goals": [
+          1.34,
+          1.7
+        ],
+        "data_through": "2026-12-21",
+        "home_recent_goals": [
+          1.2,
+          4
+        ],
+        "away_recent_goals": [
+          0.6,
+          1.6
+        ],
+        "context": {
+          "version": 1,
+          "home": {
+            "played": 17,
+            "points_per_game": 0.29,
+            "last_five": [
+              "I",
+              "I",
+              "I",
+              "I",
+              "I"
+            ],
+            "scored_per_game": 0.88,
+            "conceded_per_game": 2.53,
+            "days_since_competition_match": 14
+          },
+          "away": {
+            "played": 17,
+            "points_per_game": 0.71,
+            "last_five": [
+              "N",
+              "I",
+              "I",
+              "N",
+              "I"
+            ],
+            "scored_per_game": 1,
+            "conceded_per_game": 1.65,
+            "days_since_competition_match": 14
+          },
+          "head_to_head_count": 0,
+          "last_head_to_head": null,
+          "scope": "same_competition_current_season"
+        },
+        "source": "Football data provided by the Football-Data.org API",
+        "source_url": "https://www.football-data.org/",
+        "generated_at": "2026-12-30T17:31:59.353499+00:00"
+      },
+      "pre_match_review": {
+        "checked_at": "2026-12-30T17:32:49.868Z",
+        "facts": [
+          {
+            "summary": "Malaga je 29.12. navela artroskopiju Ramóna i još šest igrača van punog treninga.",
+            "url": "https://www.malagacf.com/noticias/primera-de-dos-dobles-sesiones-en-el-anexo",
+            "published_at": "2026-12-29"
+          },
+          {
+            "summary": "Sergio Akieme odradio prvi trening sa Malagom 28.12; nastup nije potvrđen.",
+            "url": "https://www.malagacf.com/noticias/regreso-al-trabajo-en-la-ultima-semana-de-2026",
+            "published_at": "2026-12-28"
+          },
+          {
+            "summary": "Óscar Manteca 28.12. izvestio da su se Lemar i Bigas vratili grupnom treningu pod novim trenerom Coudetom.",
+            "url": "https://alicanteplaza.es/alicanteplaza/deportesalicante/coudet-sube-las-revoluciones-del-elche-cf",
+            "published_at": "2026-12-28T11:50:00Z"
+          },
+          {
+            "summary": "Izveštaj sa otvorenog treninga 29.12. navodi da Gonzalo Villar nije bio na terenu.",
+            "url": "https://www.vivirenelche.com/2026/12/29/la-aficion-del-elche-cf-conoce-de-cerca-a-coudet-en-el-entrenamiento-solidario-del-martinez-valero/",
+            "published_at": "2026-12-29"
+          }
+        ],
+        "assessment": "Malaga u poslednjih pet ligaških mečeva daje 1,2 i prima 4 gola, Elče daje 0,6 i prima 1,6. Model očekuje 1,34 prema 1,70 golova i daje gostu 45,7%, ostalim ishodima ukupno 54,3%. Forma Malage je slaba, ali i Elče malo postiže; novi trener i povratnici su neizvesni faktori. Sastavi i uporedivi napredni podaci nisu potvrđeni; nema brojčane korekcije."
+      }
     }
   },
   "fixture_schedule": {
     "version": 1,
     "source": "Football data provided by the Football-Data.org API",
-    "generated_at": "2026-12-30T17:00:23.091669+00:00",
+    "generated_at": "2026-12-30T17:30:44.747532+00:00",
     "fixtures": [
       {
         "id": 560712,
@@ -7620,6 +8039,34 @@
         "away_keys": [
           "napoli",
           "ssc napoli"
+        ]
+      },
+      {
+        "id": 564801,
+        "league": "La Liga",
+        "kickoff": "2027-01-03T17:30:00+00:00",
+        "home": "Santander",
+        "away": "Athletic",
+        "home_keys": [
+          "real racing club de santander",
+          "santander"
+        ],
+        "away_keys": [
+          "athletic",
+          "athletic club"
+        ]
+      },
+      {
+        "id": 564802,
+        "league": "La Liga",
+        "kickoff": "2027-01-03T17:30:00+00:00",
+        "home": "Málaga",
+        "away": "Elche",
+        "home_keys": [
+          "malaga"
+        ],
+        "away_keys": [
+          "elche"
         ]
       }
     ]

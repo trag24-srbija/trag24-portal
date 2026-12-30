@@ -1,6 +1,52 @@
 {
   "matches": [
     {
+      "id": "si-fc314736b14e573e",
+      "fixture_id": 558472,
+      "home": "Parma",
+      "away": "Napoli",
+      "league": "Serija A",
+      "kickoff": "2027-01-03T17:00:00+00:00",
+      "title": "Parma – Napoli: Di Lorenzo i Britschgi ponovo u grupnom treningu",
+      "published_at": "2026-12-30T17:02:34.563Z",
+      "updated_at": "2026-12-30T17:02:34.563Z",
+      "statements": [],
+      "information": [
+        {
+          "kind": "injury",
+          "label": "Povratak igrača",
+          "subject": "Giovanni Di Lorenzo, Alessandro Buongiorno",
+          "summary": "Napoli je 30.12. potvrdio da je Di Lorenzo trenirao sa ekipom. Buongiorno nastavlja oporavak i trebalo bi da se priključi grupi sledeće nedelje. Di Lorenzov start za Parmu nije potvrđen.",
+          "source_url": "https://sscnapoli.it/news/report-allenamento-30-dicembre",
+          "source_published_date": "2026-12-30",
+          "evidence_id": "editorial-558472-napoli-trening-20261230"
+        },
+        {
+          "kind": "injury",
+          "label": "Povrede i povratak",
+          "subject": "Sascha Britschgi, Diego Carlos, Pontus Almqvist",
+          "summary": "Edoardo Mammoli je 30.12. izvestio da je Britschgi ponovo trenirao sa ekipom Parme, dok su Diego Carlos i Almqvist radili odvojeno. Nastupi još nisu potvrđeni.",
+          "source_url": "https://www.parmalive.com/ultim-ora/ultime-collecchio-britschgi-torna-allenarsi-gruppo-infortunati-parma-calcio-258370",
+          "source_published_at": "2026-12-30T15:42:00Z",
+          "evidence_id": "editorial-558472-parma-trening-20261230"
+        }
+      ],
+      "analysis": null,
+      "sources": {
+        "https://www.football-data.org/": "Football data provided by the Football-Data.org API",
+        "https://sscnapoli.it/news/report-allenamento-30-dicembre": "SSC Napoli",
+        "https://www.parmalive.com/ultim-ora/ultime-collecchio-britschgi-torna-allenarsi-gruppo-infortunati-parma-calcio-258370": "ParmaLive – Edoardo Mammoli"
+      },
+      "region": "Svet",
+      "social_description": "Napoli je 30.12. potvrdio da je Di Lorenzo trenirao sa ekipom. Buongiorno nastavlja oporavak i trebalo bi da se priključi grupi sledeće nedelje. Di Lorenzov start za Parmu nije potvrđen. Edoardo Mammoli je 30.12. izvestio da je Britschgi ponovo trenirao sa ekipom Parme, dok su Diego Carlos i Almqvist radili odvojeno. Nastupi još nisu potvrđeni.",
+      "latest_update": {
+        "title": "Parma – Napoli: Di Lorenzo i Britschgi ponovo u grupnom treningu",
+        "summary": "Edoardo Mammoli je 30.12. izvestio da je Britschgi ponovo trenirao sa ekipom Parme, dok su Diego Carlos i Almqvist radili odvojeno. Nastupi još nisu potvrđeni.",
+        "source_url": "https://www.parmalive.com/ultim-ora/ultime-collecchio-britschgi-torna-allenarsi-gruppo-infortunati-parma-calcio-258370",
+        "source_published_at": "2026-12-30T15:42:00Z"
+      }
+    },
+    {
       "id": "si-07d2d88feba11a8f",
       "fixture_id": 559593,
       "home": "Lille",

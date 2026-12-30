@@ -8237,6 +8237,157 @@
           }
         ]
       }
+    },
+    "si-e5dafa2c53d342f9": {
+      "home": "Torino",
+      "away": "Venezia FC",
+      "league": "Serija A",
+      "kickoff": "2027-01-02T14:00:00+00:00",
+      "first_forecast": {
+        "version": "TRAG-24-1.0",
+        "score": [
+          1,
+          1
+        ],
+        "model_version": "TRAG-24-2.0",
+        "score_correlation": -0.02836469834157168,
+        "baseline_score": [
+          1,
+          1
+        ],
+        "baseline_expected_goals": [
+          1.55,
+          1.14
+        ],
+        "expected_goals": [
+          1.8,
+          0.99
+        ],
+        "data_through": "2026-12-20",
+        "home_recent_goals": [
+          1.4,
+          1.6
+        ],
+        "away_recent_goals": [
+          0.6,
+          1.4
+        ],
+        "context": {
+          "version": 1,
+          "home": {
+            "played": 16,
+            "points_per_game": 1.19,
+            "last_five": [
+              "I",
+              "I",
+              "N",
+              "N",
+              "P"
+            ],
+            "scored_per_game": 1.38,
+            "conceded_per_game": 1.56,
+            "days_since_competition_match": 13
+          },
+          "away": {
+            "played": 16,
+            "points_per_game": 0.69,
+            "last_five": [
+              "I",
+              "N",
+              "P",
+              "N",
+              "I"
+            ],
+            "scored_per_game": 0.69,
+            "conceded_per_game": 1.75,
+            "days_since_competition_match": 13
+          },
+          "head_to_head_count": 0,
+          "last_head_to_head": null,
+          "scope": "same_competition_current_season"
+        },
+        "source": "Football data provided by the Football-Data.org API",
+        "source_url": "https://www.football-data.org/",
+        "generated_at": "2026-12-30T19:31:44.526354+00:00"
+      },
+      "last_forecast": {
+        "version": "TRAG-24-1.0",
+        "score": [
+          1,
+          1
+        ],
+        "model_version": "TRAG-24-2.0",
+        "score_correlation": -0.02836469834157168,
+        "baseline_score": [
+          1,
+          1
+        ],
+        "baseline_expected_goals": [
+          1.55,
+          1.14
+        ],
+        "expected_goals": [
+          1.8,
+          0.99
+        ],
+        "data_through": "2026-12-20",
+        "home_recent_goals": [
+          1.4,
+          1.6
+        ],
+        "away_recent_goals": [
+          0.6,
+          1.4
+        ],
+        "context": {
+          "version": 1,
+          "home": {
+            "played": 16,
+            "points_per_game": 1.19,
+            "last_five": [
+              "I",
+              "I",
+              "N",
+              "N",
+              "P"
+            ],
+            "scored_per_game": 1.38,
+            "conceded_per_game": 1.56,
+            "days_since_competition_match": 13
+          },
+          "away": {
+            "played": 16,
+            "points_per_game": 0.69,
+            "last_five": [
+              "I",
+              "N",
+              "P",
+              "N",
+              "I"
+            ],
+            "scored_per_game": 0.69,
+            "conceded_per_game": 1.75,
+            "days_since_competition_match": 13
+          },
+          "head_to_head_count": 0,
+          "last_head_to_head": null,
+          "scope": "same_competition_current_season"
+        },
+        "source": "Football data provided by the Football-Data.org API",
+        "source_url": "https://www.football-data.org/",
+        "generated_at": "2026-12-30T19:31:44.526354+00:00"
+      },
+      "pre_match_review": {
+        "checked_at": "2026-12-30T19:32:03.647Z",
+        "facts": [
+          {
+            "summary": "Zvanična liga navodi da je Torino osvojio pet bodova u poslednja tri kola i da je Venecija bez gola na poslednja četiri gostovanja.",
+            "url": "https://en.legaseriea.it/serie-a/news/torino-and-venezia-look-to-start-the-year-on-the-right-foot",
+            "published_at": "2026-12-30"
+          }
+        ],
+        "assessment": "Dosadašnja domaća forma Torina i slab gostujući napad Venecije podržavaju statističku prednost domaćina. Zvanični sastavi nisu potvrđeni; ne primenjujemo proizvoljne brojčane korekcije."
+      }
     }
   },
   "fixture_schedule": {

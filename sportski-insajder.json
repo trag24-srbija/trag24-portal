@@ -731,15 +731,32 @@
           "source_url": "https://www.inter.it/en/news/federico-dimarco-injury-condition-december-2026",
           "source_published_at": "2026-12-28T12:03:20.006Z",
           "evidence_id": "editorial-558476-dimarco-20261228"
+        },
+        {
+          "kind": "suspension",
+          "label": "Suspenzije i forma",
+          "subject": "Domenico Berardi",
+          "summary": "Zvanična najava Serije A od 30.12. navodi da je Domenico Berardi suspendovan za duel sa Interom 3.1. Inter je osvojio 22 od 24 moguća boda kod kuće i postigao 26 golova; Sasuolo je dobio poslednja dva ligaška meča i dao gol u poslednjih šest gostovanja Interu.",
+          "source_url": "https://en.legaseriea.it/serie-a/news/inter-host-sassuolo-in-lunchtime-kick-off",
+          "source_published_date": "2026-12-30",
+          "evidence_id": "editorial-558476-serie-a-berardi-20261230"
         }
       ],
       "analysis": null,
       "sources": {
         "https://www.inter.it/en/news/federico-dimarco-injury-condition-december-2026": "Inter – zvanično saopštenje",
-        "https://www.football-data.org/": "Football data provided by the Football-Data.org API"
+        "https://www.football-data.org/": "Football data provided by the Football-Data.org API",
+        "https://en.legaseriea.it/serie-a/news/inter-host-sassuolo-in-lunchtime-kick-off": "Lega Serie A – zvanična najava"
       },
       "region": "Svet",
-      "social_description": "Inter je u zvaničnom saopštenju prvobitno objavljenom 28.12. potvrdio da je pregled pokazao povredu primicača desne butine Federica Dimarca. Klub nije odredio rok oporavka; nastup protiv Sasuola 3.1. nije potvrđen."
+      "social_description": "Inter je u zvaničnom saopštenju prvobitno objavljenom 28.12. potvrdio da je pregled pokazao povredu primicača desne butine Federica Dimarca. Klub nije odredio rok oporavka; nastup protiv Sasuola 3.1. nije potvrđen.",
+      "updated_at": "2026-12-30T21:00:44.393Z",
+      "latest_update": {
+        "title": "Inter – Sasuolo: Berardi suspendovan, Inter najuspešniji domaćin",
+        "summary": "Zvanična najava Serije A od 30.12. navodi da je Domenico Berardi suspendovan za duel sa Interom 3.1. Inter je osvojio 22 od 24 moguća boda kod kuće i postigao 26 golova; Sasuolo je dobio poslednja dva ligaška meča i dao gol u poslednjih šest gostovanja Interu.",
+        "source_url": "https://en.legaseriea.it/serie-a/news/inter-host-sassuolo-in-lunchtime-kick-off",
+        "source_published_date": "2026-12-30"
+      }
     },
     {
       "id": "si-088d9deb4193625c",
@@ -1068,6 +1085,15 @@
           "source_url": "https://www.violanews.com/news-viola/fiorentina-ripresa-al-viola-park-pongracic-in-gruppo-dopo-oltre-due-mesi/",
           "source_published_at": "2026-12-27T15:04:00Z",
           "evidence_id": "editorial-558478-pongracic-njie-training-20261227"
+        },
+        {
+          "kind": "suspension",
+          "label": "Suspenzije i forma",
+          "subject": "Oulai",
+          "summary": "Zvanična najava Serije A od 30.12. navodi da je Oulai suspendovan za utakmicu 2.1. Lacio je osvojio 22 od 24 moguća boda na gostovanjima uz 23 gola, dok Fiorentina ima jednu pobedu na osam domaćih mečeva. Sastavi nisu potvrđeni.",
+          "source_url": "https://en.legaseriea.it/serie-a/news/top-meets-bottom-as-lazio-travel-to-florence",
+          "source_published_date": "2026-12-30",
+          "evidence_id": "editorial-558478-serie-a-oulai-20261230"
         }
       ],
       "analysis": null,
@@ -1077,16 +1103,17 @@
         "https://www.lalaziosiamonoi.it/in-evidenza/formello-lazio-si-ferma-cancellieri-258258": "La Lazio Siamo Noi",
         "https://www.lalaziosiamonoi.it/in-evidenza/formello-lazio-gattuso-punta-la-fiorentina-difesa-da-valutare-taylor-ok-258209": "La Lazio Siamo Noi",
         "https://www.sololalazio.it/2026/12/29/formello-il-report-della-seduta-mattutina-cancellieri-e-rovella/": "Solo la Lazio",
-        "https://www.violanews.com/news-viola/fiorentina-ripresa-al-viola-park-pongracic-in-gruppo-dopo-oltre-due-mesi/": "Viola News"
+        "https://www.violanews.com/news-viola/fiorentina-ripresa-al-viola-park-pongracic-in-gruppo-dopo-oltre-due-mesi/": "Viola News",
+        "https://en.legaseriea.it/serie-a/news/top-meets-bottom-as-lazio-travel-to-florence": "Lega Serie A – zvanična najava"
       },
       "region": "Svet",
       "social_description": "Zvanični pregled lige od 27.12. navodi da Lacio ima 42 boda, 13 pobeda i tri remija, bez ligaškog poraza, uz nedavno osvojen Superkup. U Firencu dolazi kao lider prvenstva.",
-      "updated_at": "2026-12-30T03:30:01.083Z",
+      "updated_at": "2026-12-30T21:00:44.393Z",
       "latest_update": {
-        "title": "Fiorentina – Lacio: novi kadrovski izveštaj",
-        "summary": "Novinar Andrea Castellano je 29.12. sa treninga Lacija izvestio da je Rovella zbog zamora radio terapiju, a Cancellieri dobio udarac. Doekhi i Šutalo se još oporavljaju. Izveštaji se razlikuju o mogućnosti nastupa Cancellierija i Šutala; sastav za Fiorentinu nije potvrđen.",
-        "source_url": "https://www.lalaziosiamonoi.it/in-evidenza/formello-lazio-si-ferma-cancellieri-258258",
-        "source_published_at": "2026-12-29T16:00:00Z"
+        "title": "Fiorentina – Lacio: Oulai suspendovan, lider najbolji gost lige",
+        "summary": "Zvanična najava Serije A od 30.12. navodi da je Oulai suspendovan za utakmicu 2.1. Lacio je osvojio 22 od 24 moguća boda na gostovanjima uz 23 gola, dok Fiorentina ima jednu pobedu na osam domaćih mečeva. Sastavi nisu potvrđeni.",
+        "source_url": "https://en.legaseriea.it/serie-a/news/top-meets-bottom-as-lazio-travel-to-florence",
+        "source_published_date": "2026-12-30"
       }
     },
     {

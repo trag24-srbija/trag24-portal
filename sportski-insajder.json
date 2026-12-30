@@ -1,6 +1,61 @@
 {
   "matches": [
     {
+      "id": "si-48d163156b5d9c88",
+      "fixture_id": 559586,
+      "home": "Le Mans",
+      "away": "Olympique Lyon",
+      "league": "Liga 1",
+      "kickoff": "2027-01-03T14:00:00+00:00",
+      "title": "Le Man – Lion: Bidstrup ponovo trenira, više izostanaka u obe ekipe",
+      "published_at": "2026-12-30T19:59:54.883Z",
+      "updated_at": "2026-12-30T19:59:54.883Z",
+      "statements": [],
+      "information": [
+        {
+          "kind": "injury",
+          "label": "Izostanci i povratci",
+          "subject": "Olympique Lyon i Le Mans",
+          "summary": "Liga 1 je u najavi 27.12. navela da Lion ne računa na Šulca, Ouedraogoa, Mortona i Opendeu, dok je Nuamah označen kao neizvestan; Duranville i Bidstrup navedeni su među povratnicima. Kod Le Mana Sidibé i Bourabaa su navedeni kao odsutni, a Voyer i Torrente kao neizvesni. Stanje se može promeniti pred meč.",
+          "source_url": "https://ligue1.com/en/articles/l1_article_5732-mpp-les-infos-de-la-journee-l1",
+          "source_published_at": "2026-12-27T07:00:00+00:00",
+          "evidence_id": "editorial-559586-squad-20261227"
+        },
+        {
+          "kind": "club",
+          "label": "Forma",
+          "subject": "Le Mans i Olympique Lyon",
+          "summary": "Zvanična liga beleži osam bodova Le Mana u pet prethodnih mečeva, četiri boda na dva domaća meča, a Lion dve uzastopne pobede na gostovanjima.",
+          "source_url": "https://ligue1.com/en/articles/l1_article_5732-mpp-les-infos-de-la-journee-l1",
+          "source_published_at": "2026-12-27T07:00:00+00:00",
+          "evidence_id": "editorial-559586-form-20261227"
+        },
+        {
+          "kind": "injury",
+          "label": "Povratak na trening",
+          "subject": "Mads Bidstrup",
+          "summary": "Izveštač Olympique-et-Lyonnais je 30.12. potvrdio povratak Bidstrupa na grupni trening 29.12. nakon približno mesec dana pauze. Nastup na utakmici nije potvrđen.",
+          "source_url": "https://www.olympique-et-lyonnais.com/ol-encore-de-la-jeunesse-a-lentrainement-mardi%2C418047.html",
+          "source_published_at": "2026-12-30T08:25:00+00:00",
+          "evidence_id": "editorial-559586-bidstrup-20261230"
+        }
+      ],
+      "analysis": null,
+      "sources": {
+        "https://www.football-data.org/": "Football data provided by the Football-Data.org API",
+        "https://ligue1.com/en/articles/l1_article_5732-mpp-les-infos-de-la-journee-l1": "Ligue 1",
+        "https://www.olympique-et-lyonnais.com/ol-encore-de-la-jeunesse-a-lentrainement-mardi%2C418047.html": "Olympique-et-Lyonnais"
+      },
+      "region": "Svet",
+      "social_description": "Zvanična ligaška najava od 27.12. navodi više izostanaka kod obe ekipe i povratke Duranvillea i Bidstrupa kod Liona. Lokalni izveštač je 30.12. potvrdio da je Bidstrup prethodnog dana trenirao sa ekipom. Početne postave nisu potvrđene.",
+      "latest_update": {
+        "title": "Le Man – Lion: Bidstrup ponovo trenira, više izostanaka u obe ekipe",
+        "summary": "Zvanična ligaška najava od 27.12. navodi više izostanaka kod obe ekipe i povratke Duranvillea i Bidstrupa kod Liona. Lokalni izveštač je 30.12. potvrdio da je Bidstrup prethodnog dana trenirao sa ekipom. Početne postave nisu potvrđene.",
+        "source_url": "https://www.olympique-et-lyonnais.com/ol-encore-de-la-jeunesse-a-lentrainement-mardi%2C418047.html",
+        "source_published_at": "2026-12-30T08:25:00+00:00"
+      }
+    },
+    {
       "id": "si-e5dafa2c53d342f9",
       "fixture_id": 558474,
       "home": "Torino",

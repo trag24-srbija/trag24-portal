@@ -2660,7 +2660,7 @@
       },
       "player_context": {
         "version": 1,
-        "checked_at": "2026-12-30T11:00:06.118Z",
+        "checked_at": "2026-12-30T13:29:44.068Z",
         "players": [
           {
             "player": "Bruno Fernandes",
@@ -2720,6 +2720,41 @@
             "source_url": "https://www.premierleague.com/en/news/4809268",
             "source_published_at": "2026-12-29",
             "assessment": "Igrao u vrhu napada protiv Forest-a i dao gol; doprinos u sva tri nastupa pod novim trenerom. Mali uzorak; uloga protiv Sanderlenda još nije potvrđena."
+          },
+          {
+            "player": "Noah Sadiki",
+            "team": "Sunderland",
+            "role": "Vezni igrač",
+            "availability": "Vratio se u početni sastav 26.12; start danas nepotvrđen",
+            "metrics": [
+              {
+                "label": "Golovi protiv Evertona 26.12.",
+                "value": 1,
+                "denominator": 1
+              }
+            ],
+            "source_url": "https://www.safc.com/news/2026/december/26/sadiki--everybody-stepped-up/",
+            "source_published_at": "2026-12-26",
+            "assessment": "Povratak i pogodak u prethodnom meču predstavljaju konkretan protivargument prednosti Junajteda. Uzorak jedne utakmice nije modelni koeficijent."
+          },
+          {
+            "player": "Trai Hume",
+            "team": "Sunderland",
+            "role": "Desni bek / spoljašnji vezni",
+            "availability": "Start nepotvrđen",
+            "metrics": [
+              {
+                "label": "Ligaški golovi u decembru do 23.12.",
+                "value": 1
+              },
+              {
+                "label": "Ligaške asistencije u decembru do 23.12.",
+                "value": 4
+              }
+            ],
+            "source_url": "https://www.safc.com/news/2026/december/23/le-bris--hume-is-/",
+            "source_published_at": "2026-12-23",
+            "assessment": "Le Bris ističe njegovu svestranost i centaršuteve. Proveriti formaciju i čuvanje bočnih zona Junajteda."
           }
         ]
       }

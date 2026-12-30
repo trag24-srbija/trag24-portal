@@ -189,6 +189,7 @@ if ('serviceWorker' in navigator) {
 .forecast-parameters{margin:12px 0;padding:12px;background:#fffdf8;border:1px solid #cfb57b;border-radius:10px;color:#17253b;font-size:13px;line-height:1.4;min-width:0}.forecast-parameters h4{font-size:15px;margin:0 0 8px;letter-spacing:0}.forecast-parameters h5{font-size:13px;margin:12px 0 5px}.forecast-parameters p{margin:6px 0!important;font-size:12px;font-weight:500;color:#4d5d71}.forecast-weight{display:grid;grid-template-columns:minmax(0,1fr) 62px;gap:4px 8px;align-items:center;padding:5px 0;border-bottom:1px solid #ece7db}.forecast-weight strong{font-size:13px}.forecast-weight b{text-align:right;font-variant-numeric:tabular-nums}.forecast-weight-line{grid-column:1/-1;height:4px;background:#e9e3d4;border-radius:4px;overflow:hidden}.forecast-weight-line i{display:block;height:100%;background:#99722e;border-radius:4px}.forecast-compare{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr);gap:0;font-size:12px}.forecast-compare>*{min-width:0;padding:5px 3px;border-bottom:1px solid #e5e1d7;overflow-wrap:anywhere}.forecast-compare>*:nth-child(3n+2),.forecast-compare>*:nth-child(3n+3){text-align:center;font-variant-numeric:tabular-nums}.forecast-compare b{color:#394d66}.forecast-context{padding:7px 8px;border-radius:6px;background:#edf2f7;font-size:12px;font-weight:600}.forecast-outcomes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:9px 0}.forecast-outcome{background:#fff8e5;border:1px solid #d4be85;padding:8px 3px;border-radius:7px;text-align:center}.forecast-outcome[data-top=true]{background:#dfeddf;border-color:#5f9274}.forecast-outcome small,.forecast-outcome strong{display:block}.forecast-outcome small{font-size:11px;line-height:1.2}.forecast-outcome strong{font-size:18px;font-variant-numeric:tabular-nums}.forecast-method{font-size:12px;margin-top:8px}.forecast-method summary{cursor:pointer;font-weight:700;color:#4b3b19}.forecast-method p{font-size:12px;line-height:1.45}.insider-risk-grid{grid-template-columns:1fr}.insider-risk>summary{font-weight:800;color:#17253b;cursor:pointer;font-size:14px}.insider-risk-cell small{font-size:12px}.insider-forecast p.forecast-result-note{font-size:13px;line-height:1.3}.insider-forecast .forecast-parameters p{font-size:12px}@media(max-width:380px){.forecast-parameters{padding:9px}.forecast-outcome strong{font-size:15px}.forecast-compare{font-size:11px}}
   .insider-forecast { margin: 14px 0 6px; padding: 12px 14px; color: #101a2b; border: 1px solid #b18b3e; border-radius: 10px; background: linear-gradient(115deg,#e8bb65,#ffebac 54%,#e8b65c); }
 
+  .insider-forecast .forecast-confidence{background:#fff0d0;color:#6e3b09;border:1px solid #ba7c21;border-radius:7px;padding:9px 10px;font-size:13px;font-weight:800;line-height:1.4;margin:8px 0}.insider-forecast .forecast-confidence-neutral{background:#fff8e5;color:#34445b;border-color:#d4be85;font-weight:600}
   .insider-risk { margin-top: 12px; padding: 10px; border: 1px solid #b18b3e; border-radius: 9px; background: #fffaf0; }
   .insider-risk h4 { margin-bottom: 6px; font-size: 14px; }
   .insider-risk-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; }
@@ -1003,7 +1004,7 @@ function sportsInsiderFeed(now = Date.now()) {
       published_at: match.published_at,
       updated_at: recent ? match.updated_at : null,
       match_sources: match.sources,
-      match_details: {statements, information, analysis: match.analysis || null, forecast: sportsForecastFor(match)},
+      match_details: {statements, information, kickoff: match.kickoff, analysis: match.analysis || null, forecast: sportsForecastFor(match)},
     };
   }).sort((a,b)=>Date.parse(b.updated_at || b.published_at)-Date.parse(a.updated_at || a.published_at));
 }
@@ -1304,6 +1305,26 @@ function addInsiderBrief(card, detail, sources) {
     for(const [i,label] of labels.entries()){const cell=document.createElement('div');cell.className='forecast-outcome';cell.dataset.top=String(!balanced&&i===ranked[0].i);const l=document.createElement('small');l.textContent=label;const v=document.createElement('strong');v.textContent=pct(probabilities.outcomes[i]);cell.append(l,v);distribution.append(cell);}
     const result = document.createElement('p');
     result.className='forecast-result-note';result.textContent=(balanced?'Izjednačena procena':labels[ranked[0].i])+' · Tačan rezultat: '+pct(primary.probability)+'.';
+    // Leading 1/X/2 below 50% is less likely than all other outcomes combined.
+    // Never label it a strong favorite or alter the probabilities/archived score.
+    const uncertainty = document.createElement('p');
+    uncertainty.className = 'forecast-confidence';
+    const weakFavorite = ranked[0].p < 0.5;
+    if (weakFavorite) {
+      uncertainty.textContent = '⚠ NEMA JASNOG FAVORITA: vodeći ishod '+pct(ranked[0].p)+', ostali ishodi zajedno '+pct(1-ranked[0].p)+'.';
+    } else {
+      uncertainty.classList.add('forecast-confidence-neutral');
+      uncertainty.textContent = 'Vodeći ishod '+pct(ranked[0].p)+' · ostali ishodi zajedno '+pct(1-ranked[0].p)+'. Nije garancija.';
+    }
+    const lineupWarning = document.createElement('p');
+    lineupWarning.className = 'forecast-confidence';
+    const minutesToKickoff = (Date.parse(detail.kickoff)-Date.now())/60000;
+    const hasConfirmedLineup = detail.information.some(item=>item.kind==='lineup_confirmed' &&
+      typeof item.source_published_at==='string' && /T\d{2}:\d{2}/.test(item.source_published_at) &&
+      Number.isFinite(Date.parse(item.source_published_at)) && Date.parse(item.source_published_at)<=Date.now() &&
+      Date.parse(item.source_published_at)<Date.parse(detail.kickoff) && Object.prototype.hasOwnProperty.call(sources,item.source_url) && /^https:\/\//.test(item.source_url));
+    lineupWarning.hidden = !(minutesToKickoff > 0 && minutesToKickoff <= 75 && !hasConfirmedLineup);
+    lineupWarning.textContent = '⚠ U poslednjih 75 minuta: potvrđeni sastav još nije evidentiran. Prognoza ne obuhvata uticaj konačne postave.';
     const alternatives = document.createElement('div');
     alternatives.className = 'insider-top-scores';
     const headline = document.createElement('h4');headline.textContent = balanced?'Tri najverovatnija rezultata – svi ishodi':'Tri rezultata · '+labels[ranked[0].i];
@@ -1320,8 +1341,11 @@ function addInsiderBrief(card, detail, sources) {
     const coverage=document.createElement('p');coverage.textContent='Zbir verovatnoća ova tri rezultata: '+pct(displayedScores.reduce((n,x)=>n+x.probability,0))+'.';
     alternatives.append(coverage);
     const overall=probabilities.topScores[0];
-    if(!balanced&&overall.score.join(':')!==primary.score.join(':')){
-      const other=document.createElement('p');other.className='forecast-context';other.textContent='Najverovatniji pojedinačni rezultat svih ishoda: '+overall.score.join(' : ')+' · '+pct(overall.probability)+'. Razlikuje se od glavnog ishoda, koji sabira više rezultata.';alternatives.append(other);
+    if(!balanced){
+      const other=document.createElement('p');other.className='forecast-context';
+      const globalScores=probabilities.topScores.slice(0,3);
+      other.textContent='Tri statistički najverovatnija rezultata (svi ishodi): '+globalScores.map(x=>x.score.join(' : ')+' ('+pct(x.probability)+')').join(' · ')+'. Zbir '+pct(globalScores.reduce((n,x)=>n+x.probability,0))+'. Ovo je odvojena statistička procena; gore ostaje predlog usklađen sa vodećim 1/X/2.';
+      alternatives.append(other);
     }
     const details = document.createElement('p');
     details.textContent = 'Očekivani golovi modela: ' + forecast.expected_goals.map(n => n.toFixed(2).replace('.', ',')).join(' : ') +
@@ -1335,8 +1359,8 @@ function addInsiderBrief(card, detail, sources) {
     source.rel = 'noopener noreferrer';
     source.textContent = forecast.source;
     s.append(source);
-    info.textContent = 'Približne verovatnoće, ne siguran rezultat. Kada postoji vodeća kategorija 1/X/2 (prednost najmanje 3 procentna poena), glavni rezultat je najverovatniji tačan rezultat unutar nje. Kod izjednačene procene prikazuje se najverovatniji pojedinačni rezultat. Tri prikazana rezultata pripadaju vodećoj kategoriji kada je razlika najmanje 3 procentna poena. Najverovatniji pojedinačni rezultat svih ishoda prikazuje se posebno ako se razlikuje. Procenti su uvek stvarne pojedinačne verovatnoće, ne procenat kategorije. Izjave trenera i izostanci daju dodatni kontekst bez izmišljanja brojčanog uticaja.';
-    panel.append(outcome, result, distribution, alternatives);
+    info.textContent = 'Približne verovatnoće, ne siguran rezultat. Kada postoji vodeća kategorija 1/X/2 (prednost najmanje 3 procentna poena), glavni rezultat je najverovatniji tačan rezultat unutar nje. Kod izjednačene procene prikazuje se najverovatniji pojedinačni rezultat. Tri prikazana rezultata pripadaju vodećoj kategoriji kada je razlika najmanje 3 procentna poena. Tri najverovatnija pojedinačna rezultata svih ishoda prikazuju se odvojeno od rezultata vodeće kategorije. Procenti su uvek stvarne pojedinačne verovatnoće, ne procenat kategorije. Izjave trenera i izostanci daju dodatni kontekst bez izmišljanja brojčanog uticaja.';
+    panel.append(outcome, result, distribution, uncertainty, lineupWarning, alternatives);
     addForecastParameterSummary(panel,forecast,enhanced);
     addInsiderRisk(panel, detail, forecast, probabilities);
     const method=document.createElement('details');method.className='forecast-method';

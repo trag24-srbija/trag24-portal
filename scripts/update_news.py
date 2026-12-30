@@ -1657,6 +1657,7 @@ PUBLIC_CASE_STATIC = {
     'Beograd: Viši sud produžio pritvor u predmetu iz nadležnosti odeljenja za suzbijanje korupcije',
     'Beograd: Sud produžio pritvor vlasniku Informera',
     'Beograd: Tužilaštvo uložilo žalbu na odluku o pritvoru gradonačelnika',
+    'Beograd: Tužilaštvo uložilo žalbu na odluku o pritvoru u predmetu gradnje kod hotela Jugoslavija',
     'Beograd: Više javno tužilaštvo objavilo da je podneta prijava protiv vrhovnog javnog tužioca',
     'Beograd: Tužilaštvo saslušalo odgovorna lica zbog sumnje na gradnju bez dozvole',
 }
@@ -1820,6 +1821,13 @@ def public_case_title(source, title, lead):
     # Court notices from dedicated feeds: retain an identifiable procedural fact,
     # use no private names and no allegation inferred from the headline alone.
     if source == 'B92':
+        # A filed appeal is not an order of detention or a finding of guilt.
+        # Exact named case in headline and prosecutor/court action in lead.
+        if (re.fullmatch(r'ulozena zalba na odbijanje odredjivanja pritvora za osumnjicene u slucaju gradnje na mestu hotela ["„“]?jugoslavija["„“]?', h)
+                and re.search(r'^javni tuzilac (?:3\. ojt|treceg osnovnog javnog tuzilastva) u beogradu izjavio je zalbe protiv resenja sudije za prethodni postupak kojima su odbijeni predlozi za odredjivanje pritvora prema osumnjicenima\b', e)
+                and re.search(r'\bzbog sumnje da su izvrsili krivicno delo gradjenje bez gradjevinske dozvole\b', e)
+                and not re.search(r'\b(?:nije|nisu|nece|mozda|moguc\w*|planira\w*|najav\w*|povuc\w*)\b', h + ' ' + e)):
+            return 'Beograd: Tužilaštvo uložilo žalbu na odluku o pritvoru u predmetu gradnje kod hotela Jugoslavija'
         if (re.search(r'\bdoneta\s+(?:prva\s+)?presuda\b', h)
                 and re.search(r'\bvece specijalnog suda u beogradu\s+osudilo\b', e)
                 and re.search(r'\bzbog pranja novca\b', e)

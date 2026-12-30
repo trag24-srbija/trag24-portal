@@ -1303,33 +1303,647 @@
         "review_verified": true,
         "note": "Oznake se zasnivaju na dokumentovanim tekstovima, nisu dokaz uzroka niti koeficijenti modela."
       }
+    },
+    "si-0cd25eb917bc02fe": {
+      "id": "si-0cd25eb917bc02fe",
+      "league": "Premijer liga",
+      "home": "Crystal Palace",
+      "away": "Bournemouth",
+      "kickoff": "2026-12-30T19:30:00+00:00",
+      "forecast_generated_at": "2026-12-28T00:30:15.840897+00:00",
+      "model_version": "TRAG-24-2.0",
+      "data_through": "2026-12-27",
+      "official_history": true,
+      "actual_score": [
+        0,
+        2
+      ],
+      "result_source": "https://www.football-data.org/",
+      "forecast_source": "https://www.football-data.org/",
+      "published_score": [
+        1,
+        2
+      ],
+      "published_top3": [
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "expected_goals": [
+        1.42,
+        1.53
+      ],
+      "outcome_probabilities": [
+        0.34994450623986556,
+        0.2513884501185043,
+        0.39866704364163014
+      ],
+      "main_outcome": 2,
+      "balanced": false,
+      "actual_outcome": 2,
+      "exact_hit": false,
+      "top3_hit": true,
+      "outcome_hit": true,
+      "goal_residual": [
+        -1.42,
+        0.47
+      ],
+      "score_error": [
+        -1,
+        0
+      ],
+      "context": {
+        "player_context": {
+          "version": 1,
+          "checked_at": "2026-12-30T18:33:17.203Z",
+          "players": [
+            {
+              "player": "Justin Kluivert",
+              "team": "Bournemouth",
+              "role": "Kreator igre",
+              "availability": "Sastav nepotvrđen",
+              "assessment": "Važan napadački doprinos; proveriti ko igra protiv odbrane Palasa.",
+              "source_url": "https://www.afcb.co.uk/news/2026/december/28/fpl--cherries-gameweek-18-preview-/",
+              "source_published_at": "2026-12-28",
+              "metrics": [
+                {
+                  "label": "Ligaški golovi ove sezone",
+                  "value": 3
+                },
+                {
+                  "label": "Ligaške asistencije ove sezone",
+                  "value": 3
+                },
+                {
+                  "label": "Udeo stvorenih prilika ili šuteva ekipe dok je na terenu (%)",
+                  "value": 32
+                }
+              ]
+            },
+            {
+              "player": "Julio Soler",
+              "team": "Bournemouth",
+              "role": "Levi bek",
+              "availability": "Trener očekuje moguć start; nepotvrđen",
+              "assessment": "Zamena suspendovanog Trufferta bila bi prvi ligaški start Solera. Dodatna neizvesnost na boku odbrane.",
+              "source_url": "https://www.afcb.co.uk/news/2026/december/29/rose-praises--/",
+              "source_published_at": "2026-12-29",
+              "metrics": [
+                {
+                  "label": "Startovi u Ligi Evrope ove sezone",
+                  "value": 4
+                }
+              ]
+            },
+            {
+              "player": "Axel Disasi",
+              "team": "Crystal Palace",
+              "role": "Centralni odbrambeni",
+              "availability": "Starter 27.12; današnji start nepotvrđen",
+              "assessment": "Prvi klupski gol glavom iz Kamadinog slobodnog udarca; konkretan rizik za Bornmut pri prekidima.",
+              "source_url": "https://www.cpfc.co.uk/news/match-reports/report-highlights-crystal-palace-arsenal-december-2026/",
+              "source_published_at": "2026-12-27",
+              "metrics": [
+                {
+                  "label": "Golovi za Palas do 27.12.",
+                  "value": 1
+                }
+              ]
+            },
+            {
+              "player": "Daichi Kamada",
+              "team": "Crystal Palace",
+              "role": "Vezista / izvođač prekida",
+              "availability": "Starter 27.12; današnji start nepotvrđen",
+              "assessment": "Pripremio izjednačenje direktno iz slobodnog udarca; samo jedan meč, ne sezonska procena.",
+              "source_url": "https://www.cpfc.co.uk/news/match-reports/report-highlights-crystal-palace-arsenal-december-2026/",
+              "source_published_at": "2026-12-27",
+              "metrics": [
+                {
+                  "label": "Asistencije iz prekida protiv Arsenala 27.12.",
+                  "value": 1
+                }
+              ]
+            },
+            {
+              "player": "Dean Henderson",
+              "team": "Crystal Palace",
+              "role": "Golman",
+              "availability": "Starter 27.12; današnji start nepotvrđen",
+              "assessment": "Zaustavio pokušaje Ricea, Dowmana i Havertza; broj predstavlja opise iz izveštaja, ne ukupnu zvaničnu statistiku odbrana.",
+              "source_url": "https://www.cpfc.co.uk/news/match-reports/report-highlights-crystal-palace-arsenal-december-2026/",
+              "source_published_at": "2026-12-27",
+              "metrics": [
+                {
+                  "label": "Najmanje odbrana izričito opisanih u klupskom izveštaju protiv Arsenala",
+                  "value": 3
+                }
+              ]
+            }
+          ]
+        },
+        "pre_match_tags": [
+          "forma",
+          "odmor",
+          "podaci",
+          "povratak",
+          "povreda_izostanak",
+          "remi",
+          "sastav"
+        ],
+        "pre_match_sources": [
+          "https://www.fantasyfootballscout.co.uk/2026/12/27/fpl-notes-rose-on-benching-evanilson-if-hell-start-in-gameweek-18",
+          "https://www.bournemouthecho.co.uk/sport/26848433.julio-soler-ready-premier-league-start---marco-rose/",
+          "https://www.afcb.co.uk/news/2026/december/26/spurs-match-report/",
+          "https://www.reuters.com/sports/soccer/rashford-helps-fire-man-utd-out-drop-zone-joao-pedro-treble-lifts-chelsea-2026-12-27/",
+          "https://www.cpfc.co.uk/news/match-reports/report-highlights-crystal-palace-arsenal-december-2026/",
+          "https://www.sabcsport.com/soccer/news/crystal-palace-forward-jean-philippe-mateta-ruled-out-of-clash-against-arsenal"
+        ],
+        "post_match_tags": [
+          "povreda_izostanak"
+        ],
+        "post_match_sources": [
+          "https://www.cpfc.co.uk/news/match-reports/report-palace-v-bournemouth/",
+          "https://www.cpfc.co.uk/news/first-team/team-news-your-palace-xi-to-face-bournemouth/"
+        ],
+        "post_match_factors": [
+          "Matetin izostanak poznat pre meča",
+          "Neiskorišćene prilike Palasa",
+          "Kasni penal Bornmuta"
+        ],
+        "review_verified": true,
+        "note": "Oznake se zasnivaju na dokumentovanim tekstovima, nisu dokaz uzroka niti koeficijenti modela."
+      }
+    },
+    "si-d2a68132db531d97": {
+      "id": "si-d2a68132db531d97",
+      "league": "Premijer liga",
+      "home": "Coventry City",
+      "away": "Brentford",
+      "kickoff": "2026-12-30T19:30:00+00:00",
+      "forecast_generated_at": "2026-12-28T00:30:15.840897+00:00",
+      "model_version": "TRAG-24-2.0",
+      "data_through": "2026-12-27",
+      "official_history": true,
+      "actual_score": [
+        1,
+        3
+      ],
+      "result_source": "https://www.football-data.org/",
+      "forecast_source": "https://www.football-data.org/",
+      "published_score": [
+        1,
+        2
+      ],
+      "published_top3": [
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "expected_goals": [
+        1.13,
+        1.72
+      ],
+      "outcome_probabilities": [
+        0.24678181388201875,
+        0.244624252678981,
+        0.5085939334390003
+      ],
+      "main_outcome": 2,
+      "balanced": false,
+      "actual_outcome": 2,
+      "exact_hit": false,
+      "top3_hit": false,
+      "outcome_hit": true,
+      "goal_residual": [
+        -0.1299999999999999,
+        1.28
+      ],
+      "score_error": [
+        0,
+        1
+      ],
+      "context": {
+        "player_context": {
+          "version": 1,
+          "checked_at": "2026-12-30T18:33:17.203Z",
+          "players": [
+            {
+              "player": "Jack Rudoni",
+              "team": "Coventry City",
+              "role": "Vezni igrač",
+              "availability": "Neizvestan, proveriti rame",
+              "assessment": "Kreativni doprinos domaćina, potvrda nastupa posebno bitna.",
+              "source_url": "https://www.brentfordfc.com/en/news/match-previews-coventry-city-v-brentford-premier-league-30-12-2026",
+              "source_published_at": "2026-12-28",
+              "metrics": [
+                {
+                  "label": "Ključna dodavanja ove sezone",
+                  "value": 32
+                },
+                {
+                  "label": "Ligaški golovi",
+                  "value": 4
+                },
+                {
+                  "label": "Ligaške asistencije",
+                  "value": 3
+                }
+              ]
+            },
+            {
+              "player": "Kristoffer Ajer",
+              "team": "Brentford",
+              "role": "Centralni bek",
+              "availability": "Sastav nepotvrđen",
+              "assessment": "Doprinos odbrani uz mogućnost golova iz prekida; početna postava za Koventri nije potvrđena.",
+              "source_url": "https://www.premierleague.com/en/news/4809268",
+              "source_published_at": "2026-12-29",
+              "metrics": [
+                {
+                  "label": "Ligaški nastupi",
+                  "value": 16
+                },
+                {
+                  "label": "Ligaški golovi",
+                  "value": 2,
+                  "denominator": 16
+                },
+                {
+                  "label": "Mečevi bez primljenog gola",
+                  "value": 6,
+                  "denominator": 16
+                }
+              ]
+            },
+            {
+              "player": "Igor Thiago",
+              "team": "Brentford",
+              "role": "Centralni napadač",
+              "availability": "Start nepotvrđen",
+              "assessment": "Realizacija ispod broja velikih prilika; izvodi penale prema ligi. Protiv Ipsviča nije postigao gol; ne pretvaramo stariji uzorak u svežu statistiku.",
+              "source_url": "https://www.premierleague.com/en/news/4803735",
+              "source_published_at": "2026-12-26",
+              "metrics": [
+                {
+                  "label": "Ligaški golovi do 26.12. pre utakmice sa Ipsvičem",
+                  "value": 3
+                },
+                {
+                  "label": "Velike šanse do 26.12. pre utakmice sa Ipsvičem",
+                  "value": 12
+                }
+              ]
+            },
+            {
+              "player": "Dango Ouattara",
+              "team": "Brentford",
+              "role": "Krilo / napadač",
+              "availability": "Start nepotvrđen",
+              "assessment": "Važan doprinos kreaciji i realizaciji u ranijem uzorku; proveriti ulogu i eventualni izostanak u konačnom sastavu.",
+              "source_url": "https://www.premierleague.com/en/news/4803735",
+              "source_published_at": "2026-12-26",
+              "metrics": [
+                {
+                  "label": "Golovi u pet kola pre 26.12.",
+                  "value": 2,
+                  "denominator": 5
+                },
+                {
+                  "label": "Asistencije u pet kola pre 26.12.",
+                  "value": 4,
+                  "denominator": 5
+                }
+              ]
+            }
+          ]
+        },
+        "pre_match_tags": [
+          "golman",
+          "kartoni",
+          "odbrana",
+          "podaci",
+          "povreda_izostanak",
+          "remi"
+        ],
+        "pre_match_sources": [
+          "https://www.westlondonsport.com/brentford/andrews-praises-brentford-players-after-hard-fought-draw",
+          "https://www.fantasyfootballscout.co.uk/2026/12/28/fpl-notes-ipswich-improve-dango-off-early-thiago-blanks",
+          "https://www.brentfordfc.com/en/news/first-team-coventry-city-v-brentford-team-news-mathias-jensen-injury",
+          "https://www.fantasyfootballscout.co.uk/2026/12/29/fpl-gameweek-18-team-news-tuesdays-live-injury-updates",
+          "https://www.premierleague.com/en/news/4425344/which-players-are-suspended-or-close-to-a-ban-in-fantasy",
+          "https://www.brentfordfc.com/en/news/match-previews-coventry-city-v-brentford-premier-league-30-12-2026"
+        ],
+        "post_match_tags": [
+          "golman",
+          "kartoni",
+          "povratak",
+          "realizacija"
+        ],
+        "post_match_sources": [
+          "https://www.brentfordfc.com/en/news/match-reports-coventry-city-1-brentford-3-premier-league-30-12-2026",
+          "https://www.brentfordfc.com/en/news/first-team-confirmed-coventry-city-v-brentford-premier-league-team-news-caoimhin-kelleher-kevin-schade"
+        ],
+        "post_match_factors": [
+          "Povratak golmana Kellehera poznat pre meča",
+          "Penal i isključenje domaćina",
+          "Kasni pogodak rezerviste"
+        ],
+        "review_verified": true,
+        "note": "Oznake se zasnivaju na dokumentovanim tekstovima, nisu dokaz uzroka niti koeficijenti modela."
+      }
+    },
+    "si-3c39b2536cc46635": {
+      "id": "si-3c39b2536cc46635",
+      "league": "Premijer liga",
+      "home": "Newcastle",
+      "away": "Nottingham",
+      "kickoff": "2026-12-30T19:30:00+00:00",
+      "forecast_generated_at": "2026-12-28T00:30:15.840897+00:00",
+      "model_version": "TRAG-24-2.0",
+      "data_through": "2026-12-27",
+      "official_history": true,
+      "actual_score": [
+        2,
+        2
+      ],
+      "result_source": "https://www.football-data.org/",
+      "forecast_source": "https://www.football-data.org/",
+      "published_score": [
+        1,
+        0
+      ],
+      "published_top3": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "expected_goals": [
+        1.65,
+        1
+      ],
+      "outcome_probabilities": [
+        0.522508311498893,
+        0.2517138375656778,
+        0.2257778509354292
+      ],
+      "main_outcome": 0,
+      "balanced": false,
+      "actual_outcome": 1,
+      "exact_hit": false,
+      "top3_hit": false,
+      "outcome_hit": false,
+      "goal_residual": [
+        0.3500000000000001,
+        1
+      ],
+      "score_error": [
+        1,
+        2
+      ],
+      "context": {
+        "player_context": {
+          "version": 1,
+          "checked_at": "2026-12-30T18:33:17.203Z",
+          "players": [
+            {
+              "player": "Harvey Barnes",
+              "team": "Newcastle",
+              "role": "Krilni napadač",
+              "availability": "Sastav nepotvrđen",
+              "assessment": "Važan doprinos Njukaslu kod kuće; Forest nije imao gostujući meč bez primljenog gola.",
+              "source_url": "https://www.premierleague.com/en/news/4809227",
+              "source_published_at": "2026-12-28",
+              "metrics": [
+                {
+                  "label": "Domaći ligaški golovi ove sezone",
+                  "value": 4
+                },
+                {
+                  "label": "Domaće ligaške asistencije ove sezone",
+                  "value": 3
+                }
+              ]
+            },
+            {
+              "player": "Lewis Hall",
+              "team": "Newcastle",
+              "role": "Levi bek / izvođač prekida",
+              "availability": "Sastav nepotvrđen",
+              "assessment": "Liga navodi da izvodi znatan deo slobodnih udaraca i kornera. Važan dodatni napadački put iz prekida, sastav još nije potvrđen.",
+              "source_url": "https://www.premierleague.com/en/news/4809268",
+              "source_published_at": "2026-12-29",
+              "metrics": [
+                {
+                  "label": "Ligaški golovi ove sezone",
+                  "value": 1
+                },
+                {
+                  "label": "Ligaške asistencije ove sezone",
+                  "value": 2
+                },
+                {
+                  "label": "Mečevi bez primljenog gola",
+                  "value": 4
+                }
+              ]
+            },
+            {
+              "player": "Harvey Barnes",
+              "team": "Newcastle",
+              "role": "Krilni napadač",
+              "availability": "Sastav nepotvrđen",
+              "assessment": "Po zvaničnoj analizi lige oba pokazatelja su najbolja u ekipi na domaćem terenu. Dodatak ranijoj evidenciji golova i asistencija.",
+              "source_url": "https://www.premierleague.com/en/news/4809268",
+              "source_published_at": "2026-12-29",
+              "metrics": [
+                {
+                  "label": "Šutevi iz kaznenog prostora kod kuće",
+                  "value": 17
+                },
+                {
+                  "label": "Stvorene prilike kod kuće",
+                  "value": 16
+                }
+              ]
+            },
+            {
+              "player": "Dan Ndoye",
+              "team": "Nottingham",
+              "role": "krilni napadač",
+              "availability": "Startovao 27.12; sastav za Njukasl nije potvrđen.",
+              "assessment": "Rano je proverio golmana Junajteda posle dva prethodna meča sa golom; konkretan napadački signal, bez procene broja golova protiv Njukasla.",
+              "source_url": "https://www.nottinghamforest.co.uk/news/2026/december/27/man-utd-report/",
+              "source_published_at": "2026-12-27",
+              "metrics": [
+                {
+                  "label": "Uzastopni mečevi sa golom pre Junajteda",
+                  "value": 2
+                },
+                {
+                  "label": "Šutevi u okvir protiv Junajteda, najmanje",
+                  "value": 1
+                }
+              ]
+            },
+            {
+              "player": "Liam Delap",
+              "team": "Nottingham",
+              "role": "centralni napadač",
+              "availability": "Startovao 27.12; novi sastav nije potvrđen.",
+              "assessment": "Došao je do šansi i u vazduhu; realizacija prethodnog meča bila je neuspešna. Izveštaj nije potpuna statistika.",
+              "source_url": "https://www.nottinghamforest.co.uk/news/2026/december/27/man-utd-report/",
+              "source_published_at": "2026-12-27",
+              "metrics": [
+                {
+                  "label": "Odbranjeni udarci glavom protiv Junajteda, najmanje",
+                  "value": 1
+                },
+                {
+                  "label": "Šutevi van okvira protiv Junajteda, najmanje",
+                  "value": 1
+                }
+              ]
+            },
+            {
+              "player": "Morgan Gibbs-White",
+              "team": "Nottingham",
+              "role": "ofanzivni vezni",
+              "availability": "Kapiten i starter 27.12; novi start nije potvrđen.",
+              "assessment": "Došao je do konkretne prilike nakon Delapovog udarca; završnica je ostala bez gola. Ne znači da će naredna šansa biti realizovana.",
+              "source_url": "https://www.nottinghamforest.co.uk/news/2026/december/27/man-utd-report/",
+              "source_published_at": "2026-12-27",
+              "metrics": [
+                {
+                  "label": "Udarci blokirani na gol-liniji protiv Junajteda",
+                  "value": 1
+                },
+                {
+                  "label": "Šutevi van okvira protiv Junajteda, najmanje",
+                  "value": 1
+                }
+              ]
+            },
+            {
+              "player": "Murillo",
+              "team": "Nottingham",
+              "role": "centralni odbrambeni",
+              "availability": "Vratio se u početnu postavu 27.12 posle suspenzije; sastav za Njukasl nije potvrđen.",
+              "assessment": "Povratak u centralnu odbranu povećava izbor trenera; ne predstavlja dokaz numeričkog poboljšanja odbrane.",
+              "source_url": "https://www.nottinghamforest.co.uk/news/2026/december/27/team-news--murillo-restored-to-starting-xi/",
+              "source_published_at": "2026-12-27",
+              "metrics": [
+                {
+                  "label": "Start protiv Junajteda",
+                  "value": 1
+                }
+              ]
+            },
+            {
+              "player": "Matz Sels",
+              "team": "Nottingham",
+              "role": "golman",
+              "availability": "Startovao 27.12; sastav za Njukasl nije potvrđen.",
+              "assessment": "Klub navodi da je do tog meča počeo svaku utakmicu sezone; kontinuitet na golu, bez pretpostavke o narednoj postavi.",
+              "source_url": "https://www.nottinghamforest.co.uk/news/2026/december/27/team-news--murillo-restored-to-starting-xi/",
+              "source_published_at": "2026-12-27",
+              "metrics": [
+                {
+                  "label": "Start protiv Junajteda",
+                  "value": 1
+                }
+              ]
+            }
+          ]
+        },
+        "pre_match_tags": [
+          "forma",
+          "odbrana",
+          "podaci",
+          "povratak",
+          "povreda_izostanak",
+          "prekidi",
+          "sastav"
+        ],
+        "pre_match_sources": [
+          "https://www.fantasyfootballscout.co.uk/2026/12/29/fpl-gameweek-18-team-news-tuesdays-live-injury-updates",
+          "https://www.themag.co.uk/2026/12/oliver-glasner-nottingham-forest-concerns-newcastle-united-match/",
+          "https://www.newcastleunited.com/en/news/man-city-h-team-news-26-27",
+          "https://www.nottinghamforest.co.uk/news/2026/december/23/duo-in-line-for-return-against-manchester-united/",
+          "https://www.nottinghampost.com/sport/football/football-news/nottingham-forest-injury-news-dominguez-11294549",
+          "https://www.thetimes.com/sport/football/article/newcastle-st-james-park-home-away-form-premier-league-l2kkhrh5m"
+        ],
+        "post_match_tags": [
+          "kartoni",
+          "remi"
+        ],
+        "post_match_sources": [
+          "https://www.newcastleunited.com/en/news/nottingham-forest-h-report-26-27",
+          "https://www.thetimes.com/sport/football/article/newcastle-st-james-park-home-away-form-premier-league-l2kkhrh5m",
+          "https://www.nottinghamforest.co.uk/news/2026/december/29/latest-team-news--players-nursing-knocks-ahead-of-newcastle-clash/"
+        ],
+        "post_match_factors": [
+          "Slabiji domaći učinak poznat pre meča",
+          "Preokret ritma u drugom poluvremenu",
+          "Isključenje nakon izjednačenja"
+        ],
+        "review_verified": true,
+        "note": "Oznake se zasnivaju na dokumentovanim tekstovima, nisu dokaz uzroka niti koeficijenti modela."
+      }
     }
   },
   "candidates": [],
   "trials": {},
   "summary": {
-    "official_games": 8,
-    "historical_training_records": 15,
+    "official_games": 11,
+    "historical_training_records": 18,
     "official_exact_hits": 0,
-    "official_top3_hits": 3,
-    "official_top3_n": 8,
-    "official_decisive_hits": 3,
-    "official_decisive_n": 8,
+    "official_top3_hits": 4,
+    "official_top3_n": 11,
+    "official_decisive_hits": 5,
+    "official_decisive_n": 11,
     "documented_pre_match_tags_in_exact_misses": {
-      "forma": 3,
-      "golman": 2,
-      "kartoni": 1,
-      "odbrana": 2,
-      "odmor": 1,
-      "podaci": 4,
-      "povratak": 6,
-      "povreda_izostanak": 5,
-      "prekidi": 2,
+      "forma": 5,
+      "golman": 3,
+      "kartoni": 2,
+      "odbrana": 4,
+      "odmor": 2,
+      "podaci": 7,
+      "povratak": 8,
+      "povreda_izostanak": 8,
+      "prekidi": 3,
       "realizacija": 3,
-      "remi": 2,
-      "sastav": 5
+      "remi": 4,
+      "sastav": 7
     },
-    "exact_miss_count": 8,
+    "exact_miss_count": 11,
     "train_min": 30,
     "test_min": 100,
     "cohort_limit": 120,

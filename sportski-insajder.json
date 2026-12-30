@@ -1,6 +1,52 @@
 {
   "matches": [
     {
+      "id": "si-3d18f36582ddd2ce",
+      "fixture_id": 564798,
+      "home": "Real Madrid",
+      "away": "Getafe",
+      "league": "La Liga",
+      "kickoff": "2027-01-03T15:15:00+00:00",
+      "title": "Real Madrid – Hetafe: Asencio i Huijsen još na oporavku, Rodrygo trenirao",
+      "published_at": "2026-12-30T18:34:34.789Z",
+      "updated_at": "2026-12-30T18:34:34.789Z",
+      "statements": [],
+      "information": [
+        {
+          "kind": "injury",
+          "label": "Povrede i izostanci",
+          "subject": "Asencio i Huijsen",
+          "summary": "Real Madrid je 30.12. potvrdio da Asencio i Huijsen nastavljaju oporavak dok se ekipa vratila treningu pred Hetafe. Njihov nastup nije potvrđen.",
+          "source_url": "https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/entrenamientos/el-equipo-se-esta-entrenando-30-12-2026",
+          "source_published_date": "2026-12-30",
+          "evidence_id": "editorial-564798-recovery-20261230"
+        },
+        {
+          "kind": "injury",
+          "label": "Povratak u trening",
+          "subject": "Rodrygo",
+          "summary": "Novinar Sergio López (AS) izvestio je 30.12. da je Rodrygo završio ceo trening, dok Huijsen nije učestvovao i ostaje neizvestan. Prema izveštaju, Asencio neće igrati; konačna postava Reala još nije objavljena.",
+          "source_url": "https://as.com/futbol/primera/mourinho-vuelve-sin-treguas-f202612-n/",
+          "source_published_at": "2026-12-30T17:47:45Z",
+          "evidence_id": "editorial-564798-rodrygo-20261230"
+        }
+      ],
+      "analysis": null,
+      "sources": {
+        "https://www.football-data.org/": "Football data provided by the Football-Data.org API",
+        "https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/entrenamientos/el-equipo-se-esta-entrenando-30-12-2026": "Real Madrid CF",
+        "https://as.com/futbol/primera/mourinho-vuelve-sin-treguas-f202612-n/": "AS – Sergio López"
+      },
+      "region": "Svet",
+      "social_description": "Real Madrid je 30.12. potvrdio da Asencio i Huijsen nastavljaju oporavak dok se ekipa vratila treningu pred Hetafe. Njihov nastup nije potvrđen.",
+      "latest_update": {
+        "title": "Real Madrid – Hetafe: Asencio i Huijsen još na oporavku, Rodrygo trenirao",
+        "summary": "Real Madrid je 30.12. potvrdio da Asencio i Huijsen nastavljaju oporavak dok se ekipa vratila treningu pred Hetafe. Njihov nastup nije potvrđen.",
+        "source_url": "https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/entrenamientos/el-equipo-se-esta-entrenando-30-12-2026",
+        "source_published_at": "2026-12-30"
+      }
+    },
+    {
       "id": "si-5cf987768969b868",
       "fixture_id": 564802,
       "home": "Málaga",

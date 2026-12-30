@@ -5213,6 +5213,162 @@
         ],
         "assessment": "Hal je 29.12. ubedljivo izgubio od Lidsa, uz brojne kadrovske probleme i nizak intenzitet prema Jakiroviću. Sanderlend tek igra 30.12. pa ponoviti proračun posle potvrde tog ishoda. Proveriti koji će se igrači Hala oporaviti i konačne sastave; napredne statistike i brojčani uticaj izostanaka nisu pouzdano dostupni."
       }
+    },
+    "si-4caf74998a62cdcb7": {
+      "home": "Inter",
+      "away": "Sassuolo",
+      "league": "Serija A",
+      "kickoff": "2027-01-03T11:30:00+00:00",
+      "first_forecast": {
+        "version": "TRAG-24-1.0",
+        "score": [
+          2,
+          1
+        ],
+        "model_version": "TRAG-24-2.0",
+        "score_correlation": -0.02836469834157168,
+        "baseline_score": [
+          2,
+          1
+        ],
+        "baseline_expected_goals": [
+          2.42,
+          1.43
+        ],
+        "expected_goals": [
+          3,
+          1.07
+        ],
+        "data_through": "2026-12-20",
+        "home_recent_goals": [
+          4,
+          2.4
+        ],
+        "away_recent_goals": [
+          1.2,
+          1
+        ],
+        "context": {
+          "version": 1,
+          "home": {
+            "played": 16,
+            "points_per_game": 2.31,
+            "last_five": [
+              "N",
+              "P",
+              "N",
+              "N",
+              "P"
+            ],
+            "scored_per_game": 3,
+            "conceded_per_game": 1.56,
+            "days_since_competition_match": 16
+          },
+          "away": {
+            "played": 16,
+            "points_per_game": 0.94,
+            "last_five": [
+              "I",
+              "N",
+              "I",
+              "P",
+              "P"
+            ],
+            "scored_per_game": 1.38,
+            "conceded_per_game": 2.12,
+            "days_since_competition_match": 15
+          },
+          "head_to_head_count": 0,
+          "last_head_to_head": null,
+          "scope": "same_competition_current_season"
+        },
+        "source": "Football data provided by the Football-Data.org API",
+        "source_url": "https://www.football-data.org/",
+        "generated_at": "2026-12-30T11:31:49+00:00"
+      },
+      "last_forecast": {
+        "version": "TRAG-24-1.0",
+        "score": [
+          2,
+          1
+        ],
+        "model_version": "TRAG-24-2.0",
+        "score_correlation": -0.02836469834157168,
+        "baseline_score": [
+          2,
+          1
+        ],
+        "baseline_expected_goals": [
+          2.42,
+          1.43
+        ],
+        "expected_goals": [
+          3,
+          1.07
+        ],
+        "data_through": "2026-12-20",
+        "home_recent_goals": [
+          4,
+          2.4
+        ],
+        "away_recent_goals": [
+          1.2,
+          1
+        ],
+        "context": {
+          "version": 1,
+          "home": {
+            "played": 16,
+            "points_per_game": 2.31,
+            "last_five": [
+              "N",
+              "P",
+              "N",
+              "N",
+              "P"
+            ],
+            "scored_per_game": 3,
+            "conceded_per_game": 1.56,
+            "days_since_competition_match": 16
+          },
+          "away": {
+            "played": 16,
+            "points_per_game": 0.94,
+            "last_five": [
+              "I",
+              "N",
+              "I",
+              "P",
+              "P"
+            ],
+            "scored_per_game": 1.38,
+            "conceded_per_game": 2.12,
+            "days_since_competition_match": 15
+          },
+          "head_to_head_count": 0,
+          "last_head_to_head": null,
+          "scope": "same_competition_current_season"
+        },
+        "source": "Football data provided by the Football-Data.org API",
+        "source_url": "https://www.football-data.org/",
+        "generated_at": "2026-12-30T11:31:49+00:00"
+      },
+      "pre_match_review": {
+        "checked_at": "2026-12-30T11:32:13.042Z",
+        "facts": [
+          {
+            "summary": "Inter je 28.12. potvrdio povredu primicača desne butine Federica Dimarca. Njegov nastup protiv Sasuola nije potvrđen.",
+            "url": "https://www.inter.it/en/news/federico-dimarco-injury-condition-december-2026",
+            "published_at": "2026-12-28T12:03:20.006Z"
+          },
+          {
+            "summary": "Inter je 22.12. izgubio finale Superkupa od Lacija 1:2; odmor u ligaškim podacima ne obuhvata ovu utakmicu.",
+            "url": "https://www.inter.it/it/match_center/5417",
+            "published_at": "2026-12-22"
+          }
+        ],
+        "assessment": "Ligaški pokazatelji daju prednost Interu: 3,0 gola po meču prema 1,38, ali Inter u poslednjih pet prima 2,4 gola po meču, a Sasuolo je dobio poslednja dva ligaška duela. Povreda Dimarca i poraz u Superkupu dodaju neizvesnost; potvrđeni sastavi i uporedivi napredni podaci nisu dostupni. Brojčana korekcija nije primenjena."
+      }
     }
   },
   "fixture_schedule": {

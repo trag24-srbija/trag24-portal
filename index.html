@@ -190,6 +190,7 @@ if ('serviceWorker' in navigator) {
   .insider-forecast { margin: 14px 0 6px; padding: 12px 14px; color: #101a2b; border: 1px solid #b18b3e; border-radius: 10px; background: linear-gradient(115deg,#e8bb65,#ffebac 54%,#e8b65c); }
 
   .insider-forecast .forecast-confidence{background:#fff0d0;color:#6e3b09;border:1px solid #ba7c21;border-radius:7px;padding:9px 10px;font-size:13px;font-weight:800;line-height:1.4;margin:8px 0}.insider-forecast .forecast-confidence-neutral{background:#fff8e5;color:#34445b;border-color:#d4be85;font-weight:600}
+  .forecast-flow-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));font-size:12px;font-variant-numeric:tabular-nums;text-align:center}.forecast-flow-grid>*{padding:6px 2px;border-bottom:1px solid #e5e1d7;white-space:nowrap}.forecast-flow-grid b{color:#394d66}.forecast-parameters>summary{font-size:14px;font-weight:800;cursor:pointer;color:#17253b}
   .insider-risk { margin-top: 12px; padding: 10px; border: 1px solid #b18b3e; border-radius: 9px; background: #fffaf0; }
   .insider-risk h4 { margin-bottom: 6px; font-size: 14px; }
   .insider-risk-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; }
@@ -1004,7 +1005,7 @@ function sportsInsiderFeed(now = Date.now()) {
       published_at: match.published_at,
       updated_at: recent ? match.updated_at : null,
       match_sources: match.sources,
-      match_details: {statements, information, kickoff: match.kickoff, analysis: match.analysis || null, forecast: sportsForecastFor(match)},
+      match_details: {statements, information, kickoff: match.kickoff, analysis: match.analysis || null, forecast: sportsForecastFor(match), playerContext: insiderPlayerContext(match)},
     };
   }).sort((a,b)=>Date.parse(b.updated_at || b.published_at)-Date.parse(a.updated_at || a.published_at));
 }
@@ -1075,6 +1076,83 @@ function insiderOutcomeProbabilities(expectedGoals, score, rho = 0) {
   };
 }
 
+
+// Analytic timeline: the existing final-score joint distribution is preserved.
+ // Conditional goal times are independently uniform inside 90 minutes.
+ // This is a demonstrative scenario, not event-data or actual player simulation.
+function insiderMatchFlow(expectedGoals,rho=0) {
+  const [h,a]=expectedGoals;
+  if(![h,a].every(x=>Number.isFinite(x)&&x>=0&&x<=20)||!Number.isFinite(rho)||rho<-.04||rho>0)return null;
+  const pois=lambda=>{const p=[Math.exp(-lambda)];for(let k=1;k<=60;k++)p.push(p[k-1]*lambda/k);return p};
+  const hp=pois(h),ap=pois(a);
+  const correction=(i,j)=>i===0&&j===0?-h*a*rho:i===0&&j===1?h*rho:i===1&&j===0?a*rho:i===1&&j===1?-rho:0;
+  let first=[0,0,0],total=0;
+  for(let i=0;i<=60;i++)for(let j=0;j<=60;j++){
+    const p=hp[i]*ap[j]*(1+correction(i,j));
+    total+=p;if(i+j===0)first[2]+=p;else{first[0]+=p*i/(i+j);first[1]+=p*j/(i+j)}
+  }
+  first=first.map(x=>x/total);
+  const timeline=[15,30,45,60,75,90].map(minute=>{
+    const t=minute/90,ph=pois(h*t),pa=pois(a*t),mat=ph.map(x=>pa.map(y=>x*y));
+    // Adjust the four low-count full-time cells transported to partial time.
+    for(let i=0;i<=1;i++)for(let j=0;j<=1;j++){
+      const delta=hp[i]*ap[j]*correction(i,j);
+      for(let x=0;x<=i;x++)for(let y=0;y<=j;y++){
+        const bx=i===0?1:x===1?t:1-t,by=j===0?1:y===1?t:1-t;
+        mat[x][y]+=delta*bx*by;
+      }
+    }
+    let p=[0,0,0],mass=0,best=[0,0],bestP=-1;
+    for(let x=0;x<=60;x++)for(let y=0;y<=60;y++){
+      const v=mat[x][y];mass+=v;p[x>y?0:x===y?1:2]+=v;
+      if(v>bestP){bestP=v;best=[x,y]}
+    }
+    return {minute,outcomes:p.map(x=>x/mass),score:best,scoreProbability:bestP/mass};
+  });
+  return {first,timeline};
+}
+function addInsiderMatchFlow(panel,forecast,rho) {
+  const flow=insiderMatchFlow(forecast.expected_goals,rho);
+  if(!flow)return;
+  const block=document.createElement('details');block.className='forecast-parameters';
+  const heading=document.createElement('summary');heading.textContent='Simulacija toka utakmice · 15–90 min';block.append(heading);
+  const pct=n=>(n*100).toFixed(1).replace('.',',')+'%';
+  const first=document.createElement('p');first.textContent='Prvi gol: domaćin '+pct(flow.first[0])+' · gost '+pct(flow.first[1])+' · bez gola '+pct(flow.first[2]);block.append(first);
+  const table=document.createElement('div');table.className='forecast-flow-grid';
+  for(const label of ['Min.','D vodi','Nerešeno','G vodi']){const e=document.createElement('b');e.textContent=label;table.append(e)}
+  for(const row of flow.timeline){
+    const minute=document.createElement('strong');minute.textContent=row.minute+'′';table.append(minute);
+    for(const prob of row.outcomes){const e=document.createElement('span');e.textContent=pct(prob);table.append(e)}
+  }
+  block.append(table);
+  const ht=flow.timeline[2],h=document.createElement('p');h.textContent='Najverovatniji rezultat na poluvremenu: '+ht.score.join(' : ')+' ('+pct(ht.scoreProbability)+').';block.append(h);
+  const note=document.createElement('p');note.textContent='Ilustracija na osnovu sadašnje statističke raspodele golova, uz pretpostavku ravnomernog vremena golova (90 min). Nije predviđanje redosleda ili tačnog minuta gola. Nije model pojedinačnih igrača, izmena ili kartona; ti signali ostaju odvojeno dok nema validiranih podataka.';block.append(note);panel.append(block);
+}
+function insiderPlayerContext(match) {
+  const m=insiderForecastArchive[match.id];
+  if(!m||m.home!==match.home||m.away!==match.away||m.kickoff!==match.kickoff)return null;
+  const c=m.player_context,k=Date.parse(match.kickoff),checked=Date.parse(c?.checked_at);
+  if(c?.version!==1||!Number.isFinite(checked)||checked>=k||checked>Date.now()||!Array.isArray(c.players))return null;
+  return c.players.filter(x=>{
+    const at=Date.parse(x?.source_published_at);
+    const dayOnly=typeof x?.source_published_at==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x.source_published_at);
+    if(dayOnly&&x.source_published_at>=new Date(checked).toISOString().slice(0,10))return false;
+    return x&&typeof x.player==='string'&&[match.home,match.away].includes(x.team)&&typeof x.role==='string'&&typeof x.availability==='string'&&typeof x.assessment==='string'&&
+      /^https:\/\//.test(x.source_url)&&Number.isFinite(at)&&at<=checked&&at<k&&
+      Array.isArray(x.metrics)&&x.metrics.length>0&&x.metrics.length<=12&&x.metrics.every(y=>typeof y.label==='string'&&Number.isFinite(y.value)&&y.value>=0&&(y.denominator===undefined||(Number.isFinite(y.denominator)&&y.denominator>0)));
+  }).slice(0,30);
+}
+function addInsiderPlayers(panel,players) {
+  const block=document.createElement('details');block.className='forecast-parameters';
+  const heading=document.createElement('summary');heading.textContent='Pojedinačni igrači · provereni pokazatelji';block.append(heading);
+  const note=document.createElement('p');note.textContent='Nema ocena napamet. Podaci nisu potpuna ocena startnih 11 i nisu numerička korekcija prognoze.';block.append(note);
+  if(!Array.isArray(players)||!players.length){const p=document.createElement('p');p.textContent='Uporedivi individualni podaci još nisu evidentirani.';block.append(p)}
+  else for(const player of players){
+    const h=document.createElement('h5');h.textContent=player.player+' · '+player.team+' · '+player.role;block.append(h);
+    const p=document.createElement('p');p.textContent=player.metrics.map(x=>x.label+': '+String(x.value).replace('.',',')+(x.denominator===undefined?'':' (uzorak '+x.denominator+')')).join(' · ')+'. '+player.availability+'. '+player.assessment+' ';const a=document.createElement('a');a.href=player.source_url;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Izvor '+player.source_published_at.slice(0,10);p.append(a);block.append(p)
+  }
+  panel.append(block);
+}
 
 function insiderRiskSignals(detail, forecast, probabilities) {
   const rows = [];
@@ -1361,6 +1439,8 @@ function addInsiderBrief(card, detail, sources) {
     s.append(source);
     info.textContent = 'Približne verovatnoće, ne siguran rezultat. Kada postoji vodeća kategorija 1/X/2 (prednost najmanje 3 procentna poena), glavni rezultat je najverovatniji tačan rezultat unutar nje. Kod izjednačene procene prikazuje se najverovatniji pojedinačni rezultat. Tri prikazana rezultata pripadaju vodećoj kategoriji kada je razlika najmanje 3 procentna poena. Tri najverovatnija pojedinačna rezultata svih ishoda prikazuju se odvojeno od rezultata vodeće kategorije. Procenti su uvek stvarne pojedinačne verovatnoće, ne procenat kategorije. Izjave trenera i izostanci daju dodatni kontekst bez izmišljanja brojčanog uticaja.';
     panel.append(outcome, result, distribution, uncertainty, lineupWarning, alternatives);
+    addInsiderPlayers(panel,detail.playerContext);
+    addInsiderMatchFlow(panel,forecast,enhanced?forecast.score_correlation:0);
     addForecastParameterSummary(panel,forecast,enhanced);
     addInsiderRisk(panel, detail, forecast, probabilities);
     const method=document.createElement('details');method.className='forecast-method';

@@ -1198,8 +1198,16 @@
       "kickoff": "2027-01-02T12:30:00+00:00",
       "title": "Brajton – Mančester junajted: Boscagli je propustio prethodni meč zbog povrede",
       "published_at": "2026-12-29T23:29:46.573Z",
-      "updated_at": "2026-12-30T22:14:43+00:00",
+      "updated_at": "2026-12-30T23:00:52.965Z",
       "statements": [
+        {
+          "coach": "Mauricio Pochettino",
+          "summary": "Mauricio Pochettino je 30.12. potvrdio da će Mason Mount zbog povrede biti van ekipe nekoliko nedelja; prema zvaničnoj klupskoj objavi, očekuje se da propusti gostovanje Brajtonu.",
+          "source_url": "https://www.manutd.com/en/news/pochettino-provides-mount-update-dec-2026?t=y",
+          "source_published_date": "2026-12-30",
+          "statement_date": "2026-12-30",
+          "evidence_id": "editorial-560730-pochettino-mount-20261230"
+        },
         {
           "coach": "Fabian Hürzeler",
           "summary": "Posle remija 1:1 s Totenhemom 29.12, Hürzeler je rekao da je Brajton u drugom poluvremenu izgubio intenzitet i pravio greške u posedu; gust raspored može uticati na energiju ekipe. Najavio je analizu i pripremu za Junajted 2.1; nije potvrdio novi sastav.",
@@ -1210,6 +1218,15 @@
         }
       ],
       "information": [
+        {
+          "kind": "injury",
+          "label": "Povrede i izostanci",
+          "subject": "Mason Mount",
+          "summary": "Mount izostaje nekoliko nedelja zbog povrede prema treneru; očekuje se da propusti meč protiv Brajtona.",
+          "source_url": "https://www.manutd.com/en/news/pochettino-provides-mount-update-dec-2026?t=y",
+          "source_published_date": "2026-12-30",
+          "evidence_id": "editorial-560730-pochettino-mount-20261230-availability"
+        },
         {
           "kind": "injury",
           "label": "Povrede i izostanci",
@@ -1234,15 +1251,16 @@
         "https://www.brightonandhovealbion.com/media-article/hurzeler-we-have-the-belief-and-confidence-to-win-december-2026": "Brighton & Hove Albion – zvanična izjava",
         "https://www.football-data.org/": "Football data provided by the Football-Data.org API",
         "https://www.brightonandhovealbion.com/media-article/hurzeler-we-showed-character-to-earn-a-point": "Brighton & Hove Albion – zvanična izjava",
-        "https://www.sportsmole.co.uk/football/man-utd/relegation-battle/news/not-all-good-news-man-utd-suffer-huge-blow-as-important-midfielder-is-ruled-out-of-brighton-contest_612129.html": "Sports Mole"
+        "https://www.sportsmole.co.uk/football/man-utd/relegation-battle/news/not-all-good-news-man-utd-suffer-huge-blow-as-important-midfielder-is-ruled-out-of-brighton-contest_612129.html": "Sports Mole",
+        "https://www.manutd.com/en/news/pochettino-provides-mount-update-dec-2026?t=y": "Manchester United – zvanična izjava"
       },
       "region": "Svet",
       "social_description": "Fabian Hürzeler je 29.12. pred prethodnim mečem s Totenhemom potvrdio manju povredu važnog defanzivca Oliviera Boscaglija; zamenio ga je Jaouen Hadjam. Nastup Boscaglija protiv Mančester junajteda 2. januara još nije potvrđen.",
       "latest_update": {
-        "title": "Brighton Hove - Man United: Mančester Junajted bez Sansosa zbog suspenzije",
-        "summary": "Andrey Santos je suspendovan i neće igrati protiv Brighton & Hove Albiona.",
-        "source_url": "https://www.sportsmole.co.uk/football/man-utd/relegation-battle/news/not-all-good-news-man-utd-suffer-huge-blow-as-important-midfielder-is-ruled-out-of-brighton-contest_612129.html",
-        "source_published_at": "2026-12-30T21:44:00+00:00"
+        "title": "Brajton – Mančester junajted: Mount van ekipe nekoliko nedelja",
+        "summary": "Mauricio Pochettino je 30.12. potvrdio da će Mason Mount zbog povrede biti van ekipe nekoliko nedelja; prema zvaničnoj klupskoj objavi, očekuje se da propusti gostovanje Brajtonu.",
+        "source_url": "https://www.manutd.com/en/news/pochettino-provides-mount-update-dec-2026?t=y",
+        "source_published_date": "2026-12-30"
       }
     },
     {
@@ -1255,6 +1273,14 @@
       "title": "Lids – Everton: Lids posle 5:0 i povratka kapitena",
       "published_at": "2026-12-29T22:00:54.400Z",
       "statements": [
+        {
+          "coach": "Daniel Farke",
+          "summary": "Farke je 30.12. pred Everton rekao da nema novih povreda, ali da će odluke o sastavu doneti kasno zbog kratkog odmora. Oporavak Okafora, Rodona i Gudmundssona zahteva oprez; Stach nije trenirao iz predostrožnosti i minutaža će mu se kontrolisati naredne dve nedelje. Aaronson se i dalje oporavlja od povrede stopala.",
+          "source_url": "https://www.leedsunited.com/en/news/late-calls-to-be-made-admits-daniel-farke-ahead-of-everton-clash",
+          "source_published_date": "2026-12-30",
+          "statement_date": "2026-12-30",
+          "evidence_id": "editorial-560724-farke-everton-20261230"
+        },
         {
           "coach": "Daniel Farke",
           "summary": "Farke je posle pobede Lidsa nad Halom 5:0 29.12. pohvalio igru ekipe, realizaciju i sačuvanu mrežu protiv dotad neporaženog domaćina. Ovo je osvrt na prethodni meč, kao kontekst za Everton 1.1; sastav još nije potvrđen.",
@@ -1273,6 +1299,15 @@
         }
       ],
       "information": [
+        {
+          "kind": "injury",
+          "label": "Povrede i izostanci",
+          "subject": "Anton Stach / Brenden Aaronson",
+          "summary": "Stach 30.12. nije trenirao po preporuci medicinskog tima; Farke najavljuje kontrolu minutaže naredne dve nedelje. Aaronson se i dalje oporavlja od povrede stopala. Početna postava nije potvrđena.",
+          "source_url": "https://www.leedsunited.com/en/news/late-calls-to-be-made-admits-daniel-farke-ahead-of-everton-clash",
+          "source_published_date": "2026-12-30",
+          "evidence_id": "editorial-560724-farke-everton-20261230-availability"
+        },
         {
           "kind": "lineup_expected",
           "label": "Očekivani sastav",
@@ -1338,16 +1373,17 @@
         "https://uk.irishnews.com/sport/soccer/sergej-jakirovic-admits-hull-were-far-below-required-level-in-leeds-hammering-LTDK6MY46FJXPJSITALY224AKU/": "Press Association / Irish News",
         "https://www.leedsunited.com/en/news/anton-stach-makes-health-admission-after-two-goal-cameo-in-rout-of-hull-city": "Leeds United – razgovor sa igračem",
         "https://www.sportsmole.co.uk/football/everton/top-four-race/predicted-lineups/farke-to-make-two-changes-how-leeds-could-line-up-vs-everton_612106.html": "Sports Mole",
-        "https://www.sportsmole.co.uk/football/leeds-united/relegation-battle/predicted-lineups/grealish-barry-decisions-how-everton-could-line-up-vs-leeds_612105.html": "Sports Mole"
+        "https://www.sportsmole.co.uk/football/leeds-united/relegation-battle/predicted-lineups/grealish-barry-decisions-how-everton-could-line-up-vs-leeds_612105.html": "Sports Mole",
+        "https://www.leedsunited.com/en/news/late-calls-to-be-made-admits-daniel-farke-ahead-of-everton-clash": "Leeds United – zvanična konferencija"
       },
       "region": "Svet",
       "social_description": "Lids je 29.12. pobedio Hal 5:0 i prekinuo njegov niz bez domaćeg poraza. Kapiten Ampadu i Okafor vratili su se u startnu postavu tog meča; Gudmundsson i Stach bili su na klupi. To je kontekst za Everton, ne potvrđen sastav za 1. januar.",
-      "updated_at": "2026-12-30T20:40:06+00:00",
+      "updated_at": "2026-12-30T23:00:52.965Z",
       "latest_update": {
-        "title": "Leeds United – Everton: očekivani sastav (Sports Mole), bez zvanične potvrde",
-        "summary": "Prema proceni izvora Sports Mole: Očekuje se da Leeds unese dve promene u sastavu protiv Evertona.",
-        "source_url": "https://www.sportsmole.co.uk/football/everton/top-four-race/predicted-lineups/farke-to-make-two-changes-how-leeds-could-line-up-vs-everton_612106.html",
-        "source_published_at": "2026-12-30T15:30:00+00:00"
+        "title": "Lids – Everton: Farke najavio kasne odluke i kontrolu Stachove minutaže",
+        "summary": "Farke je 30.12. pred Everton rekao da nema novih povreda, ali da će odluke o sastavu doneti kasno zbog kratkog odmora. Oporavak Okafora, Rodona i Gudmundssona zahteva oprez; Stach nije trenirao iz predostrožnosti i minutaža će mu se kontrolisati naredne dve nedelje. Aaronson se i dalje oporavlja od povrede stopala.",
+        "source_url": "https://www.leedsunited.com/en/news/late-calls-to-be-made-admits-daniel-farke-ahead-of-everton-clash",
+        "source_published_date": "2026-12-30"
       }
     },
     {

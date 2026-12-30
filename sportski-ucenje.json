@@ -966,32 +966,370 @@
         "review_verified": true,
         "note": "Oznake se zasnivaju na dokumentovanim tekstovima, nisu dokaz uzroka niti koeficijenti modela."
       }
+    },
+    "si-0f66146d9000f617": {
+      "id": "si-0f66146d9000f617",
+      "league": "Premijer liga",
+      "home": "Man United",
+      "away": "Sunderland",
+      "kickoff": "2026-12-30T19:30:00+00:00",
+      "forecast_generated_at": "2026-12-28T00:30:15.840897+00:00",
+      "model_version": "TRAG-24-2.0",
+      "data_through": "2026-12-27",
+      "official_history": true,
+      "actual_score": [
+        2,
+        0
+      ],
+      "result_source": "https://www.football-data.org/",
+      "forecast_source": "https://www.football-data.org/",
+      "published_score": [
+        2,
+        1
+      ],
+      "published_top3": [
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "expected_goals": [
+        1.52,
+        1.34
+      ],
+      "outcome_probabilities": [
+        0.4127706993445317,
+        0.2552272952013941,
+        0.3320020054540742
+      ],
+      "main_outcome": 0,
+      "balanced": false,
+      "actual_outcome": 0,
+      "exact_hit": false,
+      "top3_hit": true,
+      "outcome_hit": true,
+      "goal_residual": [
+        0.48,
+        -1.34
+      ],
+      "score_error": [
+        0,
+        -1
+      ],
+      "context": {
+        "player_context": {
+          "version": 1,
+          "checked_at": "2026-12-30T18:33:17.203Z",
+          "players": [
+            {
+              "player": "Bruno Fernandes",
+              "team": "Man United",
+              "role": "Kreator igre",
+              "availability": "Sastav nepotvrđen",
+              "assessment": "Forma kapitena i kreiranje napada; proveriti da li u vezi ima podršku.",
+              "source_url": "https://www.manutd.com/en/news/fpl-tips-ahead-of-sunderland-game-dec-2026",
+              "source_published_at": "2026-12-29",
+              "metrics": [
+                {
+                  "label": "Golovi u poslednja četiri kola",
+                  "value": 3
+                },
+                {
+                  "label": "Asistencije u poslednja četiri kola",
+                  "value": 3
+                }
+              ]
+            },
+            {
+              "player": "Youri Tielemans",
+              "team": "Man United",
+              "role": "Vezni igrač",
+              "availability": "Sastav nepotvrđen",
+              "assessment": "Doprinos kontroli i distribuciji u sredini.",
+              "source_url": "https://www.manutd.com/en/news/fpl-tips-ahead-of-sunderland-game-dec-2026",
+              "source_published_at": "2026-12-29",
+              "metrics": [
+                {
+                  "label": "Stvorene prilike ove ligaške sezone",
+                  "value": 20
+                },
+                {
+                  "label": "Stvorene velike prilike",
+                  "value": 3
+                }
+              ]
+            },
+            {
+              "player": "Marcus Rashford",
+              "team": "Man United",
+              "role": "Napadač / krilo",
+              "availability": "Sastav nepotvrđen",
+              "assessment": "Igrao u vrhu napada protiv Forest-a i dao gol; doprinos u sva tri nastupa pod novim trenerom. Mali uzorak; uloga protiv Sanderlenda još nije potvrđena.",
+              "source_url": "https://www.premierleague.com/en/news/4809268",
+              "source_published_at": "2026-12-29",
+              "metrics": [
+                {
+                  "label": "Golovi u tri nastupa pod Pochettinom",
+                  "value": 1,
+                  "denominator": 3
+                },
+                {
+                  "label": "Asistencije u tri nastupa pod Pochettinom",
+                  "value": 2,
+                  "denominator": 3
+                }
+              ]
+            },
+            {
+              "player": "Noah Sadiki",
+              "team": "Sunderland",
+              "role": "Vezni igrač",
+              "availability": "Vratio se u početni sastav 26.12; start danas nepotvrđen",
+              "assessment": "Povratak i pogodak u prethodnom meču predstavljaju konkretan protivargument prednosti Junajteda. Uzorak jedne utakmice nije modelni koeficijent.",
+              "source_url": "https://www.safc.com/news/2026/december/26/sadiki--everybody-stepped-up/",
+              "source_published_at": "2026-12-26",
+              "metrics": [
+                {
+                  "label": "Golovi protiv Evertona 26.12.",
+                  "value": 1,
+                  "denominator": 1
+                }
+              ]
+            },
+            {
+              "player": "Trai Hume",
+              "team": "Sunderland",
+              "role": "Desni bek / spoljašnji vezni",
+              "availability": "Start nepotvrđen",
+              "assessment": "Le Bris ističe njegovu svestranost i centaršuteve. Proveriti formaciju i čuvanje bočnih zona Junajteda.",
+              "source_url": "https://www.safc.com/news/2026/december/23/le-bris--hume-is-/",
+              "source_published_at": "2026-12-23",
+              "metrics": [
+                {
+                  "label": "Ligaški golovi u decembru do 23.12.",
+                  "value": 1
+                },
+                {
+                  "label": "Ligaške asistencije u decembru do 23.12.",
+                  "value": 4
+                }
+              ]
+            }
+          ]
+        },
+        "pre_match_tags": [
+          "forma",
+          "kartoni",
+          "podaci",
+          "povratak",
+          "povreda_izostanak",
+          "sastav"
+        ],
+        "pre_match_sources": [
+          "https://www.manutd.com/en/news/martinez-back-in-training-before-sunderland-dec-2026",
+          "https://www.sunderlandecho.com/sport/football/sunderland-afc/sunderland-news-man-utd-news-premier-league-9527592",
+          "https://www.manutd.com/en/news/how-to-watch-and-follow-united-v-sunderland-on-30-dec-2026",
+          "https://www.sunderlandecho.com/sport/football/sunderland-afc/sunderland-news-regis-le-bris-premier-league-9527824",
+          "https://sports.yahoo.com/soccer/articles/sunderland-given-huge-boost-ahead-084913923.html",
+          "https://www.manutd.com/en/news/why-matheus-cunha-is-absent-for-the-forest-game"
+        ],
+        "post_match_tags": [
+          "golman",
+          "odbrana",
+          "povreda_izostanak",
+          "realizacija"
+        ],
+        "post_match_sources": [
+          "https://www.theguardian.com/football/live/2026/dec/30/manchester-united-v-sunderland-fulham-v-arsenal-and-more-premier-league-live",
+          "https://www.nbcsports.com/soccer/live/manchester-united-vs-sunderland-live-updates-score-goals-highlights-stats-2026-december-30",
+          "https://www.manutd.com/en/news/team-news-for-united-v-sunderland-30-dec-2026"
+        ],
+        "post_match_factors": [
+          "Premeč izostanci Sanderlenda",
+          "Rashford i Fernandes realizovali prilike",
+          "Odbranjen penal i čista mreža"
+        ],
+        "review_verified": true,
+        "note": "Oznake se zasnivaju na dokumentovanim tekstovima, nisu dokaz uzroka niti koeficijenti modela."
+      }
+    },
+    "si-56d10817c13428eb": {
+      "id": "si-56d10817c13428eb",
+      "league": "Premijer liga",
+      "home": "Fulham",
+      "away": "Arsenal",
+      "kickoff": "2026-12-30T19:30:00+00:00",
+      "forecast_generated_at": "2026-12-28T00:30:15.840897+00:00",
+      "model_version": "TRAG-24-2.0",
+      "data_through": "2026-12-27",
+      "official_history": true,
+      "actual_score": [
+        1,
+        2
+      ],
+      "result_source": "https://www.football-data.org/",
+      "forecast_source": "https://www.football-data.org/",
+      "published_score": [
+        0,
+        1
+      ],
+      "published_top3": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "expected_goals": [
+        0.89,
+        1.82
+      ],
+      "outcome_probabilities": [
+        0.17715995606246465,
+        0.23277532265092238,
+        0.5900647212866129
+      ],
+      "main_outcome": 2,
+      "balanced": false,
+      "actual_outcome": 2,
+      "exact_hit": false,
+      "top3_hit": true,
+      "outcome_hit": true,
+      "goal_residual": [
+        0.10999999999999999,
+        0.17999999999999994
+      ],
+      "score_error": [
+        1,
+        1
+      ],
+      "context": {
+        "player_context": {
+          "version": 1,
+          "checked_at": "2026-12-30T18:33:17.203Z",
+          "players": [
+            {
+              "player": "Kai Havertz",
+              "team": "Arsenal",
+              "role": "Napadač",
+              "availability": "Sastav nepotvrđen",
+              "assessment": "Dobar niz realizacije, ali protiv niskog bloka proveriti kvalitet stvorenih šansi.",
+              "source_url": "https://www.premierleague.com/en/matchweek/2026_17/blog",
+              "source_published_at": "2026-12-27",
+              "metrics": [
+                {
+                  "label": "Uzastopni ligaški nastupi sa pogotkom do 27.12.",
+                  "value": 3
+                }
+              ]
+            },
+            {
+              "player": "Bernd Leno",
+              "team": "Fulham",
+              "role": "Golman",
+              "availability": "Starter 26.12; današnji start nepotvrđen",
+              "assessment": "Odbranio jedan istaknut pokušaj Grossa posle izgubljene lopte u odbrani. Četiri primljena gola odražavaju i kolektivne greške, ne ličnu krivicu golmana.",
+              "source_url": "https://www.fulhamfc.com/news/2026/december/26/fulham-0-4-brighton/",
+              "source_published_at": "2026-12-26",
+              "metrics": [
+                {
+                  "label": "Primljeni golovi protiv Brajtona 26.12.",
+                  "value": 4
+                }
+              ]
+            },
+            {
+              "player": "Tom Cairney",
+              "team": "Fulham",
+              "role": "Centralni vezista",
+              "availability": "Trener očekuje moguć start; nepotvrđen",
+              "assessment": "Ušao na poluvremenu, imao udarac koji je golman odbranio; potencijalna promena u kreiranju napada, bez kvantifikacije uticaja.",
+              "source_url": "https://www.fulhamfc.com/news/2026/december/26/fulham-0-4-brighton/",
+              "source_published_at": "2026-12-26",
+              "metrics": [
+                {
+                  "label": "Minuti regularnog drugog poluvremena protiv Brajtona 26.12.",
+                  "value": 45
+                }
+              ]
+            }
+          ]
+        },
+        "pre_match_tags": [
+          "golman",
+          "odbrana",
+          "podaci",
+          "povratak",
+          "povreda_izostanak",
+          "remi"
+        ],
+        "pre_match_sources": [
+          "https://www.fulhamfc.com/news/2026/december/26/post-brighton-press-conference/",
+          "https://www.fulhamfc.com/news/2026/december/26/mr-khans-programme-notes/",
+          "https://www.fantasyfootballscout.co.uk/2026/12/29/fpl-gameweek-18-team-news-tuesdays-live-injury-updates",
+          "https://www.reuters.com/sports/soccer/arsenal-rue-lack-cutting-edge-draw-battling-palace-2026-12-27/",
+          "https://www.aol.co.uk/articles/arsenal-injury-boost-confirmed-training-162224000.html",
+          "https://www.fulhamfc.com/news/2026/december/26/fulham-0-4-brighton/"
+        ],
+        "post_match_tags": [
+          "povratak",
+          "realizacija",
+          "sastav"
+        ],
+        "post_match_sources": [
+          "https://www.theguardian.com/football/live/2026/dec/30/manchester-united-v-sunderland-fulham-v-arsenal-and-more-premier-league-live",
+          "https://www.fulhamfc.com/news/2026/december/29/matchday-preview-arsenal/"
+        ],
+        "post_match_factors": [
+          "Arsenalova odbrambena ranjivost poznata pre meča",
+          "Povratnici Fulama u startnoj postavi",
+          "Realizacija Arsenalove tranzicije"
+        ],
+        "review_verified": true,
+        "note": "Oznake se zasnivaju na dokumentovanim tekstovima, nisu dokaz uzroka niti koeficijenti modela."
+      }
     }
   },
   "candidates": [],
   "trials": {},
   "summary": {
-    "official_games": 6,
-    "historical_training_records": 13,
+    "official_games": 8,
+    "historical_training_records": 15,
     "official_exact_hits": 0,
-    "official_top3_hits": 1,
-    "official_top3_n": 6,
-    "official_decisive_hits": 1,
-    "official_decisive_n": 6,
+    "official_top3_hits": 3,
+    "official_top3_n": 8,
+    "official_decisive_hits": 3,
+    "official_decisive_n": 8,
     "documented_pre_match_tags_in_exact_misses": {
-      "forma": 2,
-      "golman": 1,
-      "odbrana": 1,
+      "forma": 3,
+      "golman": 2,
+      "kartoni": 1,
+      "odbrana": 2,
       "odmor": 1,
-      "podaci": 2,
-      "povratak": 4,
-      "povreda_izostanak": 3,
+      "podaci": 4,
+      "povratak": 6,
+      "povreda_izostanak": 5,
       "prekidi": 2,
       "realizacija": 3,
-      "remi": 1,
-      "sastav": 4
+      "remi": 2,
+      "sastav": 5
     },
-    "exact_miss_count": 6,
+    "exact_miss_count": 8,
     "train_min": 30,
     "test_min": 100,
     "cohort_limit": 120,

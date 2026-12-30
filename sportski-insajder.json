@@ -1562,6 +1562,24 @@
       "published_at": "2026-12-27T21:27:32.830Z",
       "information": [
         {
+          "kind": "lineup_confirmed",
+          "label": "Potvrđeni sastavi",
+          "subject": "Brentford FC",
+          "summary": "Kelleher se vraća na gol posle suspenzije, a Schade počinje umesto Ouattare. Balcombe i Ouattara su rezerve; Jensen nije u sastavu.",
+          "source_url": "https://www.brentfordfc.com/en/news/first-team-confirmed-coventry-city-v-brentford-premier-league-team-news-caoimhin-kelleher-kevin-schade",
+          "source_published_at": "2026-12-30T18:15:00Z",
+          "evidence_id": "f3e5a7aed60af23f"
+        },
+        {
+          "kind": "lineup_confirmed",
+          "label": "Potvrđeni sastavi",
+          "subject": "Coventry City",
+          "summary": "Objavljena početna postava Koventrija potvrđuje povratak Rudonija, nakon ranije neizvesnosti zbog ramena. Hamer je na klupi, a Thomas-Asante počinje umesto Cherifa.",
+          "source_url": "https://www.skysports.com/football/coventry-city-vs-brentford/teams/8944323174295239232",
+          "source_published_date": "2026-12-30",
+          "evidence_id": "01c00c46ffcf7a7e"
+        },
+        {
           "kind": "injury",
           "label": "Povrede i izostanci",
           "subject": "Coventry City and Brentford",
@@ -1614,24 +1632,6 @@
           "source_url": "https://www.premierleague.com/en/news/4425344/which-players-are-suspended-or-close-to-a-ban-in-fantasy",
           "source_published_date": "2026-12-27",
           "evidence_id": "editorial-560713-yirenkyi-ban-20261227"
-        },
-        {
-          "kind": "lineup_confirmed",
-          "label": "Potvrđeni sastavi",
-          "subject": "Brentford FC",
-          "summary": "Kelleher se vraća na gol posle suspenzije, a Schade počinje umesto Ouattare. Balcombe i Ouattara su rezerve; Jensen nije u sastavu.",
-          "source_url": "https://www.brentfordfc.com/en/news/first-team-confirmed-coventry-city-v-brentford-premier-league-team-news-caoimhin-kelleher-kevin-schade",
-          "source_published_at": "2026-12-30T18:15:00Z",
-          "evidence_id": "f3e5a7aed60af23f"
-        },
-        {
-          "kind": "lineup_confirmed",
-          "label": "Potvrđeni sastavi",
-          "subject": "Coventry City",
-          "summary": "Objavljena početna postava Koventrija potvrđuje povratak Rudonija, nakon ranije neizvesnosti zbog ramena. Hamer je na klupi, a Thomas-Asante počinje umesto Cherifa.",
-          "source_url": "https://www.skysports.com/football/coventry-city-vs-brentford/teams/8944323174295239232",
-          "source_published_date": "2026-12-30",
-          "evidence_id": "01c00c46ffcf7a7e"
         }
       ],
       "analysis": {
@@ -1992,6 +1992,15 @@
       ],
       "information": [
         {
+          "kind": "lineup_confirmed",
+          "label": "Potvrđeni sastavi",
+          "subject": "Fulham i Arsenal",
+          "summary": "Objavljene postave: Arsenal vraća Timbera, Hincapiéa i Maduekea u prvih 11; Saka nije u sastavu. Kod Fulama Robinson i Charles počinju posle suspenzija, Cairney je starter, a Smith Rowe je rezerva.",
+          "source_url": "https://www.skysports.com/football/fulham-vs-arsenal/teams/7628043278470771232",
+          "source_published_date": "2026-12-30",
+          "evidence_id": "73dcc275b85f854a"
+        },
+        {
           "kind": "injury",
           "label": "Povrede i izostanci",
           "subject": "Arsenal",
@@ -2062,15 +2071,6 @@
           "source_url": "https://www.fulhamfc.com/news/2026/december/26/fulham-0-4-brighton/",
           "source_published_date": "2026-12-26",
           "evidence_id": "da795925b5d3b167"
-        },
-        {
-          "kind": "lineup_confirmed",
-          "label": "Potvrđeni sastavi",
-          "subject": "Fulham i Arsenal",
-          "summary": "Objavljene postave: Arsenal vraća Timbera, Hincapiéa i Maduekea u prvih 11; Saka nije u sastavu. Kod Fulama Robinson i Charles počinju posle suspenzija, Cairney je starter, a Smith Rowe je rezerva.",
-          "source_url": "https://www.skysports.com/football/fulham-vs-arsenal/teams/7628043278470771232",
-          "source_published_date": "2026-12-30",
-          "evidence_id": "73dcc275b85f854a"
         }
       ],
       "analysis": null,
@@ -2264,6 +2264,14 @@
       "published_at": "2026-12-27T18:00:32.175Z",
       "statements": [
         {
+          "coach": "Andoni Iraola",
+          "summary": "Iraola navodi da još nije poznato koji igrači Liverpula će se oporaviti za meč u Vili.",
+          "source_url": "https://www.sportsmole.co.uk/football/liverpool/injury-news/news/impossible-to-say-iraola-hints-at-late-liverpool-selection-decisions-for-villa-match_612028.html",
+          "statement_at": "2026-12-29T15:04:10+00:00",
+          "source_published_at": "2026-12-29T15:04:10+00:00",
+          "evidence_id": "af959191fd5ef52c"
+        },
+        {
           "coach": "Unai Emery",
           "summary": "Emery ističe da Villa pokazuje napredak i optimizam pre susreta sa Liverpulom.",
           "source_url": "https://avfc.co.uk/news/2026/december/29/prematch-emery-looks-ahead-to-liverpool/",
@@ -2317,14 +2325,6 @@
           "source_published_date": "2026-12-26",
           "statement_date": "2026-12-26",
           "evidence_id": "7cdd4e43df54a513"
-        },
-        {
-          "coach": "Andoni Iraola",
-          "summary": "Andoni Iraola je posle remija sa Halom 26.12. najavio izostanak Miloša Kerkeza protiv Aston Vile zbog žutog kartona. Klub je potvrdio da će levi bek odslužiti suspenziju 30.12. zbog petog žutog kartona.",
-          "source_url": "https://www.liverpoolfc.com/news/andoni-iraola-press-conference-every-word-hull-city-1-1-liverpool",
-          "source_published_date": "2026-12-26",
-          "statement_date": "2026-12-26",
-          "evidence_id": "347a77af8b6fd8b2"
         }
       ],
       "information": [
@@ -2401,16 +2401,17 @@
         "https://www.avfc.co.uk/news/2026/december/29/feature-christmas-celebrations-and-boxing-day-success/": "Aston Villa – zvanična klupska najava",
         "https://www.avfc.co.uk/news/2026/december/29/prematch-liverpool-fpl-preview/": "Aston Villa – zvanična klupska najava",
         "https://www.liverpoolfc.com/news/aston-villa-v-liverpool-pre-match-stats-to-know": "Liverpool FC – zvanična statistička najava",
-        "https://avfc.co.uk/news/2026/december/29/prematch-emery-looks-ahead-to-liverpool/": "Aston Villa FC"
+        "https://avfc.co.uk/news/2026/december/29/prematch-emery-looks-ahead-to-liverpool/": "Aston Villa FC",
+        "https://www.sportsmole.co.uk/football/liverpool/injury-news/news/impossible-to-say-iraola-hints-at-late-liverpool-selection-decisions-for-villa-match_612028.html": "Sports Mole"
       },
       "region": "Svet",
       "social_description": "Andoni Iraola je posle remija sa Halom 26.12. najavio izostanak Miloša Kerkeza protiv Aston Vile zbog žutog kartona. Klub je potvrdio da će levi bek odslužiti suspenziju 30.12. zbog petog žutog kartona.",
-      "updated_at": "2026-12-30T17:11:43+00:00",
+      "updated_at": "2026-12-30T18:45:18+00:00",
       "latest_update": {
-        "title": "Aston Villa finalizuje pripreme za duel sa Liverpulom",
-        "summary": "Emery ističe da Villa pokazuje napredak i optimizam pre susreta sa Liverpulom.",
-        "source_url": "https://avfc.co.uk/news/2026/december/29/prematch-emery-looks-ahead-to-liverpool/",
-        "source_published_at": "2026-12-29T14:49:00+00:00"
+        "title": "Neizvesna dostupnost kod Vile, Liverpool sa nepoznatim povredama pred meč",
+        "summary": "Iraola navodi da još nije poznato koji igrači Liverpula će se oporaviti za meč u Vili.",
+        "source_url": "https://www.sportsmole.co.uk/football/liverpool/injury-news/news/impossible-to-say-iraola-hints-at-late-liverpool-selection-decisions-for-villa-match_612028.html",
+        "source_published_at": "2026-12-29T15:04:10+00:00"
       }
     },
     {
@@ -3884,7 +3885,7 @@
     }
   ],
   "ai_check": {
-    "fingerprint": "a155e50c573311220cd6fcb557257ecc28d4a68a1a7675a93363adaecce76e80",
-    "checked_at": "2026-12-30T18:16:07+00:00"
+    "fingerprint": "bbf3c7ab5b764d434c07681a48c5ab49654d1fa5c04fe60a708897ad1cbf7baa",
+    "checked_at": "2026-12-30T18:45:18+00:00"
   }
 }

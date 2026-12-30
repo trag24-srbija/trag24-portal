@@ -1505,7 +1505,9 @@
         "https://www.fantasyfootballscout.co.uk/2026/12/29/fpl-gameweek-18-team-news-tuesdays-live-injury-updates": "Fantasy Football Scout",
         "https://www.brentfordfc.com/en/news/match-previews-coventry-city-v-brentford-premier-league-30-12-2026": "Brentford FC / Stephen Gillett",
         "https://www.sportsmole.co.uk/football/brentford/injury-news/news/andrews-confirms-fresh-brentford-injury-blow-ahead-of-coventry-clash_612041.html": "Sports Mole",
-        "https://www.sportsmole.co.uk/football/coventry-city/injury-news/team-news/coventry-vs-brentford-injury-suspension-list-predicted-xis_612032.html": "Sports Mole"
+        "https://www.sportsmole.co.uk/football/coventry-city/injury-news/team-news/coventry-vs-brentford-injury-suspension-list-predicted-xis_612032.html": "Sports Mole",
+        "https://www.brentfordfc.com/en/news/first-team-confirmed-coventry-city-v-brentford-premier-league-team-news-caoimhin-kelleher-kevin-schade": "Brentford FC",
+        "https://www.skysports.com/football/coventry-city-vs-brentford/teams/8944323174295239232": "Sky Sports – objavljeni sastavi"
       },
       "home": "Coventry City",
       "away": "Brentford",
@@ -1566,6 +1568,24 @@
           "source_url": "https://www.premierleague.com/en/news/4425344/which-players-are-suspended-or-close-to-a-ban-in-fantasy",
           "source_published_date": "2026-12-27",
           "evidence_id": "editorial-560713-yirenkyi-ban-20261227"
+        },
+        {
+          "kind": "lineup_confirmed",
+          "label": "Potvrđeni sastavi",
+          "subject": "Brentford FC",
+          "summary": "Kelleher se vraća na gol posle suspenzije, a Schade počinje umesto Ouattare. Balcombe i Ouattara su rezerve; Jensen nije u sastavu.",
+          "source_url": "https://www.brentfordfc.com/en/news/first-team-confirmed-coventry-city-v-brentford-premier-league-team-news-caoimhin-kelleher-kevin-schade",
+          "source_published_at": "2026-12-30T18:15:00Z",
+          "evidence_id": "f3e5a7aed60af23f"
+        },
+        {
+          "kind": "lineup_confirmed",
+          "label": "Potvrđeni sastavi",
+          "subject": "Coventry City",
+          "summary": "Objavljena početna postava Koventrija potvrđuje povratak Rudonija, nakon ranije neizvesnosti zbog ramena. Hamer je na klupi, a Thomas-Asante počinje umesto Cherifa.",
+          "source_url": "https://www.skysports.com/football/coventry-city-vs-brentford/teams/8944323174295239232",
+          "source_published_date": "2026-12-30",
+          "evidence_id": "01c00c46ffcf7a7e"
         }
       ],
       "analysis": {
@@ -1577,12 +1597,12 @@
       },
       "region": "Svet",
       "social_description": "U osvrtu na remi sa Ipsvičem 26.12, trener Brentforda Keith Andrews ocenio je da su ekipi nedostajala kvalitetnija rešenja u ključnim trenucima, ali je pohvalio golmana Balcombea i sačuvanu mrežu. Ova izjava je kontekst za naredni meč sa Koventrijem 30.12, ne nova konferencija pred taj duel.",
-      "updated_at": "2026-12-29T22:09:57+00:00",
+      "updated_at": "2026-12-30T18:32:37.186Z",
       "latest_update": {
-        "title": "Brentford s povredama i timskim novostima pred okršaj sa Coventry City",
-        "summary": "Izveštaji o povredama i suspenzijama obe ekipe pre meča Coventry - Brentford.",
-        "source_url": "https://www.sportsmole.co.uk/football/coventry-city/injury-news/team-news/coventry-vs-brentford-injury-suspension-list-predicted-xis_612032.html",
-        "source_published_at": "2026-12-29T19:30:00+00:00"
+        "title": "Koventri – Brentford: Kelleher i Schade počinju",
+        "summary": "Kelleher se vraća na gol posle suspenzije, a Schade počinje umesto Ouattare. Balcombe i Ouattara su rezerve; Jensen nije u sastavu.",
+        "source_url": "https://www.brentfordfc.com/en/news/first-team-confirmed-coventry-city-v-brentford-premier-league-team-news-caoimhin-kelleher-kevin-schade",
+        "source_published_at": "2026-12-30T18:15:00Z"
       }
     },
     {
@@ -1666,7 +1686,9 @@
         "https://www.thetimes.com/sport/football/article/newcastle-st-james-park-home-away-form-premier-league-l2kkhrh5m": "The Times",
         "https://www.premierleague.com/en/news/4803781/key-talking-points-from-saturdays-matches": "Premier League",
         "https://www.newcastleunited.com/en/news/man-city-h-team-news-26-27": "Newcastle United – zvanični sastav",
-        "https://www.nottinghamforest.co.uk/news/2026/december/29/forest-preview---curtain-comes-down-on-2026-in-newcastle/": "Nottingham Forest FC"
+        "https://www.nottinghamforest.co.uk/news/2026/december/29/forest-preview---curtain-comes-down-on-2026-in-newcastle/": "Nottingham Forest FC",
+        "https://www.newcastleunited.com/en/news/nottingham-forest-h-team-news-26-27": "Newcastle United FC",
+        "https://www.skysports.com/football/newcastle-united-vs-nottingham-forest/teams/4757969293915206232": "Sky Sports – objavljeni sastavi"
       },
       "home": "Newcastle",
       "away": "Nottingham",
@@ -1709,17 +1731,35 @@
           "source_url": "https://www.newcastleunited.com/en/news/man-city-h-team-news-26-27",
           "source_published_date": "2026-12-26",
           "evidence_id": "editorial-560715-wissa-burn-20261226"
+        },
+        {
+          "kind": "lineup_confirmed",
+          "label": "Potvrđeni sastavi",
+          "subject": "Newcastle United",
+          "summary": "Willock menja Joelintona u jedinoj promeni u početnoj postavi Njukasla. Thiaw je među starterima; Wissa je posle suspenzije na klupi.",
+          "source_url": "https://www.newcastleunited.com/en/news/nottingham-forest-h-team-news-26-27",
+          "source_published_at": "2026-12-30T18:15:00Z",
+          "evidence_id": "943cadccb2c68e89"
+        },
+        {
+          "kind": "lineup_confirmed",
+          "label": "Potvrđeni sastavi",
+          "subject": "Nottingham Forest",
+          "summary": "U objavljenom sastavu Notingema Jair Cunha je među starterima, McAtee počinje, dok su Schlager, Domínguez i Wood među rezervama; Muñoz nije naveden u sastavu.",
+          "source_url": "https://www.skysports.com/football/newcastle-united-vs-nottingham-forest/teams/4757969293915206232",
+          "source_published_date": "2026-12-30",
+          "evidence_id": "c6948fe6ec3ee975"
         }
       ],
       "analysis": null,
       "region": "Svet",
       "social_description": "Jaissle je 26.12. posle duela sa Mančester sitijem rekao da se nada da će Malick Thiaw biti spreman za Notingem 30.12. Odbrambeni igrač je povređen, a konačna procena njegovog nastupa još nije dostupna.",
-      "updated_at": "2026-12-29T19:30:03.239Z",
+      "updated_at": "2026-12-30T18:32:37.186Z",
       "latest_update": {
-        "title": "Njukasl – Notingem: domaćin ima samo dve pobede iz devet",
-        "summary": "The Times 29.12. navodi da je Njukasl osvojio devet bodova iz devet domaćih ligaških utakmica (dve pobede). Premijer liga je 26.12. potvrdila samo jednu pobedu u poslednjih šest domaćih mečeva. Slabiji domaći učinak je važan kontraargument statističkoj prednosti pred Notingem.",
-        "source_url": "https://www.thetimes.com/sport/football/article/newcastle-st-james-park-home-away-form-premier-league-l2kkhrh5m",
-        "source_published_at": "2026-12-29T18:11:12Z"
+        "title": "Njukasl – Notingem: Willock počinje, Joelinton rezerva",
+        "summary": "Willock menja Joelintona u jedinoj promeni u početnoj postavi Njukasla. Thiaw je među starterima; Wissa je posle suspenzije na klupi.",
+        "source_url": "https://www.newcastleunited.com/en/news/nottingham-forest-h-team-news-26-27",
+        "source_published_at": "2026-12-30T18:15:00Z"
       }
     },
     {
@@ -1796,6 +1836,15 @@
           "source_url": "https://www.premierleague.com/en/news/4425344/which-players-are-suspended-or-close-to-a-ban-in-fantasy",
           "source_published_date": "2026-12-27",
           "evidence_id": "editorial-560721-truffert-ban-20261227"
+        },
+        {
+          "kind": "lineup_confirmed",
+          "label": "Potvrđeni sastavi",
+          "subject": "Palace i Bournemouth",
+          "summary": "Palas vraća Strand Larsena i McNeila u početni sastav, Nketiah i Mitchell su rezerve. Bornmut počinje sa Evanilsonom i Solerom, koji menja suspendovanog Trufferta; Mateta nije u sastavu Palasa.",
+          "source_url": "https://www.cpfc.co.uk/news/first-team/team-news-your-palace-xi-to-face-bournemouth/",
+          "source_published_at": "2026-12-30T18:15:00Z",
+          "evidence_id": "3712968f4cfa07bb"
         }
       ],
       "analysis": null,
@@ -1809,16 +1858,17 @@
         "https://www.bournemouthecho.co.uk/sport/26848433.julio-soler-ready-premier-league-start---marco-rose/": "Bournemouth Echo",
         "https://www.theguardian.com/football/2026/dec/29/premier-league-news-mauricio-pochettino-premier-league-table-anoni-iraola-liverpool-finishing": "The Guardian",
         "https://www.cpfc.co.uk/match/2645357/men/premier-league/2026-27/crystal-palace-vs-arsenal-2026-12-27/": "Crystal Palace FC",
-        "https://www.cpfc.co.uk/news/first-team/thomas-frank-on-palace-bournemouth-challenge-and-fighting-spirit-preview/": "Crystal Palace FC"
+        "https://www.cpfc.co.uk/news/first-team/thomas-frank-on-palace-bournemouth-challenge-and-fighting-spirit-preview/": "Crystal Palace FC",
+        "https://www.cpfc.co.uk/news/first-team/team-news-your-palace-xi-to-face-bournemouth/": "Crystal Palace FC"
       },
       "region": "Svet",
       "social_description": "Marco Rose je nakon poraza Bornmuta od Totenhema 26.12. najavio da bi Evanilson mogao da se vrati u startnu postavu protiv Kristal Palasa 30.12, pod uslovom da dobro trenira uoči meča. Konačni sastav još nije potvrđen.",
-      "updated_at": "2026-12-29T18:00:02.309Z",
+      "updated_at": "2026-12-30T18:32:37.186Z",
       "latest_update": {
-        "title": "Frank pred Bornmut: pohvalio trojicu važnih igrača",
-        "summary": "Thomas Frank je u izjavi objavljenoj 29.12. pohvalio napredak Whartona, Disasija i Hendersona i istakao bolju reakciju ekipe pred Bornmut.",
-        "source_url": "https://www.theguardian.com/football/2026/dec/29/premier-league-news-mauricio-pochettino-premier-league-table-anoni-iraola-liverpool-finishing",
-        "source_published_at": "2026-12-29T14:00:55Z"
+        "title": "Palas – Bornmut: Strand Larsen i Evanilson počinju",
+        "summary": "Palas vraća Strand Larsena i McNeila u početni sastav, Nketiah i Mitchell su rezerve. Bornmut počinje sa Evanilsonom i Solerom, koji menja suspendovanog Trufferta; Mateta nije u sastavu Palasa.",
+        "source_url": "https://www.cpfc.co.uk/news/first-team/team-news-your-palace-xi-to-face-bournemouth/",
+        "source_published_at": "2026-12-30T18:15:00Z"
       }
     },
     {
@@ -1966,6 +2016,15 @@
           "source_url": "https://www.fulhamfc.com/news/2026/december/26/fulham-0-4-brighton/",
           "source_published_date": "2026-12-26",
           "evidence_id": "da795925b5d3b167"
+        },
+        {
+          "kind": "lineup_confirmed",
+          "label": "Potvrđeni sastavi",
+          "subject": "Fulham i Arsenal",
+          "summary": "Objavljene postave: Arsenal vraća Timbera, Hincapiéa i Maduekea u prvih 11; Saka nije u sastavu. Kod Fulama Robinson i Charles počinju posle suspenzija, Cairney je starter, a Smith Rowe je rezerva.",
+          "source_url": "https://www.skysports.com/football/fulham-vs-arsenal/teams/7628043278470771232",
+          "source_published_date": "2026-12-30",
+          "evidence_id": "73dcc275b85f854a"
         }
       ],
       "analysis": null,
@@ -1985,16 +2044,17 @@
         "https://www.sportsmole.co.uk/football/arsenal/injury-news/news/pictured-arsenal-star-trains-in-major-injury-boost-before-fulham_612034.html": "Sports Mole",
         "https://www.aol.co.uk/articles/arsenal-injury-boost-confirmed-training-162224000.html": "Ryan Taylor / AOL",
         "https://www.aol.co.uk/articles/every-word-mikel-arteta-said-223000000.html": "Tom Canton – Football London / AOL",
-        "https://www.fulhamfc.com/news/2026/december/29/matchday-preview-arsenal/": "Fulham FC – zvanična najava"
+        "https://www.fulhamfc.com/news/2026/december/29/matchday-preview-arsenal/": "Fulham FC – zvanična najava",
+        "https://www.skysports.com/football/fulham-vs-arsenal/teams/7628043278470771232": "Sky Sports – objavljeni sastavi"
       },
       "region": "Svet",
       "social_description": "Álvaro Arbeloa je posle poraza Fulama od Brajtona 0:4, 26.12, poručio da brojni izostanci nisu opravdanje za lošu igru. Najavio je da pripreme za Arsenal počinju narednog dana i da očekuje reakciju ekipe na terenu.",
-      "updated_at": "2026-12-30T04:29:20.015Z",
+      "updated_at": "2026-12-30T18:32:37.186Z",
       "latest_update": {
-        "title": "Fulam – Arsenal: Arteta traži bolju realizaciju i kontinuitet na gostovanjima",
-        "summary": "U konferenciji snimljenoj nakon remija s Kristal Palasom 27.12. i objavljenoj 29.12, Arteta je na pitanje o seriji bez gostujuće ligaške pobede od 1.11. naglasio da Arsenal mora duže i doslednije da održava nivo igre i koristi odlučujuće prilike. Sastav za Fulam nije potvrđen.",
-        "source_url": "https://www.aol.co.uk/articles/every-word-mikel-arteta-said-223000000.html",
-        "source_published_at": "2026-12-29T22:30:00Z"
+        "title": "Fulam – Arsenal: Timber, Robinson i Charles počinju",
+        "summary": "Objavljene postave: Arsenal vraća Timbera, Hincapiéa i Maduekea u prvih 11; Saka nije u sastavu. Kod Fulama Robinson i Charles počinju posle suspenzija, Cairney je starter, a Smith Rowe je rezerva.",
+        "source_url": "https://www.skysports.com/football/fulham-vs-arsenal/teams/7628043278470771232",
+        "source_published_at": "2026-12-30"
       }
     },
     {
@@ -2105,6 +2165,15 @@
           "source_url": "https://www.safc.com/news/2026/december/26/sadiki--everybody-stepped-up/",
           "source_published_date": "2026-12-26",
           "evidence_id": "editorial-560717-sadiki-return-20261226"
+        },
+        {
+          "kind": "lineup_confirmed",
+          "label": "Potvrđeni sastavi",
+          "subject": "Manchester United i Sunderland",
+          "summary": "Mount nije u sastavu Junajteda, Andrey Santos ga menja; Martínez još nije dostupan. Sanderlend počinje sa Isidorom, dok je Le Fée na klupi. Oba sastava potvrdio je Junajted.",
+          "source_url": "https://www.manutd.com/en/news/mauricio-pochettino-names-side-to-take-on-sunderland-30-december",
+          "source_published_at": "2026-12-30T18:15:00Z",
+          "evidence_id": "9432194a6a243211"
         }
       ],
       "analysis": null,
@@ -2125,16 +2194,17 @@
         "https://www.sunderlandecho.com/sport/football/sunderland-afc/sunderland-news-romaine-mundle-regis-le-bris-9528914": "Sunderland Echo",
         "https://www.sunderlandecho.com/sport/football/sunderland-afc/sunderland-team-news-injury-news-wilson-isidor-9530027": "Sunderland Echo",
         "https://www.safc.com/news/2026/december/26/sadiki--everybody-stepped-up/": "Sunderland AFC",
-        "https://www.safc.com/news/2026/december/26/-team-news--sadiki-starts-as-isidor-and-ballard-return/": "Sunderland AFC"
+        "https://www.safc.com/news/2026/december/26/-team-news--sadiki-starts-as-isidor-and-ballard-return/": "Sunderland AFC",
+        "https://www.manutd.com/en/news/mauricio-pochettino-names-side-to-take-on-sunderland-30-december": "Manchester United FC"
       },
       "region": "Svet",
       "social_description": "Mauricio Pochettino je 26.12. na konferenciji rekao da povratak Lisandra Martíneza i Matthijsa de Ligta za duel sa Sanderlendom 30.12. još nije potvrđen. Odluka zavisi od daljeg oporavka dvojice odbrambenih igrača.",
-      "updated_at": "2026-12-30T13:13:14+00:00",
+      "updated_at": "2026-12-30T18:32:37.186Z",
       "latest_update": {
-        "title": "Le Bris o spremnosti Sunderland i izostancima za Man United",
-        "summary": "Trener Sunderland Régis Le Bris naglašava timsku veru i ličnost za gostovanje Man Unitedu.",
-        "source_url": "https://www.safc.com/news/2026/december/29/le-bris-previews-sunderland-vs-man-united/",
-        "source_published_at": "2026-12-29T13:30:00+00:00"
+        "title": "Junajted – Sanderlend: Mount izostaje, Isidor počinje",
+        "summary": "Mount nije u sastavu Junajteda, Andrey Santos ga menja; Martínez još nije dostupan. Sanderlend počinje sa Isidorom, dok je Le Fée na klupi. Oba sastava potvrdio je Junajted.",
+        "source_url": "https://www.manutd.com/en/news/mauricio-pochettino-names-side-to-take-on-sunderland-30-december",
+        "source_published_at": "2026-12-30T18:15:00Z"
       }
     },
     {

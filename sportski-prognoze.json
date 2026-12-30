@@ -8692,6 +8692,157 @@
           }
         ]
       }
+    },
+    "si-b76af90fd5f04a48": {
+      "home": "Bologna",
+      "away": "Juventus",
+      "league": "Serija A",
+      "kickoff": "2027-01-03T19:45:00+00:00",
+      "first_forecast": {
+        "version": "TRAG-24-1.0",
+        "score": [
+          1,
+          1
+        ],
+        "model_version": "TRAG-24-2.0",
+        "score_correlation": -0.02836469834157168,
+        "baseline_score": [
+          1,
+          1
+        ],
+        "baseline_expected_goals": [
+          1.28,
+          1.45
+        ],
+        "expected_goals": [
+          1.39,
+          1.29
+        ],
+        "data_through": "2026-12-20",
+        "home_recent_goals": [
+          1.2,
+          0.8
+        ],
+        "away_recent_goals": [
+          2.4,
+          1
+        ],
+        "context": {
+          "version": 1,
+          "home": {
+            "played": 16,
+            "points_per_game": 1.56,
+            "last_five": [
+              "N",
+              "N",
+              "P",
+              "I",
+              "P"
+            ],
+            "scored_per_game": 1.38,
+            "conceded_per_game": 1.12,
+            "days_since_competition_match": 14
+          },
+          "away": {
+            "played": 16,
+            "points_per_game": 1.69,
+            "last_five": [
+              "P",
+              "I",
+              "P",
+              "I",
+              "P"
+            ],
+            "scored_per_game": 1.69,
+            "conceded_per_game": 1.06,
+            "days_since_competition_match": 15
+          },
+          "head_to_head_count": 0,
+          "last_head_to_head": null,
+          "scope": "same_competition_current_season"
+        },
+        "source": "Football data provided by the Football-Data.org API",
+        "source_url": "https://www.football-data.org/",
+        "generated_at": "2026-12-30T22:02:23.781969+00:00"
+      },
+      "last_forecast": {
+        "version": "TRAG-24-1.0",
+        "score": [
+          1,
+          1
+        ],
+        "model_version": "TRAG-24-2.0",
+        "score_correlation": -0.02836469834157168,
+        "baseline_score": [
+          1,
+          1
+        ],
+        "baseline_expected_goals": [
+          1.28,
+          1.45
+        ],
+        "expected_goals": [
+          1.39,
+          1.29
+        ],
+        "data_through": "2026-12-20",
+        "home_recent_goals": [
+          1.2,
+          0.8
+        ],
+        "away_recent_goals": [
+          2.4,
+          1
+        ],
+        "context": {
+          "version": 1,
+          "home": {
+            "played": 16,
+            "points_per_game": 1.56,
+            "last_five": [
+              "N",
+              "N",
+              "P",
+              "I",
+              "P"
+            ],
+            "scored_per_game": 1.38,
+            "conceded_per_game": 1.12,
+            "days_since_competition_match": 14
+          },
+          "away": {
+            "played": 16,
+            "points_per_game": 1.69,
+            "last_five": [
+              "P",
+              "I",
+              "P",
+              "I",
+              "P"
+            ],
+            "scored_per_game": 1.69,
+            "conceded_per_game": 1.06,
+            "days_since_competition_match": 15
+          },
+          "head_to_head_count": 0,
+          "last_head_to_head": null,
+          "scope": "same_competition_current_season"
+        },
+        "source": "Football data provided by the Football-Data.org API",
+        "source_url": "https://www.football-data.org/",
+        "generated_at": "2026-12-30T22:02:23.781969+00:00"
+      },
+      "pre_match_review": {
+        "checked_at": "2026-12-30T22:02:47.455Z",
+        "facts": [
+          {
+            "summary": "Serija A 30.12. navodi Juventusovih osam mečeva bez primljenog gola i 9,8 dozvoljenih šuteva po utakmici, Bolonja 25 bodova, od čega 16 na strani; nema suspendovanih igrača prema najavi.",
+            "url": "https://en.legaseriea.it/serie-a/news/bologna-vs-juventus-rounds-off-matchday-17",
+            "published_at": "2026-12-30"
+          }
+        ],
+        "assessment": "Procena očekuje 1,39 prema 1,29 gola na rezultatima do 20.12. Bolonja u poslednjih pet daje 1,2 i prima 0,8, Juventus 2,4 i 1; zvanični pokazatelj dozvoljenih šuteva i čiste mreže Juventusa predstavljaju protivargument blagoj prednosti domaćina. Obe ekipe imaju dužu pauzu u ligi, sastavi, kadrovske promene i uporedivi napredni podaci nisu potvrđeni. Brojčani model nije menjan."
+      }
     }
   },
   "fixture_schedule": {

@@ -6097,8 +6097,18 @@
         "generated_at": "2026-12-30T00:00:31.564338+00:00"
       },
       "pre_match_review": {
-        "checked_at": "2026-12-30T06:01:10.486Z",
+        "checked_at": "2026-12-30T23:01:12.420Z",
         "facts": [
+          {
+            "summary": "Pochettino je 30.12. potvrdio da će Mason Mount biti van ekipe nekoliko nedelja zbog povrede; prema klubu očekuje se da propusti gostovanje Brajtonu.",
+            "url": "https://www.manutd.com/en/news/pochettino-provides-mount-update-dec-2026?t=y",
+            "published_at": "2026-12-30"
+          },
+          {
+            "summary": "Sports Mole i izveštač sa utakmice navode da je Andrey Santos dobio peti žuti karton 30.12. i da bi zbog suspenzije propustio Brajton; zvanična potvrda liste suspenzija još nije pronađena.",
+            "url": "https://www.thescottishsun.co.uk/sport/17263019/man-utd-ratings-rashford-sunderland/",
+            "published_at": "2026-12-30"
+          },
           {
             "summary": "Fabian Hürzeler je 29.12. pred prethodnim mečem s Totenhemom potvrdio manju povredu važnog defanzivca Oliviera Boscaglija; zamenio ga je Jaouen Hadjam. Nastup Boscaglija protiv Mančester junajteda 2. januara još nije potvrđen.",
             "url": "https://www.brightonandhovealbion.com/media-article/hurzeler-we-have-the-belief-and-confidence-to-win-december-2026",
@@ -6110,7 +6120,23 @@
             "published_at": "2026-12-29T21:50:00Z"
           }
         ],
-        "assessment": "Brajton je 29.12. remizirao 1:1 sa Totenhemom, uz promenu u odbrani zbog povrede Boscaglija. Junajted tek igra meč 30.12. pa prognozu ponovo proveriti kada rezultat bude potvrđen. Konačni sastavi, povratak Boscaglija i uporedivi xG/šutevi još nisu dostupni; promenu brojčane procene zbog povrede ne izmišljamo. Hürzelerov opis pada energije i grešaka u posedu je konkretan protivargument prednosti Brajtona; proveriti oporavak i sastav, bez nekalibrisane brojčane korekcije."
+        "assessment": "Brajton je 29.12. remizirao 1:1 sa Totenhemom uz Boscaglijevu povredu, a Junajted 30.12. savladao Sanderlend 2:0. Pochettino je potvrdio višenedeljni izostanak Mounta; izveštaji navode i Santosovu suspenziju, za koju treba proveriti zvaničnu listu. Hürzeler je ukazao na pad energije u drugom poluvremenu. Novi statistički presek posle dnevnog vremenskog praga; konačne postave i uporedive napredne statistike još nisu potvrđene. Bez nevalidirane brojčane korekcije."
+      },
+      "player_context": {
+        "version": 1,
+        "players": [
+          {
+            "player": "Mason Mount",
+            "team": "Man United",
+            "role": "Vezni igrač",
+            "availability": "Povreda; trener potvrdio pauzu od nekoliko nedelja",
+            "metrics": [],
+            "source_url": "https://www.manutd.com/en/news/pochettino-provides-mount-update-dec-2026?t=y",
+            "source_published_at": "2026-12-30",
+            "assessment": "Očekuje se da propusti Brajton; manje opcija u veznom redu, bez kalibrisanog brojčanog uticaja."
+          }
+        ],
+        "checked_at": "2026-12-30T23:01:12.420Z"
       }
     },
     "si-a6af212f42fa44af": {
@@ -6253,8 +6279,13 @@
         "generated_at": "2026-12-30T00:00:31.564338+00:00"
       },
       "pre_match_review": {
-        "checked_at": "2026-12-30T17:02:20.795Z",
+        "checked_at": "2026-12-30T23:01:12.420Z",
         "facts": [
+          {
+            "summary": "Farke je 30.12. potvrdio da nema novih povreda, ali Stach nije trenirao iz predostrožnosti i minutaža će mu se kontrolisati naredne dve nedelje; Okafor, Rodon i Gudmundsson zahtevaju oprez. Aaronson je još povređen. Konačne postave nisu potvrđene.",
+            "url": "https://www.leedsunited.com/en/news/late-calls-to-be-made-admits-daniel-farke-ahead-of-everton-clash",
+            "published_at": "2026-12-30"
+          },
           {
             "summary": "Zvanični izveštaj Lidsa potvrđuje da je Anton Stach 29.12. ušao sa klupe i postigao dva gola u pobedi nad Halom 5:0, nakon izostanka protiv Aston Vile zbog povrede. Start protiv Evertona još nije potvrđen.",
             "url": "https://www.leedsunited.com/en/news/five-star-whites-finish-2026-with-ruthless-win-over-hull-city",
@@ -6276,17 +6307,12 @@
             "published_at": "2026-12-29T22:44:00Z"
           },
           {
-            "summary": "Farke je posle pobede nad Halom 5:0 29.12. pohvalio igru i sačuvanu mrežu protiv dotad neporaženog domaćina. To je kontekst za Everton, ne potvrđen sastav.",
-            "url": "https://uk.irishnews.com/sport/soccer/sergej-jakirovic-admits-hull-were-far-below-required-level-in-leeds-hammering-LTDK6MY46FJXPJSITALY224AKU/",
-            "published_at": "2026-12-29T22:55:00Z"
-          },
-          {
             "summary": "Stach je posle dva gola 29.12. u razgovoru za klub rekao da još oseća povredu rebra i lično ocenjuje spremnost na oko 80%; to nije medicinsko merenje niti potvrda starta.",
             "url": "https://www.leedsunited.com/en/news/anton-stach-makes-health-admission-after-two-goal-cameo-in-rout-of-hull-city",
             "published_at": "2026-12-29"
           }
         ],
-        "assessment": "Proračun uključuje oba završena meča 29.12: Lids 5:0 u Halu i Everton 0:0 protiv Sitija. Stachov povratak i dva gola sa klupe podržavaju napadačke opcije Lidsa, dok Evertonova odbrana protiv Sitija ukazuje na protivargument. Moyes je odmorio Barryja. Proveriti konačne sastave i izostanke; brojčani uticaj povratka nije kalibrisan, uporedive napredne statistike nisu dostupne. Farkeova ocena učinka dodatno potvrđuje kvalitet prethodne partije, ali sama po sebi ne određuje rezultat protiv Evertona. Stachova izjava o nezavršenom oporavku umanjuje sigurnost da će odmah startovati."
+        "assessment": "Proračun uključuje oba završena meča 29.12: Lids 5:0 u Halu i Everton 0:0 protiv Sitija. Stachov povratak i dva gola sa klupe podržavaju napadačke opcije Lidsa, dok Evertonova odbrana protiv Sitija ukazuje na protivargument. Moyes je odmorio Barryja. Proveriti konačne sastave i izostanke; brojčani uticaj povratka nije kalibrisan, uporedive napredne statistike nisu dostupne. Farkeova ocena učinka dodatno potvrđuje kvalitet prethodne partije, ali sama po sebi ne određuje rezultat protiv Evertona. Stachova izjava o nezavršenom oporavku umanjuje sigurnost da će odmah startovati. Zvanična konferencija 30.12. potvrđuje da Stach nije trenirao i da će mu minutaža biti kontrolisana; odluke o sastavu Lidsa ostaju otvorene. To povećava neizvesnost, bez proizvoljnog uticaja na procente."
       },
       "player_context": {
         "version": 1,
@@ -6441,9 +6467,19 @@
             "source_url": "https://www.mancity.com/news/mens/everton-v-city-29-december-2026-63934169",
             "source_published_at": "2026-12-29",
             "assessment": "Ušao u 79. minutu umesto Brennana Johnsona; uloga u sledećem meču zavisi od odluke Moyesa."
+          },
+          {
+            "player": "Anton Stach",
+            "team": "Leeds United",
+            "role": "Vezni igrač",
+            "availability": "Ograničena minutaža planirana naredne dve nedelje, start nije potvrđen",
+            "metrics": [],
+            "source_url": "https://www.leedsunited.com/en/news/late-calls-to-be-made-admits-daniel-farke-ahead-of-everton-clash",
+            "source_published_at": "2026-12-30",
+            "assessment": "Farke je potvrdio izostanak sa treninga iz predostrožnosti. Povratak ne znači punu spremnost."
           }
         ],
-        "checked_at": "2026-12-30T17:02:20.795Z"
+        "checked_at": "2026-12-30T23:01:12.420Z"
       }
     },
     "si-088d9deb4193625c": {

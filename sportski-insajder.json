@@ -1492,10 +1492,11 @@
       "statements": [
         {
           "coach": "Régis Le Bris",
-          "summary": "Le Bris je u klupskoj najavi 29.12. pozvao Malicka Fofanu i ostatak ekipe da preuzmu veću odgovornost dok suspendovani Nilson Angulo nije dostupan. Nije potvrdio da će Fofana početi meč sa Junajtedom.",
+          "summary": "Trener Sunderland Régis Le Bris naglašava timsku veru i ličnost za gostovanje Man Unitedu.",
           "source_url": "https://www.safc.com/news/2026/december/29/le-bris-previews-sunderland-vs-man-united/",
-          "source_published_date": "2026-12-29",
-          "evidence_id": "editorial-560717-lebris-fofana-20261229"
+          "statement_at": "2026-12-29T13:30:00+00:00",
+          "source_published_at": "2026-12-29T13:30:00+00:00",
+          "evidence_id": "3873e0c591b52623"
         },
         {
           "coach": "Mauricio Pochettino",
@@ -1510,6 +1511,21 @@
           "source_url": "https://sports.yahoo.com/soccer/articles/sunderland-given-huge-boost-ahead-084913923.html",
           "source_published_at": "2026-12-29T08:49:00Z",
           "evidence_id": "409219f37d3d068f"
+        },
+        {
+          "coach": "Régis Le Bris",
+          "summary": "Le Bris je u klupskoj najavi 29.12. pozvao Malicka Fofanu i ostatak ekipe da preuzmu veću odgovornost dok suspendovani Nilson Angulo nije dostupan. Nije potvrdio da će Fofana početi meč sa Junajtedom.",
+          "source_url": "https://www.safc.com/news/2026/december/29/le-bris-previews-sunderland-vs-man-united/",
+          "source_published_date": "2026-12-29",
+          "evidence_id": "editorial-560717-lebris-fofana-20261229"
+        },
+        {
+          "coach": "Mauricio Pochettino",
+          "summary": "Pochettino je 27.12. objasnio da je Matheus Cunha propustio utakmicu sa Notingemom zbog bolesti i lakše povrede. Njegov nastup protiv Sanderlenda 30.12. još nije potvrđen.",
+          "source_url": "https://www.manutd.com/en/news/why-matheus-cunha-is-absent-for-the-forest-game",
+          "source_published_at": "2026-12-27T15:45:00.000Z",
+          "statement_date": "2026-12-27",
+          "evidence_id": "2e6ee05d9820dd96"
         },
         {
           "coach": "Régis Le Bris",
@@ -1534,25 +1550,18 @@
           "source_published_date": "2026-12-26",
           "statement_date": "2026-12-26",
           "evidence_id": "9104703ab4e29725"
-        },
-        {
-          "coach": "Régis Le Bris",
-          "summary": "Le Bris je 26.12. posle pobede Sanderlenda nad Evertonom 2:0 izdvojio dobru organizaciju i kontrolu lopte u prvom poluvremenu. Sanderlend je time produžio niz na četiri ligaška meča bez poraza; izjava je kontekst za gostovanje Junajtedu 30.12, a ne nova konferencija pred taj duel.",
-          "source_url": "https://www.safc.com/news/2026/december/26/le-bris--we-are-growing-together/",
-          "source_published_date": "2026-12-26",
-          "statement_date": "2026-12-26",
-          "evidence_id": "cffcf36eb7d9f266"
-        },
-        {
-          "coach": "Mauricio Pochettino",
-          "summary": "Pochettino je 27.12. objasnio da je Matheus Cunha propustio utakmicu sa Notingemom zbog bolesti i lakše povrede. Njegov nastup protiv Sanderlenda 30.12. još nije potvrđen.",
-          "source_url": "https://www.manutd.com/en/news/why-matheus-cunha-is-absent-for-the-forest-game",
-          "source_published_at": "2026-12-27T15:45:00.000Z",
-          "statement_date": "2026-12-27",
-          "evidence_id": "2e6ee05d9820dd96"
         }
       ],
       "information": [
+        {
+          "kind": "injury",
+          "label": "Povrede i povratak",
+          "subject": "Romaine Mundle / Omar Alderete",
+          "summary": "Trener Sanderlenda Régis Le Bris je u razgovoru koji je Phil Smith objavio 29.12. potvrdio da se Romaine Mundle vratio grupnom treningu posle operacije kolena, uz oprez zbog oporavka. Smith navodi da se za meč sa Junajtedom još očekuju izostanci Mundlea i Omara Alderetea; sastav nije potvrđen.",
+          "source_url": "https://www.sunderlandecho.com/sport/football/sunderland-afc/sunderland-news-romaine-mundle-regis-le-bris-9528914",
+          "source_published_at": "2026-12-29T06:00:00Z",
+          "evidence_id": "editorial-560717-mundle-training-alderete-20261229"
+        },
         {
           "kind": "injury",
           "label": "Povrede i izostanci",
@@ -1570,15 +1579,6 @@
           "source_url": "https://www.premierleague.com/en/news/4425344/which-players-are-suspended-or-close-to-a-ban-in-fantasy",
           "source_published_date": "2026-12-27",
           "evidence_id": "editorial-560717-angulo-ban-20261227"
-        },
-        {
-          "kind": "injury",
-          "label": "Povrede i povratak",
-          "subject": "Romaine Mundle / Omar Alderete",
-          "summary": "Trener Sanderlenda Régis Le Bris je u razgovoru koji je Phil Smith objavio 29.12. potvrdio da se Romaine Mundle vratio grupnom treningu posle operacije kolena, uz oprez zbog oporavka. Smith navodi da se za meč sa Junajtedom još očekuju izostanci Mundlea i Omara Alderetea; sastav nije potvrđen.",
-          "source_url": "https://www.sunderlandecho.com/sport/football/sunderland-afc/sunderland-news-romaine-mundle-regis-le-bris-9528914",
-          "source_published_at": "2026-12-29T06:00:00Z",
-          "evidence_id": "editorial-560717-mundle-training-alderete-20261229"
         }
       ],
       "analysis": null,
@@ -1601,12 +1601,12 @@
       },
       "region": "Svet",
       "social_description": "Mauricio Pochettino je 26.12. na konferenciji rekao da povratak Lisandra Martíneza i Matthijsa de Ligta za duel sa Sanderlendom 30.12. još nije potvrđen. Odluka zavisi od daljeg oporavka dvojice odbrambenih igrača.",
-      "updated_at": "2026-12-30T02:59:34.885Z",
+      "updated_at": "2026-12-30T13:13:14+00:00",
       "latest_update": {
-        "title": "Sanderlend: Mundle ponovo trenira sa ekipom",
-        "summary": "Trener Sanderlenda Régis Le Bris je u razgovoru koji je Phil Smith objavio 29.12. potvrdio da se Romaine Mundle vratio grupnom treningu posle operacije kolena, uz oprez zbog oporavka. Smith navodi da se za meč sa Junajtedom još očekuju izostanci Mundlea i Omara Alderetea; sastav nije potvrđen.",
-        "source_url": "https://www.sunderlandecho.com/sport/football/sunderland-afc/sunderland-news-romaine-mundle-regis-le-bris-9528914",
-        "source_published_at": "2026-12-29T06:00:00Z"
+        "title": "Le Bris o spremnosti Sunderland i izostancima za Man United",
+        "summary": "Trener Sunderland Régis Le Bris naglašava timsku veru i ličnost za gostovanje Man Unitedu.",
+        "source_url": "https://www.safc.com/news/2026/december/29/le-bris-previews-sunderland-vs-man-united/",
+        "source_published_at": "2026-12-29T13:30:00+00:00"
       }
     },
     {
@@ -1844,33 +1844,6 @@
       ],
       "information": [
         {
-          "kind": "injury",
-          "label": "Povrede i izostanci",
-          "subject": "João Pedro",
-          "summary": "Novinar Jack Rosser izvestio je 28.12. da snimanje kolena João Pedra nije pokazalo ozbiljno oštećenje. Čelsi još nije potvrdio njegov nastup protiv Ipsviča; reč je o medijskom izveštaju, ne zvaničnoj medicinskoj potvrdi kluba.",
-          "source_url": "https://www.thesun.co.uk/sport/41535501/joao-pedro-chelsea-injury-scan-xabi-alonso-coventry-ipswich/",
-          "source_published_at": "2026-12-28T20:20:37Z",
-          "evidence_id": "editorial-560718-pedro-scan-20261228"
-        },
-        {
-          "kind": "club",
-          "label": "Stanje sastava",
-          "subject": "Cole Palmer / Maxence Lacroix",
-          "summary": "Čelsi je u zvaničnom izveštaju 27.12. potvrdio da su Palmer i Lacroix bili među starterima protiv Koventrija. Palmer se vratio posle bolesti, a Lacroix zamenio suspendovanog Colwilla; početna postava za Ipsvič nije potvrđena.",
-          "source_url": "https://www.chelseafc.com/en/news/article/match-report-coventry-city-1-3-chelsea",
-          "source_published_date": "2026-12-27",
-          "evidence_id": "editorial-560718-chelsea-previous-squad-20261227"
-        },
-        {
-          "kind": "tactics",
-          "label": "Analiza igrača",
-          "subject": "João Pedro",
-          "summary": "Zvanična Liga 28.12. navodi da je Čelsi u ovoj sezoni dobio 5/7 ligaških mečeva kada je João Pedro bio starter i 3/10 kada nije. Njegova dostupnost za Ipsvič još nije potvrđena. Razlika je važan signal, ali mali i neuporedivi uzorci ne dokazuju da je sam igrač uzrok.",
-          "source_url": "https://www.premierleague.com/en/news/4809284/ten-key-questions-for-matchweek-18-fixtures-including-aston-villa-v-liverpool",
-          "source_published_date": "2026-12-28",
-          "evidence_id": "editorial-560718-pedro-start-impact-20261228"
-        },
-        {
           "kind": "tactics",
           "label": "Zvanična klupska statistika",
           "subject": "Čelsi i Ipsvič – početak utakmice",
@@ -1887,6 +1860,33 @@
           "source_url": "https://www.chelseafc.com/en/news/article/alonso-highlights-rogers-energy-and-commitment",
           "source_published_date": "2026-12-29",
           "evidence_id": "editorial-560718-rogers-contribution-20261229"
+        },
+        {
+          "kind": "injury",
+          "label": "Povrede i izostanci",
+          "subject": "João Pedro",
+          "summary": "Novinar Jack Rosser izvestio je 28.12. da snimanje kolena João Pedra nije pokazalo ozbiljno oštećenje. Čelsi još nije potvrdio njegov nastup protiv Ipsviča; reč je o medijskom izveštaju, ne zvaničnoj medicinskoj potvrdi kluba.",
+          "source_url": "https://www.thesun.co.uk/sport/41535501/joao-pedro-chelsea-injury-scan-xabi-alonso-coventry-ipswich/",
+          "source_published_at": "2026-12-28T20:20:37Z",
+          "evidence_id": "editorial-560718-pedro-scan-20261228"
+        },
+        {
+          "kind": "tactics",
+          "label": "Analiza igrača",
+          "subject": "João Pedro",
+          "summary": "Zvanična Liga 28.12. navodi da je Čelsi u ovoj sezoni dobio 5/7 ligaških mečeva kada je João Pedro bio starter i 3/10 kada nije. Njegova dostupnost za Ipsvič još nije potvrđena. Razlika je važan signal, ali mali i neuporedivi uzorci ne dokazuju da je sam igrač uzrok.",
+          "source_url": "https://www.premierleague.com/en/news/4809284/ten-key-questions-for-matchweek-18-fixtures-including-aston-villa-v-liverpool",
+          "source_published_date": "2026-12-28",
+          "evidence_id": "editorial-560718-pedro-start-impact-20261228"
+        },
+        {
+          "kind": "club",
+          "label": "Stanje sastava",
+          "subject": "Cole Palmer / Maxence Lacroix",
+          "summary": "Čelsi je u zvaničnom izveštaju 27.12. potvrdio da su Palmer i Lacroix bili među starterima protiv Koventrija. Palmer se vratio posle bolesti, a Lacroix zamenio suspendovanog Colwilla; početna postava za Ipsvič nije potvrđena.",
+          "source_url": "https://www.chelseafc.com/en/news/article/match-report-coventry-city-1-3-chelsea",
+          "source_published_date": "2026-12-27",
+          "evidence_id": "editorial-560718-chelsea-previous-squad-20261227"
         }
       ],
       "analysis": null,
@@ -3230,7 +3230,7 @@
     }
   ],
   "ai_check": {
-    "fingerprint": "5186475fa3adebfb9d159580dfe766fcef6bfe09f6b08a41a2953e5c774e01c3",
-    "checked_at": "2026-12-30T12:11:36+00:00"
+    "fingerprint": "bd3367a7fa64b5045f7fe93d179ff3ee7526c016e2cc3de5b152b07f8ac16ff9",
+    "checked_at": "2026-12-30T13:13:14+00:00"
   }
 }

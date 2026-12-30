@@ -5741,6 +5741,494 @@
           }
         ]
       }
+    },
+    "si-0e46d6b61e315171": {
+      "home": "Cagliari",
+      "away": "Genoa",
+      "league": "Serija A",
+      "kickoff": "2027-01-02T11:30:00+00:00",
+      "first_forecast": {
+        "version": "TRAG-24-1.0",
+        "score": [
+          1,
+          1
+        ],
+        "model_version": "TRAG-24-2.0",
+        "score_correlation": -0.02836469834157168,
+        "baseline_score": [
+          1,
+          0
+        ],
+        "baseline_expected_goals": [
+          1.27,
+          1
+        ],
+        "expected_goals": [
+          1.38,
+          1.07
+        ],
+        "data_through": "2026-12-20",
+        "home_recent_goals": [
+          0.2,
+          1.4
+        ],
+        "away_recent_goals": [
+          0.8,
+          2.2
+        ],
+        "context": {
+          "version": 1,
+          "home": {
+            "played": 16,
+            "points_per_game": 1.06,
+            "last_five": [
+              "I",
+              "I",
+              "I",
+              "N",
+              "I"
+            ],
+            "scored_per_game": 0.69,
+            "conceded_per_game": 1.38,
+            "days_since_competition_match": 13
+          },
+          "away": {
+            "played": 16,
+            "points_per_game": 1.06,
+            "last_five": [
+              "P",
+              "I",
+              "N",
+              "I",
+              "I"
+            ],
+            "scored_per_game": 0.94,
+            "conceded_per_game": 1.69,
+            "days_since_competition_match": 13
+          },
+          "head_to_head_count": 0,
+          "last_head_to_head": null,
+          "scope": "same_competition_current_season"
+        },
+        "source": "Football data provided by the Football-Data.org API",
+        "source_url": "https://www.football-data.org/",
+        "generated_at": "2026-12-30T14:34:31.907866+00:00"
+      },
+      "last_forecast": {
+        "version": "TRAG-24-1.0",
+        "score": [
+          1,
+          1
+        ],
+        "model_version": "TRAG-24-2.0",
+        "score_correlation": -0.02836469834157168,
+        "baseline_score": [
+          1,
+          0
+        ],
+        "baseline_expected_goals": [
+          1.27,
+          1
+        ],
+        "expected_goals": [
+          1.38,
+          1.07
+        ],
+        "data_through": "2026-12-20",
+        "home_recent_goals": [
+          0.2,
+          1.4
+        ],
+        "away_recent_goals": [
+          0.8,
+          2.2
+        ],
+        "context": {
+          "version": 1,
+          "home": {
+            "played": 16,
+            "points_per_game": 1.06,
+            "last_five": [
+              "I",
+              "I",
+              "I",
+              "N",
+              "I"
+            ],
+            "scored_per_game": 0.69,
+            "conceded_per_game": 1.38,
+            "days_since_competition_match": 13
+          },
+          "away": {
+            "played": 16,
+            "points_per_game": 1.06,
+            "last_five": [
+              "P",
+              "I",
+              "N",
+              "I",
+              "I"
+            ],
+            "scored_per_game": 0.94,
+            "conceded_per_game": 1.69,
+            "days_since_competition_match": 13
+          },
+          "head_to_head_count": 0,
+          "last_head_to_head": null,
+          "scope": "same_competition_current_season"
+        },
+        "source": "Football data provided by the Football-Data.org API",
+        "source_url": "https://www.football-data.org/",
+        "generated_at": "2026-12-30T14:34:31.907866+00:00"
+      },
+      "pre_match_review": {
+        "checked_at": "2026-12-30T14:35:05.552Z",
+        "facts": [
+          {
+            "summary": "Trener Đenove je 30.12. na konferenciji pred Kaljari rekao da će Messias odsustvovati nekoliko nedelja i da će Østigård biti među pozvanim igračima, ali da još ne zna koliko minuta može da odigra.",
+            "url": "https://www.tuttomercatoweb.com/serie-a/genoa-de-rossi-messias-settimana-lucca-osmajic-monza-2308332",
+            "published_at": "2026-12-30T12:45:00Z"
+          },
+          {
+            "summary": "De Rosi je potvrdio da Messias neće biti na raspolaganju nekoliko nedelja; očekuje se nova medicinska procena početkom januara.",
+            "url": "https://www.tuttomercatoweb.com/serie-a/genoa-de-rossi-messias-settimana-lucca-osmajic-monza-2308332",
+            "published_at": "2026-12-30T12:45:00Z"
+          },
+          {
+            "summary": "Trener je potvrdio povratak u konkurenciju za Kaljari, ali ne i početnu postavu ili minutažu.",
+            "url": "https://www.tuttomercatoweb.com/serie-a/genoa-de-rossi-messias-settimana-lucca-osmajic-monza-2308332",
+            "published_at": "2026-12-30T12:45:00Z"
+          }
+        ],
+        "assessment": "Zvanični ligaški podaci do 2026-12-20; model očekuje 1,38 prema 1,07 golova. Izostanak Messiasa sužava opcije Đenove, a Østigård se vraća u konkurenciju bez garancije minutaže. Konačni sastavi nisu potvrđeni. Nema kalibrisanog brojčanog uticaja ovih kadrovskih promena."
+      }
+    },
+    "si-460312577767661a": {
+      "home": "Udinese",
+      "away": "Atalanta",
+      "league": "Serija A",
+      "kickoff": "2027-01-03T14:00:00+00:00",
+      "first_forecast": {
+        "version": "TRAG-24-1.0",
+        "score": [
+          1,
+          1
+        ],
+        "model_version": "TRAG-24-2.0",
+        "score_correlation": -0.02836469834157168,
+        "baseline_score": [
+          1,
+          1
+        ],
+        "baseline_expected_goals": [
+          1.44,
+          1.82
+        ],
+        "expected_goals": [
+          1.41,
+          1.83
+        ],
+        "data_through": "2026-12-20",
+        "home_recent_goals": [
+          1.2,
+          1.6
+        ],
+        "away_recent_goals": [
+          2.6,
+          1.8
+        ],
+        "context": {
+          "version": 1,
+          "home": {
+            "played": 16,
+            "points_per_game": 0.75,
+            "last_five": [
+              "N",
+              "P",
+              "I",
+              "I",
+              "P"
+            ],
+            "scored_per_game": 1.12,
+            "conceded_per_game": 2.06,
+            "days_since_competition_match": 14
+          },
+          "away": {
+            "played": 16,
+            "points_per_game": 1.44,
+            "last_five": [
+              "N",
+              "P",
+              "N",
+              "P",
+              "N"
+            ],
+            "scored_per_game": 1.88,
+            "conceded_per_game": 1.81,
+            "days_since_competition_match": 14
+          },
+          "head_to_head_count": 0,
+          "last_head_to_head": null,
+          "scope": "same_competition_current_season"
+        },
+        "source": "Football data provided by the Football-Data.org API",
+        "source_url": "https://www.football-data.org/",
+        "generated_at": "2026-12-30T14:34:31.907866+00:00"
+      },
+      "last_forecast": {
+        "version": "TRAG-24-1.0",
+        "score": [
+          1,
+          1
+        ],
+        "model_version": "TRAG-24-2.0",
+        "score_correlation": -0.02836469834157168,
+        "baseline_score": [
+          1,
+          1
+        ],
+        "baseline_expected_goals": [
+          1.44,
+          1.82
+        ],
+        "expected_goals": [
+          1.41,
+          1.83
+        ],
+        "data_through": "2026-12-20",
+        "home_recent_goals": [
+          1.2,
+          1.6
+        ],
+        "away_recent_goals": [
+          2.6,
+          1.8
+        ],
+        "context": {
+          "version": 1,
+          "home": {
+            "played": 16,
+            "points_per_game": 0.75,
+            "last_five": [
+              "N",
+              "P",
+              "I",
+              "I",
+              "P"
+            ],
+            "scored_per_game": 1.12,
+            "conceded_per_game": 2.06,
+            "days_since_competition_match": 14
+          },
+          "away": {
+            "played": 16,
+            "points_per_game": 1.44,
+            "last_five": [
+              "N",
+              "P",
+              "N",
+              "P",
+              "N"
+            ],
+            "scored_per_game": 1.88,
+            "conceded_per_game": 1.81,
+            "days_since_competition_match": 14
+          },
+          "head_to_head_count": 0,
+          "last_head_to_head": null,
+          "scope": "same_competition_current_season"
+        },
+        "source": "Football data provided by the Football-Data.org API",
+        "source_url": "https://www.football-data.org/",
+        "generated_at": "2026-12-30T14:34:31.907866+00:00"
+      },
+      "pre_match_review": {
+        "checked_at": "2026-12-30T14:35:05.552Z",
+        "facts": [
+          {
+            "summary": "Atalanta je 30.12. objavila da je Carnesecchi individualno radio na terenu, dok je Hien bio na terapijama i u teretani. Nastup nijednog nije potvrđen.",
+            "url": "https://www.atalanta.it/news/qui-zingonia-notiziario-del-30-dicembre-x0739",
+            "published_at": "2026-12-30"
+          },
+          {
+            "summary": "Atalanta je 28.12. potvrdila da je Raspadori radio sa ekipom; sastav za Udineze još nije poznat.",
+            "url": "https://en.atalanta.it/news/qui-zingonia-notiziario-del-28-dicembre-2026",
+            "published_at": "2026-12-28"
+          },
+          {
+            "summary": "Tehnički direktor Udinezea Gökhan Inler je 29.12. izdvojio povratak Gueyea i pogodak protiv Đenove, duže odsustvo Davisa i ulogu Lovrića pod Zanettijem.",
+            "url": "https://www.udinese.it/news/squadra/inler-a-genova-la-vera-udinese.-vedo-la-squadra-carica",
+            "published_at": "2026-12-29"
+          }
+        ],
+        "assessment": "Zvanični ligaški podaci do 2026-12-20; model očekuje 1,41 prema 1,83 golova. Odvojeni treninzi Carnesecchija i Hiena otvaraju pitanje stabilnosti odbrane Atalante; Raspadori radi sa ekipom. Povratak Gueyea pruža novu opciju Udinezeu. Konačni sastavi nisu potvrđeni. Nema kalibrisanog brojčanog uticaja ovih kadrovskih promena."
+      }
+    },
+    "si-378664d8198b007a": {
+      "home": "Como 1907",
+      "away": "Lecce",
+      "league": "Serija A",
+      "kickoff": "2027-01-03T14:00:00+00:00",
+      "first_forecast": {
+        "version": "TRAG-24-1.0",
+        "score": [
+          2,
+          0
+        ],
+        "model_version": "TRAG-24-2.0",
+        "score_correlation": -0.02836469834157168,
+        "baseline_score": [
+          1,
+          0
+        ],
+        "baseline_expected_goals": [
+          1.75,
+          0.82
+        ],
+        "expected_goals": [
+          2.32,
+          0.73
+        ],
+        "data_through": "2026-12-20",
+        "home_recent_goals": [
+          1.6,
+          0.8
+        ],
+        "away_recent_goals": [
+          0.6,
+          2.2
+        ],
+        "context": {
+          "version": 1,
+          "home": {
+            "played": 16,
+            "points_per_game": 2.06,
+            "last_five": [
+              "P",
+              "P",
+              "I",
+              "P",
+              "N"
+            ],
+            "scored_per_game": 1.62,
+            "conceded_per_game": 0.88,
+            "days_since_competition_match": 15
+          },
+          "away": {
+            "played": 16,
+            "points_per_game": 0.81,
+            "last_five": [
+              "I",
+              "I",
+              "P",
+              "I",
+              "I"
+            ],
+            "scored_per_game": 0.94,
+            "conceded_per_game": 2.06,
+            "days_since_competition_match": 16
+          },
+          "head_to_head_count": 0,
+          "last_head_to_head": null,
+          "scope": "same_competition_current_season"
+        },
+        "source": "Football data provided by the Football-Data.org API",
+        "source_url": "https://www.football-data.org/",
+        "generated_at": "2026-12-30T14:34:31.907866+00:00"
+      },
+      "last_forecast": {
+        "version": "TRAG-24-1.0",
+        "score": [
+          2,
+          0
+        ],
+        "model_version": "TRAG-24-2.0",
+        "score_correlation": -0.02836469834157168,
+        "baseline_score": [
+          1,
+          0
+        ],
+        "baseline_expected_goals": [
+          1.75,
+          0.82
+        ],
+        "expected_goals": [
+          2.32,
+          0.73
+        ],
+        "data_through": "2026-12-20",
+        "home_recent_goals": [
+          1.6,
+          0.8
+        ],
+        "away_recent_goals": [
+          0.6,
+          2.2
+        ],
+        "context": {
+          "version": 1,
+          "home": {
+            "played": 16,
+            "points_per_game": 2.06,
+            "last_five": [
+              "P",
+              "P",
+              "I",
+              "P",
+              "N"
+            ],
+            "scored_per_game": 1.62,
+            "conceded_per_game": 0.88,
+            "days_since_competition_match": 15
+          },
+          "away": {
+            "played": 16,
+            "points_per_game": 0.81,
+            "last_five": [
+              "I",
+              "I",
+              "P",
+              "I",
+              "I"
+            ],
+            "scored_per_game": 0.94,
+            "conceded_per_game": 2.06,
+            "days_since_competition_match": 16
+          },
+          "head_to_head_count": 0,
+          "last_head_to_head": null,
+          "scope": "same_competition_current_season"
+        },
+        "source": "Football data provided by the Football-Data.org API",
+        "source_url": "https://www.football-data.org/",
+        "generated_at": "2026-12-30T14:34:31.907866+00:00"
+      },
+      "pre_match_review": {
+        "checked_at": "2026-12-30T14:35:05.552Z",
+        "facts": [
+          {
+            "summary": "Na predstavljanju 28.12. novi trener Lećea najavio je kompaktniju odbranu uz doprinos svih igrača, hrabrost i brze kontranapade; nije potvrdio konkretnu formaciju za Komo.",
+            "url": "https://www.tuttomercatoweb.com/serie-a/lecce-calabro-modulo-stile-indicazioni-conferenza-2307773",
+            "published_at": "2026-12-28T16:30:00Z"
+          },
+          {
+            "summary": "Leće je 28.12. zvanično predstavio novog trenera Antonija Kalabra.",
+            "url": "https://oo.uslecce.it/news/286216588806/presentato-alla-stampa-mister-antonio-calabro-us-lecce",
+            "published_at": "2026-12-28T11:05:00Z"
+          },
+          {
+            "summary": "Leće je 30.12. potvrdio da je Ilić odsutan, Gandelman na terapiji, Pierotti individualno radi, a Berisha delom sa grupom. Njihov nastup za ovaj meč nije potvrđen.",
+            "url": "https://oo.uslecce.it/news/80058158598/prosegue-la-preparazione-us-lecce",
+            "published_at": "2026-12-30T10:31:00Z"
+          },
+          {
+            "summary": "TuttoMercatoWeb je 29.12. izvestio da se Komovo krilo posle više od dva meseca vratilo grupnom treningu. Još nije potvrđen poziv ili nastup protiv Lećea.",
+            "url": "https://www.tuttomercatoweb.com/serie-a/como-jesus-rodriguez-torna-lavorare-punta-lecce-2308082",
+            "published_at": "2026-12-29T14:38:00Z"
+          }
+        ],
+        "assessment": "Zvanični ligaški podaci do 2026-12-20; model očekuje 2,32 prema 0,73 golova. Promena trenera Lećea i najavljena kompaktnija igra uz kontranapade čine prethodne statistike manje reprezentativnim. Rodríguez ponovo trenira sa Komom; status više igrača Lećea ostaje otvoren. Nema kalibrisanog brojčanog uticaja ovih kadrovskih promena."
+      }
     }
   },
   "fixture_schedule": {

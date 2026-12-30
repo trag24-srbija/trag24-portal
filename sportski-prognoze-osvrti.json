@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "reviewed_at": "2026-12-30T06:31:54.148Z",
+  "reviewed_at": "2026-12-30T21:31:22.569Z",
   "matches": {
     "si-a89132b4fea6ea2c": {
       "kickoff": "2026-12-26T12:30:00+00:00",
@@ -276,6 +276,56 @@
         {
           "name": "Manchester City – potvrđeni sastav",
           "url": "https://live.mancity.com/news/mens/everton-v-city-team-news-december-29-63934163"
+        }
+      ]
+    },
+    "si-0f66146d9000f617": {
+      "kickoff": "2026-12-30T19:30:00+00:00",
+      "score": [
+        2,
+        0
+      ],
+      "summary": "Junajted je pobedio 2:0 golovima Rashforda i Fernandesa, a Roefs je odbranio penal; objavljeni 2:1 promašen je za jedan gol Sanderlenda, dok su ishod i jedan od tri prikazana rezultata pogođeni. Pre meča su bili poznati brojni izostanci Sanderlenda, uključujući Xhaku, Brobbeyja i suspendovanog Angula, i potvrđen start Isidora; taj kontekst nije numerički kalibrisan. Vredi nezavisno testirati napadačku snagu sastava gostiju i učinak odbrane domaćina, jer čista mreža i propušten penal nisu bili unapred poznati.",
+      "factors": [
+        "Premeč izostanci Sanderlenda",
+        "Rashford i Fernandes realizovali prilike",
+        "Odbranjen penal i čista mreža"
+      ],
+      "sources": [
+        {
+          "name": "The Guardian – konačni rezultat i tok",
+          "url": "https://www.theguardian.com/football/live/2026/dec/30/manchester-united-v-sunderland-fulham-v-arsenal-and-more-premier-league-live"
+        },
+        {
+          "name": "NBC Sports – tok i odbranjeni penal",
+          "url": "https://www.nbcsports.com/soccer/live/manchester-united-vs-sunderland-live-updates-score-goals-highlights-stats-2026-december-30"
+        },
+        {
+          "name": "Manchester United – premeč kadrovi",
+          "url": "https://www.manutd.com/en/news/team-news-for-united-v-sunderland-30-dec-2026"
+        }
+      ]
+    },
+    "si-56d10817c13428eb": {
+      "kickoff": "2026-12-30T19:30:00+00:00",
+      "score": [
+        1,
+        2
+      ],
+      "summary": "Fulam je poveo preko Basseyja, ali Hincapié je izjednačio, a Tzolis završio kontru koju su pokrenuli Raya i Havertz; Arsenal je pobedio 2:1. Objavljeni rezultat 0:1 promašen je za po jedan gol obe ekipe, dok su pobeda gosta i treći prikazani rezultat pogođeni. Pre meča smo evidentirali povratak Robinsona i Charlesa u Fulamovu postavu i Arsenalovu seriju bez čiste mreže; testirati uticaj potvrđenih sastava i učinka odbrane, bez zaključka da ti signali sami objašnjavaju rezultat.",
+      "factors": [
+        "Arsenalova odbrambena ranjivost poznata pre meča",
+        "Povratnici Fulama u startnoj postavi",
+        "Realizacija Arsenalove tranzicije"
+      ],
+      "sources": [
+        {
+          "name": "The Guardian – konačni rezultat i tok",
+          "url": "https://www.theguardian.com/football/live/2026/dec/30/manchester-united-v-sunderland-fulham-v-arsenal-and-more-premier-league-live"
+        },
+        {
+          "name": "Fulham FC – najava i povratnici",
+          "url": "https://www.fulhamfc.com/news/2026/december/29/matchday-preview-arsenal/"
         }
       ]
     }

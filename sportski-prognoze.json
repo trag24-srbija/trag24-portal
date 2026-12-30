@@ -4251,6 +4251,84 @@
           }
         ],
         "assessment": "Model koristi potvrđene ligaške rezultate do 2026-12-21. Barselona ima statističku prednost (0.96 : 2.5 očekivanih golova), ali lokalni derbi, duža pauza i nepotvrđen sastav povećavaju neizvesnost. Povratak Yamala i Garcíe je pozitivan signal, bez kalibrisanog brojčanog uticaja. Napredna statistika šuteva i potvrđeni sastavi još nisu dostupni. Izostanak De Jonga i Christensena sa treninga i Hinojova ocena dobrog odbrambenog niza domaćina predstavljaju protivargumente; sastavi i brojčani uticaj ostaju nepotvrđeni. Noviji izveštaj od 30.12. pokazuje da povratak Garcíe na trening ne znači spremnost za meč. Moguća promena golmana predstavlja dodatnu neizvesnost; ne menjamo procente bez dokazanog brojčanog uticaja."
+      },
+      "player_context": {
+        "version": 1,
+        "players": [
+          {
+            "player": "Lamine Yamal",
+            "team": "Barça",
+            "role": "Desno krilo",
+            "availability": "Vratio se grupnom treningu 29.12; start nepotvrđen",
+            "metrics": [
+              {
+                "label": "Golovi za klub u 2026, sva takmičenja",
+                "value": 30,
+                "denominator": 44
+              },
+              {
+                "label": "Asistencije za klub u 2026, sva takmičenja",
+                "value": 22,
+                "denominator": 44
+              },
+              {
+                "label": "Startovi u 2026",
+                "value": 42,
+                "denominator": 44
+              }
+            ],
+            "source_url": "https://www.fcbarcelona.es/es/futbol/primer-equipo/noticias/4627767/lamine-yamal-un-2026-inolvidable",
+            "source_published_at": "2026-12-24",
+            "assessment": "Velika napadačka i kreativna uloga; proveriti spremnost posle povrede i početnu postavu."
+          },
+          {
+            "player": "Raphinha",
+            "team": "Barça",
+            "role": "Napadač",
+            "availability": "Start nepotvrđen",
+            "metrics": [
+              {
+                "label": "Ligaški golovi sezone do 19.12.",
+                "value": 24
+              },
+              {
+                "label": "Golovi u poslednjih pet ligaških nastupa do 19.12.",
+                "value": 9,
+                "denominator": 5
+              }
+            ],
+            "source_url": "https://www.fcbarcelona.com/en/football/first-team/news/4626254/f",
+            "source_published_at": "2026-12-19",
+            "assessment": "Izražena golgeterska forma pre pauze; učinak ne garantuje realizaciju u derbiju."
+          },
+          {
+            "player": "Fermín López",
+            "team": "Barça",
+            "role": "Vezni igrač, ofanzivna uloga",
+            "availability": "Start nepotvrđen",
+            "metrics": [
+              {
+                "label": "Golovi za klub u 2026, sva takmičenja",
+                "value": 18,
+                "denominator": 52
+              },
+              {
+                "label": "Asistencije za klub u 2026, sva takmičenja",
+                "value": 21,
+                "denominator": 52
+              },
+              {
+                "label": "Startovi u 2026",
+                "value": 38,
+                "denominator": 52
+              }
+            ],
+            "source_url": "https://www.fcbarcelona.com/en/football/first-team/news/4627471/even-better-year-for-fermin",
+            "source_published_at": "2026-12-23",
+            "assessment": "Dodatna pretnja iz veznog reda; početne uloge i suparnički sistem još nisu potvrđeni."
+          }
+        ],
+        "checked_at": "2026-12-30T12:59:58.564Z"
       }
     },
     "si-2ab91bb41c14b14d": {

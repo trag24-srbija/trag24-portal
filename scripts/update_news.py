@@ -1637,6 +1637,7 @@ EXCISE_ARREST_TITLE = 'Tužilaštvo u Novom Sadu: Hapšenje zbog sumnje na kriju
 EXCISE_TITLES = {EXCISE_ACTION_TITLE, EXCISE_ARREST_TITLE}
 TRAFFIC_CONTROL_TITLE = 'Saobraćajna policija: Objavljeni rezultati pojačane kontrole vozača'
 CUSTOMS_GRADINA_TITLE = 'Gradina: Uprava carina saopštila da su zaplenjeni duvan i cigarete'
+ZAJECAR_PEDESTRIAN_ARREST = 'Zaječar: Policija saopštila da je uhapšen vozač nakon nezgode na pešačkom prelazu'
 NIS_REVIEW_TITLE = 'Niš: Komisija Vrhovnog javnog tužilaštva najavila uvid u predmete'
 # Verified identical case in two reports from 28 December. Do not
 # group unrelated tobacco cases merely because the headline matches.
@@ -1645,7 +1646,7 @@ EXCISE_CASE_20261228 = {
     'https://www.blic.rs/vesti/hronika/razbijen-bunker-u-autobusu-na-izlasku-iz-srbije-a-unutra-sok/ecfg676',
 }
 PUBLIC_CASE_STATIC = {
-    *EXCISE_TITLES, TRAFFIC_CONTROL_TITLE, CUSTOMS_GRADINA_TITLE, NIS_REVIEW_TITLE,
+    *EXCISE_TITLES, TRAFFIC_CONTROL_TITLE, CUSTOMS_GRADINA_TITLE, NIS_REVIEW_TITLE, ZAJECAR_PEDESTRIAN_ARREST,
     'Vršac: Policija najavila krivičnu prijavu u vezi sa slučajem držanja pasa',
     'Novi Pazar: Tužilaštvo formiralo predmet povodom kašnjenja otvaranja biračkih mesta',
     'Beograd: Najavljeno izricanje presude u postupku zbog sumnje na pranje novca',
@@ -1675,7 +1676,7 @@ PUBLIC_FINANCE_TITLES = {
 }
 LOCAL_CUSTODY_TITLES = {f'{city}: Sud odredio pritvor predsedniku opštinskog veća' for city in PUBLIC_CASE_CITIES}
 NEW_LOCAL_PROCEDURES = LOCAL_CUSTODY_TITLES | {
-    NIS_REVIEW_TITLE,
+    NIS_REVIEW_TITLE, ZAJECAR_PEDESTRIAN_ARREST,
     'Vršac: Policija najavila krivičnu prijavu u vezi sa slučajem držanja pasa',
     'Novi Pazar: Tužilaštvo formiralo predmet povodom kašnjenja otvaranja biračkih mesta',
 }
@@ -1699,6 +1700,19 @@ PUBLIC_CASE_RISK = re.compile(
 
 def public_case_title(source, title, lead):
     h, e = _normalized(title), _normalized(lead).split('the post ')[0]
+    # A completed police action after a road incident. An exact bounded,
+    # attributed lead is required; no names, ages or medical claims are output.
+    if (source == 'Blic' and '?' not in title
+            and re.search(r'^uhapsen vozac iz zajecara:', h)
+            and re.search(r'\bna pesackom prelazu\b', h)
+            and not PUBLIC_CASE_RISK.search(h)
+            and not re.search(r'\b(?:nije|nisu|nece|mozda|moguc\w*|navodno)\b', h)
+            and re.fullmatch(
+                r'policija u zajecaru uhapsila je [a-z]{1,3}\. [a-z]{1,3}\. '
+                r'\((?:1[89]|[2-9][0-9])\) zbog sumnje da je jutros na pesackom prelazu '
+                r'udario muskarca \((?:1[89]|[2-9][0-9])\), koji je tom prilikom '
+                r'zadobio teske telesne povrede, saopstila je policijska uprava zajecar\.', e)):
+        return ZAJECAR_PEDESTRIAN_ARREST
     # Local source's attributed announcement of an institutional audit, not
     # a claim of criminal conduct or a completed inspection. Both fields
     # must identify the same commission, location and future action.

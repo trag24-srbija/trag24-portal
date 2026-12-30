@@ -250,21 +250,42 @@
           "source_url": "https://www.legaseriea.it/serie-a/news/le-prime-dieci-in-classifica-tra-certezze-e-ambizioni",
           "source_published_date": "2026-12-27",
           "evidence_id": "editorial-558478-serie-a-context-20261227"
+        },
+        {
+          "kind": "injury",
+          "label": "Povrede i izostanci",
+          "subject": "Nicolò Rovella / Matteo Cancellieri / Danilo Doekhi / Josip Šutalo",
+          "summary": "Novinar Andrea Castellano je 29.12. sa treninga Lacija izvestio da je Rovella zbog zamora radio terapiju, a Cancellieri dobio udarac. Doekhi i Šutalo se još oporavljaju. Izveštaji se razlikuju o mogućnosti nastupa Cancellierija i Šutala; sastav za Fiorentinu nije potvrđen.",
+          "source_url": "https://www.lalaziosiamonoi.it/in-evidenza/formello-lazio-si-ferma-cancellieri-258258",
+          "source_published_at": "2026-12-29T16:00:00Z",
+          "evidence_id": "editorial-558478-lazio-rovella-cancellieri-20261229"
+        },
+        {
+          "kind": "injury",
+          "label": "Povrede i povratak",
+          "subject": "Kenneth Taylor",
+          "summary": "Novinar Andrea Castellano je 28.12. izvestio da se vezista Lacija Kenneth Taylor vratio grupnom treningu posle problema s butnim mišićem u Superkupu. Nastup protiv Fiorentine nije zvanično potvrđen.",
+          "source_url": "https://www.lalaziosiamonoi.it/in-evidenza/formello-lazio-gattuso-punta-la-fiorentina-difesa-da-valutare-taylor-ok-258209",
+          "source_published_at": "2026-12-28T19:00:00Z",
+          "evidence_id": "editorial-558478-taylor-training-20261228"
         }
       ],
       "analysis": null,
       "sources": {
         "https://www.legaseriea.it/serie-a/news/le-prime-dieci-in-classifica-tra-certezze-e-ambizioni": "Lega Serie A – zvanični pregled",
-        "https://www.football-data.org/": "Football data provided by the Football-Data.org API"
+        "https://www.football-data.org/": "Football data provided by the Football-Data.org API",
+        "https://www.lalaziosiamonoi.it/in-evidenza/formello-lazio-si-ferma-cancellieri-258258": "La Lazio Siamo Noi",
+        "https://www.lalaziosiamonoi.it/in-evidenza/formello-lazio-gattuso-punta-la-fiorentina-difesa-da-valutare-taylor-ok-258209": "La Lazio Siamo Noi",
+        "https://www.sololalazio.it/2026/12/29/formello-il-report-della-seduta-mattutina-cancellieri-e-rovella/": "Solo la Lazio"
       },
       "region": "Svet",
       "social_description": "Zvanični pregled lige od 27.12. navodi da Lacio ima 42 boda, 13 pobeda i tri remija, bez ligaškog poraza, uz nedavno osvojen Superkup. U Firencu dolazi kao lider prvenstva.",
-      "updated_at": "2026-12-29T21:29:42.555Z",
+      "updated_at": "2026-12-30T03:30:01.083Z",
       "latest_update": {
-        "title": "Fiorentina – Lacio: lider neporažen u 16 kola",
-        "summary": "Zvanični pregled lige od 27.12. navodi da Lacio ima 42 boda, 13 pobeda i tri remija, bez ligaškog poraza, uz nedavno osvojen Superkup. U Firencu dolazi kao lider prvenstva.",
-        "source_url": "https://www.legaseriea.it/serie-a/news/le-prime-dieci-in-classifica-tra-certezze-e-ambizioni",
-        "source_published_at": "2026-12-27"
+        "title": "Fiorentina – Lacio: novi kadrovski izveštaj",
+        "summary": "Novinar Andrea Castellano je 29.12. sa treninga Lacija izvestio da je Rovella zbog zamora radio terapiju, a Cancellieri dobio udarac. Doekhi i Šutalo se još oporavljaju. Izveštaji se razlikuju o mogućnosti nastupa Cancellierija i Šutala; sastav za Fiorentinu nije potvrđen.",
+        "source_url": "https://www.lalaziosiamonoi.it/in-evidenza/formello-lazio-si-ferma-cancellieri-258258",
+        "source_published_at": "2026-12-29T16:00:00Z"
       }
     },
     {

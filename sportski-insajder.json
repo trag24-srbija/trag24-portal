@@ -1,6 +1,61 @@
 {
   "matches": [
     {
+      "id": "si-197a6f10404f086d",
+      "fixture_id": 564804,
+      "home": "Celta",
+      "away": "Deportivo",
+      "league": "La Liga",
+      "kickoff": "2027-01-03T20:00:00+00:00",
+      "title": "Selta – Deportivo: Aspas i Borja Iglesias još na oporavku",
+      "published_at": "2026-12-30T21:31:48.133Z",
+      "updated_at": "2026-12-30T21:31:48.133Z",
+      "statements": [],
+      "information": [
+        {
+          "kind": "injury",
+          "label": "Povrede i izostanci",
+          "subject": "Iago Aspas / Borja Iglesias",
+          "summary": "Selta je 30.12. u medicinskom biltenu potvrdila da Iago Aspas i dalje radi individualno zbog povrede butine, a Borja Iglesias je na fizioterapiji zbog povrede lista. Njihov nastup u derbiju protiv Deportiva 3.1. nije potvrđen.",
+          "source_url": "https://rccelta.es/equipos/primer-equipo/parte-medico/",
+          "source_published_date": "2026-12-30",
+          "evidence_id": "editorial-564804-celta-medical-20261230"
+        },
+        {
+          "kind": "injury",
+          "label": "Povrede i povratak",
+          "subject": "Sebastián Cáceres / Álvaro Núñez / Carl Starfelt",
+          "summary": "Prema istom biltenu Cáceres delimično trenira sa ekipom, Núñez je ponovo u grupi, a Starfelt čeka dalje kontrole zbog povrede butine. Njihove uloge u derbiju još nisu potvrđene.",
+          "source_url": "https://rccelta.es/equipos/primer-equipo/parte-medico/",
+          "source_published_date": "2026-12-30",
+          "evidence_id": "editorial-564804-celta-medical-defense-20261230"
+        },
+        {
+          "kind": "injury",
+          "label": "Procena dostupnosti",
+          "subject": "Iago Aspas / Borja Iglesias",
+          "summary": "Clemente Garrido je 29.12. izvestio da su nastupi Aspasa i Iglesiasa vrlo neizvesni; klub još nije objavio konačnu postavu. Odsustvo obojice smanjilo bi napadačke opcije Selte.",
+          "source_url": "https://as.com/futbol/primera/pesimismo-con-aspas-y-borja-iglesias-f202612-n/",
+          "source_published_at": "2026-12-29T20:57:00Z",
+          "evidence_id": "editorial-564804-as-attack-20261229"
+        }
+      ],
+      "analysis": null,
+      "sources": {
+        "https://rccelta.es/equipos/primer-equipo/parte-medico/": "RC Celta – zvanični medicinski bilten",
+        "https://as.com/futbol/primera/pesimismo-con-aspas-y-borja-iglesias-f202612-n/": "AS – Clemente Garrido",
+        "https://www.football-data.org/": "Football data provided by the Football-Data.org API"
+      },
+      "region": "Svet",
+      "social_description": "Selta je 30.12. u medicinskom biltenu potvrdila da Iago Aspas i dalje radi individualno zbog povrede butine, a Borja Iglesias je na fizioterapiji zbog povrede lista. Njihov nastup u derbiju protiv Deportiva 3.1. nije potvrđen.",
+      "latest_update": {
+        "title": "Selta – Deportivo: Aspas i Borja Iglesias još na oporavku",
+        "summary": "Selta je 30.12. u medicinskom biltenu potvrdila da Iago Aspas i dalje radi individualno zbog povrede butine, a Borja Iglesias je na fizioterapiji zbog povrede lista. Njihov nastup u derbiju protiv Deportiva 3.1. nije potvrđen.",
+        "source_url": "https://rccelta.es/equipos/primer-equipo/parte-medico/",
+        "source_published_date": "2026-12-30"
+      }
+    },
+    {
       "id": "si-48d163156b5d9c88",
       "fixture_id": 559586,
       "home": "Le Mans",

@@ -5501,7 +5501,7 @@
         "generated_at": "2026-12-30T00:00:31.564338+00:00"
       },
       "pre_match_review": {
-        "checked_at": "2026-12-30T06:01:10.486Z",
+        "checked_at": "2026-12-30T17:02:20.795Z",
         "facts": [
           {
             "summary": "Zvanični izveštaj Lidsa potvrđuje da je Anton Stach 29.12. ušao sa klupe i postigao dva gola u pobedi nad Halom 5:0, nakon izostanka protiv Aston Vile zbog povrede. Start protiv Evertona još nije potvrđen.",
@@ -5527,9 +5527,171 @@
             "summary": "Farke je posle pobede nad Halom 5:0 29.12. pohvalio igru i sačuvanu mrežu protiv dotad neporaženog domaćina. To je kontekst za Everton, ne potvrđen sastav.",
             "url": "https://uk.irishnews.com/sport/soccer/sergej-jakirovic-admits-hull-were-far-below-required-level-in-leeds-hammering-LTDK6MY46FJXPJSITALY224AKU/",
             "published_at": "2026-12-29T22:55:00Z"
+          },
+          {
+            "summary": "Stach je posle dva gola 29.12. u razgovoru za klub rekao da još oseća povredu rebra i lično ocenjuje spremnost na oko 80%; to nije medicinsko merenje niti potvrda starta.",
+            "url": "https://www.leedsunited.com/en/news/anton-stach-makes-health-admission-after-two-goal-cameo-in-rout-of-hull-city",
+            "published_at": "2026-12-29"
           }
         ],
-        "assessment": "Proračun uključuje oba završena meča 29.12: Lids 5:0 u Halu i Everton 0:0 protiv Sitija. Stachov povratak i dva gola sa klupe podržavaju napadačke opcije Lidsa, dok Evertonova odbrana protiv Sitija ukazuje na protivargument. Moyes je odmorio Barryja. Proveriti konačne sastave i izostanke; brojčani uticaj povratka nije kalibrisan, uporedive napredne statistike nisu dostupne. Farkeova ocena učinka dodatno potvrđuje kvalitet prethodne partije, ali sama po sebi ne određuje rezultat protiv Evertona."
+        "assessment": "Proračun uključuje oba završena meča 29.12: Lids 5:0 u Halu i Everton 0:0 protiv Sitija. Stachov povratak i dva gola sa klupe podržavaju napadačke opcije Lidsa, dok Evertonova odbrana protiv Sitija ukazuje na protivargument. Moyes je odmorio Barryja. Proveriti konačne sastave i izostanke; brojčani uticaj povratka nije kalibrisan, uporedive napredne statistike nisu dostupne. Farkeova ocena učinka dodatno potvrđuje kvalitet prethodne partije, ali sama po sebi ne određuje rezultat protiv Evertona. Stachova izjava o nezavršenom oporavku umanjuje sigurnost da će odmah startovati."
+      },
+      "player_context": {
+        "version": 1,
+        "players": [
+          {
+            "player": "Dominic Calvert-Lewin",
+            "team": "Leeds United",
+            "role": "Napadač",
+            "availability": "Počeo protiv Hala; sastav za Everton nije potvrđen",
+            "metrics": [
+              {
+                "label": "Ligaški golovi pre Hala",
+                "value": 10,
+                "denominator": 17
+              },
+              {
+                "label": "Šutevi pre Hala",
+                "value": 39,
+                "denominator": 17
+              },
+              {
+                "label": "Šutevi u okvir pre Hala",
+                "value": 21,
+                "denominator": 17
+              }
+            ],
+            "source_url": "https://www.leedsunited.com/en/news/19-games-unbeaten-the-yorkshire-derby-record-leeds-want-to-extend",
+            "source_published_at": "2026-12-29",
+            "assessment": "Klupski pregled sa podacima Opta pre meča s Halom ukazuje na važnu ulogu u realizaciji; nije konačna sezonska statistika."
+          },
+          {
+            "player": "James Trafford",
+            "team": "Leeds United",
+            "role": "Golman",
+            "availability": "Branio protiv Hala; sastav za Everton nije potvrđen",
+            "metrics": [
+              {
+                "label": "Ligaški mečevi bez primljenog gola pre Hala",
+                "value": 7,
+                "denominator": 17
+              }
+            ],
+            "source_url": "https://www.leedsunited.com/en/news/19-games-unbeaten-the-yorkshire-derby-record-leeds-want-to-extend",
+            "source_published_at": "2026-12-29",
+            "assessment": "Sedam čistih mreža u 17 kola pre Hala predstavlja signal stabilnosti; protiv Hala je takođe sačuvao mrežu."
+          },
+          {
+            "player": "Noah Okafor",
+            "team": "Leeds United",
+            "role": "Krilo",
+            "availability": "Vratio se u postavu protiv Hala; za Everton nepotvrđen",
+            "metrics": [
+              {
+                "label": "Ligaški golovi pre Hala",
+                "value": 4
+              }
+            ],
+            "source_url": "https://www.leedsunited.com/en/news/19-games-unbeaten-the-yorkshire-derby-record-leeds-want-to-extend",
+            "source_published_at": "2026-12-29",
+            "assessment": "Dodatna napadačka opcija uz Calvert-Lewina; brojka iz klupske najave 29.12. pre utakmice."
+          },
+          {
+            "player": "Anton Stach",
+            "team": "Leeds United",
+            "role": "Vezni igrač",
+            "availability": "Vratio se sa klupe; još se oporavlja od povrede rebra",
+            "metrics": [
+              {
+                "label": "Golovi protiv Hala",
+                "value": 2,
+                "denominator": 1
+              },
+              {
+                "label": "Minuti regularnog dela protiv Hala",
+                "value": 29,
+                "denominator": 90
+              }
+            ],
+            "source_url": "https://www.leedsunited.com/en/news/five-star-whites-finish-2026-with-ruthless-win-over-hull-city",
+            "source_published_at": "2026-12-29",
+            "assessment": "Dva gola nakon ulaska u 61. minutu. Ne znači automatski spremnost za novi start."
+          },
+          {
+            "player": "Anton Stach",
+            "team": "Leeds United",
+            "role": "Vezni igrač",
+            "availability": "Lična procena spremnosti oko 80%; nastup nije potvrđen",
+            "metrics": [],
+            "source_url": "https://www.leedsunited.com/en/news/anton-stach-makes-health-admission-after-two-goal-cameo-in-rout-of-hull-city",
+            "source_published_at": "2026-12-29",
+            "assessment": "Posle meča opisao je nastavak oporavka od povrede rebra, bez medicinski potvrđenog procenta."
+          },
+          {
+            "player": "Sean Longstaff",
+            "team": "Leeds United",
+            "role": "Vezni igrač",
+            "availability": "Počeo protiv Hala; naredni sastav nije potvrđen",
+            "metrics": [
+              {
+                "label": "Ligaški golovi pre Hala",
+                "value": 2
+              }
+            ],
+            "source_url": "https://www.leedsunited.com/en/news/19-games-unbeaten-the-yorkshire-derby-record-leeds-want-to-extend",
+            "source_published_at": "2026-12-29",
+            "assessment": "Pored golova, učestvovao u stvaranju prilika iz prekida i otvorene igre protiv Hala."
+          },
+          {
+            "player": "James Tarkowski",
+            "team": "Everton",
+            "role": "Centralni odbrambeni",
+            "availability": "Počeo protiv Sitija; naredni sastav nije potvrđen",
+            "metrics": [
+              {
+                "label": "Opisani blokovi na gol-liniji protiv Sitija",
+                "value": 1,
+                "denominator": 1
+              }
+            ],
+            "source_url": "https://www.mancity.com/news/mens/everton-v-city-29-december-2026-63934169",
+            "source_published_at": "2026-12-29",
+            "assessment": "Klupski izveštaj protivnika potvrđuje da je zaustavio Haalandov volej na gol-liniji."
+          },
+          {
+            "player": "Jordan Pickford",
+            "team": "Everton",
+            "role": "Golman",
+            "availability": "Počeo protiv Sitija; naredni sastav nije potvrđen",
+            "metrics": [
+              {
+                "label": "Mečevi bez primljenog gola protiv Sitija 29.12.",
+                "value": 1,
+                "denominator": 1
+              }
+            ],
+            "source_url": "https://www.mancity.com/news/mens/everton-v-city-29-december-2026-63934169",
+            "source_published_at": "2026-12-29",
+            "assessment": "Sačuvana mreža protiv Sitija uz timsku odbranu; potpuni broj odbrana nije naveden."
+          },
+          {
+            "player": "Thierno Barry",
+            "team": "Everton",
+            "role": "Napadač",
+            "availability": "Rezervista protiv Sitija; naredni sastav nije potvrđen",
+            "metrics": [
+              {
+                "label": "Minuti regularnog dela protiv Sitija",
+                "value": 11,
+                "denominator": 90
+              }
+            ],
+            "source_url": "https://www.mancity.com/news/mens/everton-v-city-29-december-2026-63934169",
+            "source_published_at": "2026-12-29",
+            "assessment": "Ušao u 79. minutu umesto Brennana Johnsona; uloga u sledećem meču zavisi od odluke Moyesa."
+          }
+        ],
+        "checked_at": "2026-12-30T17:02:20.795Z"
       }
     },
     "si-088d9deb4193625c": {
@@ -6738,12 +6900,168 @@
           }
         ]
       }
+    },
+    "si-fc314736b14e573e": {
+      "home": "Parma",
+      "away": "Napoli",
+      "league": "Serija A",
+      "kickoff": "2027-01-03T17:00:00+00:00",
+      "first_forecast": {
+        "version": "TRAG-24-1.0",
+        "score": [
+          1,
+          1
+        ],
+        "model_version": "TRAG-24-2.0",
+        "score_correlation": -0.02836469834157168,
+        "baseline_score": [
+          1,
+          1
+        ],
+        "baseline_expected_goals": [
+          1.03,
+          1.56
+        ],
+        "expected_goals": [
+          1.05,
+          1.58
+        ],
+        "data_through": "2026-12-20",
+        "home_recent_goals": [
+          0.6,
+          2.6
+        ],
+        "away_recent_goals": [
+          0.8,
+          0.8
+        ],
+        "context": {
+          "version": 1,
+          "home": {
+            "played": 16,
+            "points_per_game": 0.69,
+            "last_five": [
+              "I",
+              "I",
+              "I",
+              "P",
+              "I"
+            ],
+            "scored_per_game": 0.75,
+            "conceded_per_game": 1.88,
+            "days_since_competition_match": 15
+          },
+          "away": {
+            "played": 16,
+            "points_per_game": 1.31,
+            "last_five": [
+              "P",
+              "N",
+              "I",
+              "N",
+              "N"
+            ],
+            "scored_per_game": 1.38,
+            "conceded_per_game": 1.12,
+            "days_since_competition_match": 14
+          },
+          "head_to_head_count": 0,
+          "last_head_to_head": null,
+          "scope": "same_competition_current_season"
+        },
+        "source": "Football data provided by the Football-Data.org API",
+        "source_url": "https://www.football-data.org/",
+        "generated_at": "2026-12-30T17:01:34.679747+00:00"
+      },
+      "last_forecast": {
+        "version": "TRAG-24-1.0",
+        "score": [
+          1,
+          1
+        ],
+        "model_version": "TRAG-24-2.0",
+        "score_correlation": -0.02836469834157168,
+        "baseline_score": [
+          1,
+          1
+        ],
+        "baseline_expected_goals": [
+          1.03,
+          1.56
+        ],
+        "expected_goals": [
+          1.05,
+          1.58
+        ],
+        "data_through": "2026-12-20",
+        "home_recent_goals": [
+          0.6,
+          2.6
+        ],
+        "away_recent_goals": [
+          0.8,
+          0.8
+        ],
+        "context": {
+          "version": 1,
+          "home": {
+            "played": 16,
+            "points_per_game": 0.69,
+            "last_five": [
+              "I",
+              "I",
+              "I",
+              "P",
+              "I"
+            ],
+            "scored_per_game": 0.75,
+            "conceded_per_game": 1.88,
+            "days_since_competition_match": 15
+          },
+          "away": {
+            "played": 16,
+            "points_per_game": 1.31,
+            "last_five": [
+              "P",
+              "N",
+              "I",
+              "N",
+              "N"
+            ],
+            "scored_per_game": 1.38,
+            "conceded_per_game": 1.12,
+            "days_since_competition_match": 14
+          },
+          "head_to_head_count": 0,
+          "last_head_to_head": null,
+          "scope": "same_competition_current_season"
+        },
+        "source": "Football data provided by the Football-Data.org API",
+        "source_url": "https://www.football-data.org/",
+        "generated_at": "2026-12-30T17:01:34.679747+00:00"
+      },
+      "pre_match_review": {
+        "checked_at": "2026-12-30T17:02:20.795Z",
+        "facts": [
+          {
+            "summary": "Napoli je 30.12. potvrdio Di Lorenzov povratak grupnom treningu; Buongiorno nastavlja oporavak i planira rad sa ekipom sledeće nedelje. Konačna postava nije potvrđena.",
+            "url": "https://sscnapoli.it/news/report-allenamento-30-dicembre",
+            "published_at": "2026-12-30"
+          },
+          {
+            "summary": "Novinar Edoardo Mammoli je 30.12. u 16:42 izvestio da Britschgi ponovo trenira sa ekipom Parme, a Diego Carlos i Almqvist i dalje odvojeno.",
+            "url": "https://www.parmalive.com/ultim-ora/ultime-collecchio-britschgi-torna-allenarsi-gruppo-infortunati-parma-calcio-258370",
+            "published_at": "2026-12-30T15:42:00Z"
+          }
+        ],
+        "assessment": "Parma u poslednjih pet ligaških utakmica u proseku daje 0,6 i prima 2,6 golova, Napoli daje i prima po 0,8. Model sa podacima do 20.12. očekuje 1,05 prema 1,58 golova; gost ima statističku prednost, ali nedovoljno pouzdanu za sigurnost. Povratak Di Lorenza i Britschgija proširuje mogućnosti u odbrani, ne potvrđuje start; Buongiorno i drugi povređeni još su neizvesni ili van punog treninga. Bez arbitrarne brojčane korekcije."
+      }
     }
   },
   "fixture_schedule": {
     "version": 1,
     "source": "Football data provided by the Football-Data.org API",
-    "generated_at": "2026-12-30T16:30:09.485698+00:00",
+    "generated_at": "2026-12-30T17:00:23.091669+00:00",
     "fixtures": [
       {
         "id": 560712,
@@ -7287,6 +7605,21 @@
         "away_keys": [
           "tottenham",
           "tottenham hotspur"
+        ]
+      },
+      {
+        "id": 558472,
+        "league": "Serija A",
+        "kickoff": "2027-01-03T17:00:00+00:00",
+        "home": "Parma",
+        "away": "Napoli",
+        "home_keys": [
+          "parma",
+          "parma calcio 1913"
+        ],
+        "away_keys": [
+          "napoli",
+          "ssc napoli"
         ]
       }
     ]

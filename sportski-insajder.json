@@ -1,6 +1,42 @@
 {
   "matches": [
     {
+      "id": "si-088d9deb4193625c",
+      "fixture_id": 560726,
+      "home": "Sunderland",
+      "away": "Hull City",
+      "league": "Premijer liga",
+      "kickoff": "2027-01-02T15:00:00+00:00",
+      "title": "Sanderlend – Hal: Jakirović ukazao na kadrovske probleme i slab intenzitet",
+      "published_at": "2026-12-29T23:59:48.599Z",
+      "updated_at": "2026-12-29T23:59:48.599Z",
+      "statements": [
+        {
+          "coach": "Sergej Jakirović",
+          "summary": "Posle poraza Hala od Lidsa 0:5 29.12, Sergej Jakirović je ocenio da je ekipi nedostajalo energije i intenziteta i da su kadrovski problemi otežali pripremu. To je osvrt na prethodnu utakmicu, a ne potvrda sastava za gostovanje Sanderlendu.",
+          "source_url": "https://www.expressandstar.com/uk-sports/sergej-jakirovic-admits-hull-were-far-below-required-level-in-leeds-hammering-9531505",
+          "source_published_at": "2026-12-29T22:55:00Z",
+          "statement_date": "2026-12-29",
+          "evidence_id": "editorial-560726-07011a0ff5df7738"
+        }
+      ],
+      "information": [],
+      "analysis": null,
+      "sources": {
+        "https://www.expressandstar.com/uk-sports/sergej-jakirovic-admits-hull-were-far-below-required-level-in-leeds-hammering-9531505": "Press Association / Express & Star",
+        "https://www.wearehullcity.co.uk/news/2026/december/11/Tigers-sell-out-Sunderland-allocation/": "Hull City – zvanični raspored",
+        "https://www.football-data.org/": "Football data provided by the Football-Data.org API"
+      },
+      "region": "Svet",
+      "social_description": "Posle poraza Hala od Lidsa 0:5 29.12, Sergej Jakirović je ocenio da je ekipi nedostajalo energije i intenziteta i da su kadrovski problemi otežali pripremu. To je osvrt na prethodnu utakmicu, a ne potvrda sastava za gostovanje Sanderlendu.",
+      "latest_update": {
+        "title": "Sanderlend – Hal: Jakirović ukazao na kadrovske probleme i slab intenzitet",
+        "summary": "Posle poraza Hala od Lidsa 0:5 29.12, Sergej Jakirović je ocenio da je ekipi nedostajalo energije i intenziteta i da su kadrovski problemi otežali pripremu. To je osvrt na prethodnu utakmicu, a ne potvrda sastava za gostovanje Sanderlendu.",
+        "source_url": "https://www.expressandstar.com/uk-sports/sergej-jakirovic-admits-hull-were-far-below-required-level-in-leeds-hammering-9531505",
+        "source_published_at": "2026-12-29T22:55:00Z"
+      }
+    },
+    {
       "id": "si-653c7a3c746985f5",
       "fixture_id": 560730,
       "home": "Brighton Hove",
@@ -1340,6 +1376,14 @@
         },
         {
           "coach": "Xabi Alonso",
+          "summary": "Xabi Alonso saopštava o novoj povredi u prvom timu Chelsea-a pred utakmicu.",
+          "source_url": "https://www.sportsmole.co.uk/football/chelsea/injury-news/news/alonso-reveals-another-chelsea-injury-blow-ahead-of-ipswich-game_612023.html",
+          "statement_at": "2026-12-29T13:46:55+00:00",
+          "source_published_at": "2026-12-29T13:46:55+00:00",
+          "evidence_id": "b53438afaaaf421e"
+        },
+        {
+          "coach": "Xabi Alonso",
           "summary": "U predmeč izjavi snimljenoj posle pobede nad Koventrijem 27.12. i objavljenoj 29.12, Alonso je potvrdio da će Marco Palestra zbog povrede pauzirati nekoliko nedelja. Povratak Jorrela Hata i Reecea Jamesa očekuje u novoj godini; novog podatka o João Pedru nije bilo.",
           "source_url": "https://www.fantasyfootballscout.co.uk/2026/12/29/fpl-gameweek-18-team-news-tuesdays-live-injury-updates",
           "source_published_at": "2026-12-29T13:30:00Z",
@@ -1356,11 +1400,11 @@
         },
         {
           "coach": "Xabi Alonso",
-          "summary": "Xabi Alonso je 26.12. objasnio da će se Emmanuel Emegha oporavljati još nekoliko nedelja, uz redovne procene stanja. Povratak očekuje kasnije u januaru ili februaru, pa napadač prema toj proceni neće biti spreman za gostovanje Ipsviču 30.12.",
-          "source_url": "https://www.chelseafc.com/en/news/article/alonso-updates-on-lacroix-and-emegha-fitness-ahead-of-coventry",
-          "source_published_date": "2026-12-26",
-          "statement_date": "2026-12-26",
-          "evidence_id": "564c091df6a14000"
+          "summary": "Posle pobede nad Koventrijem 27.12. Alonso je objasnio da je Moisés Caicedo zamenjen radi kontrole minutaže, ne zbog prijavljene povrede. Početni sastav protiv Ipsviča 30.12. još nije potvrđen.",
+          "source_url": "https://www.chelseafc.com/en/news/article/xabi-alonso-on-a-solid-serious-and-very-professional-win-at-coventry",
+          "source_published_date": "2026-12-27",
+          "statement_date": "2026-12-27",
+          "evidence_id": "d40fd14b4912fb4d"
         },
         {
           "coach": "Sone Aluko",
@@ -1371,20 +1415,20 @@
           "evidence_id": "5e8eee3f65c6948d"
         },
         {
+          "coach": "Xabi Alonso",
+          "summary": "Xabi Alonso je 26.12. objasnio da će se Emmanuel Emegha oporavljati još nekoliko nedelja, uz redovne procene stanja. Povratak očekuje kasnije u januaru ili februaru, pa napadač prema toj proceni neće biti spreman za gostovanje Ipsviču 30.12.",
+          "source_url": "https://www.chelseafc.com/en/news/article/alonso-updates-on-lacroix-and-emegha-fitness-ahead-of-coventry",
+          "source_published_date": "2026-12-26",
+          "statement_date": "2026-12-26",
+          "evidence_id": "564c091df6a14000"
+        },
+        {
           "coach": "Sone Aluko",
           "summary": "Aluko je 26.12. posle remija sa Brentfordom objasnio da je promenio sastav i ojačao sredinu Matusiwom, Lukićem i Florentinom radi kontrole duela i drugih lopti. Potvrdio je i da je napadač Emersonn izostao zbog udarca na treningu; sastav protiv Čelsija 30.12. i dalje nije potvrđen.",
           "source_url": "https://www.itfc.co.uk/news/2026/december/26/sone-proud-of-performance/",
           "source_published_date": "2026-12-26",
           "statement_date": "2026-12-26",
           "evidence_id": "d2bd9432e5ddce09"
-        },
-        {
-          "coach": "Xabi Alonso",
-          "summary": "Posle pobede nad Koventrijem 27.12. Alonso je objasnio da je Moisés Caicedo zamenjen radi kontrole minutaže, ne zbog prijavljene povrede. Početni sastav protiv Ipsviča 30.12. još nije potvrđen.",
-          "source_url": "https://www.chelseafc.com/en/news/article/xabi-alonso-on-a-solid-serious-and-very-professional-win-at-coventry",
-          "source_published_date": "2026-12-27",
-          "statement_date": "2026-12-27",
-          "evidence_id": "d40fd14b4912fb4d"
         }
       ],
       "information": [
@@ -1409,7 +1453,8 @@
         "https://www.chelseafc.com/en/news/article/xabi-alonso-on-a-solid-serious-and-very-professional-win-at-coventry": "Chelsea FC",
         "https://www.fantasyfootballscout.co.uk/2026/12/29/fpl-gameweek-18-team-news-tuesdays-live-injury-updates": "Fantasy Football Scout",
         "https://www.chelseafc.com/en/news/article/match-report-coventry-city-1-3-chelsea": "Chelsea FC",
-        "https://t.twtd.co.uk/ipswich-town-news/53503/aluko-emersonn-available-for-chelsea-clash": "TWTD"
+        "https://t.twtd.co.uk/ipswich-town-news/53503/aluko-emersonn-available-for-chelsea-clash": "TWTD",
+        "https://www.sportsmole.co.uk/football/chelsea/injury-news/news/alonso-reveals-another-chelsea-injury-blow-ahead-of-ipswich-game_612023.html": "Sports Mole"
       },
       "region": "Svet",
       "social_description": "Xabi Alonso je 26.12. objasnio da će se Emmanuel Emegha oporavljati još nekoliko nedelja, uz redovne procene stanja. Povratak očekuje kasnije u januaru ili februaru, pa napadač prema toj proceni neće biti spreman za gostovanje Ipsviču 30.12.",
@@ -2731,46 +2776,10 @@
       },
       "region": "Svet",
       "editorial_verified": true
-    },
-    {
-      "id": "si-088d9deb4193625c",
-      "fixture_id": 560726,
-      "home": "Sunderland",
-      "away": "Hull City",
-      "league": "Premijer liga",
-      "kickoff": "2027-01-02T15:00:00+00:00",
-      "title": "Sanderlend – Hal: Jakirović ukazao na kadrovske probleme i slab intenzitet",
-      "published_at": "2026-12-29T23:59:48.599Z",
-      "updated_at": "2026-12-29T23:59:48.599Z",
-      "statements": [
-        {
-          "coach": "Sergej Jakirović",
-          "summary": "Posle poraza Hala od Lidsa 0:5 29.12, Sergej Jakirović je ocenio da je ekipi nedostajalo energije i intenziteta i da su kadrovski problemi otežali pripremu. To je osvrt na prethodnu utakmicu, a ne potvrda sastava za gostovanje Sanderlendu.",
-          "source_url": "https://www.expressandstar.com/uk-sports/sergej-jakirovic-admits-hull-were-far-below-required-level-in-leeds-hammering-9531505",
-          "source_published_at": "2026-12-29T22:55:00Z",
-          "statement_date": "2026-12-29",
-          "evidence_id": "editorial-560726-07011a0ff5df7738"
-        }
-      ],
-      "information": [],
-      "analysis": null,
-      "sources": {
-        "https://www.expressandstar.com/uk-sports/sergej-jakirovic-admits-hull-were-far-below-required-level-in-leeds-hammering-9531505": "Press Association / Express & Star",
-        "https://www.wearehullcity.co.uk/news/2026/december/11/Tigers-sell-out-Sunderland-allocation/": "Hull City – zvanični raspored",
-        "https://www.football-data.org/": "Football data provided by the Football-Data.org API"
-      },
-      "region": "Svet",
-      "social_description": "Posle poraza Hala od Lidsa 0:5 29.12, Sergej Jakirović je ocenio da je ekipi nedostajalo energije i intenziteta i da su kadrovski problemi otežali pripremu. To je osvrt na prethodnu utakmicu, a ne potvrda sastava za gostovanje Sanderlendu.",
-      "latest_update": {
-        "title": "Sanderlend – Hal: Jakirović ukazao na kadrovske probleme i slab intenzitet",
-        "summary": "Posle poraza Hala od Lidsa 0:5 29.12, Sergej Jakirović je ocenio da je ekipi nedostajalo energije i intenziteta i da su kadrovski problemi otežali pripremu. To je osvrt na prethodnu utakmicu, a ne potvrda sastava za gostovanje Sanderlendu.",
-        "source_url": "https://www.expressandstar.com/uk-sports/sergej-jakirovic-admits-hull-were-far-below-required-level-in-leeds-hammering-9531505",
-        "source_published_at": "2026-12-29T22:55:00Z"
-      }
     }
   ],
   "ai_check": {
-    "fingerprint": "254c6b926fd57c5c209e5beefef351b3072d5ea3683fb0428c00c921b774ee01",
-    "checked_at": "2026-12-29T23:11:37+00:00"
+    "fingerprint": "99e25b7e961c72ad8c564cb14bfba41b373ec7e1e29929f1ca9ad24847075346",
+    "checked_at": "2026-12-30T00:16:21+00:00"
   }
 }

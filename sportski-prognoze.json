@@ -5457,7 +5457,7 @@
   "fixture_schedule": {
     "version": 1,
     "source": "Football data provided by the Football-Data.org API",
-    "generated_at": "2026-12-30T11:30:16.545966+00:00",
+    "generated_at": "2026-12-30T13:00:20.627450+00:00",
     "fixtures": [
       {
         "id": 560712,
@@ -5875,6 +5875,19 @@
         "away_keys": [
           "sassuolo",
           "us sassuolo calcio"
+        ]
+      },
+      {
+        "id": 564806,
+        "league": "La Liga",
+        "kickoff": "2027-01-03T13:00:00+00:00",
+        "home": "Villarreal",
+        "away": "Sevilla FC",
+        "home_keys": [
+          "villarreal"
+        ],
+        "away_keys": [
+          "sevilla"
         ]
       }
     ]

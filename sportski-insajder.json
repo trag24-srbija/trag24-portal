@@ -1,6 +1,116 @@
 {
   "matches": [
     {
+      "id": "si-07d2d88feba11a8f",
+      "fixture_id": 559593,
+      "home": "Lille",
+      "away": "Strasbourg",
+      "league": "Liga 1",
+      "kickoff": "2027-01-03T16:15:00+00:00",
+      "title": "Lil – Strazbur: promena stručnog štaba i povratak Nianzoua na trening",
+      "published_at": "2026-12-30T16:31:44.528Z",
+      "updated_at": "2026-12-30T16:31:44.528Z",
+      "statements": [],
+      "information": [
+        {
+          "kind": "club",
+          "label": "Promena stručnog štaba",
+          "subject": "Rio Mavuba, Diego Nogales",
+          "summary": "Lil je 28.12. potvrdio odlazak pomoćnog trenera Dijega Nogalesa i dolazak Rija Mavube u stručni štab na početnih pet meseci.",
+          "source_url": "https://losc.fr/actualites/2026-12-28/le-losc-reorganise-son-staff-technique",
+          "source_published_at": "2026-12-28T10:25:00Z",
+          "evidence_id": "editorial-559593-staff-20261228"
+        },
+        {
+          "kind": "injury",
+          "label": "Povratak igrača",
+          "subject": "Tanguy Nianzou, Hamza Igamane, Tiago Santos",
+          "summary": "Novinar Ulysse Hamelin je 29.12. izvestio da je Nianzou ponovo sa grupom nakon šest propuštenih utakmica, a Igamane je takođe na treningu. Tiago Santos i dalje izostaje. Povratak Nianzoua i Igamanea u takmičarski sastav nije potvrđen.",
+          "source_url": "https://lepetitlillois.com/2026/12/29/nianzou-igamane-santos-point-effectif-losc-reprise/",
+          "source_published_at": "2026-12-29T18:32:00Z",
+          "evidence_id": "editorial-559593-trening-20261229"
+        },
+        {
+          "kind": "tactics",
+          "label": "Statistički signal",
+          "subject": "Završnica utakmice",
+          "summary": "Lil je u najavi 30.12. naveo da je Strazbur ove sezone postigao osam ligaških golova u završnih 15 minuta, dok je Lil u istom periodu primio pet od svojih 13 golova. To je istorijski pokazatelj rizika, ne prognoza vremena gola.",
+          "source_url": "https://losc.fr/actualites/2026-12-30/les-stats-savoir-avant-losc-strasbourg",
+          "source_published_at": "2026-12-30T09:22:00Z",
+          "evidence_id": "editorial-559593-statistics-20261230"
+        }
+      ],
+      "analysis": null,
+      "sources": {
+        "https://www.football-data.org/": "Football data provided by the Football-Data.org API",
+        "https://losc.fr/actualites/2026-12-28/le-losc-reorganise-son-staff-technique": "LOSC",
+        "https://lepetitlillois.com/2026/12/29/nianzou-igamane-santos-point-effectif-losc-reprise/": "Le Petit Lillois – Ulysse Hamelin",
+        "https://losc.fr/actualites/2026-12-30/les-stats-savoir-avant-losc-strasbourg": "LOSC"
+      },
+      "region": "Svet",
+      "social_description": "Lil je u najavi 30.12. naveo da je Strazbur ove sezone postigao osam ligaških golova u završnih 15 minuta, dok je Lil u istom periodu primio pet od svojih 13 golova. To je istorijski pokazatelj rizika, ne prognoza vremena gola.",
+      "latest_update": {
+        "title": "Lil – Strazbur: promena stručnog štaba i povratak Nianzoua na trening",
+        "summary": "Lil je u najavi 30.12. naveo da je Strazbur ove sezone postigao osam ligaških golova u završnih 15 minuta, dok je Lil u istom periodu primio pet od svojih 13 golova. To je istorijski pokazatelj rizika, ne prognoza vremena gola.",
+        "source_url": "https://losc.fr/actualites/2026-12-30/les-stats-savoir-avant-losc-strasbourg",
+        "source_published_at": "2026-12-30T09:22:00Z"
+      }
+    },
+    {
+      "id": "si-e73b819d51bd3589",
+      "fixture_id": 560731,
+      "home": "Man City",
+      "away": "Tottenham",
+      "league": "Premijer liga",
+      "kickoff": "2027-01-03T16:30:00+00:00",
+      "title": "Mančester Siti – Totenhem: Mareska o umoru, De Zerbi očekuje Tonalija i Kudusa",
+      "published_at": "2026-12-30T16:31:44.528Z",
+      "updated_at": "2026-12-30T16:31:44.528Z",
+      "statements": [
+        {
+          "coach": "Enzo Maresca",
+          "summary": "Posle remija 0:0 s Evertonom 29.12, Mareska je rekao da je umor otežao igru Sitija i da je oporavak prioritet pred Totenhem. Siti ima četiri meča u 11 dana; to je osvrt na prethodni meč, ne potvrda rotacije za nedelju.",
+          "source_url": "https://live.mancity.com/citytv/mens/enzo-maresca-post-match-everton-december-29-2026-63934184",
+          "source_published_date": "2026-12-29",
+          "statement_date": "2026-12-29",
+          "evidence_id": "editorial-560731-maresca-20261229"
+        },
+        {
+          "coach": "Roberto De Zerbi",
+          "summary": "Posle 1:1 s Brajtonom 29.12, De Zerbi je objasnio da Kudus ima manji problem s kolenom, a Tonali temperaturu; očekuje da budu spremni za Siti. Nastup obojice nije potvrđen.",
+          "source_url": "https://www.tottenhamhotspur.com/news/1272390/spurs-1-1-brighton-every-word-of-robertos-post-match-press-conference",
+          "source_published_date": "2026-12-29",
+          "statement_date": "2026-12-29",
+          "evidence_id": "editorial-560731-dezerbi-20261229"
+        }
+      ],
+      "information": [
+        {
+          "kind": "injury",
+          "label": "Povratak igrača",
+          "subject": "Omar Marmoush",
+          "summary": "Totenhem je potvrdio da je Marmuš 29.12. počeo meč s Brajtonom i postigao gol posle prethodnog izostavljanja iz sastava. De Zerbi je pohvalio njegovu reakciju; start protiv Sitija još nije potvrđen.",
+          "source_url": "https://www.tottenhamhotspur.com/news/1272390/spurs-1-1-brighton-every-word-of-robertos-post-match-press-conference",
+          "source_published_date": "2026-12-29",
+          "evidence_id": "editorial-560731-marmoush-20261229"
+        }
+      ],
+      "analysis": null,
+      "sources": {
+        "https://www.football-data.org/": "Football data provided by the Football-Data.org API",
+        "https://live.mancity.com/citytv/mens/enzo-maresca-post-match-everton-december-29-2026-63934184": "Manchester City FC",
+        "https://www.tottenhamhotspur.com/news/1272390/spurs-1-1-brighton-every-word-of-robertos-post-match-press-conference": "Tottenham Hotspur FC"
+      },
+      "region": "Svet",
+      "social_description": "Posle remija 0:0 s Evertonom 29.12, Mareska je rekao da je umor otežao igru Sitija i da je oporavak prioritet pred Totenhem. Siti ima četiri meča u 11 dana; to je osvrt na prethodni meč, ne potvrda rotacije za nedelju.",
+      "latest_update": {
+        "title": "Mančester Siti – Totenhem: Mareska o umoru, De Zerbi očekuje Tonalija i Kudusa",
+        "summary": "Posle remija 0:0 s Evertonom 29.12, Mareska je rekao da je umor otežao igru Sitija i da je oporavak prioritet pred Totenhem. Siti ima četiri meča u 11 dana; to je osvrt na prethodni meč, ne potvrda rotacije za nedelju.",
+        "source_url": "https://live.mancity.com/citytv/mens/enzo-maresca-post-match-everton-december-29-2026-63934184",
+        "source_published_at": "2026-12-29"
+      }
+    },
+    {
       "id": "si-378664d8198b007a",
       "fixture_id": 558470,
       "home": "Como 1907",

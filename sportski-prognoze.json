@@ -5746,7 +5746,7 @@
   "fixture_schedule": {
     "version": 1,
     "source": "Football data provided by the Football-Data.org API",
-    "generated_at": "2026-12-30T13:00:20.627450+00:00",
+    "generated_at": "2026-12-30T14:29:59.553763+00:00",
     "fixtures": [
       {
         "id": 560712,
@@ -6177,6 +6177,63 @@
         ],
         "away_keys": [
           "sevilla"
+        ]
+      },
+      {
+        "id": 558469,
+        "league": "Serija A",
+        "kickoff": "2027-01-03T14:00:00+00:00",
+        "home": "Udinese",
+        "away": "Atalanta",
+        "home_keys": [
+          "udinese",
+          "udinese calcio"
+        ],
+        "away_keys": [
+          "atalanta",
+          "atalanta bc"
+        ]
+      },
+      {
+        "id": 558470,
+        "league": "Serija A",
+        "kickoff": "2027-01-03T14:00:00+00:00",
+        "home": "Como 1907",
+        "away": "Lecce",
+        "home_keys": [
+          "como 1907"
+        ],
+        "away_keys": [
+          "lecce",
+          "us lecce"
+        ]
+      },
+      {
+        "id": 559586,
+        "league": "Liga 1",
+        "kickoff": "2027-01-03T14:00:00+00:00",
+        "home": "Le Mans",
+        "away": "Olympique Lyon",
+        "home_keys": [
+          "le mans"
+        ],
+        "away_keys": [
+          "olympique lyon",
+          "olympique lyonnais"
+        ]
+      },
+      {
+        "id": 560728,
+        "league": "Premijer liga",
+        "kickoff": "2027-01-03T14:00:00+00:00",
+        "home": "Chelsea",
+        "away": "Newcastle",
+        "home_keys": [
+          "chelsea"
+        ],
+        "away_keys": [
+          "newcastle",
+          "newcastle united"
         ]
       }
     ]

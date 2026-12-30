@@ -36,7 +36,10 @@ def wrap(draw, text, face, width):
 def render_card(row, root):
     root = Path(root)
     match_id = row["id"]
-    if not re.fullmatch(r"si-[0-9a-f]{16}", match_id):
+    # Preserve the already published Inter–Sassuolo GUID and archive links.
+    # Only this existing fixture has a legacy 17-character hex identifier.
+    legacy = match_id == "si-4caf74998a62cdcb7" and row.get("fixture_id") == 558476
+    if not legacy and not re.fullmatch(r"si-[0-9a-f]{16}", match_id):
         raise ValueError("Invalid match identifier")
     title = " ".join(row["title"].split())
     if not 12 <= len(title) <= 140:

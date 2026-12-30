@@ -1224,7 +1224,16 @@
       "title": "Levante – Valensija: Oriol Rey i Jeremy Toljan ponovo delimično treniraju sa ekipom",
       "kickoff": "2027-01-02T15:15:00+00:00",
       "published_at": "2026-12-29T17:04:03.248Z",
-      "statements": [],
+      "statements": [
+        {
+          "coach": "Javier Aguirre",
+          "summary": "Aguirre je 30.12. na konferenciji pred Levante potvrdio da su Danjuma i Otorbi spremni posle pregleda, a Akhomach je trenirao i trener očekuje da bude na raspolaganju. Nije potvrdio minutažu ni početni sastav.",
+          "source_url": "https://www.valenciacf.com/javier-aguirre-es-un-derbi-en-el-que-nos-van-a-acompanar-muchos-valencianistas-pelearemos-por-el-triunfo",
+          "source_published_date": "2026-12-30",
+          "statement_date": "2026-12-30",
+          "evidence_id": "editorial-564800-aguirre-20261230"
+        }
+      ],
       "information": [
         {
           "kind": "injury",
@@ -1252,6 +1261,24 @@
           "source_url": "https://www.levanteud.com/en/news/el-levante-ud-retoma-los-entrenamientos-en-el-ciutat-de-valencia",
           "source_published_date": "2026-12-27",
           "evidence_id": "editorial-564800-rey-toljan-training-20261227"
+        },
+        {
+          "kind": "injury",
+          "label": "Povratak igrača",
+          "subject": "Arnaut Danjuma, David Otorbi",
+          "summary": "Trener Valensije 30.12. potvrdio da su posle provera Danjuma i Otorbi spremni za derbi. Njihova minutaža i početna postava nisu potvrđene.",
+          "source_url": "https://www.valenciacf.com/javier-aguirre-es-un-derbi-en-el-que-nos-van-a-acompanar-muchos-valencianistas-pelearemos-por-el-triunfo",
+          "source_published_date": "2026-12-30",
+          "evidence_id": "editorial-564800-danjuma-otorbi-20261230"
+        },
+        {
+          "kind": "club",
+          "label": "Novo pojačanje",
+          "subject": "Ilias Akhomach",
+          "summary": "Valensija je 29.12. potvrdila dolazak krila Iliasa Akhomacha iz Viljareala na pozajmicu uz obavezan otkup. Aguirre 30.12. kaže da je trenirao i očekuje njegovu spremnost, ali registracija i početna postava nisu potvrđene.",
+          "source_url": "https://www.valenciacf.com/comunicado-oficial-ilias-akhomach",
+          "source_published_date": "2026-12-29",
+          "evidence_id": "editorial-564800-akhomach-20261229"
         }
       ],
       "analysis": null,
@@ -1260,10 +1287,19 @@
         "https://www.levanteud.com/en/news/el-levante-ud-retoma-los-entrenamientos-en-el-ciutat-de-valencia": "Levante UD",
         "https://www.levanteud.com/en/news/plan-de-trabajo-del-levante-ud-27-de-diciembre-a-2-de-enero-2026": "Levante UD",
         "https://as.com/futbol/luis-casto-recupera-efectivos-f202612-n/": "AS",
-        "https://www.infobae.com/america/agencias/2026/12/28/mas-de-21000-aficionados-acompanan-al-valencia-de-aguirre-en-su-entrenamiento-navideno/": "EFE / Infobae"
+        "https://www.infobae.com/america/agencias/2026/12/28/mas-de-21000-aficionados-acompanan-al-valencia-de-aguirre-en-su-entrenamiento-navideno/": "EFE / Infobae",
+        "https://www.valenciacf.com/javier-aguirre-es-un-derbi-en-el-que-nos-van-a-acompanar-muchos-valencianistas-pelearemos-por-el-triunfo": "Valencia CF – zvanična konferencija",
+        "https://www.valenciacf.com/comunicado-oficial-ilias-akhomach": "Valencia CF"
       },
       "region": "Svet",
-      "social_description": "Povrede i izostanci: Levante je potvrdio da su se Oriol Rey i Jeremy Toljan 27.12. uključili u prvi deo grupnog treninga. Opterećenje će povećavati prema napretku oporavka; klupski plan potvrđuje duel sa Valensijom 2.1, ali njihov nastup još nije potvrđen."
+      "social_description": "Povrede i izostanci: Levante je potvrdio da su se Oriol Rey i Jeremy Toljan 27.12. uključili u prvi deo grupnog treninga. Opterećenje će povećavati prema napretku oporavka; klupski plan potvrđuje duel sa Valensijom 2.1, ali njihov nastup još nije potvrđen.",
+      "updated_at": "2026-12-30T17:29:56.559Z",
+      "latest_update": {
+        "title": "Levante – Valensija: Aguirre potvrdio spremnost Danjume i Otorbija",
+        "summary": "Aguirre je 30.12. na konferenciji pred Levante potvrdio da su Danjuma i Otorbi spremni posle pregleda, a Akhomach je trenirao i trener očekuje da bude na raspolaganju. Nije potvrdio minutažu ni početni sastav.",
+        "source_url": "https://www.valenciacf.com/javier-aguirre-es-un-derbi-en-el-que-nos-van-a-acompanar-muchos-valencianistas-pelearemos-por-el-triunfo",
+        "source_published_at": "2026-12-30"
+      }
     },
     {
       "fixture_id": 560713,

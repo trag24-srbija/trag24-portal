@@ -2936,7 +2936,7 @@
       },
       "player_context": {
         "version": 1,
-        "checked_at": "2026-12-30T07:23:14.713Z",
+        "checked_at": "2026-12-30T15:02:08.840Z",
         "players": [
           {
             "player": "Kai Havertz",
@@ -2952,6 +2952,36 @@
             "source_url": "https://www.premierleague.com/en/matchweek/2026_17/blog",
             "source_published_at": "2026-12-27",
             "assessment": "Dobar niz realizacije, ali protiv niskog bloka proveriti kvalitet stvorenih šansi."
+          },
+          {
+            "player": "Bernd Leno",
+            "team": "Fulham",
+            "role": "Golman",
+            "availability": "Starter 26.12; današnji start nepotvrđen",
+            "metrics": [
+              {
+                "label": "Primljeni golovi protiv Brajtona 26.12.",
+                "value": 4
+              }
+            ],
+            "source_url": "https://www.fulhamfc.com/news/2026/december/26/fulham-0-4-brighton/",
+            "source_published_at": "2026-12-26",
+            "assessment": "Odbranio jedan istaknut pokušaj Grossa posle izgubljene lopte u odbrani. Četiri primljena gola odražavaju i kolektivne greške, ne ličnu krivicu golmana."
+          },
+          {
+            "player": "Tom Cairney",
+            "team": "Fulham",
+            "role": "Centralni vezista",
+            "availability": "Trener očekuje moguć start; nepotvrđen",
+            "metrics": [
+              {
+                "label": "Minuti regularnog drugog poluvremena protiv Brajtona 26.12.",
+                "value": 45
+              }
+            ],
+            "source_url": "https://www.fulhamfc.com/news/2026/december/26/fulham-0-4-brighton/",
+            "source_published_at": "2026-12-26",
+            "assessment": "Ušao na poluvremenu, imao udarac koji je golman odbranio; potencijalna promena u kreiranju napada, bez kvantifikacije uticaja."
           }
         ]
       }
@@ -3133,7 +3163,7 @@
       },
       "player_context": {
         "version": 1,
-        "checked_at": "2026-12-30T07:23:14.713Z",
+        "checked_at": "2026-12-30T15:02:08.840Z",
         "players": [
           {
             "player": "Justin Kluivert",
@@ -3157,6 +3187,66 @@
             "source_url": "https://www.afcb.co.uk/news/2026/december/28/fpl--cherries-gameweek-18-preview-/",
             "source_published_at": "2026-12-28",
             "assessment": "Važan napadački doprinos; proveriti ko igra protiv odbrane Palasa."
+          },
+          {
+            "player": "Julio Soler",
+            "team": "Bournemouth",
+            "role": "Levi bek",
+            "availability": "Trener očekuje moguć start; nepotvrđen",
+            "metrics": [
+              {
+                "label": "Startovi u Ligi Evrope ove sezone",
+                "value": 4
+              }
+            ],
+            "source_url": "https://www.afcb.co.uk/news/2026/december/29/rose-praises--/",
+            "source_published_at": "2026-12-29",
+            "assessment": "Zamena suspendovanog Trufferta bila bi prvi ligaški start Solera. Dodatna neizvesnost na boku odbrane."
+          },
+          {
+            "player": "Axel Disasi",
+            "team": "Crystal Palace",
+            "role": "Centralni odbrambeni",
+            "availability": "Starter 27.12; današnji start nepotvrđen",
+            "metrics": [
+              {
+                "label": "Golovi za Palas do 27.12.",
+                "value": 1
+              }
+            ],
+            "source_url": "https://www.cpfc.co.uk/news/match-reports/report-highlights-crystal-palace-arsenal-december-2026/",
+            "source_published_at": "2026-12-27",
+            "assessment": "Prvi klupski gol glavom iz Kamadinog slobodnog udarca; konkretan rizik za Bornmut pri prekidima."
+          },
+          {
+            "player": "Daichi Kamada",
+            "team": "Crystal Palace",
+            "role": "Vezista / izvođač prekida",
+            "availability": "Starter 27.12; današnji start nepotvrđen",
+            "metrics": [
+              {
+                "label": "Asistencije iz prekida protiv Arsenala 27.12.",
+                "value": 1
+              }
+            ],
+            "source_url": "https://www.cpfc.co.uk/news/match-reports/report-highlights-crystal-palace-arsenal-december-2026/",
+            "source_published_at": "2026-12-27",
+            "assessment": "Pripremio izjednačenje direktno iz slobodnog udarca; samo jedan meč, ne sezonska procena."
+          },
+          {
+            "player": "Dean Henderson",
+            "team": "Crystal Palace",
+            "role": "Golman",
+            "availability": "Starter 27.12; današnji start nepotvrđen",
+            "metrics": [
+              {
+                "label": "Najmanje odbrana izričito opisanih u klupskom izveštaju protiv Arsenala",
+                "value": 3
+              }
+            ],
+            "source_url": "https://www.cpfc.co.uk/news/match-reports/report-highlights-crystal-palace-arsenal-december-2026/",
+            "source_published_at": "2026-12-27",
+            "assessment": "Zaustavio pokušaje Ricea, Dowmana i Havertza; broj predstavlja opise iz izveštaja, ne ukupnu zvaničnu statistiku odbrana."
           }
         ]
       }

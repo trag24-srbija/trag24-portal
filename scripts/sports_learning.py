@@ -111,6 +111,32 @@ def tags(texts):
     merged=" ".join(str(t) for t in texts).lower()
     return sorted(k for k,p in TAGS.items() if re.search(p,merged,re.I))
 
+def verified_player_context(m,k):
+    """Freeze only attributed player evidence recorded before kickoff; never train weights on it automatically."""
+    c=m.get("player_context")
+    if not isinstance(c,dict) or c.get("version")!=1:return None
+    checked=stamp(c.get("checked_at"))
+    if not checked or checked>=k or not isinstance(c.get("players"),list):return None
+    players=[]
+    for x in c["players"]:
+        if not isinstance(x,dict) or x.get("team") not in (m.get("home"),m.get("away")):continue
+        if not all(isinstance(x.get(n),str) and 0<len(x[n])<=1000 for n in ("player","team","role","availability","assessment","source_url","source_published_at")):continue
+        if not x["source_url"].startswith("https://"):continue
+        when=stamp(x["source_published_at"])
+        if when is None and re.fullmatch(r"\d{4}-\d{2}-\d{2}",x["source_published_at"]):
+            try:
+                day=dt.date.fromisoformat(x["source_published_at"])
+                if day<checked.date():when=dt.datetime.combine(day,dt.time.min,UTC)
+            except ValueError:pass
+        if not when or when>checked or when>=k:continue
+        metrics=x.get("metrics")
+        if not isinstance(metrics,list) or not metrics or len(metrics)>12:continue
+        if any(not isinstance(y,dict) or not isinstance(y.get("label"),str) or not 0<len(y["label"])<=250 or type(y.get("value")) not in (int,float) or not math.isfinite(y["value"]) or y["value"]<0 or ("denominator" in y and (type(y["denominator"]) not in (int,float) or not math.isfinite(y["denominator"]) or y["denominator"]<=0)) for y in metrics):continue
+        players.append({**{n:x[n] for n in ("player","team","role","availability","assessment","source_url","source_published_at")},
+            "metrics":[{n:y[n] for n in ("label","value","denominator") if n in y} for y in metrics]})
+        if len(players)>=30:break
+    return {"version":1,"checked_at":c["checked_at"],"players":players} if players else None
+
 def review_fields(m,review,k,a):
     p=m.get("pre_match_review") or {}
     checked=stamp(p.get("checked_at"))
@@ -128,7 +154,8 @@ def review_fields(m,review,k,a):
                 facts.append({"summary":f.get("summary",""),"url":f["url"],"published_at":f["published_at"]})
     valid_review=isinstance(review,dict) and stamp(review.get("kickoff"))==k and review.get("score")==a
     factors=review.get("factors",[]) if valid_review else []
-    return {"pre_match_tags":tags([f["summary"] for f in facts]),"pre_match_sources":[f["url"] for f in facts],
+    player_context=verified_player_context(m,k)
+    return {**({"player_context":player_context} if player_context else {}),"pre_match_tags":tags([f["summary"] for f in facts]),"pre_match_sources":[f["url"] for f in facts],
             "post_match_tags":tags(factors),"post_match_sources":[s.get("url") for s in review.get("sources",[]) if str(s.get("url","")).startswith("https://")] if valid_review else [],
             "post_match_factors":factors,"review_verified":valid_review,
             "note":"Oznake se zasnivaju na dokumentovanim tekstovima, nisu dokaz uzroka niti koeficijenti modela."}

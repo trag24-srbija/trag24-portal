@@ -1,6 +1,182 @@
 {
   "matches": [
     {
+      "id": "si-378664d8198b007a",
+      "fixture_id": 558470,
+      "home": "Como 1907",
+      "away": "Lecce",
+      "league": "Serija A",
+      "kickoff": "2027-01-03T14:00:00+00:00",
+      "title": "Komo – Leće: novi trener Kalabro menja pristup, više igrača van punog treninga",
+      "published_at": "2026-12-30T14:34:26.260Z",
+      "statements": [
+        {
+          "coach": "Antonio Calabro",
+          "summary": "Na predstavljanju 28.12. novi trener Lećea najavio je kompaktniju odbranu uz doprinos svih igrača, hrabrost i brze kontranapade; nije potvrdio konkretnu formaciju za Komo.",
+          "source_url": "https://www.tuttomercatoweb.com/serie-a/lecce-calabro-modulo-stile-indicazioni-conferenza-2307773",
+          "source_published_at": "2026-12-28T16:30:00Z",
+          "statement_date": "2026-12-28",
+          "evidence_id": "editorial-558470-calabro-20261228"
+        }
+      ],
+      "information": [
+        {
+          "kind": "club",
+          "label": "Promena trenera",
+          "subject": "Antonio Calabro",
+          "summary": "Leće je 28.12. zvanično predstavio novog trenera Antonija Kalabra.",
+          "source_url": "https://oo.uslecce.it/news/286216588806/presentato-alla-stampa-mister-antonio-calabro-us-lecce",
+          "source_published_at": "2026-12-28T11:05:00Z",
+          "evidence_id": "editorial-558470-coach-20261228"
+        },
+        {
+          "kind": "injury",
+          "label": "Povrede i izostanci",
+          "subject": "Ilić, Gandelman, Pierotti, Berisha",
+          "summary": "Leće je 30.12. potvrdio da je Ilić odsutan, Gandelman na terapiji, Pierotti individualno radi, a Berisha delom sa grupom. Njihov nastup za ovaj meč nije potvrđen.",
+          "source_url": "https://oo.uslecce.it/news/80058158598/prosegue-la-preparazione-us-lecce",
+          "source_published_at": "2026-12-30T10:31:00Z",
+          "evidence_id": "editorial-558470-lecce-trening-20261230"
+        },
+        {
+          "kind": "injury",
+          "label": "Povratak igrača",
+          "subject": "Jesús Rodríguez",
+          "summary": "TuttoMercatoWeb je 29.12. izvestio da se Komovo krilo posle više od dva meseca vratilo grupnom treningu. Još nije potvrđen poziv ili nastup protiv Lećea.",
+          "source_url": "https://www.tuttomercatoweb.com/serie-a/como-jesus-rodriguez-torna-lavorare-punta-lecce-2308082",
+          "source_published_at": "2026-12-29T14:38:00Z",
+          "evidence_id": "editorial-558470-rodriguez-20261229"
+        }
+      ],
+      "analysis": null,
+      "sources": {
+        "https://www.football-data.org/": "Football data provided by the Football-Data.org API",
+        "https://oo.uslecce.it/news/286216588806/presentato-alla-stampa-mister-antonio-calabro-us-lecce": "US Lecce",
+        "https://www.tuttomercatoweb.com/serie-a/lecce-calabro-modulo-stile-indicazioni-conferenza-2307773": "TuttoMercatoWeb – Daniele Najjar",
+        "https://oo.uslecce.it/news/80058158598/prosegue-la-preparazione-us-lecce": "US Lecce",
+        "https://www.tuttomercatoweb.com/serie-a/como-jesus-rodriguez-torna-lavorare-punta-lecce-2308082": "TuttoMercatoWeb – Daniele Najjar"
+      },
+      "region": "Svet",
+      "social_description": "Komo – Leće: novi trener Kalabro menja pristup, više igrača van punog treninga. Leće je 28.12. zvanično predstavio novog trenera Antonija Kalabra.",
+      "updated_at": "2026-12-30T14:34:26.260Z",
+      "latest_update": {
+        "title": "Komo – Leće: novi trener Kalabro menja pristup, više igrača van punog treninga",
+        "summary": "Leće je 28.12. zvanično predstavio novog trenera Antonija Kalabra.",
+        "source_url": "https://oo.uslecce.it/news/286216588806/presentato-alla-stampa-mister-antonio-calabro-us-lecce",
+        "source_published_at": "2026-12-28T11:05:00Z"
+      }
+    },
+    {
+      "id": "si-460312577767661a",
+      "fixture_id": 558469,
+      "home": "Udinese",
+      "away": "Atalanta",
+      "league": "Serija A",
+      "kickoff": "2027-01-03T14:00:00+00:00",
+      "title": "Udineze – Atalanta: Carnesecchi i Hien rade odvojeno, Raspadori u grupi",
+      "published_at": "2026-12-30T14:34:26.260Z",
+      "statements": [],
+      "information": [
+        {
+          "kind": "injury",
+          "label": "Povrede i izostanci",
+          "subject": "Marco Carnesecchi i Isak Hien",
+          "summary": "Atalanta je 30.12. objavila da je Carnesecchi individualno radio na terenu, dok je Hien bio na terapijama i u teretani. Nastup nijednog nije potvrđen.",
+          "source_url": "https://www.atalanta.it/news/qui-zingonia-notiziario-del-30-dicembre-x0739",
+          "source_published_date": "2026-12-30",
+          "evidence_id": "editorial-558469-atalanta-kadrovi-20261230"
+        },
+        {
+          "kind": "injury",
+          "label": "Povratak igrača",
+          "subject": "Giacomo Raspadori",
+          "summary": "Atalanta je 28.12. potvrdila da je Raspadori radio sa ekipom; sastav za Udineze još nije poznat.",
+          "source_url": "https://en.atalanta.it/news/qui-zingonia-notiziario-del-28-dicembre-2026",
+          "source_published_date": "2026-12-28",
+          "evidence_id": "editorial-558469-raspadori-20261228"
+        },
+        {
+          "kind": "club",
+          "label": "Kadrovski kontekst",
+          "subject": "Idrissa Gueye, Davis, Lovrić",
+          "summary": "Tehnički direktor Udinezea Gökhan Inler je 29.12. izdvojio povratak Gueyea i pogodak protiv Đenove, duže odsustvo Davisa i ulogu Lovrića pod Zanettijem.",
+          "source_url": "https://www.udinese.it/news/squadra/inler-a-genova-la-vera-udinese.-vedo-la-squadra-carica",
+          "source_published_date": "2026-12-29",
+          "evidence_id": "editorial-558469-inler-20261229"
+        }
+      ],
+      "analysis": null,
+      "sources": {
+        "https://www.football-data.org/": "Football data provided by the Football-Data.org API",
+        "https://www.atalanta.it/news/qui-zingonia-notiziario-del-30-dicembre-x0739": "Atalanta BC",
+        "https://en.atalanta.it/news/qui-zingonia-notiziario-del-28-dicembre-2026": "Atalanta BC",
+        "https://www.udinese.it/news/squadra/inler-a-genova-la-vera-udinese.-vedo-la-squadra-carica": "Udinese Calcio"
+      },
+      "region": "Svet",
+      "social_description": "Udineze – Atalanta: Carnesecchi i Hien rade odvojeno, Raspadori u grupi. Atalanta je 30.12. objavila da je Carnesecchi individualno radio na terenu, dok je Hien bio na terapijama i u teretani. Nastup nijednog nije potvrđen.",
+      "updated_at": "2026-12-30T14:34:26.260Z",
+      "latest_update": {
+        "title": "Udineze – Atalanta: Carnesecchi i Hien rade odvojeno, Raspadori u grupi",
+        "summary": "Atalanta je 30.12. objavila da je Carnesecchi individualno radio na terenu, dok je Hien bio na terapijama i u teretani. Nastup nijednog nije potvrđen.",
+        "source_url": "https://www.atalanta.it/news/qui-zingonia-notiziario-del-30-dicembre-x0739",
+        "source_published_at": "2026-12-30"
+      }
+    },
+    {
+      "id": "si-0e46d6b61e315171",
+      "fixture_id": 558473,
+      "home": "Cagliari",
+      "away": "Genoa",
+      "league": "Serija A",
+      "kickoff": "2027-01-02T11:30:00+00:00",
+      "title": "Kaljari – Đenova: De Rosi potvrdio izostanak Messiasa i povratak Østigårda",
+      "published_at": "2026-12-30T14:34:26.260Z",
+      "statements": [
+        {
+          "coach": "Daniele De Rossi",
+          "summary": "Trener Đenove je 30.12. na konferenciji pred Kaljari rekao da će Messias odsustvovati nekoliko nedelja i da će Østigård biti među pozvanim igračima, ali da još ne zna koliko minuta može da odigra.",
+          "source_url": "https://www.tuttomercatoweb.com/serie-a/genoa-de-rossi-messias-settimana-lucca-osmajic-monza-2308332",
+          "source_published_at": "2026-12-30T12:45:00Z",
+          "statement_date": "2026-12-30",
+          "evidence_id": "editorial-558473-derossi-20261230"
+        }
+      ],
+      "information": [
+        {
+          "kind": "injury",
+          "label": "Povrede i izostanci",
+          "subject": "Junior Messias",
+          "summary": "De Rosi je potvrdio da Messias neće biti na raspolaganju nekoliko nedelja; očekuje se nova medicinska procena početkom januara.",
+          "source_url": "https://www.tuttomercatoweb.com/serie-a/genoa-de-rossi-messias-settimana-lucca-osmajic-monza-2308332",
+          "source_published_at": "2026-12-30T12:45:00Z",
+          "evidence_id": "editorial-558473-messias-20261230"
+        },
+        {
+          "kind": "injury",
+          "label": "Povratak igrača",
+          "subject": "Leo Østigård",
+          "summary": "Trener je potvrdio povratak u konkurenciju za Kaljari, ali ne i početnu postavu ili minutažu.",
+          "source_url": "https://www.tuttomercatoweb.com/serie-a/genoa-de-rossi-messias-settimana-lucca-osmajic-monza-2308332",
+          "source_published_at": "2026-12-30T12:45:00Z",
+          "evidence_id": "editorial-558473-ostigard-20261230"
+        }
+      ],
+      "analysis": null,
+      "sources": {
+        "https://www.football-data.org/": "Football data provided by the Football-Data.org API",
+        "https://www.tuttomercatoweb.com/serie-a/genoa-de-rossi-messias-settimana-lucca-osmajic-monza-2308332": "TuttoMercatoWeb – Pierpaolo Matrone"
+      },
+      "region": "Svet",
+      "social_description": "Kaljari – Đenova: De Rosi potvrdio izostanak Messiasa i povratak Østigårda. De Rosi je potvrdio da Messias neće biti na raspolaganju nekoliko nedelja; očekuje se nova medicinska procena početkom januara.",
+      "updated_at": "2026-12-30T14:34:26.260Z",
+      "latest_update": {
+        "title": "Kaljari – Đenova: De Rosi potvrdio izostanak Messiasa i povratak Østigårda",
+        "summary": "De Rosi je potvrdio da Messias neće biti na raspolaganju nekoliko nedelja; očekuje se nova medicinska procena početkom januara.",
+        "source_url": "https://www.tuttomercatoweb.com/serie-a/genoa-de-rossi-messias-settimana-lucca-osmajic-monza-2308332",
+        "source_published_at": "2026-12-30T12:45:00Z"
+      }
+    },
+    {
       "id": "si-e7c0b878fed97175",
       "fixture_id": 564806,
       "home": "Villarreal",

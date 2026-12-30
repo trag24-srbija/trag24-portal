@@ -1997,7 +1997,7 @@
         "generated_at": "2026-12-28T00:30:15.840897+00:00"
       },
       "pre_match_review": {
-        "checked_at": "2026-12-29T22:01:45.963Z",
+        "checked_at": "2026-12-30T19:02:01.630Z",
         "facts": [
           {
             "summary": "Ranija procena da Emegha izostaje ostaje; Alonso je u klupskoj najavi 29.12. potvrdio da i Marco Palestra pauzira nekoliko nedelja, a Reece James i Jorrel Hato ostaju van ekipe do nove godine.",
@@ -2030,11 +2030,11 @@
             "published_at": "2026-12-29T13:59:00Z"
           }
         ],
-        "assessment": "Novi proračun uključuje pobedu Čelsija 3:1 od 27.12. Ipsvič u poslednjih pet daje 0,2 i prima 2,2 gola, Čelsi 2,2 i 1,4. Model očekuje 1,27 prema 1,81 golova. Ipsvič ima četiri dana odmora, Čelsi tri. Emegha izostaje, stanje kolena João Pedra je neizvesno; nema potvrđene početne postave ili uporedivih naprednih podataka, te ne pripisujemo brojčani uticaj povratku ili povredi. Prvi ligaški meč bez primljenog gola pod privremenim trenerom Alukom i nejasan status stručnog štaba su dodatni signali neizvesnosti za procenu odbrane domaćina. Povratak Lacroixa i dostupnost Colwilla posle suspenzije proširuju odbrambene opcije Čelsija, uz povratak Palmera; nova povreda Pedra ostaje nezavisna neizvesnost. Alukova promena veznog reda i prvi meč bez primljenog gola ukazuju na moguć drugačiji taktički pristup Ipsviča; Emersonn je u međuvremenu dobio potvrdu dostupnosti; sastav za Čelsi još je neizvestan. Alonso je 27.12. objasnio da zamena Caiceda nije bila posledica prijavljene povrede; njegov nastup od početka još nije potvrđen. Medijski izveštaj Jacka Rossera od 28.12. o snimanju kolena Pedra umanjuje zabrinutost za tešku povredu, ali ne potvrđuje dostupnost ili početni sastav. Brojčana prognoza nije menjana. Dodatna odsustva Palestra, Jamesa i Hata ograničavaju širinu izbora na bokovima Čelsija. Bez brojčane korekcije; João Pedro ostaje neizvestan. Aluko je potvrdio da Emersonn ponovo može da konkuriše, dok Palacios i Furlong još nisu spremni. Oporavak proširuje napadačke opcije domaćina, ali brojčani uticaj nije kalibrisan."
+        "assessment": "Novi proračun uključuje pobedu Čelsija 3:1 od 27.12. Ipsvič u poslednjih pet daje 0,2 i prima 2,2 gola, Čelsi 2,2 i 1,4. Model očekuje 1,27 prema 1,81 golova. Ipsvič ima četiri dana odmora, Čelsi tri. Emegha izostaje, stanje kolena João Pedra je neizvesno; nema potvrđene početne postave ili uporedivih naprednih podataka, te ne pripisujemo brojčani uticaj povratku ili povredi. Prvi ligaški meč bez primljenog gola pod privremenim trenerom Alukom i nejasan status stručnog štaba su dodatni signali neizvesnosti za procenu odbrane domaćina. Povratak Lacroixa i dostupnost Colwilla posle suspenzije proširuju odbrambene opcije Čelsija, uz povratak Palmera; nova povreda Pedra ostaje nezavisna neizvesnost. Alukova promena veznog reda i prvi meč bez primljenog gola ukazuju na moguć drugačiji taktički pristup Ipsviča; Emersonn je u međuvremenu dobio potvrdu dostupnosti; sastav za Čelsi još je neizvestan. Alonso je 27.12. objasnio da zamena Caiceda nije bila posledica prijavljene povrede; njegov nastup od početka još nije potvrđen. Medijski izveštaj Jacka Rossera od 28.12. o snimanju kolena Pedra umanjuje zabrinutost za tešku povredu, ali ne potvrđuje dostupnost ili početni sastav. Brojčana prognoza nije menjana. Dodatna odsustva Palestra, Jamesa i Hata ograničavaju širinu izbora na bokovima Čelsija. Bez brojčane korekcije; João Pedro ostaje neizvestan. Aluko je potvrdio da Emersonn ponovo može da konkuriše, dok Palacios i Furlong još nisu spremni. Oporavak proširuje napadačke opcije domaćina, ali brojčani uticaj nije kalibrisan. Završna provera sastava 19:02 UTC (30.12): João Pedro je na klupi, Welbeck nije u sastavu, a 18-godišnji Chizaram Ezenwata debituje u seniorskoj postavi. Colwill se vraća posle suspenzije i menja Acheamponga, Lavia počinje umesto Hendersona. Druga početna postava još se proverava. Izvor je u potvrđenoj postavi i profilima igrača. Brojčani uticaj nije kalibrisan; prognoza nepromenjena."
       },
       "player_context": {
         "version": 1,
-        "checked_at": "2026-12-30T08:31:15.157Z",
+        "checked_at": "2026-12-30T19:02:01.630Z",
         "players": [
           {
             "player": "João Pedro",
@@ -2179,6 +2179,76 @@
             "source_url": "https://www.chelseafc.com/en/news/article/ipswich-vs-chelsea-key-statistics-and-facts",
             "source_published_at": "2026-12-29",
             "assessment": "Potencijal napada je visok kada nastupa, ali njegov oporavak kolena i start još nisu potvrđeni."
+          },
+          {
+            "player": "João Pedro",
+            "team": "Chelsea",
+            "role": "Napadač",
+            "availability": "Rezerva",
+            "metrics": [],
+            "source_url": "Chelsea FC",
+            "source_published_at": "Ipsvič – Čelsi: debitant Ezenwata predvodi napad, João Pedro rezerva",
+            "assessment": "Dostupan posle problema sa kolenom, ali ne počinje."
+          },
+          {
+            "player": "Chizaram Ezenwata",
+            "team": "Chelsea",
+            "role": "Napadač",
+            "availability": "Potvrđen starter",
+            "metrics": [],
+            "source_url": "Chelsea FC",
+            "source_published_at": "Ipsvič – Čelsi: debitant Ezenwata predvodi napad, João Pedro rezerva",
+            "assessment": "Seniorski debi; nema uporedivog seniorskog uzorka."
+          },
+          {
+            "player": "Danny Welbeck",
+            "team": "Chelsea",
+            "role": "Napadač",
+            "availability": "Nije u sastavu",
+            "metrics": [],
+            "source_url": "Chelsea FC",
+            "source_published_at": "Ipsvič – Čelsi: debitant Ezenwata predvodi napad, João Pedro rezerva",
+            "assessment": "Razlog nije naveden u klupskoj objavi."
+          },
+          {
+            "player": "Levi Colwill",
+            "team": "Chelsea",
+            "role": "Štoper",
+            "availability": "Potvrđen starter",
+            "metrics": [],
+            "source_url": "Chelsea FC",
+            "source_published_at": "Ipsvič – Čelsi: debitant Ezenwata predvodi napad, João Pedro rezerva",
+            "assessment": "Povratak posle suspenzije."
+          },
+          {
+            "player": "Romeo Lavia",
+            "team": "Chelsea",
+            "role": "Vezni igrač",
+            "availability": "Potvrđen starter",
+            "metrics": [],
+            "source_url": "Chelsea FC",
+            "source_published_at": "Ipsvič – Čelsi: debitant Ezenwata predvodi napad, João Pedro rezerva",
+            "assessment": "Menja Hendersona."
+          },
+          {
+            "player": "Jordan Henderson",
+            "team": "Chelsea",
+            "role": "Vezni igrač",
+            "availability": "Rezerva",
+            "metrics": [],
+            "source_url": "Chelsea FC",
+            "source_published_at": "Ipsvič – Čelsi: debitant Ezenwata predvodi napad, João Pedro rezerva",
+            "assessment": "Lavia počinje umesto njega."
+          },
+          {
+            "player": "Josh Acheampong",
+            "team": "Chelsea",
+            "role": "Defanzivac",
+            "availability": "Rezerva",
+            "metrics": [],
+            "source_url": "Chelsea FC",
+            "source_published_at": "Ipsvič – Čelsi: debitant Ezenwata predvodi napad, João Pedro rezerva",
+            "assessment": "Colwill počinje umesto njega."
           }
         ]
       }
@@ -2323,7 +2393,7 @@
         "generated_at": "2026-12-28T00:30:15.840897+00:00"
       },
       "pre_match_review": {
-        "checked_at": "2026-12-29T16:01:24.326Z",
+        "checked_at": "2026-12-30T19:02:01.630Z",
         "facts": [
           {
             "summary": "Liverpul je potvrdio da Miloš Kerkez zbog petog žutog kartona propušta duel u Birmingemu.",
@@ -2356,11 +2426,11 @@
             "published_at": "2026-12-29T13:30:00Z"
           }
         ],
-        "assessment": "Presek je osvežen do 27.12. Vila u poslednjih pet daje 3 i prima 0,8 gola, Liverpul 1 i 1,2. Model daje nešto veću očekivanu realizaciju domaćinu, iako Liverpul ima bolji sezonski prosek bodova i odbrane. Odmor oba tima četiri dana; Kerkez i Gomes izostaju po prethodnim izvorima, konačni sastavi i stvarni xG/šutevi još nisu potvrđeni. Oporavak Goretzke i neizvestan povratak Lindelöfa dodatno utiču na procenu kadra Vile; čeka se nova potvrda. Stanje kapitenovog kolena i mogući povratak napadača Liverpula zahtevaju novu proveru sastava. Dodatni rizik je nepoznata dostupnost Alyssona (osam ligaških golova), koji nije igrao protiv Lidsa; bez potvrde njegovog povratka nema brojčane korekcije. Emeryjeva nova zvanična procena potvrđuje neizvesnost Alyssona i Lindelöfa. Araújovo pravo nastupa širi mogućnosti Liverpula u odbrani, ali ne potvrđuje njegovo mesto u sastavu; ostali oporavci ostaju neizvesni. Iraola želi poboljšanje realizacije bez smanjenja stvorenih prilika; još nema mere efekta na očekivane golove."
+        "assessment": "Presek je osvežen do 27.12. Vila u poslednjih pet daje 3 i prima 0,8 gola, Liverpul 1 i 1,2. Model daje nešto veću očekivanu realizaciju domaćinu, iako Liverpul ima bolji sezonski prosek bodova i odbrane. Odmor oba tima četiri dana; Kerkez i Gomes izostaju po prethodnim izvorima, konačni sastavi i stvarni xG/šutevi još nisu potvrđeni. Oporavak Goretzke i neizvestan povratak Lindelöfa dodatno utiču na procenu kadra Vile; čeka se nova potvrda. Stanje kapitenovog kolena i mogući povratak napadača Liverpula zahtevaju novu proveru sastava. Dodatni rizik je nepoznata dostupnost Alyssona (osam ligaških golova), koji nije igrao protiv Lidsa; bez potvrde njegovog povratka nema brojčane korekcije. Emeryjeva nova zvanična procena potvrđuje neizvesnost Alyssona i Lindelöfa. Araújovo pravo nastupa širi mogućnosti Liverpula u odbrani, ali ne potvrđuje njegovo mesto u sastavu; ostali oporavci ostaju neizvesni. Iraola želi poboljšanje realizacije bez smanjenja stvorenih prilika; još nema mere efekta na očekivane golove. Završna provera sastava 19:02 UTC (30.12): Liverpul potvrđuje povratak Barcole posle povrede i Araúja posle suspenzije u početnu postavu. Wirtz i Tsimikas takođe počinju; Van Dajk, Gakpo i Gravenberch nisu u sastavu. Druga početna postava još se proverava. Izvor je u potvrđenoj postavi i profilima igrača. Brojčani uticaj nije kalibrisan; prognoza nepromenjena."
       },
       "player_context": {
         "version": 1,
-        "checked_at": "2026-12-30T09:30:59.398Z",
+        "checked_at": "2026-12-30T19:02:01.630Z",
         "players": [
           {
             "player": "Nicolas Jackson",
@@ -2479,6 +2549,76 @@
             "source_url": "https://www.liverpoolfc.com/news/aston-villa-v-liverpool-pre-match-stats-to-know",
             "source_published_at": "2026-12-29",
             "assessment": "Klupska statistika izdvaja njegov učinak iz prekida; relevantan napadački pokazatelj protiv Viline odbrane, bez numeričke korekcije."
+          },
+          {
+            "player": "Bradley Barcola",
+            "team": "Liverpool",
+            "role": "Krilni napadač",
+            "availability": "Potvrđen starter",
+            "metrics": [],
+            "source_url": "Liverpool FC",
+            "source_published_at": "Aston Vila – Liverpul: Barcola, Araújo, Wirtz i Tsimikas počinju",
+            "assessment": "Povratak posle povrede."
+          },
+          {
+            "player": "Ronald Araújo",
+            "team": "Liverpool",
+            "role": "Štoper",
+            "availability": "Potvrđen starter",
+            "metrics": [],
+            "source_url": "Liverpool FC",
+            "source_published_at": "Aston Vila – Liverpul: Barcola, Araújo, Wirtz i Tsimikas počinju",
+            "assessment": "Povratak posle suspenzije."
+          },
+          {
+            "player": "Florian Wirtz",
+            "team": "Liverpool",
+            "role": "Vezni igrač",
+            "availability": "Potvrđen starter",
+            "metrics": [],
+            "source_url": "Liverpool FC",
+            "source_published_at": "Aston Vila – Liverpul: Barcola, Araújo, Wirtz i Tsimikas počinju",
+            "assessment": "Povratak u početnu postavu."
+          },
+          {
+            "player": "Kostas Tsimikas",
+            "team": "Liverpool",
+            "role": "Levi bek",
+            "availability": "Potvrđen starter",
+            "metrics": [],
+            "source_url": "Liverpool FC",
+            "source_published_at": "Aston Vila – Liverpul: Barcola, Araújo, Wirtz i Tsimikas počinju",
+            "assessment": "Promena početne postave."
+          },
+          {
+            "player": "Virgil van Dijk",
+            "team": "Liverpool",
+            "role": "Štoper",
+            "availability": "Nije u sastavu",
+            "metrics": [],
+            "source_url": "Liverpool FC",
+            "source_published_at": "Aston Vila – Liverpul: Barcola, Araújo, Wirtz i Tsimikas počinju",
+            "assessment": "Ranija neizvesnost razjašnjena."
+          },
+          {
+            "player": "Cody Gakpo",
+            "team": "Liverpool",
+            "role": "Napadač",
+            "availability": "Nije u sastavu",
+            "metrics": [],
+            "source_url": "Liverpool FC",
+            "source_published_at": "Aston Vila – Liverpul: Barcola, Araújo, Wirtz i Tsimikas počinju",
+            "assessment": "Nije potvrđen povratak."
+          },
+          {
+            "player": "Ryan Gravenberch",
+            "team": "Liverpool",
+            "role": "Vezni igrač",
+            "availability": "Nije u sastavu",
+            "metrics": [],
+            "source_url": "Liverpool FC",
+            "source_published_at": "Aston Vila – Liverpul: Barcola, Araújo, Wirtz i Tsimikas počinju",
+            "assessment": "Nije potvrđen povratak."
           }
         ]
       }

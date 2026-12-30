@@ -344,6 +344,9 @@ ROAD_SAFETY_STATES = {
         'Putevi Srbije: Vidljivost normalizovana na deonici Trupale–granica sa Bugarskom',
         'Putevi Srbije: Smanjena vidljivost zbog magle na deonici Trupale–granica sa Bugarskom',
     },
+    'a1-a2-a4-multi-fog-cleared': {
+        'Putevi Srbije: Vidljivost normalizovana na navedenim deonicama A1, A2 i A4',
+    },
     'gostun-landslide': {
         'Putevi Srbije: Obustavljen saobraćaj kod graničnog prelaza Gostun zbog odrona',
         'Putevi Srbije: Naizmenično propuštanje vozila kod Gostuna posle odrona',
@@ -483,12 +486,13 @@ def road_safety_card(title, lead, link, now):
     if re.search(r'\b(?:moguc\w*|navodno|nezvanic\w*|vezba\w*|simulacij\w*|malolet\w*|dete|povred\w*|pogin\w*|pucnj\w*|bomb\w*|eksploz\w*|nasil\w*)\b', body):
         return None
     label = ''
-    if re.search(r'\btunel\w* bancarev\w*\b', body) and re.search(r'\bmagl\w*\b', body):
+    multi_fog = bool(re.match(r'\s*•?\s*nema vise magle i vidljivost je normalna, na sledecim drzavnim putevima:', body))
+    if not multi_fog and re.search(r'\btunel\w* bancarev\w*\b', body) and re.search(r'\bmagl\w*\b', body):
         if re.search(r'\bnema vise magle i vidljivost je normalna\b', body):
             label = 'Putevi Srbije: Vidljivost normalizovana u zoni tunela Bancarevo'
         elif re.search(r'\bzbog pojav\w* magle vidljivost smanjena\b', body) and not re.search(r'\b(?:nije|nisu|nema vise)\b', body):
             label = 'Putevi Srbije: Smanjena vidljivost zbog magle u zoni tunela Bancarevo'
-    elif re.search(r'\btunel\w*\b', body) and re.search(r'\bmagl\w*\b', body):
+    elif not multi_fog and re.search(r'\btunel\w*\b', body) and re.search(r'\bmagl\w*\b', body):
         # Sarlah and the two neighbouring named tunnels are reported as
         # individual warnings, then jointly cleared by the official operator.
         if (all(re.search(r'\b' + x + r'\b', body) for x in ('sarlah', 'przojna padina', 'progon'))
@@ -516,6 +520,26 @@ def road_safety_card(title, lead, link, now):
         label = 'Putevi Srbije: Vidljivost normalizovana na deonici Trupale–granica sa Bugarskom'
     elif not label and re.fullmatch(corridor + r'(?:vidljivost smanjena zbog (?:pojave |mestimicne )?magle|zbog pojave magle (?:vidljivost smanjena|smanjena vidljivost))\.?', body):
         label = 'Putevi Srbije: Smanjena vidljivost zbog magle na deonici Trupale–granica sa Bugarskom'
+    # The operator also publishes a single coordinated clearance of the five
+    # explicitly listed motorway/tunnel locations. Require the whole official
+    # clearance formula and exact set of locations (order may change).
+    if not label:
+        clearance = re.fullmatch(r'\s*•?\s*nema vise magle i vidljivost je normalna, na sledecim drzavnim putevima:\s*(.+)\.\s*', body)
+        if clearance:
+            clauses = [x.strip() for x in re.split(r',\s+-\s+', re.sub(r'^-\s+', '', clearance[1].strip())) if x.strip()]
+            known = {
+                'i a br. 1, petlja batocina – petlja pojate',
+                'i a br. 1, petlja grdelica – gp srb/rsm, kao i u zoni tunela manajle',
+                'i a br. 4, petlja trupale – gp srb/bug, kao i u zoni tunela sarlah',
+                'i a br. 1, na deonici petlja trupale – petlja grdelica',
+                'i a br. 2, u zoni tunela munjino brdo i laz',
+            }
+            # Normalize dash typography only, not the route or its location.
+            clauses = [re.sub(r'\s*[-—–]\s*', ' – ', x) for x in clauses]
+            if len(clauses) == len(known) and set(clauses) == known:
+                label = 'Putevi Srbije: Vidljivost normalizovana na navedenim deonicama A1, A2 i A4'
+    if multi_fog and not label:
+        return None
     if not label:
         label = road_accident_label(lead)
     if not label:

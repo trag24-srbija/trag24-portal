@@ -367,7 +367,7 @@
       "kickoff": "2027-01-02T15:00:00+00:00",
       "title": "Brentford – Palas: različit učinak u poslednjem meču",
       "published_at": "2026-12-30T22:01:59.254Z",
-      "updated_at": "2026-12-31T16:30:52.742Z",
+      "updated_at": "2026-12-31T17:01:21.958Z",
       "statements": [
         {
           "coach": "Thomas Frank",
@@ -395,6 +395,15 @@
         }
       ],
       "information": [
+        {
+          "kind": "club",
+          "label": "Individualni pokazatelji prethodne utakmice",
+          "subject": "Sepp van den Berg, Jaidon Anthony, Igor Thiago",
+          "summary": "Brentfordova analiza 31.12. navodi da je Van den Berg u pobedi nad Koventrijem osvojio 13 vazdušnih duela i 11 puta otklonio opasnost. Anthony i Thiago sada imaju po deset direktnih učešća u golovima u svim takmičenjima; Koventri je deo meča igrao sa igračem manje.",
+          "source_url": "https://www.brentfordfc.com/en/news/analysis-jaidon-anthony-igor-thiago-10-goal-involvements",
+          "source_published_date": "2026-12-31",
+          "evidence_id": "editorial-560723-brentford-player-duels-20261231"
+        },
         {
           "kind": "injury",
           "label": "Kadrovske informacije",
@@ -469,7 +478,8 @@
         "https://www.premierleague.com/en/news/4425344/which-players-are-suspended-or-close-to-a-ban-in-fantasy": "Premier League",
         "https://www.premierleague.com/en/news/4811134/key-talking-points-from-wednesdays-matches/": "Premier League",
         "https://www.theguardian.com/football/2026/dec/30/crystal-palace-bournemouth-premier-league-match-report": "Guardian – Ed Aarons",
-        "https://www.cpfc.co.uk/news/first-team/team-news-frank-updates-on-sarr-timber-and-osorio-before-brentford/": "Crystal Palace – zvanična konferencija"
+        "https://www.cpfc.co.uk/news/first-team/team-news-frank-updates-on-sarr-timber-and-osorio-before-brentford/": "Crystal Palace – zvanična konferencija",
+        "https://www.brentfordfc.com/en/news/analysis-jaidon-anthony-igor-thiago-10-goal-involvements": "Brentford FC – zvanična analiza"
       },
       "region": "Svet",
       "social_description": "Brentford je 30.12. pobedio Koventri 3:1 uz povratak golmana Kellehera i start Schadea; Palas je izgubio 0:2 od Bornmuta i završio niz od šest utakmica bez poraza. Oba tima okreću se duelu 2.1; konačne postave nisu potvrđene.",
@@ -1769,8 +1779,16 @@
       "kickoff": "2027-01-02T15:00:00+00:00",
       "title": "Sanderlend – Hal: Jakirović ukazao na kadrovske probleme i slab intenzitet",
       "published_at": "2026-12-29T23:59:48.599Z",
-      "updated_at": "2026-12-31T02:30:05.226Z",
+      "updated_at": "2026-12-31T17:01:21.958Z",
       "statements": [
+        {
+          "coach": "Sergej Jakirović",
+          "summary": "Jakirović je 31.12. rekao za Hull Live da će odluku o sastavu za Sanderlend doneti posle poslednjeg treninga 1.1. Potvrdio je da McBurnie radi individualno na terenu i da je cilj povratak za Arsenal sredinom januara; Targett trenira s ekipom, ali još nije spreman za kadar.",
+          "source_url": "https://uk.sports.yahoo.com/news/hull-city-handed-timely-boost-143423112.html",
+          "source_published_at": "2026-12-31T14:34:00Z",
+          "statement_date": "2026-12-31",
+          "evidence_id": "editorial-560726-jakirovic-20261231"
+        },
         {
           "coach": "Sergej Jakirović",
           "summary": "Posle poraza Hala od Lidsa 0:5 29.12, Sergej Jakirović je ocenio da je ekipi nedostajalo energije i intenziteta i da su kadrovski problemi otežali pripremu. To je osvrt na prethodnu utakmicu, a ne potvrda sastava za gostovanje Sanderlendu.",
@@ -1781,6 +1799,15 @@
         }
       ],
       "information": [
+        {
+          "kind": "injury",
+          "label": "Povratak igrača",
+          "subject": "Lewie Coyle, Brooke Norton-Cuffy, Lucas Gourna-Douath, Ryan Giles",
+          "summary": "Hull Live je 31.12. objavio da je Coyle dostupan nakon protokola za potres mozga, a Norton-Cuffy i Gourna-Douath po isteku suspenzije. Giles je spreman nakon prethodnog meča; konačnu postavu Jakirović odlučuje nakon treninga 1.1.",
+          "source_url": "https://uk.sports.yahoo.com/news/hull-city-handed-timely-boost-143423112.html",
+          "source_published_at": "2026-12-31T14:34:00Z",
+          "evidence_id": "editorial-560726-coyle-return-20261231"
+        },
         {
           "kind": "injury",
           "label": "Povrede i izostanci",
@@ -1817,15 +1844,16 @@
         "https://www.wearehullcity.co.uk/news/2026/december/29/jakirovic-post-leeds-united-h-lack-of-energy-intensity-options/": "Hull City – zvanično",
         "https://www.safc.com/news/2026/december/30/rlb-s-habib-diarra-update/": "Sunderland AFC – zvanično",
         "https://www.safc.com/news/2026/december/29/le-bris-previews-sunderland-vs-man-united/": "Sunderland AFC – zvanično",
-        "https://www.premierleague.com/en/news/4425344?%24web_only=true": "Premier League – pravila suspenzija"
+        "https://www.premierleague.com/en/news/4425344?%24web_only=true": "Premier League – pravila suspenzija",
+        "https://uk.sports.yahoo.com/news/hull-city-handed-timely-boost-143423112.html": "Hull Live – Barry Cooper / Yahoo Sports"
       },
       "region": "Svet",
       "social_description": "Posle poraza Hala od Lidsa 0:5 29.12, Sergej Jakirović je ocenio da je ekipi nedostajalo energije i intenziteta i da su kadrovski problemi otežali pripremu. To je osvrt na prethodnu utakmicu, a ne potvrda sastava za gostovanje Sanderlendu.",
       "latest_update": {
-        "title": "Sanderlend – Hal: Diarra i Methalie povređeni, Mendy odsutan oko četiri nedelje",
-        "summary": "Le Bris je posle meča sa Junajtedom 30.12. potvrdio povrede Diarre i Methalieja. Diarra, starter na prethodna dva meča, dobio je udarac; rok oporavka nijednog nije poznat. Trener je naveo da je tada izostalo 12 igrača. Nastup protiv Hala nije potvrđen.",
-        "source_url": "https://www.safc.com/news/2026/december/30/rlb-s-habib-diarra-update/",
-        "source_published_date": "2026-12-30"
+        "title": "Sanderlend – Hal: potvrđen povratak trojice u konkurenciju",
+        "summary": "Hull Live je 31.12. objavio da je Coyle dostupan nakon protokola za potres mozga, a Norton-Cuffy i Gourna-Douath po isteku suspenzije. Giles je spreman nakon prethodnog meča; konačnu postavu Jakirović odlučuje nakon treninga 1.1.",
+        "source_url": "https://uk.sports.yahoo.com/news/hull-city-handed-timely-boost-143423112.html",
+        "source_published_at": "2026-12-31T14:34:00Z"
       }
     },
     {
@@ -2600,7 +2628,16 @@
       "kickoff": "2027-01-02T20:00:00+00:00",
       "title": "Monako – Nica: samo tri boda razlike pred derbi",
       "published_at": "2026-12-29T20:30:04.596Z",
-      "statements": [],
+      "statements": [
+        {
+          "coach": "Olivier Pantaloni",
+          "summary": "Pantaloni je pred derbi sa Monakom 31.12. istakao da domaćin ove sezone još nije izgubio na svom terenu. Nica je analizirala način igre Monaka i pripremala rešenja kojima želi da poremeti njegovu organizaciju.",
+          "source_url": "https://www.ogcnice.com/index.php/fr/article/131318/le-derby-le-mercato-les-ambitions.html",
+          "source_published_at": "2026-12-31T13:48:00Z",
+          "statement_date": "2026-12-31",
+          "evidence_id": "editorial-559590-pantaloni-20261231"
+        }
+      ],
       "information": [
         {
           "kind": "club",
@@ -2625,16 +2662,17 @@
       "sources": {
         "https://ligue1.com/fr/articles/l1_article_6216-reprise-ou-et-quand-regarder-la-j15-ligue-1-2026-2027": "Ligue 1 – zvanična najava",
         "https://www.football-data.org/": "Football data provided by the Football-Data.org API",
-        "https://ligue1.com/fr/articles/l1_article_5704-les-compositions-probables-l1-2026-2027": "Ligue 1 – redakcijska prognoza sastava"
+        "https://ligue1.com/fr/articles/l1_article_5704-les-compositions-probables-l1-2026-2027": "Ligue 1 – redakcijska prognoza sastava",
+        "https://www.ogcnice.com/index.php/fr/article/131318/le-derby-le-mercato-les-ambitions.html": "OGC Nice – zvanična konferencija"
       },
       "region": "Svet",
       "social_description": "Zvanična ligaška najava navodi da između Monaka (5. mesto) i Nice (11. mesto) postoje samo tri boda razlike. Obe ekipe su usporile posle bolje serije; sastavi za derbi još nisu potvrđeni.",
-      "updated_at": "2026-12-29T20:30:04.596Z",
+      "updated_at": "2026-12-31T17:01:21.958Z",
       "latest_update": {
-        "title": "Monako – Nica: samo tri boda razlike pred derbi",
-        "summary": "Zvanična ligaška najava navodi da između Monaka (5. mesto) i Nice (11. mesto) postoje samo tri boda razlike. Obe ekipe su usporile posle bolje serije; sastavi za derbi još nisu potvrđeni.",
-        "source_url": "https://ligue1.com/fr/articles/l1_article_6216-reprise-ou-et-quand-regarder-la-j15-ligue-1-2026-2027",
-        "source_published_at": "2026-12-28T10:13:00Z"
+        "title": "Monako – Nica: Pantaloni o pripremi za derbi",
+        "summary": "Pantaloni je pred derbi sa Monakom 31.12. istakao da domaćin ove sezone još nije izgubio na svom terenu. Nica je analizirala način igre Monaka i pripremala rešenja kojima želi da poremeti njegovu organizaciju.",
+        "source_url": "https://www.ogcnice.com/index.php/fr/article/131318/le-derby-le-mercato-les-ambitions.html",
+        "source_published_at": "2026-12-31T13:48:00Z"
       }
     },
     {

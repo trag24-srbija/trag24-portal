@@ -1647,15 +1647,6 @@
         {
           "kind": "lineup_expected",
           "label": "Očekivani sastav",
-          "subject": "Jack Grealish",
-          "summary": "Everton je 29.12. potvrdio da pozajmljeni Grealish nije imao pravo nastupa protiv matičnog Sitija. To ograničenje ne važi protiv Lidsa; početna postava nije potvrđena.",
-          "source_url": "https://www.evertonfc.com/news/2026/december/29/everton-make-five-changes-for-visit-of-city/",
-          "source_published_date": "2026-12-29",
-          "evidence_id": "editorial-si-a6af212f42fa44af-grealish-20261231"
-        },
-        {
-          "kind": "lineup_expected",
-          "label": "Očekivani sastav",
           "subject": "Leeds United",
           "summary": "Prema proceni izvora Sports Mole: Očekuje se da Leeds unese dve promene u sastavu protiv Evertona.",
           "source_url": "https://www.sportsmole.co.uk/football/everton/top-four-race/predicted-lineups/farke-to-make-two-changes-how-leeds-could-line-up-vs-everton_612106.html",
@@ -1688,6 +1679,15 @@
           "source_url": "https://www.reuters.com/sports/soccer/leeds-go-fourth-with-big-win-hull-brighton-draw-spurs-2026-12-29/",
           "source_published_at": "2026-12-29T21:40:45Z",
           "evidence_id": "editorial-560724-leeds-hull-result-20261229"
+        },
+        {
+          "kind": "lineup_expected",
+          "label": "Očekivani sastav",
+          "subject": "Jack Grealish",
+          "summary": "Everton je 29.12. potvrdio da pozajmljeni Grealish nije imao pravo nastupa protiv matičnog Sitija. To ograničenje ne važi protiv Lidsa; početna postava nije potvrđena.",
+          "source_url": "https://www.evertonfc.com/news/2026/december/29/everton-make-five-changes-for-visit-of-city/",
+          "source_published_date": "2026-12-29",
+          "evidence_id": "editorial-si-a6af212f42fa44af-grealish-20261231"
         },
         {
           "kind": "club",
@@ -5067,7 +5067,7 @@
     }
   ],
   "ai_check": {
-    "fingerprint": "7f17ab8d5fc67df5222f8a4762a1f3be701c37102f00b77be9ca07405ee7930d",
-    "checked_at": "2026-12-31T05:09:32+00:00"
+    "fingerprint": "c36caa986705dae42d2fdf4601096e9455f8fb8e229ecb9eb14185f388e8bae0",
+    "checked_at": "2026-12-31T08:10:21+00:00"
   }
 }

@@ -11505,7 +11505,7 @@
         "generated_at": "2026-12-31T00:00:05.694015+00:00"
       },
       "pre_match_review": {
-        "checked_at": "2026-12-31T09:01:35.308Z",
+        "checked_at": "2026-12-31T19:30:07.953Z",
         "facts": [
           {
             "summary": "Liga je za 18. kolo navela Truffertovu suspenziju; Bornmut je odigrao meč protiv Palasa 30.12. i sada ponovo ima pravo nastupa.",
@@ -11538,11 +11538,11 @@
             "published_at": "2026-12-30"
           }
         ],
-        "assessment": "Novi obračun obuhvata svih sedam potvrđenih mečeva 30.12. Očekivani golovi 1,45 : 1,45. Poslednjih pet ligaških mečeva: domaćin daje 0,80 i prima 1,60; gost daje 3,00 i prima 1,60. Sastavi i uporedivi napredni pokazatelji za novi meč još nisu potvrđeni; kadrovski kontekst je odvojen, bez proizvoljne brojčane korekcije. Gomes i Truffert imaju pravo nastupa nakon završenih kazni; Mings je isključen i čeka se zvanična lista nove suspenzije. Početne postave nisu potvrđene. Dodatna potvrda: Premijer liga 30.12. potvrdila suspenziju Mingsa za kola 19 i 20 i Christieja za kolo 19. Hill je protiv Palasa napustio teren zbog povrede glave, zamenio ga je Diakité. Status za Vilu nije potvrđen. Brojčani uticaj nije kalibrisan."
+        "assessment": "Novi obračun obuhvata svih sedam potvrđenih mečeva 30.12. Očekivani golovi 1,45 : 1,45. Poslednjih pet ligaških mečeva: domaćin daje 0,80 i prima 1,60; gost daje 3,00 i prima 1,60. Sastavi i uporedivi napredni pokazatelji za novi meč još nisu potvrđeni; kadrovski kontekst je odvojen, bez proizvoljne brojčane korekcije. Gomes i Truffert imaju pravo nastupa nakon završenih kazni; Mings je isključen i čeka se zvanična lista nove suspenzije. Početne postave nisu potvrđene. Dodatna potvrda: Premijer liga 30.12. potvrdila suspenziju Mingsa za kola 19 i 20 i Christieja za kolo 19. Hill je protiv Palasa napustio teren zbog povrede glave, zamenio ga je Diakité. Status za Vilu nije potvrđen. Brojčani uticaj nije kalibrisan. Roze je 31.12. potvrdio spremnost Veljka Milosavljevića posle dugog oporavka i najavio pregled Hila; Adli se oseća bolje. Uigranost štoperskog para i stvarni sastav ostaju neizvesni. Izvorne činjenice su sačuvane u profilima igrača."
       },
       "player_context": {
         "version": 1,
-        "checked_at": "2026-12-31T10:01:33.544Z",
+        "checked_at": "2026-12-31T19:30:07.953Z",
         "players": [
           {
             "player": "Tyrone Mings",
@@ -11633,6 +11633,41 @@
             "assessment": "Dostupnost ostaje otvorena.",
             "source_url": "https://www.fantasyfootballscout.co.uk/2026/12/31/fpl-notes-hill-injury-boost-tavernier-a-sub-kluivert-still-on-pens",
             "source_published_at": "2026-12-31"
+          },
+          {
+            "player": "Veljko Milosavljević",
+            "team": "Bournemouth",
+            "role": "Štoper",
+            "availability": "Trener potvrdio spremnost posle duge pauze; start nije potvrđen.",
+            "metrics": [
+              {
+                "label": "Nastupi za prvi tim u PL ove sezone",
+                "value": 0
+              }
+            ],
+            "source_url": "https://una.rs/sport/fudbal/dobre-vesti-za-bornmut-milosavljevic-se-vraca-posle-povrede",
+            "source_published_at": "2026-12-31T16:00:00Z",
+            "assessment": "Rezervna opcija za odbranu, posle minutaže u U21; ne može se izjednačiti sa uigranim štoperima."
+          },
+          {
+            "player": "James Hill",
+            "team": "Bournemouth",
+            "role": "Štoper",
+            "availability": "Čeka dodatni pregled posle povrede glave; start neizvestan.",
+            "metrics": [],
+            "source_url": "https://sports.yahoo.com/soccer/articles/rose-fitness-facing-villa-pinto-134942314.html",
+            "source_published_at": "2026-12-31T13:49:00Z",
+            "assessment": "Promena u centralnoj odbrani je moguća; bez potvrde sastava."
+          },
+          {
+            "player": "Amine Adli",
+            "team": "Bournemouth",
+            "role": "Krilo",
+            "availability": "Prema Rozeu oseća se bolje posle bolesti; start nije potvrđen.",
+            "metrics": [],
+            "source_url": "https://sports.yahoo.com/soccer/articles/rose-fitness-facing-villa-pinto-134942314.html",
+            "source_published_at": "2026-12-31T13:49:00Z",
+            "assessment": "Moguća dodatna napadačka alternativa; bez potvrde minutaže."
           }
         ]
       }

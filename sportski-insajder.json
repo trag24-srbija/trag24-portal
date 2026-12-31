@@ -1272,7 +1272,7 @@
       "kickoff": "2027-01-02T15:00:00+00:00",
       "title": "Sanderlend – Hal: Jakirović ukazao na kadrovske probleme i slab intenzitet",
       "published_at": "2026-12-29T23:59:48.599Z",
-      "updated_at": "2026-12-29T23:59:48.599Z",
+      "updated_at": "2026-12-31T02:30:05.226Z",
       "statements": [
         {
           "coach": "Sergej Jakirović",
@@ -1283,20 +1283,52 @@
           "evidence_id": "editorial-560726-07011a0ff5df7738"
         }
       ],
-      "information": [],
+      "information": [
+        {
+          "kind": "injury",
+          "label": "Povrede i izostanci",
+          "subject": "Habib Diarra, Dayann Methalie",
+          "summary": "Le Bris je posle meča sa Junajtedom 30.12. potvrdio povrede Diarre i Methalieja. Diarra, starter na prethodna dva meča, dobio je udarac; rok oporavka nijednog nije poznat. Trener je naveo da je tada izostalo 12 igrača. Nastup protiv Hala nije potvrđen.",
+          "source_url": "https://www.safc.com/news/2026/december/30/rlb-s-habib-diarra-update/",
+          "source_published_date": "2026-12-30",
+          "evidence_id": "editorial-560726-diarra-methalie-20261230"
+        },
+        {
+          "kind": "injury",
+          "label": "Povrede i povratak igrača",
+          "subject": "Nobel Mendy, Brooke Norton-Cuffy, Lucas Gourna-Douath, Lewie Coyle",
+          "summary": "Jakirović je 29.12. potvrdio da će Mendy zbog povrede zadnje lože odsustvovati oko četiri nedelje. Očekuje povratak Norton-Cuffyja i Gourna-Douatha posle suspenzije, kao i Coyleov povratak treningu u četvrtak nakon protokola za potres mozga; sastav za Sanderlend nije potvrđen.",
+          "source_url": "https://www.wearehullcity.co.uk/news/2026/december/29/jakirovic-post-leeds-united-h-lack-of-energy-intensity-options/",
+          "source_published_date": "2026-12-29",
+          "evidence_id": "editorial-560726-mendy-returnees-20261229"
+        },
+        {
+          "kind": "suspension",
+          "label": "Istek suspenzije",
+          "subject": "Nilson Angulo",
+          "summary": "Le Bris je potvrdio da Angulo propušta meč sa Junajtedom 30.12. zbog pet žutih kartona. Jednomečna kazna prema pravilima lige je time odslužena; nastup protiv Hala nije potvrđen.",
+          "source_url": "https://www.safc.com/news/2026/december/29/le-bris-previews-sunderland-vs-man-united/",
+          "source_published_date": "2026-12-29",
+          "evidence_id": "editorial-560726-angulo-ban-served-20261230"
+        }
+      ],
       "analysis": null,
       "sources": {
         "https://www.expressandstar.com/uk-sports/sergej-jakirovic-admits-hull-were-far-below-required-level-in-leeds-hammering-9531505": "Press Association / Express & Star",
         "https://www.wearehullcity.co.uk/news/2026/december/11/Tigers-sell-out-Sunderland-allocation/": "Hull City – zvanični raspored",
-        "https://www.football-data.org/": "Football data provided by the Football-Data.org API"
+        "https://www.football-data.org/": "Football data provided by the Football-Data.org API",
+        "https://www.wearehullcity.co.uk/news/2026/december/29/jakirovic-post-leeds-united-h-lack-of-energy-intensity-options/": "Hull City – zvanično",
+        "https://www.safc.com/news/2026/december/30/rlb-s-habib-diarra-update/": "Sunderland AFC – zvanično",
+        "https://www.safc.com/news/2026/december/29/le-bris-previews-sunderland-vs-man-united/": "Sunderland AFC – zvanično",
+        "https://www.premierleague.com/en/news/4425344?%24web_only=true": "Premier League – pravila suspenzija"
       },
       "region": "Svet",
       "social_description": "Posle poraza Hala od Lidsa 0:5 29.12, Sergej Jakirović je ocenio da je ekipi nedostajalo energije i intenziteta i da su kadrovski problemi otežali pripremu. To je osvrt na prethodnu utakmicu, a ne potvrda sastava za gostovanje Sanderlendu.",
       "latest_update": {
-        "title": "Sanderlend – Hal: Jakirović ukazao na kadrovske probleme i slab intenzitet",
-        "summary": "Posle poraza Hala od Lidsa 0:5 29.12, Sergej Jakirović je ocenio da je ekipi nedostajalo energije i intenziteta i da su kadrovski problemi otežali pripremu. To je osvrt na prethodnu utakmicu, a ne potvrda sastava za gostovanje Sanderlendu.",
-        "source_url": "https://www.expressandstar.com/uk-sports/sergej-jakirovic-admits-hull-were-far-below-required-level-in-leeds-hammering-9531505",
-        "source_published_at": "2026-12-29T22:55:00Z"
+        "title": "Sanderlend – Hal: Diarra i Methalie povređeni, Mendy odsutan oko četiri nedelje",
+        "summary": "Le Bris je posle meča sa Junajtedom 30.12. potvrdio povrede Diarre i Methalieja. Diarra, starter na prethodna dva meča, dobio je udarac; rok oporavka nijednog nije poznat. Trener je naveo da je tada izostalo 12 igrača. Nastup protiv Hala nije potvrđen.",
+        "source_url": "https://www.safc.com/news/2026/december/30/rlb-s-habib-diarra-update/",
+        "source_published_date": "2026-12-30"
       }
     },
     {

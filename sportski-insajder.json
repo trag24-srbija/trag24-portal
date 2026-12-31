@@ -367,7 +367,7 @@
       "kickoff": "2027-01-02T15:00:00+00:00",
       "title": "Brentford – Palas: različit učinak u poslednjem meču",
       "published_at": "2026-12-30T22:01:59.254Z",
-      "updated_at": "2026-12-31T16:09:54+00:00",
+      "updated_at": "2026-12-31T16:30:52.742Z",
       "statements": [
         {
           "coach": "Thomas Frank",
@@ -395,6 +395,15 @@
         }
       ],
       "information": [
+        {
+          "kind": "injury",
+          "label": "Kadrovske informacije",
+          "subject": "Ismaïla Sarr, Quinten Timber i Ben Chilwell",
+          "summary": "Frank je 31.12. potvrdio da Sarr trenira, ali neće biti u kadru protiv Brentforda; očekuje još jednu do dve nedelje pre povratka. Timber bi mogao na teren za trening 1.1, a Chilwell se očekuje tek za nekoliko nedelja. Startovi nisu potvrđeni.",
+          "source_url": "https://www.cpfc.co.uk/news/first-team/team-news-frank-updates-on-sarr-timber-and-osorio-before-brentford/",
+          "source_published_at": "2026-12-31T15:20:24Z",
+          "evidence_id": "editorial-560723-frank-sarr-timber-20261231-info"
+        },
         {
           "kind": "club",
           "label": "Forma i sastav",
@@ -460,15 +469,15 @@
         "https://www.premierleague.com/en/news/4425344/which-players-are-suspended-or-close-to-a-ban-in-fantasy": "Premier League",
         "https://www.premierleague.com/en/news/4811134/key-talking-points-from-wednesdays-matches/": "Premier League",
         "https://www.theguardian.com/football/2026/dec/30/crystal-palace-bournemouth-premier-league-match-report": "Guardian – Ed Aarons",
-        "https://www.cpfc.co.uk/news/first-team/team-news-frank-updates-on-sarr-timber-and-osorio-before-brentford/": "Crystal Palace FC"
+        "https://www.cpfc.co.uk/news/first-team/team-news-frank-updates-on-sarr-timber-and-osorio-before-brentford/": "Crystal Palace – zvanična konferencija"
       },
       "region": "Svet",
       "social_description": "Brentford je 30.12. pobedio Koventri 3:1 uz povratak golmana Kellehera i start Schadea; Palas je izgubio 0:2 od Bornmuta i završio niz od šest utakmica bez poraza. Oba tima okreću se duelu 2.1; konačne postave nisu potvrđene.",
       "latest_update": {
-        "title": "Crystal Palace bez Kamade zbog suspenzije u gostima kod Brentforda",
-        "summary": "Thomas Frank je potvrdio da će Daichi Kamada propustiti gostovanje Brentfordu zbog suspenzije.",
+        "title": "Brentford – Crystal Palace: dopuna konferencije",
+        "summary": "Frank je 31.12. potvrdio da Sarr trenira, ali neće biti u kadru protiv Brentforda; očekuje još jednu do dve nedelje pre povratka. Timber bi mogao na teren za trening 1.1, a Chilwell se očekuje tek za nekoliko nedelja. Startovi nisu potvrđeni.",
         "source_url": "https://www.cpfc.co.uk/news/first-team/team-news-frank-updates-on-sarr-timber-and-osorio-before-brentford/",
-        "source_published_at": "2026-12-31T15:20:24+00:00"
+        "source_published_at": "2026-12-31T15:20:24Z"
       }
     },
     {
@@ -2409,7 +2418,16 @@
       "kickoff": "2027-01-02T20:00:00+00:00",
       "title": "Tuluz – Anže: domaćin izgubio samo jednom na poslednjih pet domaćih mečeva",
       "published_at": "2026-12-29T20:30:04.596Z",
-      "statements": [],
+      "statements": [
+        {
+          "coach": "Stéphane Gilli",
+          "summary": "Gilli je 31.12. pozdravio dolazak Formosea Mendyja kao pojačanja u odbrani, a Faitout Maouassa još nije potpisao ugovor. Trener je naveo da želi da se novi igrači što pre uklope u ekipu.",
+          "source_url": "https://www.ouest-france.fr/sport/football/angers-sco/une-recrue-deja-sur-le-pont-une-autre-bientot-officialisee-un-milieu-recherche-lavis-de-stephane-gilli-sur-le-mercato-dangers-sco-29c31d52-04f6-11f2-a857-f1736a6d7287",
+          "source_published_at": "2026-12-31T14:37:00Z",
+          "statement_date": "2026-12-31",
+          "evidence_id": "editorial-559589-gilli-press-20261231"
+        }
+      ],
       "information": [
         {
           "kind": "injury",
@@ -2455,16 +2473,17 @@
         "https://angers-sco.fr/formose-mendy-est-noirblanc/": "Angers SCO – zvanično saopštenje",
         "https://www.fclorient.bzh/formose-mendy-prete-au-angers-sco/": "FC Lorient – zvanično saopštenje",
         "https://ligue1.com/fr/articles/l1_article_5704-les-compositions-probables-l1-2026-2027": "Ligue 1 – redakcijska prognoza sastava",
-        "https://www.ouest-france.fr/sport/football/angers-sco/angers-sco-maouassa-et-mendy-a-lentrainement-collectif-plusieurs-defenseurs-absents-a-quatre-jours-du-deplacement-a-toulouse-2084c070-0437-11f2-9efb-48a3d252f214": "Ouest-France – Antoine Raguin"
+        "https://www.ouest-france.fr/sport/football/angers-sco/angers-sco-maouassa-et-mendy-a-lentrainement-collectif-plusieurs-defenseurs-absents-a-quatre-jours-du-deplacement-a-toulouse-2084c070-0437-11f2-9efb-48a3d252f214": "Ouest-France – Antoine Raguin",
+        "https://www.ouest-france.fr/sport/football/angers-sco/une-recrue-deja-sur-le-pont-une-autre-bientot-officialisee-un-milieu-recherche-lavis-de-stephane-gilli-sur-le-mercato-dangers-sco-29c31d52-04f6-11f2-a857-f1736a6d7287": "Ouest-France – Antoine Raguin"
       },
       "region": "Svet",
       "social_description": "U zvaničnoj najavi 15. kola navodi se da je Tuluz na poslednjih pet domaćih ligaških mečeva poražen samo od PSŽ-a. Anže, pretposlednji na tabeli, dolazi posle pobede.",
-      "updated_at": "2026-12-31T04:29:57.336Z",
+      "updated_at": "2026-12-31T16:30:52.742Z",
       "latest_update": {
-        "title": "Tuluz – Anže: tri defanzivca pod znakom pitanja, Mendy trenirao",
-        "summary": "Novinar Antoine Raguin (Ouest-France) izvestio je 30.12. da je Gernigon trenirao odvojeno, dok su Lefort i Biumla bili na terapiji. Njihovi nastupi protiv Tuluza su upitni. Mendy je trenirao sa ekipom, ali registracija i spremnost za nastup još nisu potvrđene.",
-        "source_url": "https://www.ouest-france.fr/sport/football/angers-sco/angers-sco-maouassa-et-mendy-a-lentrainement-collectif-plusieurs-defenseurs-absents-a-quatre-jours-du-deplacement-a-toulouse-2084c070-0437-11f2-9efb-48a3d252f214",
-        "source_published_at": "2026-12-30T11:24:00Z"
+        "title": "Toulouse – Angers SCO: dopuna konferencije",
+        "summary": "Gilli je 31.12. pozdravio dolazak Formosea Mendyja kao pojačanja u odbrani, a Faitout Maouassa još nije potpisao ugovor. Trener je naveo da želi da se novi igrači što pre uklope u ekipu.",
+        "source_url": "https://www.ouest-france.fr/sport/football/angers-sco/une-recrue-deja-sur-le-pont-une-autre-bientot-officialisee-un-milieu-recherche-lavis-de-stephane-gilli-sur-le-mercato-dangers-sco-29c31d52-04f6-11f2-a857-f1736a6d7287",
+        "source_published_at": "2026-12-31T14:37:00Z"
       }
     },
     {
@@ -2476,8 +2495,43 @@
       "kickoff": "2027-01-02T20:00:00+00:00",
       "title": "Lorijen – Okser: domaćin ima najbolju odbranu lige",
       "published_at": "2026-12-29T20:30:04.596Z",
-      "statements": [],
+      "statements": [
+        {
+          "coach": "Alexandre Dujeux",
+          "summary": "Dujeux je 31.12. objasnio da će zbog problema sa petom Baldé obaviti dodatne preglede; prethodni pokušaji povratka nisu uspeli. Ouest-France navodi da će propustiti meč sa Okserom i naredne utakmice.",
+          "source_url": "https://www.ouest-france.fr/sport/football/fc-lorient/fc-lorient-un-attaquant-forfait-pour-plusieurs-semaines-e94e3690-04f4-11f2-9efb-48a3d252f214",
+          "source_published_at": "2026-12-31T12:41:00Z",
+          "statement_date": "2026-12-31",
+          "evidence_id": "editorial-559592-dujeux-balde-20261231"
+        },
+        {
+          "coach": "Will Still",
+          "summary": "Still je 31.12. potvrdio povratak Danoisa i Faivrea u grupu, ali je najavio oprez sa minutažom Danoisa. Diomandé je neizvestan posle delimičnog treninga, dok je kod Namasoa moguća operacija skočnog zgloba.",
+          "source_url": "https://www.ici.fr/bourgogne-franche-comte/yonne-89/auxerre/l-aj-auxerre-pour-le-deplacement-a-lorient-7596051",
+          "source_published_at": "2026-12-31T13:44:00Z",
+          "statement_date": "2026-12-31",
+          "evidence_id": "editorial-559592-still-press-20261231"
+        }
+      ],
       "information": [
+        {
+          "kind": "injury",
+          "label": "Kadrovske informacije",
+          "subject": "Ibrahima Baldé",
+          "summary": "Prema izveštaju direktno sa konferencije Dujeuxa 31.12, Baldé propušta Okser zbog problema sa petom; dalja procena je u toku.",
+          "source_url": "https://www.ouest-france.fr/sport/football/fc-lorient/fc-lorient-un-attaquant-forfait-pour-plusieurs-semaines-e94e3690-04f4-11f2-9efb-48a3d252f214",
+          "source_published_at": "2026-12-31T12:41:00Z",
+          "evidence_id": "editorial-559592-dujeux-balde-20261231-info"
+        },
+        {
+          "kind": "injury",
+          "label": "Kadrovske informacije",
+          "subject": "Sinaly Diomandé, Danny Namaso, Kevin Danois i Romain Faivre",
+          "summary": "Diomandé je 31.12. odradio samo deo treninga posle problema sa zadnjom ložom, Namaso bi mogao na operaciju, Danois ima dva grupna treninga, a Faivre se vratio. Konačna postava za Lorijen nije potvrđena.",
+          "source_url": "https://www.ici.fr/bourgogne-franche-comte/yonne-89/auxerre/l-aj-auxerre-pour-le-deplacement-a-lorient-7596051",
+          "source_published_at": "2026-12-31T13:44:00Z",
+          "evidence_id": "editorial-559592-still-press-20261231-info"
+        },
         {
           "kind": "club",
           "label": "Provereni kontekst pred meč",
@@ -2523,16 +2577,18 @@
         "https://angers-sco.fr/formose-mendy-est-noirblanc/": "Angers SCO – zvanično saopštenje",
         "https://www.ouest-france.fr/sport/football/fc-lorient/fc-lorient-trois-joueurs-absents-a-la-reprise-dont-un-attaquant-forfait-pour-la-reception-dauxerre-et-un-defenseur-sur-le-depart-60be0cde-02af-11f2-a58a-82dd8596aa49": "Ouest-France – Clément Poulet",
         "https://www.ouest-france.fr/sport/football/fc-lorient/fc-lorient-pas-dabsence-majeure-a-lentrainement-des-merlus-a-quatre-jours-de-la-reception-de-laj-auxerre-159df080-037b-11f2-9efb-48a3d252f214": "Ouest-France – izveštaj 29.12.",
-        "https://ligue1.com/fr/articles/l1_article_5704-les-compositions-probables-l1-2026-2027": "Ligue 1 – redakcijska prognoza sastava"
+        "https://ligue1.com/fr/articles/l1_article_5704-les-compositions-probables-l1-2026-2027": "Ligue 1 – redakcijska prognoza sastava",
+        "https://www.ici.fr/bourgogne-franche-comte/yonne-89/auxerre/l-aj-auxerre-pour-le-deplacement-a-lorient-7596051": "ICI Auxerre – Julien Frenoy",
+        "https://www.ouest-france.fr/sport/football/fc-lorient/fc-lorient-un-attaquant-forfait-pour-plusieurs-semaines-e94e3690-04f4-11f2-9efb-48a3d252f214": "Ouest-France – Baptiste Cogné"
       },
       "region": "Svet",
       "social_description": "Prema zvaničnoj najavi lige, Lorijen je primio 11 golova i osam puta sačuvao mrežu u prvih 14 kola. Okser, 16. na tabeli, nema pobedu na sedam uzastopnih susreta i poslednja dva su završena nerešeno.",
-      "updated_at": "2026-12-30T05:29:53.878Z",
+      "updated_at": "2026-12-31T16:30:52.742Z",
       "latest_update": {
-        "title": "Lorijen – Okser: Adjei ponovo trenira, Baldé izostaje",
-        "summary": "Novinar Clément Poulet (Ouest-France) izvestio je 28.12. u 13:00 da su Adjei i Jensen trenirali s ekipom, dok je Baldé izostao i prema izveštaju neće igrati protiv Oksera. Isti novinar je 29.12. potvrdio da nije bilo novih izostanaka na treningu. Početni sastav nije potvrđen.",
-        "source_url": "https://www.ouest-france.fr/sport/football/fc-lorient/fc-lorient-trois-joueurs-absents-a-la-reprise-dont-un-attaquant-forfait-pour-la-reception-dauxerre-et-un-defenseur-sur-le-depart-60be0cde-02af-11f2-a58a-82dd8596aa49",
-        "source_published_at": "2026-12-28T12:00:00Z"
+        "title": "Lorient – Auxerre: dopuna konferencije",
+        "summary": "Diomandé je 31.12. odradio samo deo treninga posle problema sa zadnjom ložom, Namaso bi mogao na operaciju, Danois ima dva grupna treninga, a Faivre se vratio. Konačna postava za Lorijen nije potvrđena.",
+        "source_url": "https://www.ici.fr/bourgogne-franche-comte/yonne-89/auxerre/l-aj-auxerre-pour-le-deplacement-a-lorient-7596051",
+        "source_published_at": "2026-12-31T13:44:00Z"
       }
     },
     {

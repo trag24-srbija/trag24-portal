@@ -9807,7 +9807,7 @@
       },
       "player_context": {
         "version": 1,
-        "checked_at": "2026-12-31T09:31:57.152Z",
+        "checked_at": "2026-12-31T10:01:33.544Z",
         "players": [
           {
             "player": "Mathias Jensen",
@@ -9873,6 +9873,16 @@
             ],
             "assessment": "Gol i asistencija pokazuju doprinos napadu prethodnog meča.",
             "source_url": "https://www.premierleague.com/en/news/4811134/key-talking-points-from-wednesdays-matches/",
+            "source_published_at": "2026-12-30"
+          },
+          {
+            "player": "Jean-Philippe Mateta",
+            "team": "Crystal Palace",
+            "role": "Napadač",
+            "availability": "Prema Guardianu očekuje se još najmanje dve nedelje odsustva; sastav nepotvrđen.",
+            "metrics": [],
+            "assessment": "Dodatna neizvesnost za realizaciju Palasa.",
+            "source_url": "https://www.theguardian.com/football/2026/dec/30/crystal-palace-bournemouth-premier-league-match-report",
             "source_published_at": "2026-12-30"
           }
         ]
@@ -10797,7 +10807,7 @@
       },
       "player_context": {
         "version": 1,
-        "checked_at": "2026-12-31T09:31:57.152Z",
+        "checked_at": "2026-12-31T10:01:33.544Z",
         "players": [
           {
             "player": "Tyrone Mings",
@@ -10866,6 +10876,26 @@
             "availability": "Prema Roseu nema potresa mozga; nastup još nije potvrđen.",
             "metrics": [],
             "assessment": "Dopuna ranije povrede glave; status postave i dalje neizvestan.",
+            "source_url": "https://www.fantasyfootballscout.co.uk/2026/12/31/fpl-notes-hill-injury-boost-tavernier-a-sub-kluivert-still-on-pens",
+            "source_published_at": "2026-12-31"
+          },
+          {
+            "player": "Ben Gannon-Doak",
+            "team": "Bournemouth",
+            "role": "Krilni napadač",
+            "availability": "Prema Fantasy Football Scout u protokolu za potres mozga; sastav za Vilu još nepotvrđen.",
+            "metrics": [],
+            "assessment": "Moguće sužene opcije na krilu.",
+            "source_url": "https://www.fantasyfootballscout.co.uk/2026/12/31/fpl-notes-hill-injury-boost-tavernier-a-sub-kluivert-still-on-pens",
+            "source_published_at": "2026-12-31"
+          },
+          {
+            "player": "Amine Adli",
+            "team": "Bournemouth",
+            "role": "Krilni napadač",
+            "availability": "Prema Fantasy Football Scout izostao protiv Palasa zbog bolesti; novi sastav nepotvrđen.",
+            "metrics": [],
+            "assessment": "Dostupnost ostaje otvorena.",
             "source_url": "https://www.fantasyfootballscout.co.uk/2026/12/31/fpl-notes-hill-injury-boost-tavernier-a-sub-kluivert-still-on-pens",
             "source_published_at": "2026-12-31"
           }
@@ -11012,7 +11042,7 @@
         "generated_at": "2026-12-31T00:00:05.694015+00:00"
       },
       "pre_match_review": {
-        "checked_at": "2026-12-31T09:31:57.152Z",
+        "checked_at": "2026-12-31T10:01:33.544Z",
         "facts": [
           {
             "summary": "Čelsi je 30.12. pobedio 4:0 u Ipsviču; Caicedo dva gola iz prekida, Rogers i rezervista João Pedro po jedan.",
@@ -11038,13 +11068,18 @@
             "summary": "Čelsi je postigao 15 golova u šest decembarskih ligaških susreta; Barnes ima deset ligaških golova do 30.12.",
             "url": "https://www.premierleague.com/en/news/4811134/key-talking-points-from-wednesdays-matches/",
             "published_at": "2026-12-30"
+          },
+          {
+            "summary": "Alonso je 29.12. potvrdio da Palestra odsustvuje nekoliko nedelja; James i Hato još nemaju potvrđen tačan termin povratka.",
+            "url": "https://www.chelseafc.com/en/news/article/xabi-alonso-updates-on-marco-palestra-reece-james-and-jorrel-hato",
+            "published_at": "2026-12-29"
           }
         ],
         "assessment": "Novi obračun obuhvata svih sedam potvrđenih mečeva 30.12. Očekivani golovi 1,80 : 1,35. Poslednjih pet ligaških mečeva: domaćin daje 2,60 i prima 1,20; gost daje 2,00 i prima 1,20. Sastavi i uporedivi napredni pokazatelji za novi meč još nisu potvrđeni; kadrovski kontekst je odvojen, bez proizvoljne brojčane korekcije. Pedro je ponovo pogodio sa klupe i trener je potvrdio da nije osećao problem u kolenu; Welbeck čeka procenu. Nema potvrde starta protiv Njukasla. Dodatna potvrda: Dan Burn potvrđeno suspendovan za 19. i 20. kolo. Brojčani uticaj nije kalibrisan."
       },
       "player_context": {
         "version": 1,
-        "checked_at": "2026-12-31T09:31:57.152Z",
+        "checked_at": "2026-12-31T10:01:33.544Z",
         "players": [
           {
             "player": "Dan Burn",
@@ -11120,6 +11155,57 @@
             "assessment": "Značajan napadački potencijal Njukasla, naročito pri proceni odbrane Čelsija.",
             "source_url": "https://www.premierleague.com/en/news/4811134/key-talking-points-from-wednesdays-matches/",
             "source_published_at": "2026-12-30"
+          },
+          {
+            "player": "Marco Palestra",
+            "team": "Chelsea",
+            "role": "Odbrana",
+            "availability": "Alonso 29.12. potvrdio povredu i višenedeljno odsustvo.",
+            "metrics": [],
+            "assessment": "Kadrovska opcija manje; nije numerički korigovano.",
+            "source_url": "https://www.chelseafc.com/en/news/article/xabi-alonso-updates-on-marco-palestra-reece-james-and-jorrel-hato",
+            "source_published_at": "2026-12-29"
+          },
+          {
+            "player": "Reece James",
+            "team": "Chelsea",
+            "role": "Desni bek",
+            "availability": "Prema Alonsu 29.12. povratak se očekuje u novoj godini bez tačnog datuma.",
+            "metrics": [],
+            "assessment": "Start protiv Njukasla nepotvrđen.",
+            "source_url": "https://www.chelseafc.com/en/news/article/xabi-alonso-updates-on-marco-palestra-reece-james-and-jorrel-hato",
+            "source_published_at": "2026-12-29"
+          },
+          {
+            "player": "Jorrel Hato",
+            "team": "Chelsea",
+            "role": "Odbrana",
+            "availability": "Prema Alonsu 29.12. povratak se očekuje u novoj godini bez tačnog datuma.",
+            "metrics": [],
+            "assessment": "Start protiv Njukasla nepotvrđen.",
+            "source_url": "https://www.chelseafc.com/en/news/article/xabi-alonso-updates-on-marco-palestra-reece-james-and-jorrel-hato",
+            "source_published_at": "2026-12-29"
+          },
+          {
+            "player": "Morgan Rogers",
+            "team": "Chelsea",
+            "role": "Ofanzivni vezni",
+            "availability": "Naredna postava nije potvrđena.",
+            "metrics": [
+              {
+                "label": "Golovi u svim takmičenjima do 29.12.",
+                "value": 7,
+                "denominator": 20
+              },
+              {
+                "label": "Asistencije u svim takmičenjima do 29.12.",
+                "value": 6,
+                "denominator": 20
+              }
+            ],
+            "assessment": "Najveća ligaška minutaža u ekipi do 29.12. i značajan ofanzivni doprinos.",
+            "source_url": "https://www.chelseafc.com/en/news/article/alonso-highlights-rogers-energy-and-commitment",
+            "source_published_at": "2026-12-29"
           }
         ]
       }

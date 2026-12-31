@@ -10148,7 +10148,7 @@
         "generated_at": "2026-12-31T00:00:05.694015+00:00"
       },
       "pre_match_review": {
-        "checked_at": "2026-12-31T07:07:23.641Z",
+        "checked_at": "2026-12-31T08:31:05.914Z",
         "facts": [
           {
             "summary": "Liverpul je zvanično potvrdio Kerkezovu jednokratnu suspenziju za Aston Vilu 30.12. Pošto je meč završen, ponovo ima pravo nastupa protiv Koventrija.",
@@ -10174,13 +10174,18 @@
             "summary": "Zvanična postava 30.12. potvrđuje povratak Barcole posle povrede, Araúja posle suspenzije, Wirtza i Tsimikasa; Van Dijk, Gakpo i Gravenberch nisu bili navedeni u kadru za Vilu.",
             "url": "https://www.liverpoolfc.com/news/team-news-confirmed-liverpool-line-up-v-aston-villa",
             "published_at": "2026-12-30"
+          },
+          {
+            "summary": "Barcola je protiv Aston Vile 30.12. izašao u 69. minutu uz pomoć medicinskog osoblja; Leoni se vratio na teren u nadoknadi. Za Koventri još nema potvrde dostupnosti ili minutaže.",
+            "url": "https://www.theguardian.com/football/live/2026/dec/30/aston-villa-v-liverpool-premier-league-live-score-updates",
+            "published_at": "2026-12-30T21:50:00Z"
           }
         ],
-        "assessment": "Novi obračun obuhvata svih sedam potvrđenih mečeva 30.12. Očekivani golovi 2,31 : 0,83. Poslednjih pet ligaških mečeva: domaćin daje 1,60 i prima 1,40; gost daje 0,80 i prima 3,20. Sastavi i uporedivi napredni pokazatelji za novi meč još nisu potvrđeni; kadrovski kontekst je odvojen, bez proizvoljne brojčane korekcije. Kerkez ponovo ima pravo nastupa posle kazne; start nije potvrđen. Iraolino upozorenje na reakciju posle primljenog gola konkretan je protivargument sigurnoj čistoj mreži, bez validirane korekcije. Pobeda 5:2 delom je ostvarena nakon isključenja protivnika. Ne treba automatski preneti taj učinak na meč sa jedanaestoricom; konačna postava i status povratnika su obavezna provera."
+        "assessment": "Novi obračun obuhvata svih sedam potvrđenih mečeva 30.12. Očekivani golovi 2,31 : 0,83. Poslednjih pet ligaških mečeva: domaćin daje 1,60 i prima 1,40; gost daje 0,80 i prima 3,20. Sastavi i uporedivi napredni pokazatelji za novi meč još nisu potvrđeni; kadrovski kontekst je odvojen, bez proizvoljne brojčane korekcije. Kerkez ponovo ima pravo nastupa posle kazne; start nije potvrđen. Iraolino upozorenje na reakciju posle primljenog gola konkretan je protivargument sigurnoj čistoj mreži, bez validirane korekcije. Pobeda 5:2 delom je ostvarena nakon isključenja protivnika. Ne treba automatski preneti taj učinak na meč sa jedanaestoricom; konačna postava i status povratnika su obavezna provera. Barcola je posle potvrđenog povratka 30.12. napustio teren uz medicinsku pomoć; nije utvrđen njegov status za Koventri. Leoni je ponovo odigrao seniorske minute, ali start i opterećenje nisu potvrđeni. Brojčani model ostaje isti."
       },
       "player_context": {
         "version": 1,
-        "checked_at": "2026-12-31T07:07:23.641Z",
+        "checked_at": "2026-12-31T08:31:05.914Z",
         "players": [
           {
             "player": "Frank Onyeka",
@@ -10221,6 +10226,31 @@
             "team": "Liverpool",
             "source_url": "https://www.liverpoolfc.com/news/team-news-confirmed-liverpool-line-up-v-aston-villa",
             "source_published_at": "2026-12-30"
+          },
+          {
+            "player": "Bradley Barcola",
+            "team": "Liverpool",
+            "role": "Krilni napadač",
+            "availability": "U 69. minutu protiv Vile napustio teren uz pomoć medicinskog osoblja; dijagnoza i nastup 2.1. nisu potvrđeni",
+            "metrics": [
+              {
+                "label": "Minutaža protiv Vile 30.12",
+                "value": 69
+              }
+            ],
+            "source_url": "https://www.theguardian.com/football/live/2026/dec/30/aston-villa-v-liverpool-premier-league-live-score-updates",
+            "source_published_at": "2026-12-30T21:50:00Z",
+            "assessment": "Ovo je naknadni status nakon ranijeg potvrđenog povratka; oprez pri proceni napada, bez proizvoljne korekcije."
+          },
+          {
+            "player": "Giovanni Leoni",
+            "team": "Liverpool",
+            "role": "Štoper",
+            "availability": "Povratak u seniorsku igru krajem utakmice 30.12; start 2.1. nije potvrđen",
+            "metrics": [],
+            "source_url": "https://www.liverpoolfc.com/news/aston-villa-2-5-liverpool-premier-league-match-report",
+            "source_published_at": "2026-12-30",
+            "assessment": "Dodatna odbrambena opcija posle duge pauze; nije potvrđena spremnost za punu minutažu."
           }
         ]
       }

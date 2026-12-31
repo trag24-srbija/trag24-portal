@@ -104,8 +104,24 @@
       "kickoff": "2027-01-02T17:30:00+00:00",
       "title": "Bornmut – Aston Vila: Mings isključen u prethodnom meču",
       "published_at": "2026-12-30T22:31:36.324Z",
-      "updated_at": "2026-12-31T10:01:12.977Z",
+      "updated_at": "2026-12-31T19:29:44.999Z",
       "statements": [
+        {
+          "coach": "Marco Rose",
+          "summary": "U predmeč razgovoru za BBC Radio Solent 31.12. Roze najavljuje dodatni pregled Hila i još nekoliko igrača posle Palasa; Adli se oseća bolje nakon bolesti. Sastav još nije potvrđen.",
+          "source_url": "https://sports.yahoo.com/soccer/articles/rose-fitness-facing-villa-pinto-134942314.html",
+          "source_published_at": "2026-12-31T13:49:00Z",
+          "statement_date": "2026-12-31",
+          "evidence_id": "editorial-560722-rose-bbc-20261231"
+        },
+        {
+          "coach": "Marco Rose",
+          "summary": "Roze je 31.12. pred Aston Vilu potvrdio da je Veljko Milosavljević spreman za nastup nakon dugog oporavka i utakmica za ekipu do 21 godine. Na prethodnom meču bio je na klupi; odluka o startu zavisi od procene Džejmsa Hila.",
+          "source_url": "https://una.rs/sport/fudbal/dobre-vesti-za-bornmut-milosavljevic-se-vraca-posle-povrede",
+          "source_published_at": "2026-12-31T16:00:00Z",
+          "statement_date": "2026-12-31",
+          "evidence_id": "editorial-560722-milosavljevic-20261231"
+        },
         {
           "coach": "Marco Rose",
           "summary": "Rose je posle pobede nad Palasom 30.12. opisao Hillovo stanje nakon povrede, uz napomenu da se igrač već šalio. Nije potvrdio njegovu dostupnost za Aston Vilu; ovo je osvrt na prethodni meč.",
@@ -198,15 +214,17 @@
         "https://www.afcb.co.uk/news/2026/december/30/match-report-v-palace/": "AFC Bournemouth",
         "https://www.theguardian.com/football/2026/dec/30/crystal-palace-bournemouth-premier-league-match-report": "The Guardian – Ed Aarons",
         "https://www.fantasyfootballscout.co.uk/2026/12/31/fpl-notes-hill-injury-boost-tavernier-a-sub-kluivert-still-on-pens": "Fantasy Football Scout",
-        "https://www.premierleague.com/en/news/4811134/key-talking-points-from-wednesdays-matches/": "Premier League"
+        "https://www.premierleague.com/en/news/4811134/key-talking-points-from-wednesdays-matches/": "Premier League",
+        "https://una.rs/sport/fudbal/dobre-vesti-za-bornmut-milosavljevic-se-vraca-posle-povrede": "UNA / Bournemouth Daily Echo",
+        "https://sports.yahoo.com/soccer/articles/rose-fitness-facing-villa-pinto-134942314.html": "BBC Radio Solent"
       },
       "region": "Svet",
       "social_description": "Aston Vila je 30.12. izgubila 2:5 od Liverpula posle prednosti 2:0. Tyrone Mings je dobio direktan crveni karton pre poluvremena; pred meč sa Bornmutom 2.1. proverava se zvanična suspenzija.",
       "latest_update": {
-        "title": "Bournemouth – Aston Villa: neizvesna dostupnost krila",
-        "summary": "Fantasy Football Scout je 31.12. izvestio da je Gannon-Doak propustio Palas zbog protokola za potres mozga, a Adli zbog bolesti. Za duel sa Vilom čeka se nova klupska potvrda; medij očekuje izostanak Gannon-Doaka.",
-        "source_url": "https://www.fantasyfootballscout.co.uk/2026/12/31/fpl-notes-hill-injury-boost-tavernier-a-sub-kluivert-still-on-pens",
-        "source_published_date": "2026-12-31"
+        "title": "Bornmut – Aston Vila: Roze potvrdio spremnost Milosavljevića",
+        "summary": "Roze je 31.12. pred Aston Vilu potvrdio da je Veljko Milosavljević spreman za nastup nakon dugog oporavka i utakmica za ekipu do 21 godine. Na prethodnom meču bio je na klupi; odluka o startu zavisi od procene Džejmsa Hila.",
+        "source_url": "https://una.rs/sport/fudbal/dobre-vesti-za-bornmut-milosavljevic-se-vraca-posle-povrede",
+        "source_published_at": "2026-12-31T16:00:00Z"
       }
     },
     {
@@ -218,9 +236,18 @@
       "kickoff": "2027-01-03T19:45:00+00:00",
       "title": "Bolonja – Juventus: čvrsta odbrana gostiju i bolji učinak Bolonje na strani",
       "published_at": "2026-12-30T22:01:59.254Z",
-      "updated_at": "2026-12-31T02:59:47.089Z",
+      "updated_at": "2026-12-31T19:29:44.999Z",
       "statements": [],
       "information": [
+        {
+          "kind": "club",
+          "label": "Međusobni susreti",
+          "subject": "Bolonja i Juventus",
+          "summary": "Juventus je 31.12. objavio da u poslednjih 28 ligaških duela sa Bolonjom ima 19 pobeda i devet remija, uz gol na 27 utakmica. Istorijski pokazatelj ne dokazuje ishod predstojećeg meča.",
+          "source_url": "https://www.juventus.com/it/news/articoli/serie-a-i-precedenti-di-bologna-juventus-x8757",
+          "source_published_date": "2026-12-31",
+          "evidence_id": "editorial-558477-juventus-h2h-20261231"
+        },
         {
           "kind": "injury",
           "label": "Povratak igrača i oporavak",
@@ -244,15 +271,16 @@
       "sources": {
         "https://en.legaseriea.it/serie-a/news/bologna-vs-juventus-rounds-off-matchday-17": "Lega Serie A",
         "https://www.football-data.org/": "Football data provided by the Football-Data.org API",
-        "https://www.bolognafc.it/orsolini-in-gruppo-8/": "Bologna FC – zvanični trening"
+        "https://www.bolognafc.it/orsolini-in-gruppo-8/": "Bologna FC – zvanični trening",
+        "https://www.juventus.com/it/news/articoli/serie-a-i-precedenti-di-bologna-juventus-x8757": "Juventus – zvanična statistika"
       },
       "region": "Svet",
       "social_description": "Zvanična najava Serije A od 30.12. navodi da Juventus ima osam mečeva bez primljenog gola i dopušta prosečno 9,8 šuteva po utakmici, dok je Bolonja kod kuće osvojila devet od svojih 25 bodova. Nema suspendovanih igrača prema najavi; sastavi nisu potvrđeni.",
       "latest_update": {
-        "title": "Bolonja – Juventus: Orsolini se vratio grupnom treningu",
-        "summary": "Bolonja je 30.12. potvrdila povratak Orsolinija na grupni trening. Alhassane, Enem i Dovbyk radili su po odvojenom programu, a Ferguson je nastavio terapije. Početna postava za Juventus nije potvrđena.",
-        "source_url": "https://www.bolognafc.it/orsolini-in-gruppo-8/",
-        "source_published_at": "2026-12-30T11:39:00Z"
+        "title": "Bolonja – Juventus: istorijski međusobni dueli",
+        "summary": "Juventus je 31.12. objavio da u poslednjih 28 ligaških duela sa Bolonjom ima 19 pobeda i devet remija, uz gol na 27 utakmica. Istorijski pokazatelj ne dokazuje ishod predstojećeg meča.",
+        "source_url": "https://www.juventus.com/it/news/articoli/serie-a-i-precedenti-di-bologna-juventus-x8757",
+        "source_published_at": "2026-12-31"
       }
     },
     {
@@ -735,9 +763,18 @@
       "kickoff": "2027-01-03T19:45:00+00:00",
       "title": "Lans – PSŽ: liga navodi izostanke Kvaratskhelije i Douéa",
       "published_at": "2026-12-30T22:01:59.254Z",
-      "updated_at": "2026-12-30T22:01:59.254Z",
+      "updated_at": "2026-12-31T19:29:44.999Z",
       "statements": [],
       "information": [
+        {
+          "kind": "injury",
+          "label": "Status treninga",
+          "subject": "Désiré Doué, Khvicha Kvaratskhelia",
+          "summary": "So Foot je 30.12. izvestio da se PSG vratio grupnom treningu bez Douéa i Kvaratskhelije, čiji oporavak napreduje. Nema potvrde da će biti u konkurenciji za Lens.",
+          "source_url": "https://www.sofoot.com/breves/le-psg-a-repris-lentrainement-a-quatre-jours-de-son-deplacement-a-lens",
+          "source_published_date": "2026-12-30",
+          "evidence_id": "editorial-559585-psg-reprise-20261230"
+        },
         {
           "kind": "injury",
           "label": "Povrede i izostanci",
@@ -751,15 +788,16 @@
       "analysis": null,
       "sources": {
         "https://ligue1.com/fr/articles/l1_article_5732-mpp-les-infos-de-la-journee-l1": "Ligue 1",
-        "https://www.football-data.org/": "Football data provided by the Football-Data.org API"
+        "https://www.football-data.org/": "Football data provided by the Football-Data.org API",
+        "https://www.sofoot.com/breves/le-psg-a-repris-lentrainement-a-quatre-jours-de-son-deplacement-a-lens": "So Foot"
       },
       "region": "Svet",
       "social_description": "Zvanična najava francuske lige od 27.12. navodi Kvaratskheliju i Douéa među odsutnima PSŽ-a, a Nawrockog i Édouarda kod Lansa. PSŽ ima 11 uzastopnih pobeda, dok je Lans dobio četiri od poslednjih pet mečeva u svim takmičenjima; konačne postave još nisu poznate.",
       "latest_update": {
-        "title": "Lans – PSŽ: liga navodi izostanke Kvaratskhelije i Douéa",
-        "summary": "Zvanična najava francuske lige od 27.12. navodi Kvaratskheliju i Douéa među odsutnima PSŽ-a, a Nawrockog i Édouarda kod Lansa. PSŽ ima 11 uzastopnih pobeda, dok je Lans dobio četiri od poslednjih pet mečeva u svim takmičenjima; konačne postave još nisu poznate.",
-        "source_url": "https://ligue1.com/fr/articles/l1_article_5732-mpp-les-infos-de-la-journee-l1",
-        "source_published_date": "2026-12-27"
+        "title": "Lans – PSŽ: stanje na povratku treningu",
+        "summary": "So Foot je 30.12. izvestio da se PSG vratio grupnom treningu bez Douéa i Kvaratskhelije, čiji oporavak napreduje. Nema potvrde da će biti u konkurenciji za Lens.",
+        "source_url": "https://www.sofoot.com/breves/le-psg-a-repris-lentrainement-a-quatre-jours-de-son-deplacement-a-lens",
+        "source_published_at": "2026-12-30"
       }
     },
     {

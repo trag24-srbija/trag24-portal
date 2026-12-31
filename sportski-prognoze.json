@@ -7209,7 +7209,7 @@
         "generated_at": "2026-12-30T13:02:06.616494+00:00"
       },
       "pre_match_review": {
-        "checked_at": "2026-12-30T13:02:39.958Z",
+        "checked_at": "2026-12-31T04:00:07.159Z",
         "facts": [
           {
             "summary": "RFEF je 23.12. izrekao Comesañi i Agouméu po utakmicu suspenzije zbog opomena, a izveštaji od 30.12. potvrđuju izostanke u ovom duelu.",
@@ -7235,13 +7235,18 @@
             "summary": "Zvanična objava Viljareala 29.12. potvrđuje dogovor o pozajmici Iliasa Akhomacha Valensiji.",
             "url": "https://villarrealcf.es/es/ilias-akhomach-cedido-al-valencia-cf/",
             "published_at": "2026-12-29"
+          },
+          {
+            "summary": "Tomy Gavaldá je 29.12. izvestio da se Veiga vratio grupnom treningu posle povrede kolena, ali još nema medicinsku potvrdu za nastup. Buchanan, Diatta i Saliba i dalje rade odvojeno. AS je takođe izvestio o povratku Veige; sastav za Sevilju nije potvrđen.",
+            "url": "https://www.futbolfantasy.com/laliga/noticias/158665-el-villarreal-mantiene-al-margen-a-buchanan-diatta-y-saliba",
+            "published_at": "2026-12-29T22:50:00Z"
           }
         ],
-        "assessment": "Zvanični ligaški podaci do 21.12; očekivani golovi 1,63 prema 1,43 ukazuju na blisku procenu. Obe ekipe imaju značajne promene u sredini zbog suspenzija. Povratnici Sevilje proširuju opcije, ali konačni sastav i moguć nastup novog krilnog igrača Viljareala nisu potvrđeni. Praznična pauza povećava neizvesnost forme; ne pripisujemo nekalibrisan brojčani uticaj sastavima ili transferima."
+        "assessment": "Zvanični ligaški podaci do 21.12; očekivani golovi 1,63 prema 1,43 ukazuju na blisku procenu. Obe ekipe imaju značajne promene u sredini zbog suspenzija. Povratnici Sevilje proširuju opcije, ali konačni sastav i moguć nastup novog krilnog igrača Viljareala nisu potvrđeni. Praznična pauza povećava neizvesnost forme; ne pripisujemo nekalibrisan brojčani uticaj sastavima ili transferima. Veiga ponovo trenira sa grupom, ali bez potvrđene dozvole za nastup; Buchanan, Diatta i Saliba još nisu u grupi po izveštaju. Potencijalni povratak štopera proširuje izbor u odbrani Viljareala, ne znači potvrđenu postavu. Model ostaje nepromenjen."
       },
       "player_context": {
         "version": 1,
-        "checked_at": "2026-12-30T13:02:39.958Z",
+        "checked_at": "2026-12-31T04:00:07.159Z",
         "players": [
           {
             "player": "Ilyes Hamache",
@@ -7279,6 +7284,46 @@
             "source_url": "https://as.com/futbol/la-vida-sin-agoume-f202612-n/",
             "source_published_at": "2026-12-29T09:21:27Z",
             "assessment": "Izostanak stalnog startera menja sredinu terena; učinak zamene nije kalibrisan."
+          },
+          {
+            "player": "Renato Veiga",
+            "team": "Villarreal",
+            "role": "odbrana",
+            "availability": "grupni trening, medicinska potvrda još nepoznata",
+            "metrics": [],
+            "source_url": "https://www.futbolfantasy.com/laliga/noticias/158665-el-villarreal-mantiene-al-margen-a-buchanan-diatta-y-saliba",
+            "source_published_at": "2026-12-29T22:50:00Z",
+            "assessment": "Potencijalna opcija na poziciji štopera."
+          },
+          {
+            "player": "Tajon Buchanan",
+            "team": "Villarreal",
+            "role": "krilo",
+            "availability": "van grupe 29.12.",
+            "metrics": [],
+            "source_url": "https://www.futbolfantasy.com/laliga/noticias/158665-el-villarreal-mantiene-al-margen-a-buchanan-diatta-y-saliba",
+            "source_published_at": "2026-12-29T22:50:00Z",
+            "assessment": "Manji izbor na boku."
+          },
+          {
+            "player": "Alassane Diatta",
+            "team": "Villarreal",
+            "role": "vezni igrač",
+            "availability": "van grupe 29.12.",
+            "metrics": [],
+            "source_url": "https://www.futbolfantasy.com/laliga/noticias/158665-el-villarreal-mantiene-al-margen-a-buchanan-diatta-y-saliba",
+            "source_published_at": "2026-12-29T22:50:00Z",
+            "assessment": "Oporavak traje."
+          },
+          {
+            "player": "Nathan Saliba",
+            "team": "Villarreal",
+            "role": "vezni igrač",
+            "availability": "van grupe 29.12.",
+            "metrics": [],
+            "source_url": "https://www.futbolfantasy.com/laliga/noticias/158665-el-villarreal-mantiene-al-margen-a-buchanan-diatta-y-saliba",
+            "source_published_at": "2026-12-29T22:50:00Z",
+            "assessment": "Oporavak traje."
           }
         ]
       }

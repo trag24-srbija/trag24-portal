@@ -489,9 +489,18 @@
       "kickoff": "2027-01-02T14:00:00+00:00",
       "title": "Torino – Venecija: domaćin u boljoj formi, gosti četiri putovanja bez gola",
       "published_at": "2026-12-30T19:31:38.135Z",
-      "updated_at": "2026-12-30T19:31:38.135Z",
+      "updated_at": "2026-12-31T00:30:14.674Z",
       "statements": [],
       "information": [
+        {
+          "kind": "suspension",
+          "label": "Potvrđena suspenzija",
+          "subject": "Juan Jesus",
+          "summary": "Venecija je 23.12. zvanično potvrdila suspenziju defanzivca Juan Jesusa za meč protiv Torina. Pregled izostanaka 365Scores, ažuriran 30.12, ponovo navodi tu kaznu. Početni sastav još nije potvrđen.",
+          "source_url": "https://www.365scores.com/it/news/serie-a/infortunati-e-squalificati-17a-giornata-rabiot-calhanoglu-berardi/",
+          "source_published_date": "2026-12-28",
+          "evidence_id": "editorial-558474-juan-jesus-suspension-20261228"
+        },
         {
           "kind": "club",
           "label": "Forma i teren",
@@ -514,7 +523,9 @@
       "analysis": null,
       "sources": {
         "https://www.football-data.org/": "Football data provided by the Football-Data.org API",
-        "https://en.legaseriea.it/serie-a/news/torino-and-venezia-look-to-start-the-year-on-the-right-foot": "Lega Serie A"
+        "https://en.legaseriea.it/serie-a/news/torino-and-venezia-look-to-start-the-year-on-the-right-foot": "Lega Serie A",
+        "https://www.365scores.com/it/news/serie-a/infortunati-e-squalificati-17a-giornata-rabiot-calhanoglu-berardi/": "365Scores (pregled ažuriran 30.12.)",
+        "https://www.veneziafc.it/news/serie-a-2026-27-le-decisioni-del-giudice-sportivo-x9767": "Venezia FC (zvanična odluka 23.12.)"
       },
       "region": "Svet",
       "social_description": "Serija A je 30.12. objavila da je Torino osvojio pet bodova u prethodna tri kola i postigao devet golova na šest uzastopnih domaćih mečeva. Venecija je u sedam gostovanja osvojila jedan bod, a na poslednja četiri nije postigla gol. To je istorijski pokazatelj, ne garancija ishoda.",
@@ -1036,6 +1047,15 @@
       ],
       "information": [
         {
+          "kind": "club",
+          "label": "Forma i realizacija",
+          "subject": "Cagliari i Genoa",
+          "summary": "Prema najavi Serije A od 30.12, Kaljari je u prethodnih pet ligaških kola osvojio jedan bod i postigao jedan gol; Đenova je sve ovosezonske golove postigla preko igrača iz početne postave. To su pokazatelji prethodnog učinka, ne prognoza sastava.",
+          "source_url": "https://www.legaseriea.it/serie-a/news/cagliari-genoa-inaugura-il-2027-della-serie-a-enilive",
+          "source_published_date": "2026-12-30",
+          "evidence_id": "editorial-558473-league-form-20261230"
+        },
+        {
           "kind": "injury",
           "label": "Povrede i izostanci",
           "subject": "Junior Messias",
@@ -1057,11 +1077,12 @@
       "analysis": null,
       "sources": {
         "https://www.football-data.org/": "Football data provided by the Football-Data.org API",
-        "https://www.tuttomercatoweb.com/serie-a/genoa-de-rossi-messias-settimana-lucca-osmajic-monza-2308332": "TuttoMercatoWeb – Pierpaolo Matrone"
+        "https://www.tuttomercatoweb.com/serie-a/genoa-de-rossi-messias-settimana-lucca-osmajic-monza-2308332": "TuttoMercatoWeb – Pierpaolo Matrone",
+        "https://www.legaseriea.it/serie-a/news/cagliari-genoa-inaugura-il-2027-della-serie-a-enilive": "Lega Serie A"
       },
       "region": "Svet",
       "social_description": "Kaljari – Đenova: De Rosi potvrdio izostanak Messiasa i povratak Østigårda. De Rosi je potvrdio da Messias neće biti na raspolaganju nekoliko nedelja; očekuje se nova medicinska procena početkom januara.",
-      "updated_at": "2026-12-30T14:34:26.260Z",
+      "updated_at": "2026-12-31T00:30:14.674Z",
       "latest_update": {
         "title": "Kaljari – Đenova: De Rosi potvrdio izostanak Messiasa i povratak Østigårda",
         "summary": "De Rosi je potvrdio da Messias neće biti na raspolaganju nekoliko nedelja; očekuje se nova medicinska procena početkom januara.",

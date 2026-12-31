@@ -9138,15 +9138,76 @@
         "generated_at": "2026-12-30T22:02:23.781969+00:00"
       },
       "pre_match_review": {
-        "checked_at": "2026-12-30T22:02:47.455Z",
+        "checked_at": "2026-12-31T02:59:57.589Z",
         "facts": [
           {
             "summary": "Serija A 30.12. navodi Juventusovih osam mečeva bez primljenog gola i 9,8 dozvoljenih šuteva po utakmici, Bolonja 25 bodova, od čega 16 na strani; nema suspendovanih igrača prema najavi.",
             "url": "https://en.legaseriea.it/serie-a/news/bologna-vs-juventus-rounds-off-matchday-17",
             "published_at": "2026-12-30"
+          },
+          {
+            "summary": "Bolonja je 30.12. potvrdila povratak Orsolinija na grupni trening. Alhassane, Enem i Dovbyk radili su po odvojenom programu, a Ferguson je nastavio terapije. Početna postava za Juventus nije potvrđena.",
+            "url": "https://www.bolognafc.it/orsolini-in-gruppo-8/",
+            "published_at": "2026-12-30T11:39:00Z"
           }
         ],
-        "assessment": "Procena očekuje 1,39 prema 1,29 gola na rezultatima do 20.12. Bolonja u poslednjih pet daje 1,2 i prima 0,8, Juventus 2,4 i 1; zvanični pokazatelj dozvoljenih šuteva i čiste mreže Juventusa predstavljaju protivargument blagoj prednosti domaćina. Obe ekipe imaju dužu pauzu u ligi, sastavi, kadrovske promene i uporedivi napredni podaci nisu potvrđeni. Brojčani model nije menjan."
+        "assessment": "Procena očekuje 1,39 prema 1,29 gola na rezultatima do 20.12. Bolonja u poslednjih pet daje 1,2 i prima 0,8, Juventus 2,4 i 1; zvanični pokazatelj dozvoljenih šuteva i čiste mreže Juventusa predstavljaju protivargument blagoj prednosti domaćina. Obe ekipe imaju dužu pauzu u ligi, sastavi, kadrovske promene i uporedivi napredni podaci nisu potvrđeni. Brojčani model nije menjan. Orsolinijev povratak grupi povećava napadačke opcije Bolonje, dok Dovbyk i ostala dvojica rade odvojeno, a Ferguson je na terapijama. Njihove minutaže nisu potvrđene; brojčana prognoza nije menjana."
+      },
+      "player_context": {
+        "version": 1,
+        "checked_at": "2026-12-31T02:59:57.589Z",
+        "players": [
+          {
+            "player": "Riccardo Orsolini",
+            "team": "Bologna",
+            "role": "krilo",
+            "availability": "grupni trening 30.12.",
+            "metrics": [],
+            "source_url": "https://www.bolognafc.it/orsolini-in-gruppo-8/",
+            "source_published_at": "2026-12-30T11:39:00Z",
+            "assessment": "Širi izbor u napadu; start nije potvrđen."
+          },
+          {
+            "player": "Artem Dovbyk",
+            "team": "Bologna",
+            "role": "napadač",
+            "availability": "odvojeni program 30.12.",
+            "metrics": [],
+            "source_url": "https://www.bolognafc.it/orsolini-in-gruppo-8/",
+            "source_published_at": "2026-12-30T11:39:00Z",
+            "assessment": "Raspoloživost i minutaža nepoznate."
+          },
+          {
+            "player": "Lewis Ferguson",
+            "team": "Bologna",
+            "role": "vezni igrač",
+            "availability": "terapije 30.12.",
+            "metrics": [],
+            "source_url": "https://www.bolognafc.it/orsolini-in-gruppo-8/",
+            "source_published_at": "2026-12-30T11:39:00Z",
+            "assessment": "Raspoloživost nepoznata."
+          },
+          {
+            "player": "Rahim Alhassane",
+            "team": "Bologna",
+            "role": "odbrana",
+            "availability": "odvojeni program 30.12.",
+            "metrics": [],
+            "source_url": "https://www.bolognafc.it/orsolini-in-gruppo-8/",
+            "source_published_at": "2026-12-30T11:39:00Z",
+            "assessment": "Start nije potvrđen."
+          },
+          {
+            "player": "Jay Enem",
+            "team": "Bologna",
+            "role": "napadač",
+            "availability": "odvojeni program 30.12.",
+            "metrics": [],
+            "source_url": "https://www.bolognafc.it/orsolini-in-gruppo-8/",
+            "source_published_at": "2026-12-30T11:39:00Z",
+            "assessment": "Start nije potvrđen."
+          }
+        ]
       }
     },
     "si-5683014c88f6e5d9": {

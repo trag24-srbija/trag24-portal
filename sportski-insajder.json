@@ -1930,6 +1930,15 @@
       ],
       "information": [
         {
+          "kind": "injury",
+          "label": "Povrede i izostanci",
+          "subject": "Everton",
+          "summary": "Christian Nørgaard je jedini potvrđeni izostanak Evertona zbog operacije Ahilove tetive.",
+          "source_url": "https://www.evertonfc.com/news/2026/december/31/everton-team-news-for-2027-opener-at-leeds/",
+          "source_published_at": "2026-12-31T13:46:00+00:00",
+          "evidence_id": "58be232af8d993ef"
+        },
+        {
           "kind": "lineup_expected",
           "label": "Očekivani sastav",
           "subject": "Leeds United",
@@ -2014,16 +2023,17 @@
         "https://www.sportsmole.co.uk/football/everton/top-four-race/predicted-lineups/farke-to-make-two-changes-how-leeds-could-line-up-vs-everton_612106.html": "Sports Mole",
         "https://www.sportsmole.co.uk/football/leeds-united/relegation-battle/predicted-lineups/grealish-barry-decisions-how-everton-could-line-up-vs-leeds_612105.html": "Sports Mole",
         "https://www.leedsunited.com/en/news/late-calls-to-be-made-admits-daniel-farke-ahead-of-everton-clash": "Leeds United – zvanična konferencija",
-        "https://www.evertonfc.com/news/2026/december/29/everton-make-five-changes-for-visit-of-city/": "Everton FC – zvanični sastav 29.12."
+        "https://www.evertonfc.com/news/2026/december/29/everton-make-five-changes-for-visit-of-city/": "Everton FC – zvanični sastav 29.12.",
+        "https://www.evertonfc.com/news/2026/december/31/everton-team-news-for-2027-opener-at-leeds/": "Everton FC"
       },
       "region": "Svet",
       "social_description": "Lids je 29.12. pobedio Hal 5:0 i prekinuo njegov niz bez domaćeg poraza. Kapiten Ampadu i Okafor vratili su se u startnu postavu tog meča; Gudmundsson i Stach bili su na klupi. To je kontekst za Everton, ne potvrđen sastav za 1. januar.",
-      "updated_at": "2026-12-31T07:29:33.373Z",
+      "updated_at": "2026-12-31T14:10:09+00:00",
       "latest_update": {
-        "title": "Lids – Everton: Farke najavio kasne odluke i kontrolu Stachove minutaže",
-        "summary": "Farke je 30.12. pred Everton rekao da nema novih povreda, ali da će odluke o sastavu doneti kasno zbog kratkog odmora. Oporavak Okafora, Rodona i Gudmundssona zahteva oprez; Stach nije trenirao iz predostrožnosti i minutaža će mu se kontrolisati naredne dve nedelje. Aaronson se i dalje oporavlja od povrede stopala.",
-        "source_url": "https://www.leedsunited.com/en/news/late-calls-to-be-made-admits-daniel-farke-ahead-of-everton-clash",
-        "source_published_date": "2026-12-30"
+        "title": "Najava utakmice Leeds United - Everton sa izjavama trenera i informacijama o povredama",
+        "summary": "Christian Nørgaard je jedini potvrđeni izostanak Evertona zbog operacije Ahilove tetive.",
+        "source_url": "https://www.evertonfc.com/news/2026/december/31/everton-team-news-for-2027-opener-at-leeds/",
+        "source_published_at": "2026-12-31T13:46:00+00:00"
       }
     },
     {
@@ -5405,7 +5415,7 @@
     }
   ],
   "ai_check": {
-    "fingerprint": "dd62ccfb496cf794351b8cf18809156abbba8975fcb1fb69af22686179bde00d",
-    "checked_at": "2026-12-31T12:43:59+00:00"
+    "fingerprint": "b9b116d84c02c5426439b04c23c926e85036d49f5ed5e98e36d4ffe1cdf13bce",
+    "checked_at": "2026-12-31T14:10:09+00:00"
   }
 }

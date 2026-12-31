@@ -81,4 +81,47 @@ class LearningTests(unittest.TestCase):
         self.assertEqual(s["summary"]["official_decisive_hits"],1)
         self.assertEqual(s["summary"]["historical_training_records"],10)
         self.assertEqual(sl.run(arch,reviews,s,dt.datetime(2026,12,28,1,30,tzinfo=sl.UTC)),s)
+class AuditTests(unittest.TestCase):
+    def flow_fixture(self,score,ht,red,first="home"):
+        k=NOW-dt.timedelta(days=1);m=match(k,score)
+        src="https://club.example/report"
+        review={"kickoff":m["kickoff"],"score":score,"factors":["Crveni karton"],"sources":[{"name":"Klub","url":src}]}
+        flow={"kickoff":m["kickoff"],"score":score,"half_time":ht,"first_goal":first,"red_cards":[red],"source_url":src}
+        return m,review,flow
+    def test_distinguish_red_before_and_after_equalizer(self):
+        a,r,f=self.flow_fixture([2,5],[2,1],{"team":"home","minute":40,"phase":"first_half","score_before":[2,0]})
+        b,s,g=self.flow_fixture([2,2],[2,0],{"team":"home","minute":None,"phase":"second_half_added_time","score_before":[2,2]})
+        ar={"matches":{"a":a,"b":b}};re={"matches":{"a":r,"b":s},"match_flow":{"a":f,"b":g}}
+        state=sl.run(ar,re,None,NOW);audit=state["summary"]["diagnostics"]
+        self.assertEqual((audit["flow_n"],audit["red_while_leading"],audit["red_at_draw"],audit["half_time_lead_lost"]),(2,1,1,2))
+        self.assertEqual(state["match_flow_observations"]["a"]["red_cards"][0]["goals_after"],[0,5])
+        self.assertEqual(state["match_flow_observations"]["b"]["red_cards"][0]["goals_after"],[0,0])
+        self.assertEqual(sl.run(ar,re,state,NOW+dt.timedelta(minutes=30)),state)
+    def test_unverified_or_inconsistent_flow_rejected(self):
+        a,r,f=self.flow_fixture([2,5],[2,1],{"team":"home","minute":40,"phase":"first_half","score_before":[2,0]})
+        v=sl.journal_entry("a",a,r,NOW)
+        for change in ({"source_url":"https://unknown.example"},{"score":[3,5]},{"half_time":[6,0]},{"red_cards":[{"team":"home","minute":40,"phase":"first_half","score_before":[2,4]}]}):
+            bad={**f,**change};self.assertIsNone(sl.validated_flow(v,r,bad))
+    def test_selection_uses_strict_chronology_and_preserves_baseline(self):
+        arch={"matches":{str(i):match(NOW-dt.timedelta(days=i+1),[2,1],eg=(1.3,.8)) for i in range(60)}}
+        state=sl.run(arch,{},None,NOW);c=state["candidates"][0];sel=c["selection"]
+        self.assertEqual(sel["train_n"],30);self.assertEqual(sel["holdout_n"],30)
+        self.assertEqual(len(sel["tested"]),5)
+        cutoff=sl.stamp(sel["cutoff"])
+        self.assertEqual(sum(sl.stamp(v["kickoff"])<cutoff for v in state["journal"].values()),30)
+        self.assertFalse(state["summary"]["production_changed"])
+        self.assertEqual(state["trials"],{})
+    def test_no_future_flow_and_no_false_first_goal_credit(self):
+        a,r,f=self.flow_fixture([2,5],[2,1],{"team":"home","minute":40,"phase":"first_half","score_before":[2,0]})
+        a["result_source"]="https://other.example/"
+        state=sl.run({"matches":{"a":a}},{"matches":{"a":r},"match_flow":{"a":f}},None,NOW)
+        self.assertEqual(state["summary"]["diagnostics"]["flow_n"],0)
+    def test_diagnostic_unknown_context_not_negative(self):
+        k=NOW-dt.timedelta(days=1)
+        state=sl.run({"matches":{"a":match(k,[2,1])}}, {}, None, NOW)
+        self.assertEqual(state["summary"]["diagnostics"]["pre_match_coverage"],0)
+        self.assertEqual(state["summary"]["diagnostics"]["pre_match_associations"],{})
+    def test_correction_conserves_unclipped_total(self):
+        self.assertAlmostEqual(sum(sl.correction_rates([2.,1.],[1.,1.],.85)),3.)
+        self.assertEqual(sl.correction_rates([2.,1.],[1.,1.],.85),[1.925,1.075])
 if __name__=="__main__":unittest.main()

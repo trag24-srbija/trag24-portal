@@ -367,8 +367,16 @@
       "kickoff": "2027-01-02T15:00:00+00:00",
       "title": "Brentford – Palas: različit učinak u poslednjem meču",
       "published_at": "2026-12-30T22:01:59.254Z",
-      "updated_at": "2026-12-31T10:01:12.977Z",
+      "updated_at": "2026-12-31T16:09:54+00:00",
       "statements": [
+        {
+          "coach": "Thomas Frank",
+          "summary": "Thomas Frank je potvrdio da će Daichi Kamada propustiti gostovanje Brentfordu zbog suspenzije.",
+          "source_url": "https://www.cpfc.co.uk/news/first-team/team-news-frank-updates-on-sarr-timber-and-osorio-before-brentford/",
+          "statement_at": "2026-12-31T15:20:24+00:00",
+          "source_published_at": "2026-12-31T15:20:24+00:00",
+          "evidence_id": "f120278f371227a4"
+        },
         {
           "coach": "Thomas Frank",
           "summary": "Frank je posle poraza od Bornmuta 30.12. ocenio da Palas nije dostigao nivo iz prethodnih šest utakmica bez poraza. Priznao je da je protivnik zaslužio pobedu, ali smatra da ekipa napreduje; ovo je osvrt na prethodni meč, ne nova konferencija pred Brentford.",
@@ -387,15 +395,6 @@
         }
       ],
       "information": [
-        {
-          "kind": "injury",
-          "label": "Kadrovski status",
-          "subject": "Mathias Jensen, Collins, Hickey, Wilson",
-          "summary": "Andrews je 29.12. potvrdio povredu Jensena pred Koventri; Collins, Hickey i Wilson još su se oporavljali, a Schuster i Henry bili van ekipe. Njihova dostupnost za Palas još nije potvrđena.",
-          "source_url": "https://www.brentfordfc.com/en/news/first-team-coventry-city-v-brentford-team-news-mathias-jensen-injury",
-          "source_published_date": "2026-12-29",
-          "evidence_id": "editorial-si-5683014c88f6e5d9-jensen-20261231"
-        },
         {
           "kind": "club",
           "label": "Forma i sastav",
@@ -440,6 +439,15 @@
           "source_url": "https://www.theguardian.com/football/2026/dec/30/crystal-palace-bournemouth-premier-league-match-report",
           "source_published_date": "2026-12-30",
           "evidence_id": "editorial-20261231-mateta-expected"
+        },
+        {
+          "kind": "injury",
+          "label": "Kadrovski status",
+          "subject": "Mathias Jensen, Collins, Hickey, Wilson",
+          "summary": "Andrews je 29.12. potvrdio povredu Jensena pred Koventri; Collins, Hickey i Wilson još su se oporavljali, a Schuster i Henry bili van ekipe. Njihova dostupnost za Palas još nije potvrđena.",
+          "source_url": "https://www.brentfordfc.com/en/news/first-team-coventry-city-v-brentford-team-news-mathias-jensen-injury",
+          "source_published_date": "2026-12-29",
+          "evidence_id": "editorial-si-5683014c88f6e5d9-jensen-20261231"
         }
       ],
       "analysis": null,
@@ -451,15 +459,16 @@
         "https://www.brentfordfc.com/en/news/first-team-coventry-city-v-brentford-team-news-mathias-jensen-injury": "Brentford FC – zvanični izveštaj",
         "https://www.premierleague.com/en/news/4425344/which-players-are-suspended-or-close-to-a-ban-in-fantasy": "Premier League",
         "https://www.premierleague.com/en/news/4811134/key-talking-points-from-wednesdays-matches/": "Premier League",
-        "https://www.theguardian.com/football/2026/dec/30/crystal-palace-bournemouth-premier-league-match-report": "Guardian – Ed Aarons"
+        "https://www.theguardian.com/football/2026/dec/30/crystal-palace-bournemouth-premier-league-match-report": "Guardian – Ed Aarons",
+        "https://www.cpfc.co.uk/news/first-team/team-news-frank-updates-on-sarr-timber-and-osorio-before-brentford/": "Crystal Palace FC"
       },
       "region": "Svet",
       "social_description": "Brentford je 30.12. pobedio Koventri 3:1 uz povratak golmana Kellehera i start Schadea; Palas je izgubio 0:2 od Bornmuta i završio niz od šest utakmica bez poraza. Oba tima okreću se duelu 2.1; konačne postave nisu potvrđene.",
       "latest_update": {
-        "title": "Brentford – Crystal Palace: povreda napadača",
-        "summary": "Ed Aarons je 30.12. izvestio da se očekuje još najmanje dve nedelje Matetinog odsustva zbog povrede zadnje lože. Dostupnost za Brentford nije zvanično potvrđena.",
-        "source_url": "https://www.theguardian.com/football/2026/dec/30/crystal-palace-bournemouth-premier-league-match-report",
-        "source_published_date": "2026-12-30"
+        "title": "Crystal Palace bez Kamade zbog suspenzije u gostima kod Brentforda",
+        "summary": "Thomas Frank je potvrdio da će Daichi Kamada propustiti gostovanje Brentfordu zbog suspenzije.",
+        "source_url": "https://www.cpfc.co.uk/news/first-team/team-news-frank-updates-on-sarr-timber-and-osorio-before-brentford/",
+        "source_published_at": "2026-12-31T15:20:24+00:00"
       }
     },
     {
@@ -1971,6 +1980,14 @@
           "evidence_id": "051446f90744f3a7"
         },
         {
+          "coach": "David Moyes",
+          "summary": "David Moyes potvrdio da je Harrison Armstrong spreman za gostovanje kod Leedsa na početku 2027.",
+          "source_url": "https://www.evertonfc.com/news/2026/december/31/everton-team-news-for-2027-opener-at-leeds/",
+          "statement_at": "2026-12-31T13:46:00+00:00",
+          "source_published_at": "2026-12-31T13:46:00+00:00",
+          "evidence_id": "068dccd22d2838d4"
+        },
+        {
           "coach": "Daniel Farke",
           "summary": "Farke je 30.12. pred Everton rekao da nema novih povreda, ali da će odluke o sastavu doneti kasno zbog kratkog odmora. Oporavak Okafora, Rodona i Gudmundssona zahteva oprez; Stach nije trenirao iz predostrožnosti i minutaža će mu se kontrolisati naredne dve nedelje. Aaronson se i dalje oporavlja od povrede stopala.",
           "source_url": "https://www.leedsunited.com/en/news/late-calls-to-be-made-admits-daniel-farke-ahead-of-everton-clash",
@@ -2004,6 +2021,15 @@
           "source_url": "https://www.evertonfc.com/news/2026/december/31/everton-team-news-for-2027-opener-at-leeds/",
           "source_published_at": "2026-12-31T13:46:00+00:00",
           "evidence_id": "58be232af8d993ef"
+        },
+        {
+          "kind": "injury",
+          "label": "Povrede i izostanci",
+          "subject": "Everton",
+          "summary": "Christian Nørgaard je jedini izostanak u Evertonu zbog operacije Ahilove tetive.",
+          "source_url": "https://www.evertonfc.com/news/2026/december/31/everton-team-news-for-2027-opener-at-leeds/",
+          "source_published_at": "2026-12-31T13:46:00+00:00",
+          "evidence_id": "f310c0f7df2f1c63"
         },
         {
           "kind": "lineup_expected",
@@ -5571,7 +5597,7 @@
     }
   ],
   "ai_check": {
-    "fingerprint": "4c1a6a79d26b871d743cfc67fcf99694288b0d24840569744c8a4cf099ea8c7c",
-    "checked_at": "2026-12-31T15:09:33+00:00"
+    "fingerprint": "5cb70ef8eab8a82e96b76c973186e5586334dc7ffdadc1c3151916c8a70bfc1f",
+    "checked_at": "2026-12-31T16:09:54+00:00"
   }
 }

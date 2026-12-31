@@ -6275,7 +6275,7 @@
         "generated_at": "2026-12-31T00:00:05.694015+00:00"
       },
       "pre_match_review": {
-        "checked_at": "2026-12-31T07:07:23.641Z",
+        "checked_at": "2026-12-31T07:30:33.332Z",
         "facts": [
           {
             "summary": "Santos je prema izveštaju Mattu Lawu dobio peti žuti karton protiv Sanderlenda 30.12. Zvanična lista lige pre meča navodi četiri; po pravilu pet kartona u prvih 19 kola znači zabranu narednog ligaškog nastupa.",
@@ -6308,7 +6308,7 @@
             "published_at": "2026-12-30"
           }
         ],
-        "assessment": "Brajton je 29.12. remizirao 1:1 sa Totenhemom uz Boscaglijevu povredu, a Junajted 30.12. savladao Sanderlend 2:0. Pochettino je potvrdio višenedeljni izostanak Mounta; izveštaji potvrđuju peti Santosov žuti karton i suspenziju prema pravilima lige. Hürzeler je ukazao na pad energije u drugom poluvremenu. Statistički presek je osvežen kroz 30.12; konačne postave i uporedive napredne statistike još nisu potvrđene. Bez nevalidirane brojčane korekcije. Novi obračun obuhvata svih sedam potvrđenih mečeva 30.12. Očekivani golovi 2,26 : 0,85. Poslednjih pet ligaških mečeva: domaćin daje 2,20 i prima 0,40; gost daje 2,00 i prima 1,20. Santosova suspenzija podržana je izveštajem sa utakmice i pravilima lige; manje opcija u veznom redu Junajteda uz Mountovu povredu. Dve uzastopne pobede Junajteda 2:0 i Rashfordova realizacija su protivargument velikoj prednosti Brajtona; sastavi nisu potvrđeni. Povratak Boscaglija bi pomogao odbrani, ali Junajted je dobio poslednje dva međusobna ligaška duela prema ligi, i ima dve uzastopne pobede. Prednost Brajtona ostaje statistička procena, ne garancija."
+        "assessment": "Brajton je 29.12. remizirao 1:1 sa Totenhemom uz Boscaglijevu povredu, a Junajted 30.12. savladao Sanderlend 2:0. Pochettino je potvrdio višenedeljni izostanak Mounta; izveštaji potvrđuju peti Santosov žuti karton i suspenziju prema pravilima lige. Hürzeler je ukazao na pad energije u drugom poluvremenu. Statistički presek je osvežen kroz 30.12; konačne postave i uporedive napredne statistike još nisu potvrđene. Bez nevalidirane brojčane korekcije. Novi obračun obuhvata svih sedam potvrđenih mečeva 30.12. Očekivani golovi 2,26 : 0,85. Poslednjih pet ligaških mečeva: domaćin daje 2,20 i prima 0,40; gost daje 2,00 i prima 1,20. Santosova suspenzija podržana je izveštajem sa utakmice i pravilima lige; manje opcija u veznom redu Junajteda uz Mountovu povredu. Dve uzastopne pobede Junajteda 2:0 i Rashfordova realizacija su protivargument velikoj prednosti Brajtona; sastavi nisu potvrđeni. Povratak Boscaglija bi pomogao odbrani, ali Junajted je dobio poslednje dva međusobna ligaška duela prema ligi, i ima dve uzastopne pobede. Prednost Brajtona ostaje statistička procena, ne garancija. Dunk i dalje izostaje, a za Mitomin povratak je prerano prema izveštaju sa Hürzelerove konferencije 30.12; Boscaglijev povratak je mešovit signal za sastav."
       },
       "player_context": {
         "version": 1,
@@ -6368,9 +6368,29 @@
             "team": "Brighton Hove",
             "source_url": "https://www.rotowire.com/soccer/headlines/olivier-boscagli-injury-available-against-manchester-united-555740",
             "source_published_at": "2026-12-30"
+          },
+          {
+            "player": "Lewis Dunk",
+            "team": "Brighton Hove",
+            "role": "Štoper",
+            "availability": "Prema trenerovoj izjavi još odsutan; očekuje se u januaru",
+            "metrics": [],
+            "source_url": "https://roundtable.io/sports/soccer/premier-league/brighton-and-hove-albion/news/brighton-team-news-confirmed-fabian-huzeler-handed-boost-in-defence",
+            "source_published_at": "2026-12-30",
+            "assessment": "Nedostaje iskusni defanzivac; tačan brojčani uticaj nije validiran."
+          },
+          {
+            "player": "Kaoru Mitoma",
+            "team": "Brighton Hove",
+            "role": "Krilo",
+            "availability": "U oporavku; prema treneru prerano za povratak u sastav",
+            "metrics": [],
+            "source_url": "https://roundtable.io/sports/soccer/premier-league/brighton-and-hove-albion/news/brighton-team-news-confirmed-fabian-huzeler-handed-boost-in-defence",
+            "source_published_at": "2026-12-30",
+            "assessment": "Ograničen izbor na krilu; nastup se ne smatra potvrđenim."
           }
         ],
-        "checked_at": "2026-12-31T07:07:23.641Z"
+        "checked_at": "2026-12-31T07:30:33.332Z"
       }
     },
     "si-a6af212f42fa44af": {
@@ -10786,7 +10806,7 @@
   "fixture_schedule": {
     "version": 1,
     "source": "Football data provided by the Football-Data.org API",
-    "generated_at": "2026-12-31T05:29:39.398979+00:00",
+    "generated_at": "2026-12-31T07:30:16.376418+00:00",
     "fixtures": [
       {
         "id": 560724,

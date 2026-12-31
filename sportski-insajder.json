@@ -47,6 +47,15 @@
           "source_url": "https://www.chelseafc.com/en/news/article/match-report-ipswich-town-0-4-chelsea",
           "source_published_date": "2026-12-30",
           "evidence_id": "editorial-560725-verified-20261230-1"
+        },
+        {
+          "kind": "injury",
+          "label": "Kadrovski status",
+          "subject": "Emersonn, Exequiel Palacios i Darnell Furlong",
+          "summary": "Aluko je 29.12. potvrdio da se Emersonn vratio punom treningu pre Čelsija, dok Palacios i Furlong još nisu bili spremni. Status i sastav za Arsenal nisu potvrđeni.",
+          "source_url": "https://www.itfc.co.uk/news/2026/december/29/Early-Ipswich-Town-team-news-Chelsea-Premier-League/",
+          "source_published_date": "2026-12-29",
+          "evidence_id": "editorial-20261231-ipswich-emersonn"
         }
       ],
       "analysis": null,
@@ -55,7 +64,8 @@
         "https://www.chelseafc.com/en/news/article/match-report-ipswich-town-0-4-chelsea": "Chelsea FC",
         "https://www.football-data.org/": "Football data provided by the Football-Data.org API",
         "https://www.reuters.com/sports/soccer/no-clean-sheet-again-arsenal-keeper-raya-has-hand-winner-fulham-2026-12-30/": "Reuters",
-        "https://en.as.com/soccer/why-is-bukayo-saka-not-playing-today-for-arsenal-vs-fulham-in-the-premier-league-f202612-n/": "AS – Roddy Cons"
+        "https://en.as.com/soccer/why-is-bukayo-saka-not-playing-today-for-arsenal-vs-fulham-in-the-premier-league-f202612-n/": "AS – Roddy Cons",
+        "https://www.itfc.co.uk/news/2026/december/29/Early-Ipswich-Town-team-news-Chelsea-Premier-League/": "Ipswich Town"
       },
       "region": "Svet",
       "social_description": "Arsenal je 30.12. preokrenuo protiv Fulama i pobedio 2:1, dok je Ipsvič izgubio 0:4 od Čelsija. Ipsvič je primio dva gola posle prekida; početne postave za meč 2.1. još nisu potvrđene.",
@@ -75,8 +85,17 @@
       "kickoff": "2027-01-02T17:30:00+00:00",
       "title": "Bornmut – Aston Vila: Mings isključen u prethodnom meču",
       "published_at": "2026-12-30T22:31:36.324Z",
-      "updated_at": "2026-12-31T00:01:26.355Z",
-      "statements": [],
+      "updated_at": "2026-12-31T09:00:54.712Z",
+      "statements": [
+        {
+          "coach": "Marco Rose",
+          "summary": "Rose je posle pobede nad Palasom 30.12. opisao Hillovo stanje nakon povrede, uz napomenu da se igrač već šalio. Nije potvrdio njegovu dostupnost za Aston Vilu; ovo je osvrt na prethodni meč.",
+          "source_url": "https://www.theguardian.com/football/2026/dec/30/crystal-palace-bournemouth-premier-league-match-report",
+          "source_published_date": "2026-12-30",
+          "statement_date": "2026-12-30",
+          "evidence_id": "editorial-20261231-rose-hill"
+        }
+      ],
       "information": [
         {
           "kind": "suspension",
@@ -104,6 +123,24 @@
           "source_url": "https://www.avfc.co.uk/news/2026/december/30/report-aston-villa-liverpool-premier-league/",
           "source_published_date": "2026-12-30",
           "evidence_id": "editorial-560722-verified-20261230-0"
+        },
+        {
+          "kind": "suspension",
+          "label": "Zvanično potvrđene suspenzije",
+          "subject": "Tyrone Mings i Ryan Christie",
+          "summary": "Premijer liga je 30.12. potvrdila da je Mings suspendovan za 19. i 20. kolo, a Christie za 19. kolo. Obojica propuštaju duel Bornmuta i Vile.",
+          "source_url": "https://www.premierleague.com/en/news/4425344/which-players-are-suspended-or-close-to-a-ban-in-fantasy",
+          "source_published_date": "2026-12-30",
+          "evidence_id": "editorial-20261231-bou-avl-suspensions"
+        },
+        {
+          "kind": "injury",
+          "label": "Povreda odbrambenog igrača",
+          "subject": "James Hill",
+          "summary": "Bornmut je 30.12. potvrdio da je Hill napustio duel sa Palasom neposredno pred poluvreme nakon povrede glave; zamenio ga je Diakité. Nastup protiv Aston Vile nije potvrđen.",
+          "source_url": "https://www.afcb.co.uk/news/2026/december/30/match-report-v-palace/",
+          "source_published_date": "2026-12-30",
+          "evidence_id": "editorial-20261231-hill-head"
         }
       ],
       "analysis": null,
@@ -111,14 +148,16 @@
         "https://www.avfc.co.uk/news/2026/december/30/report-aston-villa-liverpool-premier-league/": "Aston Villa",
         "https://www.football-data.org/": "Football data provided by the Football-Data.org API",
         "https://www.avfc.co.uk/news/2026/december/30/prematch-closing-the-year-against-the-reds-at-villa-park/": "Aston Villa – zvanična najava",
-        "https://www.premierleague.com/en/news/4425344/which-players-are-suspended-or-close-to-a-ban-in-fantasy": "Premier League – zvanična pravila i lista suspenzija"
+        "https://www.premierleague.com/en/news/4425344/which-players-are-suspended-or-close-to-a-ban-in-fantasy": "Premier League",
+        "https://www.afcb.co.uk/news/2026/december/30/match-report-v-palace/": "AFC Bournemouth",
+        "https://www.theguardian.com/football/2026/dec/30/crystal-palace-bournemouth-premier-league-match-report": "The Guardian – Ed Aarons"
       },
       "region": "Svet",
       "social_description": "Aston Vila je 30.12. izgubila 2:5 od Liverpula posle prednosti 2:0. Tyrone Mings je dobio direktan crveni karton pre poluvremena; pred meč sa Bornmutom 2.1. proverava se zvanična suspenzija.",
       "latest_update": {
-        "title": "Bornmut – Aston Vila: Gomes i Truffert odslužili suspenzije",
-        "summary": "Aston Vila je 30.12. potvrdila da Gomes protiv Liverpula odslužuje poslednju od dve utakmice kazne; protiv Bornmuta ponovo ima pravo nastupa. Start nije potvrđen. Zvanična lista Premijer lige 30.12. navodi suspenziju za 18. kolo, odsluženu protiv Palasa. Truffert ponovo ima pravo nastupa protiv Vile; početna postava tek treba da bude potvrđena.",
-        "source_url": "https://www.avfc.co.uk/news/2026/december/30/prematch-closing-the-year-against-the-reds-at-villa-park/",
+        "title": "Bournemouth – Aston Villa: povreda odbrambenog igrača",
+        "summary": "Bornmut je 30.12. potvrdio da je Hill napustio duel sa Palasom neposredno pred poluvreme nakon povrede glave; zamenio ga je Diakité. Nastup protiv Aston Vile nije potvrđen.",
+        "source_url": "https://www.afcb.co.uk/news/2026/december/30/match-report-v-palace/",
         "source_published_date": "2026-12-30"
       }
     },
@@ -177,7 +216,7 @@
       "kickoff": "2027-01-03T14:00:00+00:00",
       "title": "Čelsi – Njukasl: Burn dobio direktan crveni karton",
       "published_at": "2026-12-30T22:01:59.254Z",
-      "updated_at": "2026-12-31T01:31:10.519Z",
+      "updated_at": "2026-12-31T09:00:54.712Z",
       "statements": [
         {
           "coach": "Xabi Alonso",
@@ -215,23 +254,32 @@
           "source_url": "https://www.chelseafc.com/en/news/article/match-report-ipswich-town-0-4-chelsea",
           "source_published_date": "2026-12-30",
           "evidence_id": "editorial-560728-chelsea-four-20261230"
+        },
+        {
+          "kind": "suspension",
+          "label": "Zvanično potvrđena suspenzija",
+          "subject": "Dan Burn",
+          "summary": "Premijer liga je 30.12. potvrdila da Burn propušta 19. i 20. kolo nakon direktnog crvenog kartona, uključujući duel sa Čelsijem.",
+          "source_url": "https://www.premierleague.com/en/news/4425344/which-players-are-suspended-or-close-to-a-ban-in-fantasy",
+          "source_published_date": "2026-12-30",
+          "evidence_id": "editorial-20261231-burn-ban"
         }
       ],
       "analysis": null,
       "sources": {
         "https://www.newcastleunited.com/en/news/nottingham-forest-h-report-26-27": "Newcastle United",
         "https://www.football-data.org/": "Football data provided by the Football-Data.org API",
-        "https://www.premierleague.com/en/news/4425344/which-players-are-suspended-or-close-to-a-ban-in-fantasy": "Premier League – disciplinska pravila",
+        "https://www.premierleague.com/en/news/4425344/which-players-are-suspended-or-close-to-a-ban-in-fantasy": "Premier League",
         "https://www.chelseafc.com/en/news/article/match-report-ipswich-town-0-4-chelsea": "Chelsea FC",
         "https://www.chelseafc.com/en/news/article/alonso-provides-latest-on-joao-pedro-estevao-and-welbeck-after-ipswich": "Chelsea FC"
       },
       "region": "Svet",
       "social_description": "Kapiten Njukasla Dan Burn isključen je u nadoknadi u remiju 2:2 sa Forestom 30.12; klub potvrđuje da je VAR promenio žuti u direktni crveni karton. Pre gostovanja Čelsiju 3.1. treba proveriti zvaničnu suspenziju i odbrambenu postavu.",
       "latest_update": {
-        "title": "Čelsi – Njukasl: Alonso potvrdio da je Pedro bio dobro, Welbeck na proceni",
-        "summary": "Alonso je posle meča sa Ipsvičem 30.12. potvrdio da João Pedro nije osećao problem u kolenu, a klupa je bila mera opreza posle duže pauze. Welbeck ima manju povredu i čeka procenu na treningu, dok je Estêvão izostavljen iz taktičkih razloga; konkurencija za Njukasl još nije utvrđena.",
-        "source_url": "https://www.chelseafc.com/en/news/article/alonso-provides-latest-on-joao-pedro-estevao-and-welbeck-after-ipswich",
-        "source_published_at": "2026-12-30"
+        "title": "Chelsea – Newcastle: zvanično potvrđena suspenzija",
+        "summary": "Premijer liga je 30.12. potvrdila da Burn propušta 19. i 20. kolo nakon direktnog crvenog kartona, uključujući duel sa Čelsijem.",
+        "source_url": "https://www.premierleague.com/en/news/4425344/which-players-are-suspended-or-close-to-a-ban-in-fantasy",
+        "source_published_date": "2026-12-30"
       }
     },
     {
@@ -243,7 +291,7 @@
       "kickoff": "2027-01-02T15:00:00+00:00",
       "title": "Brentford – Palas: različit učinak u poslednjem meču",
       "published_at": "2026-12-30T22:01:59.254Z",
-      "updated_at": "2026-12-31T07:29:33.373Z",
+      "updated_at": "2026-12-31T09:00:54.712Z",
       "statements": [
         {
           "coach": "Thomas Frank",
@@ -289,6 +337,15 @@
           "source_url": "https://www.cpfc.co.uk/news/match-reports/report-palace-v-bournemouth/",
           "source_published_date": "2026-12-30",
           "evidence_id": "editorial-560723-verified-20261230-1"
+        },
+        {
+          "kind": "suspension",
+          "label": "Zvanično potvrđena suspenzija",
+          "subject": "Daichi Kamada",
+          "summary": "Premijer liga je 30.12. potvrdila da je Kamada suspendovan za 19. kolo, odnosno duel sa Brentfordom. Bio je starter protiv Bornmuta.",
+          "source_url": "https://www.premierleague.com/en/news/4425344/which-players-are-suspended-or-close-to-a-ban-in-fantasy",
+          "source_published_date": "2026-12-30",
+          "evidence_id": "editorial-20261231-kamada-ban"
         }
       ],
       "analysis": null,
@@ -297,15 +354,16 @@
         "https://www.cpfc.co.uk/news/match-reports/report-palace-v-bournemouth/": "Crystal Palace",
         "https://www.football-data.org/": "Football data provided by the Football-Data.org API",
         "https://www.cpfc.co.uk/news/first-team/frank-we-are-still-on-the-right-trajectory/": "Crystal Palace FC",
-        "https://www.brentfordfc.com/en/news/first-team-coventry-city-v-brentford-team-news-mathias-jensen-injury": "Brentford FC – zvanični izveštaj"
+        "https://www.brentfordfc.com/en/news/first-team-coventry-city-v-brentford-team-news-mathias-jensen-injury": "Brentford FC – zvanični izveštaj",
+        "https://www.premierleague.com/en/news/4425344/which-players-are-suspended-or-close-to-a-ban-in-fantasy": "Premier League"
       },
       "region": "Svet",
       "social_description": "Brentford je 30.12. pobedio Koventri 3:1 uz povratak golmana Kellehera i start Schadea; Palas je izgubio 0:2 od Bornmuta i završio niz od šest utakmica bez poraza. Oba tima okreću se duelu 2.1; konačne postave nisu potvrđene.",
       "latest_update": {
-        "title": "Brentford – Palas: Frank ocenio pad učinka posle serije bez poraza",
-        "summary": "Frank je posle poraza od Bornmuta 30.12. ocenio da Palas nije dostigao nivo iz prethodnih šest utakmica bez poraza. Priznao je da je protivnik zaslužio pobedu, ali smatra da ekipa napreduje; ovo je osvrt na prethodni meč, ne nova konferencija pred Brentford.",
-        "source_url": "https://www.cpfc.co.uk/news/first-team/frank-we-are-still-on-the-right-trajectory/",
-        "source_published_at": "2026-12-30T22:28:41.126Z"
+        "title": "Brentford – Crystal Palace: zvanično potvrđena suspenzija",
+        "summary": "Premijer liga je 30.12. potvrdila da je Kamada suspendovan za 19. kolo, odnosno duel sa Brentfordom. Bio je starter protiv Bornmuta.",
+        "source_url": "https://www.premierleague.com/en/news/4425344/which-players-are-suspended-or-close-to-a-ban-in-fantasy",
+        "source_published_date": "2026-12-30"
       }
     },
     {
@@ -373,7 +431,7 @@
       "kickoff": "2027-01-02T15:00:00+00:00",
       "title": "Liverpul – Koventri: Onyeka isključen u prethodnom meču",
       "published_at": "2026-12-30T22:01:59.254Z",
-      "updated_at": "2026-12-31T07:29:33.373Z",
+      "updated_at": "2026-12-31T09:00:54.712Z",
       "statements": [
         {
           "coach": "Andoni Iraola",
@@ -438,13 +496,22 @@
           "source_url": "https://www.liverpoolfc.com/news/aston-villa-2-5-liverpool-premier-league-match-report",
           "source_published_date": "2026-12-30",
           "evidence_id": "editorial-si-0b25f817da4d9954-leoni-20261230-return"
+        },
+        {
+          "kind": "suspension",
+          "label": "Zvanično potvrđena suspenzija",
+          "subject": "Frank Onyeka",
+          "summary": "Premijer liga je 30.12. potvrdila da je Onyeka suspendovan za 19. kolo i propušta duel Koventrija sa Liverpulom.",
+          "source_url": "https://www.premierleague.com/en/news/4425344/which-players-are-suspended-or-close-to-a-ban-in-fantasy",
+          "source_published_date": "2026-12-30",
+          "evidence_id": "editorial-20261231-onyeka-ban"
         }
       ],
       "analysis": null,
       "sources": {
         "https://www.brentfordfc.com/en/news/match-reports-coventry-city-1-brentford-3-premier-league-30-12-2026": "Brentford FC",
         "https://www.football-data.org/": "Football data provided by the Football-Data.org API",
-        "https://www.premierleague.com/en/news/4425344/which-players-are-suspended-or-close-to-a-ban-in-fantasy": "Premier League – zvanična pravila i lista suspenzija",
+        "https://www.premierleague.com/en/news/4425344/which-players-are-suspended-or-close-to-a-ban-in-fantasy": "Premier League",
         "https://www.liverpoolfc.com/news/aston-villa-2-5-liverpool-premier-league-match-report": "Liverpool FC",
         "https://www.liverpoolfc.com/news/milos-kerkez-suspended-for-aston-villa-v-liverpool": "Liverpool FC – zvanična potvrda",
         "https://stadion-edge.liverpoolfc.com/news/andoni-iraola-press-conference-aston-villa-2-5-liverpool-premier-league": "Liverpool FC",
@@ -454,10 +521,10 @@
       "region": "Svet",
       "social_description": "Koventri je 30.12. izgubio 1:3 od Brentforda; Frank Onyeka je dobio drugi žuti karton. To znači rizik suspenzije za naredni meč sa Liverpulom 2.1, uz proveru zvanične disciplinske liste.",
       "latest_update": {
-        "title": "Liverpul – Koventri: Iraola upozorio na gubitak stabilnosti nakon primljenog gola",
-        "summary": "Iraola je posle pobede nad Aston Vilom 30.12. upozorio da Liverpul dva meča zaredom gubi stabilnost odmah nakon primljenog gola. Pohvalio je Chiesu i Koumasa zbog doprinosa sa klupe. Ovo je osvrt na prethodni meč, ne nova konferencija pred Koventri.",
-        "source_url": "https://stadion-edge.liverpoolfc.com/news/andoni-iraola-press-conference-aston-villa-2-5-liverpool-premier-league",
-        "source_published_at": "2026-12-30T23:38:00Z"
+        "title": "Liverpool – Coventry City: zvanično potvrđena suspenzija",
+        "summary": "Premijer liga je 30.12. potvrdila da je Onyeka suspendovan za 19. kolo i propušta duel Koventrija sa Liverpulom.",
+        "source_url": "https://www.premierleague.com/en/news/4425344/which-players-are-suspended-or-close-to-a-ban-in-fantasy",
+        "source_published_date": "2026-12-30"
       }
     },
     {

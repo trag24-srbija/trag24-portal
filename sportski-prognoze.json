@@ -9475,7 +9475,7 @@
         "generated_at": "2026-12-31T00:00:05.694015+00:00"
       },
       "pre_match_review": {
-        "checked_at": "2026-12-31T00:01:47.123Z",
+        "checked_at": "2026-12-31T01:00:19.896Z",
         "facts": [
           {
             "summary": "Liverpul je zvanično potvrdio Kerkezovu jednokratnu suspenziju za Aston Vilu 30.12. Pošto je meč završen, ponovo ima pravo nastupa protiv Koventrija.",
@@ -9491,9 +9491,14 @@
             "summary": "Koventri je izgubio 1:3 od Brentforda, Frank Onyeka dobio drugi žuti karton; očekuje se suspenzija, konačna lista se proverava.",
             "url": "https://www.brentfordfc.com/en/news/match-reports-coventry-city-1-brentford-3-premier-league-30-12-2026",
             "published_at": "2026-12-30"
+          },
+          {
+            "summary": "Iraola je 30.12. posle Vile upozorio na gubitak stabilnosti odmah nakon primljenog gola u dva uzastopna susreta; pohvalio je doprinos rezervista.",
+            "url": "https://stadion-edge.liverpoolfc.com/news/andoni-iraola-press-conference-aston-villa-2-5-liverpool-premier-league",
+            "published_at": "2026-12-30T23:38:00Z"
           }
         ],
-        "assessment": "Novi obračun obuhvata svih sedam potvrđenih mečeva 30.12. Očekivani golovi 2,31 : 0,83. Poslednjih pet ligaških mečeva: domaćin daje 1,60 i prima 1,40; gost daje 0,80 i prima 3,20. Sastavi i uporedivi napredni pokazatelji za novi meč još nisu potvrđeni; kadrovski kontekst je odvojen, bez proizvoljne brojčane korekcije. Kerkez ponovo ima pravo nastupa posle kazne; start nije potvrđen."
+        "assessment": "Novi obračun obuhvata svih sedam potvrđenih mečeva 30.12. Očekivani golovi 2,31 : 0,83. Poslednjih pet ligaških mečeva: domaćin daje 1,60 i prima 1,40; gost daje 0,80 i prima 3,20. Sastavi i uporedivi napredni pokazatelji za novi meč još nisu potvrđeni; kadrovski kontekst je odvojen, bez proizvoljne brojčane korekcije. Kerkez ponovo ima pravo nastupa posle kazne; start nije potvrđen. Iraolino upozorenje na reakciju posle primljenog gola konkretan je protivargument sigurnoj čistoj mreži, bez validirane korekcije."
       },
       "player_context": {
         "version": 1,
@@ -9662,7 +9667,7 @@
         "generated_at": "2026-12-31T00:00:05.694015+00:00"
       },
       "pre_match_review": {
-        "checked_at": "2026-12-31T00:00:05.694015+00:00",
+        "checked_at": "2026-12-31T01:00:19.896Z",
         "facts": [
           {
             "summary": "Forest je 30.12. nadoknadio zaostatak 0:2 protiv Njukasla, Delap i Gibbs-White strelci.",
@@ -9673,9 +9678,50 @@
             "summary": "Fulam je 30.12. izgubio 1:2 od Arsenala uprkos vođstvu.",
             "url": "https://www.theguardian.com/football/live/2026/dec/30/manchester-united-v-sunderland-fulham-v-arsenal-and-more-premier-league-live",
             "published_at": "2026-12-30"
+          },
+          {
+            "summary": "Klub je 30.12. potvrdio da je McAtee prvi put počeo nakon više od mesec dana odsustva; Wood i Domínguez su se vratili među rezerve.",
+            "url": "https://www.nottinghamforest.co.uk/news/2026/december/30/team-news---glasner-makes-three-changes-at-st--james--park/",
+            "published_at": "2026-12-30"
           }
         ],
-        "assessment": "Novi obračun obuhvata svih sedam potvrđenih mečeva 30.12. Očekivani golovi 1,59 : 0,97. Poslednjih pet ligaških mečeva: domaćin daje 1,20 i prima 1,40; gost daje 0,60 i prima 2,60. Sastavi i uporedivi napredni pokazatelji za novi meč još nisu potvrđeni; kadrovski kontekst je odvojen, bez proizvoljne brojčane korekcije."
+        "assessment": "Novi obračun obuhvata svih sedam potvrđenih mečeva 30.12. Očekivani golovi 1,59 : 0,97. Poslednjih pet ligaških mečeva: domaćin daje 1,20 i prima 1,40; gost daje 0,60 i prima 2,60. Sastavi i uporedivi napredni pokazatelji za novi meč još nisu potvrđeni; kadrovski kontekst je odvojen, bez proizvoljne brojčane korekcije. Povratnici proširuju opcije Foresta u sredini i napadu; start i minutaža za Fulam nisu potvrđeni."
+      },
+      "player_context": {
+        "version": 1,
+        "checked_at": "2026-12-31T01:00:19.896Z",
+        "players": [
+          {
+            "player": "James McAtee",
+            "team": "Nottingham",
+            "role": "ofanzivni vezni",
+            "availability": "počeo prethodni meč nakon oporavka",
+            "metrics": [],
+            "source_url": "https://www.nottinghamforest.co.uk/news/2026/december/30/team-news---glasner-makes-three-changes-at-st--james--park/",
+            "source_published_at": "2026-12-30",
+            "assessment": "Povratak u konkurenciju potvrđen 30.12; start za Fulam nije potvrđen."
+          },
+          {
+            "player": "Nicolás Domínguez",
+            "team": "Nottingham",
+            "role": "vezni red",
+            "availability": "na klupi prethodnog meča nakon oporavka",
+            "metrics": [],
+            "source_url": "https://www.nottinghamforest.co.uk/news/2026/december/30/team-news---glasner-makes-three-changes-at-st--james--park/",
+            "source_published_at": "2026-12-30",
+            "assessment": "Povratak u konkurenciju potvrđen 30.12; start za Fulam nije potvrđen."
+          },
+          {
+            "player": "Chris Wood",
+            "team": "Nottingham",
+            "role": "napad",
+            "availability": "na klupi prethodnog meča nakon oporavka",
+            "metrics": [],
+            "source_url": "https://www.nottinghamforest.co.uk/news/2026/december/30/team-news---glasner-makes-three-changes-at-st--james--park/",
+            "source_published_at": "2026-12-30",
+            "assessment": "Povratak u konkurenciju potvrđen 30.12; start za Fulam nije potvrđen."
+          }
+        ]
       }
     },
     "si-eb4f6f87f8984330": {

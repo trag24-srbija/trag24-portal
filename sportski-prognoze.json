@@ -11505,7 +11505,7 @@
         "generated_at": "2026-12-31T00:00:05.694015+00:00"
       },
       "pre_match_review": {
-        "checked_at": "2026-12-31T19:30:07.953Z",
+        "checked_at": "2026-12-31T20:00:00.408Z",
         "facts": [
           {
             "summary": "Liga je za 18. kolo navela Truffertovu suspenziju; Bornmut je odigrao meč protiv Palasa 30.12. i sada ponovo ima pravo nastupa.",
@@ -11538,11 +11538,11 @@
             "published_at": "2026-12-30"
           }
         ],
-        "assessment": "Novi obračun obuhvata svih sedam potvrđenih mečeva 30.12. Očekivani golovi 1,45 : 1,45. Poslednjih pet ligaških mečeva: domaćin daje 0,80 i prima 1,60; gost daje 3,00 i prima 1,60. Sastavi i uporedivi napredni pokazatelji za novi meč još nisu potvrđeni; kadrovski kontekst je odvojen, bez proizvoljne brojčane korekcije. Gomes i Truffert imaju pravo nastupa nakon završenih kazni; Mings je isključen i čeka se zvanična lista nove suspenzije. Početne postave nisu potvrđene. Dodatna potvrda: Premijer liga 30.12. potvrdila suspenziju Mingsa za kola 19 i 20 i Christieja za kolo 19. Hill je protiv Palasa napustio teren zbog povrede glave, zamenio ga je Diakité. Status za Vilu nije potvrđen. Brojčani uticaj nije kalibrisan. Roze je 31.12. potvrdio spremnost Veljka Milosavljevića posle dugog oporavka i najavio pregled Hila; Adli se oseća bolje. Uigranost štoperskog para i stvarni sastav ostaju neizvesni. Izvorne činjenice su sačuvane u profilima igrača."
+        "assessment": "Novi obračun obuhvata svih sedam potvrđenih mečeva 30.12. Očekivani golovi 1,45 : 1,45. Poslednjih pet ligaških mečeva: domaćin daje 0,80 i prima 1,60; gost daje 3,00 i prima 1,60. Sastavi i uporedivi napredni pokazatelji za novi meč još nisu potvrđeni; kadrovski kontekst je odvojen, bez proizvoljne brojčane korekcije. Gomes i Truffert imaju pravo nastupa nakon završenih kazni; Mings je isključen i čeka se zvanična lista nove suspenzije. Početne postave nisu potvrđene. Dodatna potvrda: Premijer liga 30.12. potvrdila suspenziju Mingsa za kola 19 i 20 i Christieja za kolo 19. Hill je protiv Palasa napustio teren zbog povrede glave, zamenio ga je Diakité. Status za Vilu nije potvrđen. Brojčani uticaj nije kalibrisan. Roze je 31.12. potvrdio spremnost Veljka Milosavljevića posle dugog oporavka i najavio pregled Hila; Adli se oseća bolje. Uigranost štoperskog para i stvarni sastav ostaju neizvesni. Izvorne činjenice su sačuvane u profilima igrača. Analiza Guardiana 31.12. navodi da su Hill i Silva svaki odigrali preko 90% ligaške minutaže, a Bornmut je izgubio 11 bodova iz vođstva. To čini kontinuitet odbrane i kontrolu nakon vođstva važnim rizicima za praćenje; ne dokazuje brojčani uticaj."
       },
       "player_context": {
         "version": 1,
-        "checked_at": "2026-12-31T19:30:07.953Z",
+        "checked_at": "2026-12-31T20:00:00.408Z",
         "players": [
           {
             "player": "Tyrone Mings",
@@ -11668,6 +11668,26 @@
             "source_url": "https://sports.yahoo.com/soccer/articles/rose-fitness-facing-villa-pinto-134942314.html",
             "source_published_at": "2026-12-31T13:49:00Z",
             "assessment": "Moguća dodatna napadačka alternativa; bez potvrde minutaže."
+          },
+          {
+            "player": "James Hill",
+            "team": "Bournemouth",
+            "role": "Štoper",
+            "availability": "Neizvestan nakon povrede glave; čeka kontrolu",
+            "metrics": [],
+            "source_url": "https://www.theguardian.com/football/2026/dec/31/marco-rose-bournemouth-premier-league-tactics",
+            "source_published_at": "2026-12-31T11:38:00Z",
+            "assessment": "Guardian: preko 90% mogućih ligaških minuta; promena uigranog para bitna je za praćenje duela sa napadom Vile."
+          },
+          {
+            "player": "António Silva",
+            "team": "Bournemouth",
+            "role": "Štoper",
+            "availability": "Sastav još nije potvrđen",
+            "metrics": [],
+            "source_url": "https://www.theguardian.com/football/2026/dec/31/marco-rose-bournemouth-premier-league-tactics",
+            "source_published_at": "2026-12-31T11:38:00Z",
+            "assessment": "Guardian: preko 90% mogućih ligaških minuta, redovan partner Hila u centralnoj odbrani."
           }
         ]
       }

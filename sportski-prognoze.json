@@ -6017,13 +6017,8 @@
         "generated_at": "2026-12-29T21:30:41.738975+00:00"
       },
       "pre_match_review": {
-        "checked_at": "2026-12-30T21:01:08.537Z",
+        "checked_at": "2026-12-31T03:30:10.900Z",
         "facts": [
-          {
-            "summary": "Zvanični pregled lige od 27.12. navodi da Lacio ima 42 boda, 13 pobeda i tri remija, bez ligaškog poraza, uz nedavno osvojen Superkup. U Firencu dolazi kao lider prvenstva.",
-            "url": "https://www.legaseriea.it/serie-a/news/le-prime-dieci-in-classifica-tra-certezze-e-ambizioni",
-            "published_at": "2026-12-27"
-          },
           {
             "summary": "Disciplinska odluka objavljena 22.12. potvrđuje da vezista Christ Inao Oulaï zbog suspenzije propušta meč sa Laciom, nakon isključenja protiv Bolonje.",
             "url": "https://www.tuttosport.com/news/calcio/serie-a/2026/12/22-153477016/giudice_sportivo_gli_squalificati_per_il_prossimo_turno_di_serie_a_assenza_pesante_contro_l_inter",
@@ -6048,13 +6043,18 @@
             "summary": "Zvanična najava Serije A od 30.12. navodi da je Oulai suspendovan za utakmicu 2.1. Lacio je osvojio 22 od 24 moguća boda na gostovanjima uz 23 gola, dok Fiorentina ima jednu pobedu na osam domaćih mečeva. Sastavi nisu potvrđeni.",
             "url": "https://en.legaseriea.it/serie-a/news/top-meets-bottom-as-lazio-travel-to-florence",
             "published_at": "2026-12-30"
+          },
+          {
+            "summary": "Vanoli je 30.12. u izjavi klupskim kanalima pred Lacio naglasio da Fiorentina mora zadržati koncentraciju tokom celog meča protiv lidera i preuzeti odgovornost za rezultate. Potvrdio je oporavak Pongračića i očekuje ga u konkurenciji; Pedro Gonçalves i João Mário su neizvesni zbog fizičkih problema.",
+            "url": "https://www.fiorentinanews.com/news/404670811654/vanoli-la-sfortuna-ci-ha-tolto-punti-che-meritavamo-restando-uniti-ne-usciremo-nessuno-al-di-sopra-della-fiorentina",
+            "published_at": "2026-12-30T14:42:00Z"
           }
         ],
-        "assessment": "Lacio je bez poraza u sezoni; serija pokazuje stabilnost, ali pauza i utakmica na gostovanju ostavljaju neizvesnost. Sastavi, izostanci i napredni podaci nisu potvrđeni. U dodatnoj proveri pronađena je ranije potvrđena suspenzija Oulaïja, što sužava izbor u veznom redu Fiorentine. Sastavi ostaju nepotvrđeni i brojčani model nije menjan. Kadrovski problemi Lacija i povratak Pongračića na trening predstavljaju moguće protivargumente jasnoj statističkoj prednosti gosta. Taylor je ponovo u grupi, ali početni sastavi i uticaj na brojčanu prognozu nisu potvrđeni. Zvanična liga sada dodatno potvrđuje ranije zabeleženu suspenziju Oulaïja; izuzetno jak gostujući učinak Lacija dopunjuje procenu. Brojčana prognoza ostaje nepromenjena."
+        "assessment": "Lacio je bez poraza u sezoni; serija pokazuje stabilnost, ali pauza i utakmica na gostovanju ostavljaju neizvesnost. Sastavi, izostanci i napredni podaci nisu potvrđeni. U dodatnoj proveri pronađena je ranije potvrđena suspenzija Oulaïja, što sužava izbor u veznom redu Fiorentine. Sastavi ostaju nepotvrđeni i brojčani model nije menjan. Kadrovski problemi Lacija i povratak Pongračića na trening predstavljaju moguće protivargumente jasnoj statističkoj prednosti gosta. Taylor je ponovo u grupi, ali početni sastavi i uticaj na brojčanu prognozu nisu potvrđeni. Zvanična liga sada dodatno potvrđuje ranije zabeleženu suspenziju Oulaïja; izuzetno jak gostujući učinak Lacija dopunjuje procenu. Brojčana prognoza ostaje nepromenjena. Vanoli očekuje Pongračića u konkurenciji, a Gonçalves i João Mário imaju fizičke probleme. To menja dostupne opcije Fiorentine, ali potvrda sastava i numerički kalibrisan uticaj nisu dostupni."
       },
       "player_context": {
         "version": 1,
-        "checked_at": "2026-12-30T21:01:08.537Z",
+        "checked_at": "2026-12-31T03:30:10.900Z",
         "players": [
           {
             "player": "Christ Inao Oulaï",
@@ -6065,6 +6065,36 @@
             "source_url": "https://en.legaseriea.it/serie-a/news/top-meets-bottom-as-lazio-travel-to-florence",
             "source_published_at": "2026-12-30",
             "assessment": "Zvanična potvrda ranije evidentirane suspenzije; Fiorentina ima manje opcija u veznom redu."
+          },
+          {
+            "player": "Marin Pongračić",
+            "team": "Fiorentina",
+            "role": "odbrana",
+            "availability": "oporavljen, trener očekuje u kadru",
+            "metrics": [],
+            "source_url": "https://www.fiorentinanews.com/news/404670811654/vanoli-la-sfortuna-ci-ha-tolto-punti-che-meritavamo-restando-uniti-ne-usciremo-nessuno-al-di-sopra-della-fiorentina",
+            "source_published_at": "2026-12-30T14:42:00Z",
+            "assessment": "Moguća nova opcija u odbrani; start nije potvrđen."
+          },
+          {
+            "player": "Pedro Gonçalves",
+            "team": "Fiorentina",
+            "role": "ofanzivni vezni",
+            "availability": "fizički problem, nastup neizvestan",
+            "metrics": [],
+            "source_url": "https://www.fiorentinanews.com/news/404670811654/vanoli-la-sfortuna-ci-ha-tolto-punti-che-meritavamo-restando-uniti-ne-usciremo-nessuno-al-di-sopra-della-fiorentina",
+            "source_published_at": "2026-12-30T14:42:00Z",
+            "assessment": "Moguć gubitak kreativne opcije."
+          },
+          {
+            "player": "João Mário",
+            "team": "Fiorentina",
+            "role": "vezni igrač",
+            "availability": "manje fizičke tegobe, nastup neizvestan",
+            "metrics": [],
+            "source_url": "https://www.fiorentinanews.com/news/404670811654/vanoli-la-sfortuna-ci-ha-tolto-punti-che-meritavamo-restando-uniti-ne-usciremo-nessuno-al-di-sopra-della-fiorentina",
+            "source_published_at": "2026-12-30T14:42:00Z",
+            "assessment": "Dodatna neizvesnost sastava."
           }
         ]
       }

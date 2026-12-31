@@ -2547,8 +2547,8 @@
         -0.29,
         0.6207692307692307
       ],
-      "flow_n": 2,
-      "leading_category_scored_first": 2,
+      "flow_n": 4,
+      "leading_category_scored_first": 4,
       "half_time_lead_lost": 2,
       "red_while_leading": 1,
       "red_at_draw": 1,
@@ -2612,6 +2612,52 @@
             5
           ],
           "source_url": "https://www.liverpoolfc.com/news/aston-villa-2-5-liverpool-premier-league-match-report"
+        },
+        {
+          "id": "si-d2a68132db531d97",
+          "home": "Coventry City",
+          "away": "Brentford",
+          "first_goal": "away",
+          "half_time": [
+            1,
+            2
+          ],
+          "red_cards": [
+            {
+              "team": "home",
+              "minute": 66,
+              "phase": "second_half",
+              "score_before": [
+                1,
+                2
+              ],
+              "goals_after": [
+                0,
+                1
+              ]
+            }
+          ],
+          "score": [
+            1,
+            3
+          ],
+          "source_url": "https://www.brentfordfc.com/en/news/match-reports-coventry-city-1-brentford-3-premier-league-30-12-2026"
+        },
+        {
+          "id": "si-f9832aacaf6cc6c2",
+          "home": "Ipswich Town",
+          "away": "Chelsea",
+          "first_goal": "away",
+          "half_time": [
+            0,
+            1
+          ],
+          "red_cards": [],
+          "score": [
+            0,
+            4
+          ],
+          "source_url": "https://www.chelseafc.com/en/news/article/match-report-ipswich-town-0-4-chelsea"
         }
       ],
       "suggestions": [
@@ -2686,6 +2732,48 @@
         }
       ],
       "source_url": "https://www.liverpoolfc.com/news/aston-villa-2-5-liverpool-premier-league-match-report"
+    },
+    "si-d2a68132db531d97": {
+      "kickoff": "2026-12-30T19:30:00+00:00",
+      "score": [
+        1,
+        3
+      ],
+      "half_time": [
+        1,
+        2
+      ],
+      "first_goal": "away",
+      "red_cards": [
+        {
+          "team": "home",
+          "minute": 66,
+          "phase": "second_half",
+          "score_before": [
+            1,
+            2
+          ],
+          "goals_after": [
+            0,
+            1
+          ]
+        }
+      ],
+      "source_url": "https://www.brentfordfc.com/en/news/match-reports-coventry-city-1-brentford-3-premier-league-30-12-2026"
+    },
+    "si-f9832aacaf6cc6c2": {
+      "kickoff": "2026-12-30T20:15:00+00:00",
+      "score": [
+        0,
+        4
+      ],
+      "half_time": [
+        0,
+        1
+      ],
+      "first_goal": "away",
+      "red_cards": [],
+      "source_url": "https://www.chelseafc.com/en/news/article/match-report-ipswich-town-0-4-chelsea"
     }
   }
 }

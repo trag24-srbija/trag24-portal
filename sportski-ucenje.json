@@ -2547,12 +2547,28 @@
         -0.29,
         0.6207692307692307
       ],
-      "flow_n": 6,
-      "leading_category_scored_first": 4,
+      "flow_n": 7,
+      "leading_category_scored_first": 5,
       "half_time_lead_lost": 2,
       "red_while_leading": 1,
       "red_at_draw": 1,
       "recent_flow": [
+        {
+          "id": "si-0cd25eb917bc02fe",
+          "home": "Crystal Palace",
+          "away": "Bournemouth",
+          "first_goal": "away",
+          "half_time": [
+            0,
+            0
+          ],
+          "red_cards": [],
+          "score": [
+            0,
+            2
+          ],
+          "source_url": "https://www.cpfc.co.uk/news/match-reports/report-palace-v-bournemouth/"
+        },
         {
           "id": "si-3c39b2536cc46635",
           "home": "Newcastle",
@@ -2848,6 +2864,20 @@
       "first_goal": "home",
       "red_cards": [],
       "source_url": "https://www.tottenhamhotspur.com/news/1272229/spurs-vs-bournemouth-match-report"
+    },
+    "si-0cd25eb917bc02fe": {
+      "kickoff": "2026-12-30T19:30:00+00:00",
+      "score": [
+        0,
+        2
+      ],
+      "half_time": [
+        0,
+        0
+      ],
+      "first_goal": "away",
+      "red_cards": [],
+      "source_url": "https://www.cpfc.co.uk/news/match-reports/report-palace-v-bournemouth/"
     }
   }
 }

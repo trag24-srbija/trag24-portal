@@ -2179,15 +2179,6 @@
       ],
       "information": [
         {
-          "kind": "club",
-          "label": "Stabilnost stručnog štaba",
-          "subject": "Daniel Farke",
-          "summary": "Lids je 31.12. zvanično objavio da je Daniel Farke produžio ugovor do 2029. Klub potvrđuje da je ekipa osvojila 30 bodova na 18 ligaških utakmica i da je na svom terenu bez poraza od marta. To je kontekst kontinuiteta, ne potvrda ishoda meča sa Evertonom.",
-          "source_published_date": "2026-12-31",
-          "source_url": "https://www.leedsunited.com/en/news/daniel-farke-signs-new-contract-with-leeds-united",
-          "evidence_id": "editorial-560724-farke-contract-20261231"
-        },
-        {
           "kind": "injury",
           "label": "Povrede i izostanci",
           "subject": "Everton",
@@ -2204,6 +2195,15 @@
           "source_url": "https://www.evertonfc.com/news/2026/december/31/everton-team-news-for-2027-opener-at-leeds/",
           "source_published_at": "2026-12-31T13:46:00+00:00",
           "evidence_id": "f310c0f7df2f1c63"
+        },
+        {
+          "kind": "club",
+          "label": "Stabilnost stručnog štaba",
+          "subject": "Daniel Farke",
+          "summary": "Lids je 31.12. zvanično objavio da je Daniel Farke produžio ugovor do 2029. Klub potvrđuje da je ekipa osvojila 30 bodova na 18 ligaških utakmica i da je na svom terenu bez poraza od marta. To je kontekst kontinuiteta, ne potvrda ishoda meča sa Evertonom.",
+          "source_published_date": "2026-12-31",
+          "source_url": "https://www.leedsunited.com/en/news/daniel-farke-signs-new-contract-with-leeds-united",
+          "evidence_id": "editorial-560724-farke-contract-20261231"
         },
         {
           "kind": "lineup_expected",
@@ -5840,7 +5840,7 @@
     }
   ],
   "ai_check": {
-    "fingerprint": "bb1a59b8c5fcf3218f5f21522f6dc1e417b84e44c1d1d8eb6da907acfaa753cb",
-    "checked_at": "2026-12-31T18:11:31+00:00"
+    "fingerprint": "cf30a518519a3d7787bc7b735fa80e195260eb6ee012f92fc54ac3171a233273",
+    "checked_at": "2026-12-31T19:10:59+00:00"
   }
 }

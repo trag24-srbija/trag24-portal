@@ -193,9 +193,18 @@
       "kickoff": "2027-01-02T15:00:00+00:00",
       "title": "Notingem – Fulam: Forest stigao do boda nakon zaostatka",
       "published_at": "2026-12-30T22:01:59.254Z",
-      "updated_at": "2026-12-30T22:01:59.254Z",
+      "updated_at": "2026-12-31T01:00:05.209Z",
       "statements": [],
       "information": [
+        {
+          "kind": "injury",
+          "label": "Povratak igrača",
+          "subject": "James McAtee, Nicolás Domínguez, Chris Wood",
+          "summary": "Notingem je 30.12. potvrdio da je McAtee prvi put počeo posle više od mesec dana oporavka od povrede. Domínguez i Chris Wood vratili su se među rezerve; početna postava za Fulam nije potvrđena.",
+          "source_url": "https://www.nottinghamforest.co.uk/news/2026/december/30/team-news---glasner-makes-three-changes-at-st--james--park/",
+          "source_published_date": "2026-12-30",
+          "evidence_id": "editorial-560729-forest-returns-20261230"
+        },
         {
           "kind": "club",
           "label": "Forma i sastav",
@@ -219,15 +228,16 @@
       "sources": {
         "https://www.newcastleunited.com/en/news/nottingham-forest-h-report-26-27": "Newcastle United",
         "https://www.theguardian.com/football/live/2026/dec/30/manchester-united-v-sunderland-fulham-v-arsenal-and-more-premier-league-live": "The Guardian",
-        "https://www.football-data.org/": "Football data provided by the Football-Data.org API"
+        "https://www.football-data.org/": "Football data provided by the Football-Data.org API",
+        "https://www.nottinghamforest.co.uk/news/2026/december/30/team-news---glasner-makes-three-changes-at-st--james--park/": "Nottingham Forest FC"
       },
       "region": "Svet",
       "social_description": "Forest je 30.12. nadoknadio dva gola zaostatka protiv Njukasla i osvojio bod, dok je Fulam izgubio 1:2 od Arsenala. Pred meč 2.1. važni su oporavak kadra i kratki odmor.",
       "latest_update": {
-        "title": "Notingem – Fulam: Forest stigao do boda nakon zaostatka",
-        "summary": "Forest je 30.12. nadoknadio dva gola zaostatka protiv Njukasla i osvojio bod, dok je Fulam izgubio 1:2 od Arsenala. Pred meč 2.1. važni su oporavak kadra i kratki odmor.",
-        "source_url": "https://www.newcastleunited.com/en/news/nottingham-forest-h-report-26-27",
-        "source_published_date": "2026-12-30"
+        "title": "Notingem – Fulam: McAtee se vratio u startnu postavu, Wood i Domínguez među rezervama prethodnog meča",
+        "summary": "Notingem je 30.12. potvrdio da je McAtee prvi put počeo posle više od mesec dana oporavka od povrede. Domínguez i Chris Wood vratili su se među rezerve; početna postava za Fulam nije potvrđena.",
+        "source_url": "https://www.nottinghamforest.co.uk/news/2026/december/30/team-news---glasner-makes-three-changes-at-st--james--park/",
+        "source_published_at": "2026-12-30"
       }
     },
     {
@@ -286,8 +296,17 @@
       "kickoff": "2027-01-02T15:00:00+00:00",
       "title": "Liverpul – Koventri: Onyeka isključen u prethodnom meču",
       "published_at": "2026-12-30T22:01:59.254Z",
-      "updated_at": "2026-12-31T00:01:26.355Z",
-      "statements": [],
+      "updated_at": "2026-12-31T01:00:05.209Z",
+      "statements": [
+        {
+          "coach": "Andoni Iraola",
+          "summary": "Iraola je posle pobede nad Aston Vilom 30.12. upozorio da Liverpul dva meča zaredom gubi stabilnost odmah nakon primljenog gola. Pohvalio je Chiesu i Koumasa zbog doprinosa sa klupe. Ovo je osvrt na prethodni meč, ne nova konferencija pred Koventri.",
+          "source_url": "https://stadion-edge.liverpoolfc.com/news/andoni-iraola-press-conference-aston-villa-2-5-liverpool-premier-league",
+          "source_published_at": "2026-12-30T23:38:00Z",
+          "statement_date": "2026-12-30",
+          "evidence_id": "editorial-560727-iraola-composure-20261230"
+        }
+      ],
       "information": [
         {
           "kind": "suspension",
@@ -323,15 +342,16 @@
         "https://www.football-data.org/": "Football data provided by the Football-Data.org API",
         "https://www.premierleague.com/en/news/4425344/which-players-are-suspended-or-close-to-a-ban-in-fantasy": "Premier League – zvanična pravila i lista suspenzija",
         "https://www.liverpoolfc.com/news/aston-villa-2-5-liverpool-premier-league-match-report": "Liverpool FC",
-        "https://www.liverpoolfc.com/news/milos-kerkez-suspended-for-aston-villa-v-liverpool": "Liverpool FC – zvanična potvrda"
+        "https://www.liverpoolfc.com/news/milos-kerkez-suspended-for-aston-villa-v-liverpool": "Liverpool FC – zvanična potvrda",
+        "https://stadion-edge.liverpoolfc.com/news/andoni-iraola-press-conference-aston-villa-2-5-liverpool-premier-league": "Liverpool FC"
       },
       "region": "Svet",
       "social_description": "Koventri je 30.12. izgubio 1:3 od Brentforda; Frank Onyeka je dobio drugi žuti karton. To znači rizik suspenzije za naredni meč sa Liverpulom 2.1, uz proveru zvanične disciplinske liste.",
       "latest_update": {
-        "title": "Liverpul – Koventri: Kerkez ponovo ima pravo nastupa",
-        "summary": "Liverpul je potvrdio kaznu od jednog ligaškog meča zbog petog žutog kartona. Odslužio ju je protiv Aston Vile 30.12. pa za Koventri ponovo ima pravo nastupa; start nije potvrđen.",
-        "source_url": "https://www.liverpoolfc.com/news/milos-kerkez-suspended-for-aston-villa-v-liverpool",
-        "source_published_date": "2026-12-30"
+        "title": "Liverpul – Koventri: Iraola upozorio na gubitak stabilnosti nakon primljenog gola",
+        "summary": "Iraola je posle pobede nad Aston Vilom 30.12. upozorio da Liverpul dva meča zaredom gubi stabilnost odmah nakon primljenog gola. Pohvalio je Chiesu i Koumasa zbog doprinosa sa klupe. Ovo je osvrt na prethodni meč, ne nova konferencija pred Koventri.",
+        "source_url": "https://stadion-edge.liverpoolfc.com/news/andoni-iraola-press-conference-aston-villa-2-5-liverpool-premier-league",
+        "source_published_at": "2026-12-30T23:38:00Z"
       }
     },
     {

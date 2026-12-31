@@ -6404,9 +6404,25 @@
             "source_url": "https://roundtable.io/sports/soccer/premier-league/brighton-and-hove-albion/news/brighton-team-news-confirmed-fabian-huzeler-handed-boost-in-defence",
             "source_published_at": "2026-12-30",
             "assessment": "Ograničen izbor na krilu; nastup se ne smatra potvrđenim."
+          },
+          {
+            "player": "Marcus Rashford",
+            "team": "Man United",
+            "role": "Napadač",
+            "availability": "Startovao protiv Sanderlenda; sastav za Brajton nije potvrđen.",
+            "metrics": [
+              {
+                "label": "Učešća u golovima u poslednja četiri meča",
+                "value": 5,
+                "denominator": 4
+              }
+            ],
+            "assessment": "Noviji učinak napadača je protivargument prednosti Brajtona.",
+            "source_url": "https://www.premierleague.com/en/news/4811134/key-talking-points-from-wednesdays-matches/",
+            "source_published_at": "2026-12-30"
           }
         ],
-        "checked_at": "2026-12-31T07:30:33.332Z"
+        "checked_at": "2026-12-31T09:31:57.152Z"
       }
     },
     "si-a6af212f42fa44af": {
@@ -9754,7 +9770,7 @@
         "generated_at": "2026-12-31T00:00:05.694015+00:00"
       },
       "pre_match_review": {
-        "checked_at": "2026-12-31T09:01:35.308Z",
+        "checked_at": "2026-12-31T09:31:57.152Z",
         "facts": [
           {
             "summary": "Brentford je 30.12. pobedio 3:1; Kelleher se vratio na gol, Schade počeo, Anthony, Thiago i Carvalho strelci.",
@@ -9780,13 +9796,18 @@
             "summary": "Daichi Kamada potvrđeno suspendovan za 19. kolo; izostaje protiv Brentforda.",
             "url": "https://www.premierleague.com/en/news/4425344/which-players-are-suspended-or-close-to-a-ban-in-fantasy",
             "published_at": "2026-12-30"
+          },
+          {
+            "summary": "Palas je protiv Bornmuta 30.12. ostvario 0,65 xG prema 3,01 protivnika; liga navodi samo jednu sačuvanu mrežu ove sezone.",
+            "url": "https://www.premierleague.com/en/news/4811134/key-talking-points-from-wednesdays-matches/",
+            "published_at": "2026-12-30"
           }
         ],
         "assessment": "Novi obračun obuhvata svih sedam potvrđenih mečeva 30.12. Očekivani golovi 2,25 : 0,93. Poslednjih pet ligaških mečeva: domaćin daje 1,40 i prima 1,20; gost daje 1,60 i prima 1,80. Sastavi i uporedivi napredni pokazatelji za novi meč još nisu potvrđeni; kadrovski kontekst je odvojen, bez proizvoljne brojčane korekcije. Frankov osvrt potvrđuje pad učinka na prethodnom meču, ali serija od šest mečeva bez poraza je kontekst za oprez; nije utvrđen brojčani efekat. Kelleherov povratak pomaže, ali kadrovske nedoumice odbrane i veznog reda Brentforda i nedavni niz Palasa bez poraza povećavaju rizik. Ne procenjuj njihove izostanke kao konačne dok ne bude nove objave. Dodatna potvrda: Daichi Kamada potvrđeno suspendovan za 19. kolo; izostaje protiv Brentforda. Brojčani uticaj nije kalibrisan."
       },
       "player_context": {
         "version": 1,
-        "checked_at": "2026-12-31T09:01:35.308Z",
+        "checked_at": "2026-12-31T09:31:57.152Z",
         "players": [
           {
             "player": "Mathias Jensen",
@@ -9825,6 +9846,33 @@
             "metrics": [],
             "assessment": "Bio je starter protiv Bornmuta; njegov izostanak sužava izbor u sredini Palasa.",
             "source_url": "https://www.premierleague.com/en/news/4425344/which-players-are-suspended-or-close-to-a-ban-in-fantasy",
+            "source_published_at": "2026-12-30"
+          },
+          {
+            "player": "Igor Thiago",
+            "team": "Brentford",
+            "role": "Napadač",
+            "availability": "Startovao protiv Koventrija; naredna postava nepotvrđena.",
+            "metrics": [
+              {
+                "label": "Ligaški golovi ove sezone",
+                "value": 4
+              },
+              {
+                "label": "Golovi prošle ligaške sezone",
+                "value": 22
+              },
+              {
+                "label": "Golovi protiv Koventrija",
+                "value": 1
+              },
+              {
+                "label": "Asistencije protiv Koventrija",
+                "value": 1
+              }
+            ],
+            "assessment": "Gol i asistencija pokazuju doprinos napadu prethodnog meča.",
+            "source_url": "https://www.premierleague.com/en/news/4811134/key-talking-points-from-wednesdays-matches/",
             "source_published_at": "2026-12-30"
           }
         ]
@@ -9970,7 +10018,7 @@
         "generated_at": "2026-12-31T00:00:05.694015+00:00"
       },
       "pre_match_review": {
-        "checked_at": "2026-12-31T09:01:35.308Z",
+        "checked_at": "2026-12-31T09:31:57.152Z",
         "facts": [
           {
             "summary": "Arsenal je 30.12. savladao Fulam 2:1 posle preokreta; Hincapié i Tzolis strelci.",
@@ -9996,6 +10044,11 @@
             "summary": "Aluko je 29.12. potvrdio Emersonnov povratak punom treningu pred Čelsi; Palacios i Furlong još nisu bili spremni. Sastav za Arsenal nije potvrđen.",
             "url": "https://www.itfc.co.uk/news/2026/december/29/Early-Ipswich-Town-team-news-Chelsea-Premier-League/",
             "published_at": "2026-12-29"
+          },
+          {
+            "summary": "Liga navodi 22 šuta Čelsija protiv Ipsviča, 13 u okvir, dok Arsenal prima gol osam ligaških mečeva zaredom.",
+            "url": "https://www.premierleague.com/en/news/4811134/key-talking-points-from-wednesdays-matches/",
+            "published_at": "2026-12-30"
           }
         ],
         "assessment": "Novi obračun obuhvata svih sedam potvrđenih mečeva 30.12. Očekivani golovi 2,63 : 0,70. Poslednjih pet ligaških mečeva: domaćin daje 2,20 i prima 1,20; gost daje 0,20 i prima 2,60. Sastavi i uporedivi napredni pokazatelji za novi meč još nisu potvrđeni; kadrovski kontekst je odvojen, bez proizvoljne brojčane korekcije. Arsenalova serija od osam ligaških utakmica sa primljenim golom je protivargument čistoj mreži, iako Ipsvič ima slab napadački učinak. Sakin eventualni povratak je dodatna opcija u napadu, ali start nije potvrđen; nemoć Ipsviča u napadu ne poništava rizik Arsenalove serije bez čiste mreže. Dodatna potvrda: Aluko je 29.12. potvrdio Emersonnov povratak punom treningu pred Čelsi; Palacios i Furlong još nisu bili spremni. Sastav za Arsenal nije potvrđen. Brojčani uticaj nije kalibrisan."
@@ -10215,7 +10268,7 @@
       },
       "player_context": {
         "version": 1,
-        "checked_at": "2026-12-31T09:01:35.308Z",
+        "checked_at": "2026-12-31T09:31:57.152Z",
         "players": [
           {
             "player": "Frank Onyeka",
@@ -10290,6 +10343,45 @@
             "metrics": [],
             "assessment": "Prethodno očekivana kazna sada potvrđena; ne igra protiv Liverpula.",
             "source_url": "https://www.premierleague.com/en/news/4425344/which-players-are-suspended-or-close-to-a-ban-in-fantasy",
+            "source_published_at": "2026-12-30"
+          },
+          {
+            "player": "Florian Wirtz",
+            "team": "Liverpool",
+            "role": "Ofanzivni vezni",
+            "availability": "Startovao protiv Vile; sledeći sastav nepotvrđen.",
+            "metrics": [
+              {
+                "label": "Ligaške asistencije do 30.12.",
+                "value": 8
+              },
+              {
+                "label": "Asistencije protiv Vile",
+                "value": 2
+              },
+              {
+                "label": "Golovi protiv Vile",
+                "value": 1
+              }
+            ],
+            "assessment": "Ligaški vrh u asistencijama, jak kreativni doprinos.",
+            "source_url": "https://www.premierleague.com/en/news/4811134/key-talking-points-from-wednesdays-matches/",
+            "source_published_at": "2026-12-30"
+          },
+          {
+            "player": "Jack Rudoni",
+            "team": "Coventry City",
+            "role": "Ofanzivni vezni",
+            "availability": "Startovao protiv Brentforda; sledeća postava nepotvrđena.",
+            "metrics": [
+              {
+                "label": "Direktna učešća u ligaškim golovima ekipe",
+                "value": 8,
+                "denominator": 19
+              }
+            ],
+            "assessment": "Značajan udeo u napadačkom učinku Koventrija; ne zanemariti.",
+            "source_url": "https://www.premierleague.com/en/news/4811134/key-talking-points-from-wednesdays-matches/",
             "source_published_at": "2026-12-30"
           }
         ]
@@ -10435,7 +10527,7 @@
         "generated_at": "2026-12-31T00:00:05.694015+00:00"
       },
       "pre_match_review": {
-        "checked_at": "2026-12-31T01:00:19.896Z",
+        "checked_at": "2026-12-31T09:31:57.152Z",
         "facts": [
           {
             "summary": "Forest je 30.12. nadoknadio zaostatak 0:2 protiv Njukasla, Delap i Gibbs-White strelci.",
@@ -10451,13 +10543,18 @@
             "summary": "Klub je 30.12. potvrdio da je McAtee prvi put počeo nakon više od mesec dana odsustva; Wood i Domínguez su se vratili među rezerve.",
             "url": "https://www.nottinghamforest.co.uk/news/2026/december/30/team-news---glasner-makes-three-changes-at-st--james--park/",
             "published_at": "2026-12-30"
+          },
+          {
+            "summary": "Delap je prema ligi postigao tri gola u četiri poslednje ligaške utakmice; Gibbs-White 23 direktna učešća u golovima tokom 2026.",
+            "url": "https://www.premierleague.com/en/news/4811134/key-talking-points-from-wednesdays-matches/",
+            "published_at": "2026-12-30"
           }
         ],
         "assessment": "Novi obračun obuhvata svih sedam potvrđenih mečeva 30.12. Očekivani golovi 1,59 : 0,97. Poslednjih pet ligaških mečeva: domaćin daje 1,20 i prima 1,40; gost daje 0,60 i prima 2,60. Sastavi i uporedivi napredni pokazatelji za novi meč još nisu potvrđeni; kadrovski kontekst je odvojen, bez proizvoljne brojčane korekcije. Povratnici proširuju opcije Foresta u sredini i napadu; start i minutaža za Fulam nisu potvrđeni."
       },
       "player_context": {
         "version": 1,
-        "checked_at": "2026-12-31T01:00:19.896Z",
+        "checked_at": "2026-12-31T09:31:57.152Z",
         "players": [
           {
             "player": "James McAtee",
@@ -10488,6 +10585,37 @@
             "source_url": "https://www.nottinghamforest.co.uk/news/2026/december/30/team-news---glasner-makes-three-changes-at-st--james--park/",
             "source_published_at": "2026-12-30",
             "assessment": "Povratak u konkurenciju potvrđen 30.12; start za Fulam nije potvrđen."
+          },
+          {
+            "player": "Liam Delap",
+            "team": "Nottingham",
+            "role": "Napadač",
+            "availability": "Novi sastav nije potvrđen.",
+            "metrics": [
+              {
+                "label": "Golovi u poslednje četiri ligaške utakmice",
+                "value": 3,
+                "denominator": 4
+              }
+            ],
+            "assessment": "Svež učinak napadača pre Fulama.",
+            "source_url": "https://www.premierleague.com/en/news/4811134/key-talking-points-from-wednesdays-matches/",
+            "source_published_at": "2026-12-30"
+          },
+          {
+            "player": "Morgan Gibbs-White",
+            "team": "Nottingham",
+            "role": "Ofanzivni vezni",
+            "availability": "Novi sastav nije potvrđen.",
+            "metrics": [
+              {
+                "label": "Direktna učešća u ligaškim golovima tokom 2026",
+                "value": 23
+              }
+            ],
+            "assessment": "Važna kreativna i realizatorska uloga.",
+            "source_url": "https://www.premierleague.com/en/news/4811134/key-talking-points-from-wednesdays-matches/",
+            "source_published_at": "2026-12-30"
           }
         ]
       }
@@ -10669,7 +10797,7 @@
       },
       "player_context": {
         "version": 1,
-        "checked_at": "2026-12-31T09:01:35.308Z",
+        "checked_at": "2026-12-31T09:31:57.152Z",
         "players": [
           {
             "player": "Tyrone Mings",
@@ -10730,6 +10858,16 @@
             "assessment": "Diakité zamenio Hilla; čeka se potvrđena postava.",
             "source_url": "https://www.afcb.co.uk/news/2026/december/30/match-report-v-palace/",
             "source_published_at": "2026-12-30"
+          },
+          {
+            "player": "James Hill",
+            "team": "Bournemouth",
+            "role": "Štoper",
+            "availability": "Prema Roseu nema potresa mozga; nastup još nije potvrđen.",
+            "metrics": [],
+            "assessment": "Dopuna ranije povrede glave; status postave i dalje neizvestan.",
+            "source_url": "https://www.fantasyfootballscout.co.uk/2026/12/31/fpl-notes-hill-injury-boost-tavernier-a-sub-kluivert-still-on-pens",
+            "source_published_at": "2026-12-31"
           }
         ]
       }
@@ -10874,7 +11012,7 @@
         "generated_at": "2026-12-31T00:00:05.694015+00:00"
       },
       "pre_match_review": {
-        "checked_at": "2026-12-31T09:01:35.308Z",
+        "checked_at": "2026-12-31T09:31:57.152Z",
         "facts": [
           {
             "summary": "Čelsi je 30.12. pobedio 4:0 u Ipsviču; Caicedo dva gola iz prekida, Rogers i rezervista João Pedro po jedan.",
@@ -10895,13 +11033,18 @@
             "summary": "Dan Burn potvrđeno suspendovan za 19. i 20. kolo.",
             "url": "https://www.premierleague.com/en/news/4425344/which-players-are-suspended-or-close-to-a-ban-in-fantasy",
             "published_at": "2026-12-30"
+          },
+          {
+            "summary": "Čelsi je postigao 15 golova u šest decembarskih ligaških susreta; Barnes ima deset ligaških golova do 30.12.",
+            "url": "https://www.premierleague.com/en/news/4811134/key-talking-points-from-wednesdays-matches/",
+            "published_at": "2026-12-30"
           }
         ],
         "assessment": "Novi obračun obuhvata svih sedam potvrđenih mečeva 30.12. Očekivani golovi 1,80 : 1,35. Poslednjih pet ligaških mečeva: domaćin daje 2,60 i prima 1,20; gost daje 2,00 i prima 1,20. Sastavi i uporedivi napredni pokazatelji za novi meč još nisu potvrđeni; kadrovski kontekst je odvojen, bez proizvoljne brojčane korekcije. Pedro je ponovo pogodio sa klupe i trener je potvrdio da nije osećao problem u kolenu; Welbeck čeka procenu. Nema potvrde starta protiv Njukasla. Dodatna potvrda: Dan Burn potvrđeno suspendovan za 19. i 20. kolo. Brojčani uticaj nije kalibrisan."
       },
       "player_context": {
         "version": 1,
-        "checked_at": "2026-12-31T09:01:35.308Z",
+        "checked_at": "2026-12-31T09:31:57.152Z",
         "players": [
           {
             "player": "Dan Burn",
@@ -10958,6 +11101,25 @@
             "assessment": "Potvrđeno odsustvo protiv Čelsija.",
             "source_url": "https://www.premierleague.com/en/news/4425344/which-players-are-suspended-or-close-to-a-ban-in-fantasy",
             "source_published_at": "2026-12-30"
+          },
+          {
+            "player": "Harvey Barnes",
+            "team": "Newcastle",
+            "role": "Ofanzivni igrač",
+            "availability": "Startovao protiv Foresta; naredna postava nepotvrđena.",
+            "metrics": [
+              {
+                "label": "Ligaški golovi do 30.12.",
+                "value": 10
+              },
+              {
+                "label": "Golovi protiv Foresta",
+                "value": 2
+              }
+            ],
+            "assessment": "Značajan napadački potencijal Njukasla, naročito pri proceni odbrane Čelsija.",
+            "source_url": "https://www.premierleague.com/en/news/4811134/key-talking-points-from-wednesdays-matches/",
+            "source_published_at": "2026-12-30"
           }
         ]
       }
@@ -10966,7 +11128,7 @@
   "fixture_schedule": {
     "version": 1,
     "source": "Football data provided by the Football-Data.org API",
-    "generated_at": "2026-12-31T07:30:16.376418+00:00",
+    "generated_at": "2026-12-31T09:29:45.546910+00:00",
     "fixtures": [
       {
         "id": 560724,

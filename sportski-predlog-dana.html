@@ -32,7 +32,7 @@ function sharePayload(d,s,now=Date.now()){const closed=isClosed(d,now);return {c
 function el(tag,cls,txt){let e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
 function confirmedResult(p,archive){
  const m=archive?.matches?.[p.id];
- if(!m||Date.parse(m.kickoff)!==Date.parse(p.kickoff)||Date.parse(m.kickoff)>Date.now()||!m.result_source||!Array.isArray(m.actual_score)||m.actual_score.length!==2||!m.actual_score.every(n=>Number.isInteger(n)&&n>=0))return null;
+ if(!m||Date.parse(m.kickoff)!==Date.parse(p.kickoff)||Date.parse(m.kickoff)>Date.now()||m.result_source!=='https://www.football-data.org/'||!Array.isArray(m.actual_score)||m.actual_score.length!==2||!m.actual_score.every(n=>Number.isInteger(n)&&n>=0))return null;
  const [a,b]=m.actual_score,outcome=a>b?'1':a<b?'2':'X';return {score:a+':'+b,hit:outcome===p.outcome,outcome};
 }
 function ticketResult(d,archive){

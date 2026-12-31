@@ -379,6 +379,14 @@
         },
         {
           "coach": "Thomas Frank",
+          "summary": "Thomas Frank potvrdio da će suspendovani Daichi Kamada izostati i traži podizanje forme od saigrača.",
+          "source_url": "https://www.cpfc.co.uk/news/first-team/team-news-frank-updates-on-sarr-timber-and-osorio-before-brentford/",
+          "statement_at": "2026-12-31T15:20:24+00:00",
+          "source_published_at": "2026-12-31T15:20:24+00:00",
+          "evidence_id": "14e45b8bb56a492b"
+        },
+        {
+          "coach": "Thomas Frank",
           "summary": "Frank je posle poraza od Bornmuta 30.12. ocenio da Palas nije dostigao nivo iz prethodnih šest utakmica bez poraza. Priznao je da je protivnik zaslužio pobedu, ali smatra da ekipa napreduje; ovo je osvrt na prethodni meč, ne nova konferencija pred Brentford.",
           "source_url": "https://www.cpfc.co.uk/news/first-team/frank-we-are-still-on-the-right-trajectory/",
           "source_published_at": "2026-12-30T22:28:41.126Z",
@@ -396,15 +404,6 @@
       ],
       "information": [
         {
-          "kind": "club",
-          "label": "Individualni pokazatelji prethodne utakmice",
-          "subject": "Sepp van den Berg, Jaidon Anthony, Igor Thiago",
-          "summary": "Brentfordova analiza 31.12. navodi da je Van den Berg u pobedi nad Koventrijem osvojio 13 vazdušnih duela i 11 puta otklonio opasnost. Anthony i Thiago sada imaju po deset direktnih učešća u golovima u svim takmičenjima; Koventri je deo meča igrao sa igračem manje.",
-          "source_url": "https://www.brentfordfc.com/en/news/analysis-jaidon-anthony-igor-thiago-10-goal-involvements",
-          "source_published_date": "2026-12-31",
-          "evidence_id": "editorial-560723-brentford-player-duels-20261231"
-        },
-        {
           "kind": "injury",
           "label": "Kadrovske informacije",
           "subject": "Ismaïla Sarr, Quinten Timber i Ben Chilwell",
@@ -412,6 +411,15 @@
           "source_url": "https://www.cpfc.co.uk/news/first-team/team-news-frank-updates-on-sarr-timber-and-osorio-before-brentford/",
           "source_published_at": "2026-12-31T15:20:24Z",
           "evidence_id": "editorial-560723-frank-sarr-timber-20261231-info"
+        },
+        {
+          "kind": "club",
+          "label": "Individualni pokazatelji prethodne utakmice",
+          "subject": "Sepp van den Berg, Jaidon Anthony, Igor Thiago",
+          "summary": "Brentfordova analiza 31.12. navodi da je Van den Berg u pobedi nad Koventrijem osvojio 13 vazdušnih duela i 11 puta otklonio opasnost. Anthony i Thiago sada imaju po deset direktnih učešća u golovima u svim takmičenjima; Koventri je deo meča igrao sa igračem manje.",
+          "source_url": "https://www.brentfordfc.com/en/news/analysis-jaidon-anthony-igor-thiago-10-goal-involvements",
+          "source_published_date": "2026-12-31",
+          "evidence_id": "editorial-560723-brentford-player-duels-20261231"
         },
         {
           "kind": "club",
@@ -478,7 +486,7 @@
         "https://www.premierleague.com/en/news/4425344/which-players-are-suspended-or-close-to-a-ban-in-fantasy": "Premier League",
         "https://www.premierleague.com/en/news/4811134/key-talking-points-from-wednesdays-matches/": "Premier League",
         "https://www.theguardian.com/football/2026/dec/30/crystal-palace-bournemouth-premier-league-match-report": "Guardian – Ed Aarons",
-        "https://www.cpfc.co.uk/news/first-team/team-news-frank-updates-on-sarr-timber-and-osorio-before-brentford/": "Crystal Palace – zvanična konferencija",
+        "https://www.cpfc.co.uk/news/first-team/team-news-frank-updates-on-sarr-timber-and-osorio-before-brentford/": "Crystal Palace FC",
         "https://www.brentfordfc.com/en/news/analysis-jaidon-anthony-igor-thiago-10-goal-involvements": "Brentford FC – zvanična analiza"
       },
       "region": "Svet",
@@ -2023,6 +2031,14 @@
           "statement_at": "2026-12-31T13:46:00+00:00",
           "source_published_at": "2026-12-31T13:46:00+00:00",
           "evidence_id": "068dccd22d2838d4"
+        },
+        {
+          "coach": "David Moyes",
+          "summary": "David Moyes potvrdio da je Harrison Armstrong spreman za utakmicu u Lidsu.",
+          "source_url": "https://www.evertonfc.com/news/2026/december/31/everton-team-news-for-2027-opener-at-leeds/",
+          "statement_at": "2026-12-31T13:46:00+00:00",
+          "source_published_at": "2026-12-31T13:46:00+00:00",
+          "evidence_id": "f36d6b77ea3c43ae"
         },
         {
           "coach": "Daniel Farke",
@@ -5691,7 +5707,7 @@
     }
   ],
   "ai_check": {
-    "fingerprint": "5cb70ef8eab8a82e96b76c973186e5586334dc7ffdadc1c3151916c8a70bfc1f",
-    "checked_at": "2026-12-31T16:09:54+00:00"
+    "fingerprint": "f66019bb7d467fe9fd336f24bfad4a6bd5b0ee33b401183005f00622bde48f56",
+    "checked_at": "2026-12-31T17:09:20+00:00"
   }
 }

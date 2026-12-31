@@ -929,7 +929,7 @@
       "kickoff": "2027-01-03T15:15:00+00:00",
       "title": "Real Madrid – Hetafe: Asencio i Huijsen još na oporavku, Rodrygo trenirao",
       "published_at": "2026-12-30T18:34:34.789Z",
-      "updated_at": "2026-12-30T18:34:34.789Z",
+      "updated_at": "2026-12-31T10:29:58.888Z",
       "statements": [],
       "information": [
         {
@@ -949,21 +949,32 @@
           "source_url": "https://as.com/futbol/primera/mourinho-vuelve-sin-treguas-f202612-n/",
           "source_published_at": "2026-12-30T17:47:45Z",
           "evidence_id": "editorial-564798-rodrygo-20261230"
+        },
+        {
+          "kind": "suspension",
+          "label": "Potvrđena suspenzija",
+          "subject": "Ramón Terrats",
+          "summary": "RFEF je 23.12. izrekao Terratsu jednu utakmicu kazne zbog akumuliranih opomena. Predmeč pregled od 30.12. potvrđuje da propušta gostovanje Realu 3.1.",
+          "source_url": "https://www.futbolfantasy.com/laliga/noticias/158674-posibles-alineaciones-y-previa-fantasy-del-real-madrid-getafe",
+          "source_published_date": "2026-12-30",
+          "evidence_id": "editorial-20261231-terrats-ban"
         }
       ],
       "analysis": null,
       "sources": {
         "https://www.football-data.org/": "Football data provided by the Football-Data.org API",
         "https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/entrenamientos/el-equipo-se-esta-entrenando-30-12-2026": "Real Madrid CF",
-        "https://as.com/futbol/primera/mourinho-vuelve-sin-treguas-f202612-n/": "AS – Sergio López"
+        "https://as.com/futbol/primera/mourinho-vuelve-sin-treguas-f202612-n/": "AS – Sergio López",
+        "https://www.futbolfantasy.com/laliga/noticias/158674-posibles-alineaciones-y-previa-fantasy-del-real-madrid-getafe": "FútbolFantasy",
+        "https://rfef.es/sites/default/files/sanciones/Primera_Division_J17.pdf?cb=22e14655#page=2": "RFEF – zvanična odluka"
       },
       "region": "Svet",
       "social_description": "Real Madrid je 30.12. potvrdio da Asencio i Huijsen nastavljaju oporavak dok se ekipa vratila treningu pred Hetafe. Njihov nastup nije potvrđen.",
       "latest_update": {
-        "title": "Real Madrid – Hetafe: Asencio i Huijsen još na oporavku, Rodrygo trenirao",
-        "summary": "Real Madrid je 30.12. potvrdio da Asencio i Huijsen nastavljaju oporavak dok se ekipa vratila treningu pred Hetafe. Njihov nastup nije potvrđen.",
-        "source_url": "https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/entrenamientos/el-equipo-se-esta-entrenando-30-12-2026",
-        "source_published_at": "2026-12-30"
+        "title": "Real Madrid – Getafe: potvrđena suspenzija",
+        "summary": "RFEF je 23.12. izrekao Terratsu jednu utakmicu kazne zbog akumuliranih opomena. Predmeč pregled od 30.12. potvrđuje da propušta gostovanje Realu 3.1.",
+        "source_url": "https://www.futbolfantasy.com/laliga/noticias/158674-posibles-alineaciones-y-previa-fantasy-del-real-madrid-getafe",
+        "source_published_date": "2026-12-30"
       }
     },
     {
@@ -1041,7 +1052,7 @@
       "kickoff": "2027-01-03T17:30:00+00:00",
       "title": "Santander – Atletik Bilbao: kadrovski problemi oba tima, Pitarch u grupi",
       "published_at": "2026-12-30T17:31:51.299Z",
-      "updated_at": "2026-12-31T04:59:40.836Z",
+      "updated_at": "2026-12-31T10:29:58.888Z",
       "statements": [],
       "information": [
         {
@@ -1079,6 +1090,15 @@
           "source_url": "https://as.com/futbol/terzic-abre-la-puerta-de-san-mames-f202612-n/",
           "source_published_at": "2026-12-30T11:20:10Z",
           "evidence_id": "editorial-564801-athletic-20261230"
+        },
+        {
+          "kind": "suspension",
+          "label": "Potvrđene suspenzije",
+          "subject": "Iñigo Vicente i Iñaki Williams",
+          "summary": "Odluka RFEF od 23.12. potvrđuje po jednu utakmicu suspenzije za obojicu. Predmeč pregled od 30.12. potvrđuje da propuštaju duel 3.1; zamene nisu potvrđene.",
+          "source_url": "https://www.futbolfantasy.com/laliga/noticias/158676-posibles-alineaciones-y-previa-fantasy-del-racing-athletic",
+          "source_published_date": "2026-12-30",
+          "evidence_id": "editorial-20261231-vicente-williams-bans"
         }
       ],
       "analysis": null,
@@ -1087,15 +1107,17 @@
         "https://www.realracingclub.es/noticias/segunda-sesion-para-el-racing-en-las-instalaciones-nando-yosu9": "Real Racing Club",
         "https://as.com/futbol/terzic-abre-la-puerta-de-san-mames-f202612-n/": "AS – Alfonso Herrán",
         "https://www.athletic-club.eus/en/news/2026/12/28/eder-garcia-recalled-from-loan-deal/": "Athletic Club – zvanično saopštenje",
-        "https://efe.com/pais-vasco/2026-12-30/athletic-eder-garcia-entrena-san-mames-ante-aficionados/": "EFE – izveštaj sa treninga 30.12."
+        "https://efe.com/pais-vasco/2026-12-30/athletic-eder-garcia-entrena-san-mames-ante-aficionados/": "EFE – izveštaj sa treninga 30.12.",
+        "https://www.futbolfantasy.com/laliga/noticias/158676-posibles-alineaciones-y-previa-fantasy-del-racing-athletic": "FútbolFantasy",
+        "https://rfef.es/sites/default/files/sanciones/Primera_Division_J17.pdf?cb=22e14655#page=2": "RFEF – zvanična odluka"
       },
       "region": "Svet",
       "social_description": "Santander je 29.12. potvrdio dolazak veziste Thiaga Pitarcha na pozajmicu iz Reala i njegov prvi trening sa ekipom. Registracija i nastup protiv Atletika nisu potvrđeni.",
       "latest_update": {
-        "title": "Santander – Atletik: Eder García se vratio i trenirao sa ekipom",
-        "summary": "Atletik je 28.12. potvrdio povratak veziste Edera Garcíje sa pozajmice iz Kordobe zbog dugotrajne povrede Beñata Pradosa. U drugoj ligi počeo je svih 18 mečeva, postigao pet golova i upisao tri asistencije. EFE je 30.12. potvrdio njegov trening sa Atletikom; nastup protiv Santandera nije potvrđen.",
-        "source_url": "https://www.athletic-club.eus/en/news/2026/12/28/eder-garcia-recalled-from-loan-deal/",
-        "source_published_date": "2026-12-28"
+        "title": "Santander – Athletic: potvrđene suspenzije",
+        "summary": "Odluka RFEF od 23.12. potvrđuje po jednu utakmicu suspenzije za obojicu. Predmeč pregled od 30.12. potvrđuje da propuštaju duel 3.1; zamene nisu potvrđene.",
+        "source_url": "https://www.futbolfantasy.com/laliga/noticias/158676-posibles-alineaciones-y-previa-fantasy-del-racing-athletic",
+        "source_published_date": "2026-12-30"
       }
     },
     {
@@ -2551,6 +2573,24 @@
           "source_url": "https://www.fcbarcelona.es/es/futbol/primer-equipo/noticias/4629432/concentrados-en-el-derbi-con-lamine-yamal-repitiendo-con-el-grupo",
           "source_published_date": "2026-12-30",
           "evidence_id": "editorial-564801-yamal-second-session-20261230"
+        },
+        {
+          "kind": "suspension",
+          "label": "Potvrđena suspenzija",
+          "subject": "Gerard Martín",
+          "summary": "RFEF je 23.12. izrekao Martí­nu jednu utakmicu suspenzije. Mundo Deportivo 30.12. potvrđuje da je to derbi sa Espanjolom 2.1.",
+          "source_url": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261230/1004268312/jong-christensen-no-llegan-derbi.html",
+          "source_published_date": "2026-12-30",
+          "evidence_id": "editorial-20261231-martin-suspension"
+        },
+        {
+          "kind": "injury",
+          "label": "Dugoročni izostanak",
+          "subject": "Edu Expósito",
+          "summary": "Espanjol je 21.12. potvrdio operaciju ramena Expósita; Mundo Deportivo 30.12. navodi da zbog oporavka neće igrati protiv Barselone. Zamena nije potvrđena.",
+          "source_url": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261230/1004268334/alerta-lamine-fermin-espanyol.html",
+          "source_published_date": "2026-12-30",
+          "evidence_id": "editorial-20261231-exposito-injury"
         }
       ],
       "analysis": null,
@@ -2562,7 +2602,11 @@
         "https://as.com/futbol/lamine-y-joan-garcia-a-punto-para-el-derbi-f202612-n/": "AS",
         "https://as.com/futbol/joan-garcia-se-empantana-f202612-n/": "AS",
         "https://www.fcbarcelona.es/es/futbol/primer-equipo/noticias/4629432/concentrados-en-el-derbi-con-lamine-yamal-repitiendo-con-el-grupo": "FC Barcelona",
-        "https://www.fcbarcelona.com/en/news/4628750/fc-barcelonas-history-of-derby-dominance/amp": "FC Barcelona – zvanična najava"
+        "https://www.fcbarcelona.com/en/news/4628750/fc-barcelonas-history-of-derby-dominance/amp": "FC Barcelona – zvanična najava",
+        "https://www.mundodeportivo.com/futbol/fc-barcelona/20261230/1004268312/jong-christensen-no-llegan-derbi.html": "Mundo Deportivo",
+        "https://rfef.es/sites/default/files/sanciones/Primera_Division_J17.pdf?cb=22e14655#page=2": "RFEF – zvanična odluka",
+        "https://www.mundodeportivo.com/futbol/fc-barcelona/20261230/1004268334/alerta-lamine-fermin-espanyol.html": "Mundo Deportivo",
+        "https://campaigns.rcdespanyol.com/en/new/edu-exposito-undergoes-surgery-in-barcelona/21219": "RCD Espanyol"
       },
       "region": "Svet",
       "social_description": "Barselona je 29.12. potvrdila povratak Laminea Yamala treningu nakon gotovo mesec dana pauze zbog povrede zadnje lože. Joan García trenirao je sa zaštitnom maskom nakon preloma nosa. Nastupi u derbiju protiv Espanyola još nisu potvrđeni.",

@@ -1594,6 +1594,33 @@
       "information": [
         {
           "kind": "injury",
+          "label": "Povratak igrača",
+          "subject": "Wesley, Lorenzo Pellegrini, Mario Hermoso",
+          "summary": "Il Romanista 30.12. izveštava da su Wesley i Pellegrini trenirali sa ekipom, uključujući igru na treningu za Wesleyja. Hermoso je nastavio individualni rad; njegov nastup ostaje neizvestan, a početni sastav još nije potvrđen.",
+          "source_url": "https://www.ilromanista.eu/news/as-roma/175196/verso-roma-frosinone-wesley-e-pellegrini-in-gruppo-sensazioni-negative-per-hermoso",
+          "source_published_at": "2026-12-30T14:31:00Z",
+          "evidence_id": "editorial-558471-wesley-full-training-20261230"
+        },
+        {
+          "kind": "tactics",
+          "label": "Izjava igrača pred meč",
+          "subject": "Farès Ghedjemis",
+          "summary": "Ghedjemis je 30.12. na klupskoj konferenciji pred Romu rekao da Frozinone želi da zadrži svoj ofanzivni pristup, ali da mora bolje proceniti kada da ubrza igru, a kada da sačuva posed. Izjava igrača, ne trenera.",
+          "source_url": "https://www.frosinonecalcio.com/conferenza-stampa-pre-partita-fares-ghedjemis/",
+          "source_published_date": "2026-12-30",
+          "evidence_id": "editorial-558471-ghedjemis-20261230"
+        },
+        {
+          "kind": "club",
+          "label": "Kadrovske novosti",
+          "subject": "Paulos Johannes Abraham",
+          "summary": "Frozinone je 29.12. zvanično objavio dogovor sa Hammarbyjem o trajnom transferu napadača Paulosa Abrahama. Njegova registracija i dostupnost za meč protiv Rome još nisu potvrđene.",
+          "source_url": "https://www.frosinonecalcio.com/abraham-e-giallazzurro/",
+          "source_published_date": "2026-12-29",
+          "evidence_id": "editorial-558471-abraham-transfer-20261229"
+        },
+        {
+          "kind": "injury",
           "label": "Povrede i povratak treningu",
           "subject": "Lorenzo Pellegrini, Wesley, Hermoso, Mancini i Molina",
           "summary": "Novinar Lorenzo Ciluzzo je 29.12. izvestio da se Pellegrini prethodnog dana vratio grupnom treningu, Wesley je radio deo treninga s ekipom, a Hermoso izostao. Mancini i Molina se još oporavljaju; sastav Rome za Frozinone nije potvrđen.",
@@ -1616,16 +1643,19 @@
         "https://www.legaseriea.it/serie-a/news/le-prime-dieci-in-classifica-tra-certezze-e-ambizioni": "Lega Serie A – zvanični pregled",
         "https://www.football-data.org/": "Football data provided by the Football-Data.org API",
         "https://www.siamolaroma.it/2026/12/29/verso-roma-frosinone-hermoso-assente-a-trigoria-wesley-si-allena-a-parte-mancini-spera/": "Siamo la Roma – Lorenzo Ciluzzo",
-        "https://www.ilromanista.eu/news/trigoria/175169/roma-in-campo-verso-il-frosinone-pellegrini-coi-compagni-lavoro-specifico-per-wesley": "Il Romanista – trening 28.12."
+        "https://www.ilromanista.eu/news/trigoria/175169/roma-in-campo-verso-il-frosinone-pellegrini-coi-compagni-lavoro-specifico-per-wesley": "Il Romanista – trening 28.12.",
+        "https://www.frosinonecalcio.com/abraham-e-giallazzurro/": "Frosinone Calcio",
+        "https://www.frosinonecalcio.com/conferenza-stampa-pre-partita-fares-ghedjemis/": "Frosinone Calcio",
+        "https://www.ilromanista.eu/news/as-roma/175196/verso-roma-frosinone-wesley-e-pellegrini-in-gruppo-sensazioni-negative-per-hermoso": "Il Romanista"
       },
       "region": "Svet",
       "social_description": "Prema zvaničnom pregledu lige od 27.12, Roma je izgubila tri ligaške utakmice zaredom, ali je u 16 kola postigla 41 gol. Frozinone ima 27 bodova i 37 postignutih golova; napad gostiju je važan kontekst za susret.",
-      "updated_at": "2026-12-30T03:59:48.640Z",
+      "updated_at": "2026-12-31T01:59:58.909Z",
       "latest_update": {
-        "title": "Roma – Frozinone: Pellegrini u grupi, Hermoso izostao sa treninga",
-        "summary": "Novinar Lorenzo Ciluzzo je 29.12. izvestio da se Pellegrini prethodnog dana vratio grupnom treningu, Wesley je radio deo treninga s ekipom, a Hermoso izostao. Mancini i Molina se još oporavljaju; sastav Rome za Frozinone nije potvrđen.",
-        "source_url": "https://www.siamolaroma.it/2026/12/29/verso-roma-frosinone-hermoso-assente-a-trigoria-wesley-si-allena-a-parte-mancini-spera/",
-        "source_published_at": "2026-12-29T15:59:00Z"
+        "title": "Roma – Frozinone: Wesley ponovo u punom treningu, Hermoso i dalje neizvestan",
+        "summary": "Il Romanista 30.12. izveštava da su Wesley i Pellegrini trenirali sa ekipom, uključujući igru na treningu za Wesleyja. Hermoso je nastavio individualni rad; njegov nastup ostaje neizvestan, a početni sastav još nije potvrđen.",
+        "source_url": "https://www.ilromanista.eu/news/as-roma/175196/verso-roma-frosinone-wesley-e-pellegrini-in-gruppo-sensazioni-negative-per-hermoso",
+        "source_published_at": "2026-12-30T14:31:00Z"
       }
     },
     {

@@ -5688,7 +5688,7 @@
       },
       "player_context": {
         "version": 1,
-        "checked_at": "2026-12-31T16:00:43.877Z",
+        "checked_at": "2026-12-31T21:30:37.874Z",
         "players": [
           {
             "player": "Gustavo Varela",
@@ -5768,6 +5768,36 @@
             "source_url": "https://www.pianetamilan.it/news-milan/infortuni/monza-milan-le-ultime-da-milanello-su-rabiot-e-gli-infortunati-i-dettagli/",
             "source_published_at": "2026-12-31T11:20:00Z",
             "assessment": "Važna opcija u veznom redu Milana koja još nije dostupna."
+          },
+          {
+            "player": "Lorenzo Lucchesi",
+            "team": "Monza",
+            "role": "štoper",
+            "availability": "Sky očekuje povratak, start nepotvrđen",
+            "metrics": [],
+            "source_url": "https://sport.sky.it/calcio/serie-a/2026/12/31/probabili-formazioni-serie-a-giornata-17-ultime-news",
+            "source_published_at": "2026-12-31T12:45:00Z",
+            "assessment": "Potencijalna opcija za odbranu."
+          },
+          {
+            "player": "Samuele Birindelli",
+            "team": "Monza",
+            "role": "bek",
+            "availability": "Sky navodi izostanak; klupski sastav još nije potvrđen",
+            "metrics": [],
+            "source_url": "https://sport.sky.it/calcio/serie-a/2026/12/31/probabili-formazioni-serie-a-giornata-17-ultime-news",
+            "source_published_at": "2026-12-31T12:45:00Z",
+            "assessment": "Smanjen izbor na boku."
+          },
+          {
+            "player": "Ebenezer Akinsanmiro",
+            "team": "Monza",
+            "role": "vezni igrač",
+            "availability": "Nastup neizvestan posle udarca prema Sky",
+            "metrics": [],
+            "source_url": "https://sport.sky.it/calcio/serie-a/2026/12/31/probabili-formazioni-serie-a-giornata-17-ultime-news",
+            "source_published_at": "2026-12-31T12:45:00Z",
+            "assessment": "Neizvesnost u ofanzivnoj podršci."
           }
         ]
       }
@@ -5949,7 +5979,7 @@
       },
       "player_context": {
         "version": 1,
-        "checked_at": "2026-12-31T02:00:16.669Z",
+        "checked_at": "2026-12-31T21:30:37.874Z",
         "players": [
           {
             "player": "Donyell Malen",
@@ -6033,6 +6063,31 @@
             "source_url": "https://www.frosinonecalcio.com/abraham-e-giallazzurro/",
             "source_published_at": "2026-12-29",
             "assessment": "Potencijalno nova opcija; ne uračunava se bez potvrde dostupnosti."
+          },
+          {
+            "player": "Anthony Oyono",
+            "team": "Frosinone",
+            "role": "desni bek",
+            "availability": "Povreda potvrđena, prema ANSA propušta Romu",
+            "metrics": [
+              {
+                "label": "Ligaški nastupi ove sezone",
+                "value": 15
+              },
+              {
+                "label": "Ligaški golovi",
+                "value": 1,
+                "denominator": 15
+              },
+              {
+                "label": "Ligaške asistencije",
+                "value": 2,
+                "denominator": 15
+              }
+            ],
+            "source_url": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/31/calcio-frosinone-oyono-si-ferma-per-infortunio_f0678e8f-4115-4964-a268-b9a47e11031c.html",
+            "source_published_at": "2026-12-31T16:17:00Z",
+            "assessment": "Važan gubitak na desnom boku, zamena nije potvrđena."
           }
         ]
       }
@@ -6214,7 +6269,7 @@
       },
       "player_context": {
         "version": 1,
-        "checked_at": "2026-12-31T08:02:48.000Z",
+        "checked_at": "2026-12-31T21:30:37.874Z",
         "players": [
           {
             "player": "Christ Inao Oulaï",
@@ -6302,6 +6357,16 @@
             "source_url": "https://www.eurosport.it/calcio/serie-a/2026-2027/fiorentina-lazio-probabili-formazioni-statistiche-quando-e-dove-vederla_sto23368495/story.shtml",
             "source_published_at": "2026-12-31",
             "assessment": "Opta preko Eurosporta: postigao gol protiv Juventusa, Kaljarija i Bolonje kod kuće. Protivargument čistoj mreži gosta; ne menja numeričku procenu."
+          },
+          {
+            "player": "Nicolò Rovella",
+            "team": "Lazio",
+            "role": "vezni igrač",
+            "availability": "Večernji SOS Fanta očekuje izostanak, raniji izveštaji optimističniji; nije potvrđeno",
+            "metrics": [],
+            "source_url": "https://www.sosfanta.com/news-formazioni/dai-campi-rabiot-zapata-ferguson-adorante-carnesecchi-rovella-hien-britschgi-esito-degli-esami-per-oyono-infortunati-fantacalcio/",
+            "source_published_at": "2026-12-31T19:46:00Z",
+            "assessment": "Neizvesnost dubine veznog reda; čekamo konferenciju i spisak."
           }
         ]
       }
@@ -8718,7 +8783,7 @@
       },
       "player_context": {
         "version": 1,
-        "checked_at": "2026-12-31T16:00:43.877Z",
+        "checked_at": "2026-12-31T21:30:37.874Z",
         "players": [
           {
             "player": "Lorenzo Lucca",
@@ -8745,6 +8810,16 @@
             "source_url": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/31/calcio-il-napoli-ufficializza-lacquisto-di-andre_79afe1ea-f0bf-43f7-a6b1-5ad77acc9001.html",
             "source_published_at": "2026-12-31T15:11:00Z",
             "assessment": "Brojke se odnose na prethodni klub, nisu uporedive sa Serijom A."
+          },
+          {
+            "player": "Giovanni Fabbian",
+            "team": "Parma",
+            "role": "vezni igrač",
+            "availability": "Sky očekuje dostupnost posle suspenzije; start nepotvrđen",
+            "metrics": [],
+            "source_url": "https://sport.sky.it/calcio/serie-a/2026/12/31/probabili-formazioni-serie-a-giornata-17-ultime-news",
+            "source_published_at": "2026-12-31T12:45:00Z",
+            "assessment": "Dodatna opcija u sredini."
           }
         ]
       }
@@ -10141,7 +10216,7 @@
       },
       "player_context": {
         "version": 1,
-        "checked_at": "2026-12-31T02:59:57.589Z",
+        "checked_at": "2026-12-31T21:30:37.874Z",
         "players": [
           {
             "player": "Riccardo Orsolini",
@@ -10192,6 +10267,26 @@
             "source_url": "https://www.bolognafc.it/orsolini-in-gruppo-8/",
             "source_published_at": "2026-12-30T11:39:00Z",
             "assessment": "Start nije potvrđen."
+          },
+          {
+            "player": "Kenan Yildiz",
+            "team": "Juventus",
+            "role": "ofanzivni vezni",
+            "availability": "Sky procenjuje mogući ulazak sa klupe; nastup nepotvrđen",
+            "metrics": [],
+            "source_url": "https://sport.sky.it/calcio/serie-a/2026/12/31/probabili-formazioni-serie-a-giornata-17-ultime-news",
+            "source_published_at": "2026-12-31T12:45:00Z",
+            "assessment": "Dodatna kreativnost ako bude dostupan; nepoznata minutaža."
+          },
+          {
+            "player": "Tommaso Pobega",
+            "team": "Bologna",
+            "role": "vezni igrač",
+            "availability": "Povratak posle suspenzije po Sky; start nepotvrđen",
+            "metrics": [],
+            "source_url": "https://sport.sky.it/calcio/serie-a/2026/12/31/probabili-formazioni-serie-a-giornata-17-ultime-news",
+            "source_published_at": "2026-12-31T12:45:00Z",
+            "assessment": "Dodatna opcija u sredini."
           }
         ]
       }

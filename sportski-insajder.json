@@ -9,8 +9,16 @@
       "kickoff": "2027-01-02T15:00:00+00:00",
       "title": "Arsenal – Ipsvič: različit kraj 2026. godine",
       "published_at": "2026-12-30T22:31:36.324Z",
-      "updated_at": "2026-12-31T07:29:33.373Z",
+      "updated_at": "2026-12-31T18:31:31.894Z",
       "statements": [
+        {
+          "coach": "Sone Aluko",
+          "summary": "Aluko je posle poraza od Čelsija 30.12. potvrdio da je Saša Lukić zbog problema sa zadnjom ložom morao da izađe iz igre u 74. minutu. Trener sumnja da će vezista biti spreman za Arsenal; težina povrede još nije potvrđena.",
+          "statement_date": "2026-12-30",
+          "source_published_at": "2026-12-30T23:12:00Z",
+          "source_url": "https://www.twtd.co.uk/ipswich-town-news/53518/aluko-luki%C4%87-felt-his-hamstring",
+          "evidence_id": "editorial-560725-aluko-lukic-20261230"
+        },
         {
           "coach": "Mikel Arteta",
           "summary": "Arteta je posle pobede nad Fulamom 30.12. pohvalio Rayinu brzu distribuciju lopte kojom je započeta akcija za pobednički gol. Arsenal je, ipak, primio gol na osam uzastopnih ligaških mečeva. Ovo je osvrt na prethodni meč, ne nova konferencija pred Ipsvič.",
@@ -75,7 +83,8 @@
         "https://www.reuters.com/sports/soccer/no-clean-sheet-again-arsenal-keeper-raya-has-hand-winner-fulham-2026-12-30/": "Reuters",
         "https://en.as.com/soccer/why-is-bukayo-saka-not-playing-today-for-arsenal-vs-fulham-in-the-premier-league-f202612-n/": "AS – Roddy Cons",
         "https://www.itfc.co.uk/news/2026/december/29/Early-Ipswich-Town-team-news-Chelsea-Premier-League/": "Ipswich Town",
-        "https://www.premierleague.com/en/news/4811134/key-talking-points-from-wednesdays-matches/": "Premier League"
+        "https://www.premierleague.com/en/news/4811134/key-talking-points-from-wednesdays-matches/": "Premier League",
+        "https://www.twtd.co.uk/ipswich-town-news/53518/aluko-luki%C4%87-felt-his-hamstring": "TWTD – Kallum Brisset, izjava Aluka"
       },
       "region": "Svet",
       "social_description": "Arsenal je 30.12. preokrenuo protiv Fulama i pobedio 2:1, dok je Ipsvič izgubio 0:4 od Čelsija. Ipsvič je primio dva gola posle prekida; početne postave za meč 2.1. još nisu potvrđene.",
@@ -507,8 +516,24 @@
       "kickoff": "2027-01-02T15:00:00+00:00",
       "title": "Notingem – Fulam: Forest stigao do boda nakon zaostatka",
       "published_at": "2026-12-30T22:01:59.254Z",
-      "updated_at": "2026-12-31T12:29:57.384Z",
+      "updated_at": "2026-12-31T18:31:31.894Z",
       "statements": [
+        {
+          "coach": "Álvaro Arbeloa",
+          "summary": "Arbeloa je na predmeč konferenciji 31.12. prema BBC-u potvrdio da Ryan Sessegnon, Josh King i Oscar Bobb napreduju u rehabilitaciji, ali se neće vratiti za gostovanje Notingemu. Očekuje težak meč i naglašava da je ekipi potreban niz dobrih rezultata.",
+          "statement_date": "2026-12-31",
+          "source_published_at": "2026-12-31T13:56:00Z",
+          "source_url": "https://malaysia.news.yahoo.com/everything-change-one-two-wins-135626714.html",
+          "evidence_id": "editorial-560729-arbeloa-forest-20261231"
+        },
+        {
+          "coach": "Oliver Glasner",
+          "summary": "Posle remija sa Njukaslom 30.12, Glasner je rekao da Dan Ndoye posle povrede čeka nalaz snimanja i da očekuje da će propustiti nekoliko mečeva. To je osvrt na prethodnu utakmicu, sa značajem za duel sa Fulamom; konačan medicinski nalaz nije objavljen.",
+          "statement_date": "2026-12-30",
+          "source_published_date": "2026-12-31",
+          "source_url": "https://www.rotowire.com/soccer/headlines/dan-ndoye-injury-set-to-miss-multiple-games-555880",
+          "evidence_id": "editorial-560729-glasner-ndoye-20261231"
+        },
         {
           "coach": "Álvaro Arbeloa",
           "summary": "Arbeloa je 30.12. posle poraza od Arsenala 1:2 ukazao na Castagneovu priliku u prvom poluvremenu i pokušaje Fulama da u nastavku potisne rivala i ubacuje lopte u njegov kazneni prostor. Ocenio je igru boljom nego protiv Brajtona; ovo je osvrt na prethodni meč, ne nova konferencija pred Notingem.",
@@ -519,6 +544,15 @@
         }
       ],
       "information": [
+        {
+          "kind": "injury",
+          "label": "Kadrovska neizvesnost",
+          "subject": "Nikola Milenković i Daniel Muñoz",
+          "summary": "Prema izjavi Glasnera koju prenosi RotoWire 31.12, Milenković je izvrnuo skočni zglob na zagrevanju protiv Njukasla, odigrao meč i trener se nada da će biti spreman. Muñoz još ima otok kolena; njegov nastup protiv Fulama ostaje neizvestan.",
+          "source_url": "https://www.rotowire.com/soccer/team/nottingham-forest-nfo?league=EPL",
+          "source_published_date": "2026-12-31",
+          "evidence_id": "editorial-560729-nfo-defense-20261231"
+        },
         {
           "kind": "injury",
           "label": "Povratak igrača",
@@ -563,15 +597,18 @@
         "https://www.football-data.org/": "Football data provided by the Football-Data.org API",
         "https://www.nottinghamforest.co.uk/news/2026/december/30/team-news---glasner-makes-three-changes-at-st--james--park/": "Nottingham Forest FC",
         "https://www.premierleague.com/en/news/4811134/key-talking-points-from-wednesdays-matches/": "Premier League",
-        "https://www.fulhamfc.com/news/2026/december/30/post-arsenal-press-conference/": "Fulham FC"
+        "https://www.fulhamfc.com/news/2026/december/30/post-arsenal-press-conference/": "Fulham FC",
+        "https://www.rotowire.com/soccer/headlines/dan-ndoye-injury-set-to-miss-multiple-games-555880": "RotoWire – izjava Glasnera",
+        "https://www.rotowire.com/soccer/team/nottingham-forest-nfo?league=EPL": "RotoWire – izjave Glasnera",
+        "https://malaysia.news.yahoo.com/everything-change-one-two-wins-135626714.html": "BBC – predmeč konferencija"
       },
       "region": "Svet",
       "social_description": "Forest je 30.12. nadoknadio dva gola zaostatka protiv Njukasla i osvojio bod, dok je Fulam izgubio 1:2 od Arsenala. Pred meč 2.1. važni su oporavak kadra i kratki odmor.",
       "latest_update": {
-        "title": "Notingem – Fulam: Arbeloa o napadačkoj igri",
-        "summary": "Arbeloa je 30.12. posle poraza od Arsenala 1:2 ukazao na Castagneovu priliku u prvom poluvremenu i pokušaje Fulama da u nastavku potisne rivala i ubacuje lopte u njegov kazneni prostor. Ocenio je igru boljom nego protiv Brajtona; ovo je osvrt na prethodni meč, ne nova konferencija pred Notingem.",
-        "source_url": "https://www.fulhamfc.com/news/2026/december/30/post-arsenal-press-conference/",
-        "source_published_date": "2026-12-30"
+        "title": "Notingem – Fulam: Arbeloa potvrdio tri izostanka",
+        "summary": "Arbeloa je na predmeč konferenciji 31.12. prema BBC-u potvrdio da Ryan Sessegnon, Josh King i Oscar Bobb napreduju u rehabilitaciji, ali se neće vratiti za gostovanje Notingemu. Očekuje težak meč i naglašava da je ekipi potreban niz dobrih rezultata.",
+        "source_url": "https://malaysia.news.yahoo.com/everything-change-one-two-wins-135626714.html",
+        "source_published_at": "2026-12-31T13:56:00Z"
       }
     },
     {
@@ -2131,6 +2168,15 @@
       ],
       "information": [
         {
+          "kind": "club",
+          "label": "Stabilnost stručnog štaba",
+          "subject": "Daniel Farke",
+          "summary": "Lids je 31.12. zvanično objavio da je Daniel Farke produžio ugovor do 2029. Klub potvrđuje da je ekipa osvojila 30 bodova na 18 ligaških utakmica i da je na svom terenu bez poraza od marta. To je kontekst kontinuiteta, ne potvrda ishoda meča sa Evertonom.",
+          "source_published_date": "2026-12-31",
+          "source_url": "https://www.leedsunited.com/en/news/daniel-farke-signs-new-contract-with-leeds-united",
+          "evidence_id": "editorial-560724-farke-contract-20261231"
+        },
+        {
           "kind": "injury",
           "label": "Povrede i izostanci",
           "subject": "Everton",
@@ -2234,16 +2280,17 @@
         "https://www.sportsmole.co.uk/football/leeds-united/relegation-battle/predicted-lineups/grealish-barry-decisions-how-everton-could-line-up-vs-leeds_612105.html": "Sports Mole",
         "https://www.leedsunited.com/en/news/late-calls-to-be-made-admits-daniel-farke-ahead-of-everton-clash": "Leeds United – zvanična konferencija",
         "https://www.evertonfc.com/news/2026/december/29/everton-make-five-changes-for-visit-of-city/": "Everton FC – zvanični sastav 29.12.",
-        "https://www.evertonfc.com/news/2026/december/31/everton-team-news-for-2027-opener-at-leeds/": "Everton FC"
+        "https://www.evertonfc.com/news/2026/december/31/everton-team-news-for-2027-opener-at-leeds/": "Everton FC",
+        "https://www.leedsunited.com/en/news/daniel-farke-signs-new-contract-with-leeds-united": "Leeds United – zvanično saopštenje"
       },
       "region": "Svet",
       "social_description": "Lids je 29.12. pobedio Hal 5:0 i prekinuo njegov niz bez domaćeg poraza. Kapiten Ampadu i Okafor vratili su se u startnu postavu tog meča; Gudmundsson i Stach bili su na klupi. To je kontekst za Everton, ne potvrđen sastav za 1. januar.",
-      "updated_at": "2026-12-31T14:10:09+00:00",
+      "updated_at": "2026-12-31T18:31:31.894Z",
       "latest_update": {
-        "title": "Najava utakmice Leeds United - Everton sa izjavama trenera i informacijama o povredama",
-        "summary": "Christian Nørgaard je jedini potvrđeni izostanak Evertona zbog operacije Ahilove tetive.",
-        "source_url": "https://www.evertonfc.com/news/2026/december/31/everton-team-news-for-2027-opener-at-leeds/",
-        "source_published_at": "2026-12-31T13:46:00+00:00"
+        "title": "Lids – Everton: Farke produžio ugovor do 2029.",
+        "summary": "Lids je 31.12. zvanično objavio da je Daniel Farke produžio ugovor do 2029. Klub potvrđuje da je ekipa osvojila 30 bodova na 18 ligaških utakmica i da je na svom terenu bez poraza od marta. To je kontekst kontinuiteta, ne potvrda ishoda meča sa Evertonom.",
+        "source_url": "https://www.leedsunited.com/en/news/daniel-farke-signs-new-contract-with-leeds-united",
+        "source_published_date": "2026-12-31"
       }
     },
     {

@@ -6765,15 +6765,101 @@
         "generated_at": "2026-12-31T00:00:05.694015+00:00"
       },
       "pre_match_review": {
-        "checked_at": "2026-12-31T00:00:05.694015+00:00",
+        "checked_at": "2026-12-31T02:30:20.034Z",
         "facts": [
           {
             "summary": "Posle poraza Hala od Lidsa 0:5 29.12, Sergej Jakirović je ocenio da je ekipi nedostajalo energije i intenziteta i da su kadrovski problemi otežali pripremu. To je osvrt na prethodnu utakmicu, a ne potvrda sastava za gostovanje Sanderlendu.",
             "url": "https://www.expressandstar.com/uk-sports/sergej-jakirovic-admits-hull-were-far-below-required-level-in-leeds-hammering-9531505",
             "published_at": "2026-12-29T22:55:00Z"
+          },
+          {
+            "summary": "Le Bris je posle meča sa Junajtedom 30.12. potvrdio povrede Diarre i Methalieja. Diarra, starter na prethodna dva meča, dobio je udarac; rok oporavka nijednog nije poznat. Trener je naveo da je tada izostalo 12 igrača. Nastup protiv Hala nije potvrđen.",
+            "url": "https://www.safc.com/news/2026/december/30/rlb-s-habib-diarra-update/",
+            "published_at": "2026-12-30"
+          },
+          {
+            "summary": "Jakirović je 29.12. potvrdio da će Mendy zbog povrede zadnje lože odsustvovati oko četiri nedelje. Očekuje povratak Norton-Cuffyja i Gourna-Douatha posle suspenzije, kao i Coyleov povratak treningu u četvrtak nakon protokola za potres mozga; sastav za Sanderlend nije potvrđen.",
+            "url": "https://www.wearehullcity.co.uk/news/2026/december/29/jakirovic-post-leeds-united-h-lack-of-energy-intensity-options/",
+            "published_at": "2026-12-29"
+          },
+          {
+            "summary": "Le Bris je potvrdio da Angulo propušta meč sa Junajtedom 30.12. zbog pet žutih kartona. Jednomečna kazna prema pravilima lige je time odslužena; nastup protiv Hala nije potvrđen.",
+            "url": "https://www.safc.com/news/2026/december/29/le-bris-previews-sunderland-vs-man-united/",
+            "published_at": "2026-12-29"
           }
         ],
-        "assessment": "Novi obračun obuhvata svih sedam potvrđenih mečeva 30.12. Očekivani golovi 1,21 : 1,28. Poslednjih pet ligaških mečeva: domaćin daje 1,40 i prima 1,20; gost daje 1,20 i prima 1,60. Hal je 29.12. izgubio 0:5 od Lidsa, Sanderlend 30.12. izgubio 0:2 od Junajteda. Jakirović je ukazao na kadrovske probleme i slab intenzitet; konačne sastave proveriti. Brojčani uticaj izostanaka nije kalibrisan."
+        "assessment": "Novi obračun obuhvata svih sedam potvrđenih mečeva 30.12. Očekivani golovi 1,21 : 1,28. Poslednjih pet ligaških mečeva: domaćin daje 1,40 i prima 1,20; gost daje 1,20 i prima 1,60. Hal je 29.12. izgubio 0:5 od Lidsa, Sanderlend 30.12. izgubio 0:2 od Junajteda. Jakirović je ukazao na kadrovske probleme i slab intenzitet; konačne sastave proveriti. Brojčani uticaj izostanaka nije kalibrisan. Le Bris je potvrdio nove povrede Diarre i Methalieja; Angulo je odslužio kaznu. Kod Hala Mendy odsustvuje oko četiri nedelje, dvojica suspendovanih se očekuju u konkurenciji, a Coyle tek na treningu. Kadrovske promene povećavaju neizvesnost; model se ne menja bez potvrđenih sastava i kalibrisanih podataka."
+      },
+      "player_context": {
+        "version": 1,
+        "checked_at": "2026-12-31T02:30:20.034Z",
+        "players": [
+          {
+            "player": "Habib Diarra",
+            "team": "Sunderland",
+            "role": "vezni igrač",
+            "availability": "povređen, rok oporavka nepoznat",
+            "metrics": [
+              {
+                "label": "Uzastopni startovi pre povrede",
+                "value": 2
+              }
+            ],
+            "source_url": "https://www.safc.com/news/2026/december/30/rlb-s-habib-diarra-update/",
+            "source_published_at": "2026-12-30",
+            "assessment": "Slabija raspoloživost veznog reda; sastav protiv Hala nepoznat."
+          },
+          {
+            "player": "Dayann Methalie",
+            "team": "Sunderland",
+            "role": "odbrana",
+            "availability": "povređen, rok oporavka nepoznat",
+            "metrics": [],
+            "source_url": "https://www.safc.com/news/2026/december/30/rlb-s-habib-diarra-update/",
+            "source_published_at": "2026-12-30",
+            "assessment": "Manje opcija u odbrani."
+          },
+          {
+            "player": "Nobel Mendy",
+            "team": "Hull City",
+            "role": "odbrana",
+            "availability": "odsustvo oko četiri nedelje po treneru",
+            "metrics": [],
+            "source_url": "https://www.wearehullcity.co.uk/news/2026/december/29/jakirovic-post-leeds-united-h-lack-of-energy-intensity-options/",
+            "source_published_at": "2026-12-29",
+            "assessment": "Potvrđen gubitak opcije u odbrani."
+          },
+          {
+            "player": "Brooke Norton-Cuffy",
+            "team": "Hull City",
+            "role": "bočni igrač",
+            "availability": "očekuje se posle kazne, start nije potvrđen",
+            "metrics": [],
+            "source_url": "https://www.wearehullcity.co.uk/news/2026/december/29/jakirovic-post-leeds-united-h-lack-of-energy-intensity-options/",
+            "source_published_at": "2026-12-29",
+            "assessment": "Potencijalno pojačanje izbora na boku."
+          },
+          {
+            "player": "Lucas Gourna-Douath",
+            "team": "Hull City",
+            "role": "vezni igrač",
+            "availability": "očekuje se posle kazne, start nije potvrđen",
+            "metrics": [],
+            "source_url": "https://www.wearehullcity.co.uk/news/2026/december/29/jakirovic-post-leeds-united-h-lack-of-energy-intensity-options/",
+            "source_published_at": "2026-12-29",
+            "assessment": "Potencijalno više opcija u sredini."
+          },
+          {
+            "player": "Nilson Angulo",
+            "team": "Sunderland",
+            "role": "napadački igrač",
+            "availability": "odslužio kaznu, start nije potvrđen",
+            "metrics": [],
+            "source_url": "https://www.safc.com/news/2026/december/29/le-bris-previews-sunderland-vs-man-united/",
+            "source_published_at": "2026-12-29",
+            "assessment": "Ponovna mogućnost izbora posle suspenzije."
+          }
+        ]
       }
     },
     "si-4caf74998a62cdcb7": {

@@ -347,6 +347,18 @@ ROAD_SAFETY_STATES = {
     'a1-a2-a4-multi-fog-cleared': {
         'Putevi Srbije: Vidljivost normalizovana na navedenim deonicama A1, A2 i A4',
     },
+    'preljina-adrani-fog': {
+        'Putevi Srbije: Smanjena vidljivost zbog magle na deonici Preljina–Adrani',
+        'Putevi Srbije: Vidljivost normalizovana na deonici Preljina–Adrani',
+    },
+    'cicevac-velika-drenova-fog': {
+        'Putevi Srbije: Smanjena vidljivost zbog magle na deonici Ćićevac–Velika Drenova',
+        'Putevi Srbije: Vidljivost normalizovana na deonici Ćićevac–Velika Drenova',
+    },
+    'manajle-fog': {
+        'Putevi Srbije: Smanjena vidljivost zbog magle u zoni tunela Manajle',
+        'Putevi Srbije: Vidljivost normalizovana u zoni tunela Manajle',
+    },
     'gostun-landslide': {
         'Putevi Srbije: Obustavljen saobraćaj kod graničnog prelaza Gostun zbog odrona',
         'Putevi Srbije: Naizmenično propuštanje vozila kod Gostuna posle odrona',
@@ -540,6 +552,27 @@ def road_safety_card(title, lead, link, now):
                 label = 'Putevi Srbije: Vidljivost normalizovana na navedenim deonicama A1, A2 i A4'
     if multi_fog and not label:
         return None
+    # Match one exact location and weather state in the same official bullet.
+    # A different tunnel's clearance does not negate the route's warning.
+    if not label:
+        local_fog = {
+            'i a br. 5, preljina – adrani': ('na deonici Preljina–Adrani', r'\s*[-–—]\s*'),
+            'i a br. 5, petlja cicevac – petlja velika drenova': ('na deonici Ćićevac–Velika Drenova', r'\s*,\s*'),
+            'i a br. 1, zona tunela manajle': ('u zoni tunela Manajle', r'\s*[-–—]\s*'),
+        }
+        matched = []
+        for bullet in re.split(r'[•\n]', body):
+            # The following advice is a separate sentence, not an incident.
+            first = bullet.strip()
+            first = re.split(r'\.\s*(?:savetujemo|detaljnije informacije)', first, maxsplit=1)[0].rstrip('.')
+            for location, (place, separator) in local_fog.items():
+                prefix = re.escape(location) + separator
+                if re.fullmatch(prefix + r'zbog pojave magle (?:smanjena vidljivost|vidljivost smanjena)(?: na \d{1,3} m)?', first):
+                    matched.append('Putevi Srbije: Smanjena vidljivost zbog magle ' + place)
+                elif re.fullmatch(prefix + r'nema vise magle,? (?:i )?vidljivost (?:je )?normalna', first):
+                    matched.append('Putevi Srbije: Vidljivost normalizovana ' + place)
+        if len(matched) == 1:
+            label = matched[0]
     if not label:
         label = road_accident_label(lead)
     if not label:
@@ -1645,7 +1678,11 @@ EXCISE_CASE_20261228 = {
     'https://n1info.rs/vesti/uhapsen-osumnjiceni-za-krijumcarenje-preko-2100-paklica-cigareta-u-ventilacionom-otvoru-autobusa/',
     'https://www.blic.rs/vesti/hronika/razbijen-bunker-u-autobusu-na-izlasku-iz-srbije-a-unutra-sok/ecfg676',
 }
+BARIC_RECOVERY_TITLE = 'Barič: Prihvatni centar zatvoren, sanacija se nastavlja i tokom praznika'
+BORCA_PROCEDURE_TITLE = 'Borča: Policija saopštila da je uhapšeno sedam osumnjičenih'
+BELGRADE_ARREST_TITLE = 'Beograd: MUP saopštio da su uhapšena dvojica osumnjičenih u postupku zbog pokušaja ubistva'
 PUBLIC_CASE_STATIC = {
+    BARIC_RECOVERY_TITLE, BORCA_PROCEDURE_TITLE, BELGRADE_ARREST_TITLE,
     *EXCISE_TITLES, TRAFFIC_CONTROL_TITLE, CUSTOMS_GRADINA_TITLE, NIS_REVIEW_TITLE, ZAJECAR_PEDESTRIAN_ARREST,
     'Vršac: Policija najavila krivičnu prijavu u vezi sa slučajem držanja pasa',
     'Novi Pazar: Tužilaštvo formiralo predmet povodom kašnjenja otvaranja biračkih mesta',
@@ -1700,6 +1737,22 @@ PUBLIC_CASE_RISK = re.compile(
 
 def public_case_title(source, title, lead):
     h, e = _normalized(title), _normalized(lead).split('the post ')[0]
+    # Explicit source-attributed public-service update and procedural reports.
+    # Exact headline/lead agreement only; no personal details or incident mechanics.
+    if (source == 'RTS' and re.fullmatch(
+            r'potvrdjena jos jedna zrtva tragedije u baricu; cetvrtina od 4\.200 pregledanih objekata neupotrebljiva', h)
+            and re.search(r'\bu baricu\.', e)
+            and re.search(r'\bzatvoren prihvatni centar na beogradskom sajmu\.', e)
+            and re.search(r'\bsve interventne sluzbe nastavice da rade na sanaciji nakon eksplozije i tokom praznika\b', e)
+            and not re.search(r'\b(?:navodno|nezvanic\w*|nije|nisu|moguc\w*|mozda|demant\w*)\b', h + ' ' + e)):
+        return BARIC_RECOVERY_TITLE
+    if (source in {'RTS', 'RTS – Hronika'}
+            and re.fullmatch(r'uhapseno sedam osumnjicenih za nasilje 25\. oktobra', h)
+            and re.fullmatch(r'policija je na vise lokacija u beogradu uhapsila sedam osumnjicenih da su 25\. oktobra u borci fizicki napali vise osoba i naneli im teske telesne povrede\.', e)):
+        return BORCA_PROCEDURE_TITLE
+    if (source == 'B92' and re.fullmatch(r'pucnjava u crnogorskoj ulici; dvojica muskaraca osumnjicena za pokusaj teskog ubistva', h)
+            and re.fullmatch(r'beogradska policija uhapsila je dvojicu muskaraca zbog sumnje da su ucestvovali u pokusaju teskog ubistva dvadesetpetogodisnjaka 19\. decembra u crnogorskoj ulici, saopstilo je danas ministarstvo unutrasnjih poslova\.', e)):
+        return BELGRADE_ARREST_TITLE
     # A completed police action after a road incident. An exact bounded,
     # attributed lead is required; no names, ages or medical claims are output.
     if (source == 'Blic' and '?' not in title

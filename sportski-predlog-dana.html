@@ -11,7 +11,7 @@ const money=n=>new Intl.NumberFormat('sr-Latn-RS',{maximumFractionDigits:0}).for
 const pct=n=>(100*n).toFixed(1).replace('.',',')+'%';
 const quota=n=>n.toFixed(2).replace('.',',');
 const formats={4:[1,3,2],5:[2,3,2],6:[2,4,2],7:[2,5,3]};
-function ticketFormat(d){const f=formats[d?.picks?.length];if(!f)return null;const [fixed,pool,required]=f;if(d.system!==undefined&&(!d.system||d.system.fixed!==fixed||d.system.pool!==pool||d.system.required!==required))return null;return {fixed,pool,required}}
+function ticketFormat(d){const f=formats[d?.picks?.length];if(!f)return null;if(d.model==='TRAG-sim-v1'&&d.system){const {fixed,pool,required}=d.system;return [fixed,pool,required].every(Number.isInteger)&&fixed>=0&&fixed<=3&&pool===d.picks.length-fixed&&required>=1&&required<=pool?d.system:null}const [fixed,pool,required]=f;if(d.system!==undefined&&(!d.system||d.system.fixed!==fixed||d.system.pool!==pool||d.system.required!==required))return null;return {fixed,pool,required}}
 function masks(n,k){const result=[];for(let m=0;m<(1<<n);m++){let t=m,c=0;while(t){c+=t&1;t>>=1}if(c===k)result.push(m)}return result}
 function systemLabel(d){const f=ticketFormat(d);return f.fixed+' '+(f.fixed===1?'fiks':'fiksa')+' + '+f.required+'/'+f.pool}
 function validTicket(d,day,now){
@@ -53,10 +53,10 @@ function render(d,archive){
  const f=ticketFormat(d),s=systemStats(d),closed=isClosed(d),result=ticketResult(d,archive),box=document.getElementById('ticket');box.className='ticket';box.replaceChildren();
  const top=el('div','ticket-top'),title=el('h2','','Sistem '+systemLabel(d)),dateLabel=el('p','','');top.append(title,dateLabel);box.append(top);
  const section=el('div','section'),warning=el('div','warning'+(closed?' closed':''));
- warning.append(el('strong','',pct(1-s.winProbability)+' procenjena šansa bez isplate'),el('span','',(f.fixed===1?'Fiks mora proći':'Oba fiksa moraju proći')+', kao i najmanje '+f.required+' od '+f.pool+' ostalih. Procena uz pretpostavku nezavisnih ishoda; model nije potvrđen kao pouzdan i može promašiti sve.'));section.append(warning);
+ warning.append(el('strong','',pct(1-s.winProbability)+' procenjena šansa bez isplate'),el('span','',(f.fixed?'Svi fiksni parovi moraju proći':'Bez fiksnih parova')+', kao i najmanje '+f.required+' od '+f.pool+' ostalih. Procena uz pretpostavku nezavisnih ishoda; model nije potvrđen kao pouzdan i može promašiti sve.'));section.append(warning);
  if(closed){const panel=el('div','settlement');panel.append(el('h3','',result.complete?(result.passed?'SISTEM PROŠAO':'SISTEM NIJE PROŠAO'):'Rezultati · '+result.known+'/'+d.picks.length+' potvrđeno'),el('p','',result.hits+'/'+result.known+' pogođenih potvrđenih parova · fiks '+result.fixedHits+'/'+f.fixed+' · ostali '+result.poolHits+'/'+f.pool));if(result.complete){panel.append(el('p',result.passed?'result-hit':'result-miss',result.failed?'Nije ispunjen uslov za isplatu.':'Ispunjen je uslov za isplatu.'));if(d.example_stake_rsd>0)panel.append(el('p','','Hipotetička isplata: '+money(result.gross)+' · neto: '+money(result.gross-d.example_stake_rsd)+'. Nije potvrda stvarne uplate.'));}else panel.append(el('p','result-pending','Čekamo potvrdu preostalih konačnih rezultata.'));panel.append(el('p','note','Izvor rezultata: Football-Data.org API · originalni predlog nije menjan.'));section.append(panel)}
  function headingRows(title,rows){section.append(el('div','label',title));const h=el('div','row headings');for(const t of ['Utakmica','Tip','Kvota','Model'])h.append(el('span',t==='Kvota'||t==='Model'?'num':'',t));section.append(h);for(const p of rows){const row=el('div','row'),team=el('div','team',p.match);team.append(el('small','',(d.fixture_dates?.length>1?dateText(belDate(new Date(p.kickoff)))+' · ':'')+timeText(p.kickoff)+' · '+(p.fixed?'fiks, nije siguran':'sistem')));if(closed){const r=confirmedResult(p,archive);team.append(el('div',r?(r.hit?'result-hit':'result-miss'):'result-pending',r?(r.hit?'✓ ':'✕ ')+r.score+' · '+(r.hit?'Pogođen':'Promašen'):'Čeka rezultat'))}row.append(team,el('span','pick'+(p.fixed?' fixed':''),p.outcome),el('span','num',quota(p.odds)),el('span','num',pct(p.probability)));section.append(row)}}
- headingRows(f.fixed===1?'Jedan fiks':'Dva fiksa',d.picks.filter(p=>p.fixed));headingRows('Sistem '+f.required+' od '+f.pool,d.picks.filter(p=>!p.fixed));
+ if(f.fixed)headingRows('Fiksni parovi · '+f.fixed,d.picks.filter(p=>p.fixed));headingRows('Sistem '+f.required+' od '+f.pool,d.picks.filter(p=>!p.fixed));
  if(!closed&&d.example_stake_rsd>0){const metrics=el('div','metrics');for(const [label,value] of [['Hipotetički ukupni ulog',money(d.example_stake_rsd)],[s.count+' kombinacija · po',money(s.unit)],['Modelni očekivani bruto iznos',money(s.expectedGross)],['Modelni očekivani neto rezultat',money(s.expectedNet)]]){const m=el('div','metric');m.append(el('label','',label),el('strong','',value));metrics.append(m)}section.append(metrics,el('p','note','Očekivani bruto i neto iznosi su statistički proseci uz navedene verovatnoće i pretpostavku nezavisnosti, nisu iznos stvarne isplate. Neto iznos je pre poreza i naknada.'));
  const ret=el('div','returns');ret.append(el('div','label','Hipotetička bruto isplata ako prođu svi fiksovi'));for(let n=f.required;n<=f.pool;n++){const v=s.returns[n],p=el('p');p.append(el('span','',n+'/'+f.pool+' ostalih'),el('b','',money(v[0])+(Math.abs(v[1]-v[0])>.01?' – '+money(v[1]):'')));ret.append(p)}section.append(ret,el('p','note','Bruto povrat uključuje ulog u dobitnim kombinacijama. Čak i kada potreban broj parova iz sistema prođe, bruto isplata može biti manja od ukupnog hipotetičkog uloga.'))}
  const forecastDates=d.picks.map(p=>p.forecast_at).sort((a,b)=>Date.parse(a)-Date.parse(b)),stampText=v=>dateText(belDate(new Date(v)))+' '+timeText(v);const firstForecast=forecastDates[0],lastForecast=forecastDates.at(-1);
@@ -89,7 +89,7 @@ function compareSystems(picks){
  }}
  return best.sort((a,b)=>b.win-a.win||a.loss-b.loss)
 }
-function auditTicket(d,archive,entries){
+function auditTicket(d,archive,entries,live={}){
  const panel=el('section','audit'), add=(e,t,v)=>{let n=el(t,'',v);e.append(n);return n}, line=(e,v)=>add(e,'p',v), fold=(e,v)=>{let n=add(e,'details');add(n,'summary',v);return n};
  const cite=(e,url)=>{if(/^https:\/\//i.test(url||'')){let a=add(e,'a',' Izvor ↗');a.href=url;a.target='_blank';a.rel='noopener noreferrer'}};
  const dt=t=>new Date(t).toLocaleString('sr-Latn-RS',{timeZone:'Europe/Belgrade',dateStyle:'short',timeStyle:'short'});
@@ -107,7 +107,7 @@ function auditTicket(d,archive,entries){
  for(let i=0;i<=2;i++)line(sim,['Sve pogođeno','Jedan promašaj','Dva promašaja'][i]+' · neto '+pct(x.low[i]-1)+(x.high[i]-x.low[i]>1e-8?' do '+pct(x.high[i]-1):''));
  }
  if(Date.now()-Date.parse(d.odds_checked_at)>3600000)line(panel,'Kvote su starije od sat vremena. Prikaz je istorijski presek.');
- line(panel,'Za proveru pre meča nedostaju potvrđene postave, kvalitet zamena, kilometraža, minutaža, motivacija, sudija i lokalna prognoza vremena. Proveriti klupske objave i delegiranje sudije. Nepoznati podaci ne menjaju procenu.');
+ line(panel,'Proveriti kvalitet zamena, putovanja, minutažu i motivaciju. Podaci sa ESPN-a i Open-Meteo zavise od pokrivenosti. Proveriti klupske objave i delegiranje sudije. Nepoznati podaci ne menjaju procenu.');
  function check(f){const h=f?.context?.home,a=f?.context?.away;if(![h?.scored_per_game,h?.conceded_per_game,a?.scored_per_game,a?.conceded_per_game].every(Number.isFinite))return null;
  const rate=(x,y)=>(x.scored_per_game+y.conceded_per_game)/2;
  const dist=x=>{let v=[Math.exp(-x)];for(let i=1;i<=25;i++)v.push(v[i-1]*x/i);return v};
@@ -116,6 +116,14 @@ function auditTicket(d,archive,entries){
  for(const p of d.picks){
  const m=archive?.matches?.[p.id],r=confirmedResult(p,archive),e=fold(panel,p.match+' · '+(r?r.score+(r.hit?' · pogodak':' · promašaj'):'tip '+p.outcome));
  if(!m||Date.parse(m.kickoff)!==Date.parse(p.kickoff)){line(e,'Nema odgovarajućeg zapisa.');continue}
+ const row=live[p.id]?.kickoff===p.kickoff?live[p.id]:{};
+ if(row.at){
+ cite(line(e,'ESPN · provera '+dt(row.at)+' · kvota za tip '+(row.odds?.[p.outcome]??'—')),'https://www.espn.com/soccer/match/_/gameId/'+row.event);
+ line(e,'Sudijska ekipa · '+(row.officials?.join(', ')||'—'));
+ cite(line(e,'Vreme u gradu stadiona · '+(row.weather||'—')),'https://open-meteo.com/');
+ for(const t of row.teams||[])line(e,t.name+' · '+t.xi.join(', ')+'. Klupa · '+(t.bench.join(', ')||'—'));
+ }
+ if(row.teams?.length!==2)line(e,'Nema obe početne postave.');
  const f=m.last_forecast||{},h=f.context?.home,a=f.context?.away;
  line(e,'Početak '+dt(p.kickoff)+' · statistika do '+(f.data_through||'nepoznatog datuma'));
  if(f.score&&f.baseline_score)line(e,'Poslednja prognoza '+f.score.join(':')+' · osnovna '+f.baseline_score.join(':')+' · '+(tip(f.score)===tip(f.baseline_score)?'isti tip':'različiti tipovi'));
@@ -141,6 +149,7 @@ function auditTicket(d,archive,entries){
  for(const z of x.metrics||[])line(pl,z.label+' · '+z.value+(z.denominator?' / '+z.denominator:''))}
  for(const u of m.pre_match_review?.facts||[])cite(line(e,u.summary),u.url);
  let hist=Object.values(entries).flatMap(t=>t.picks.filter(q=>q.id===p.id&&q.outcome===p.outcome&&q.kickoff===p.kickoff).map(q=>({t:Date.parse(t.odds_checked_at),v:q.odds}))).sort((x,y)=>y.t-x.t);
+ hist.push(...(row.history||[]).filter(x=>x.odds?.[p.outcome]).map(x=>({t:Date.parse(x.at),v:x.odds[p.outcome]})));hist.sort((a,b)=>b.t-a.t);
  line(e,'Kvota '+p.odds+' · '+[48,24,6,1].map(n=>{let t=Date.parse(p.kickoff)-3600000*n;return n+' h pre '+(hist.find(x=>x.t<=t&&t-x.t<3600000)?.v??'—')}).join(' / '));
  if(r&&!r.hit)line(e,'Tip '+p.outcome+' · ishod '+r.outcome+'. '+(p.outcome==='1'?m.home:p.outcome==='2'?m.away:'Nerešeno')+' nije prošao. Proveriti sastav, crvene kartone i realizaciju pre zaključka o uzroku.');
  }
@@ -166,11 +175,11 @@ function auditTicket(d,archive,entries){
 async function load(){
  const box=document.getElementById('ticket'),wanted=new URLSearchParams(location.search).get('datum'),today=belDate(new Date()),nav=document.getElementById('archive-nav'),banner=document.getElementById('archive-banner');
  try{const r=await fetch('./sportski-predlog-dana.json',{cache:'no-store'});if(!r.ok)throw Error('HTTP');const a=await r.json(),entries=a.version===1?a.entries||{}:{},days=Object.keys(entries).filter(day=>validTicket(entries[day],day,Date.now())).sort().reverse();
- const day=wanted||today,d=entries[day];nav.replaceChildren();
+ const day=wanted||(entries[today]?today:null)||days.find(k=>entries[k].fixture_dates?.includes(today)&&!isClosed(entries[k]))||today,d=entries[day];nav.replaceChildren();
  for(const dt of [...new Set([today,...days])]){const link=el('a','',dt===today?'Danas · '+dateText(dt):'Istorija · '+dateText(dt));if(entries[dt]?.fixture_dates?.length>1)link.textContent='Predlog · '+entries[dt].fixture_dates.map(dateText).join(' – ');link.href='?datum='+encodeURIComponent(dt);if(dt===day)link.setAttribute('aria-current','page');nav.append(link)}
  banner.hidden=true;
  if(!validTicket(d,day,Date.now())){box.textContent='Za ovaj datum nema objavljenog i proverljivog predloga. Potrebne su najmanje četiri utakmice sa validnim podacima; istorija ostaje dostupna iznad.';return}
- let archive=null;try{const rr=await fetch('./sportski-prognoze.json',{cache:'no-store'});if(rr.ok)archive=await rr.json()}catch(e){}render(d,archive);try{auditTicket(d,archive,entries)}catch(err){console.error(err)}
+ let archive=null;try{const rr=await fetch('./sportski-prognoze.json',{cache:'no-store'});if(rr.ok)archive=await rr.json()}catch(e){}render(d,archive);let live={};try{const resp=await fetch('./sportski-live.json',{cache:'no-store'});if(resp.ok)live=await resp.json()}catch{}try{auditTicket(d,archive,entries,live)}catch(err){console.error(err)}
  }catch(e){box.textContent='Dnevni pregled trenutno nije dostupan.'}
 }
 load();

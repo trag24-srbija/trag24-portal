@@ -81,6 +81,96 @@
           "forecast_at": "2026-12-28T00:30:15.840897+00:00"
         }
       ]
+    },
+    "2026-12-31": {
+      "date": "2026-12-31",
+      "fixture_dates": [
+        "2027-01-01",
+        "2027-01-02"
+      ],
+      "created_at": "2026-12-31T07:14:58.848Z",
+      "odds_checked_at": "2026-12-31T07:12:00Z",
+      "odds_source": "Bet365 javni pregled Premijer lige; Lazio i Barcelona prema javnim pregledima Betmonitor i Footballtips (decimalno zaokruženo)",
+      "odds_source_url": "https://www.bet365.com/hub/en-gb/football/football-competitions/premier-league",
+      "odds_sources": [
+        "https://www.bet365.com/hub/en-gb/football/football-competitions/premier-league",
+        "https://www.betmonitor.com/mobile/odds-comparison/football/italy-serie-a/fiorentina-lazio/110086204",
+        "https://footballtips.co/match/espanyol-vs-barcelona/"
+      ],
+      "model": "TRAG-24-2.0",
+      "example_stake_rsd": 10000,
+      "picks": [
+        {
+          "id": "si-42d25e94154b041b",
+          "match": "Arsenal – Ipsvič",
+          "kickoff": "2027-01-02T15:00:00+00:00",
+          "outcome": "1",
+          "probability": 0.7834326220954879,
+          "odds": 1.17,
+          "fixed": true,
+          "forecast_at": "2026-12-31T00:00:05.694015+00:00"
+        },
+        {
+          "id": "si-0b25f817da4d9954",
+          "match": "Liverpul – Koventri",
+          "kickoff": "2027-01-02T15:00:00+00:00",
+          "outcome": "1",
+          "probability": 0.7036951124388382,
+          "odds": 1.25,
+          "fixed": true,
+          "forecast_at": "2026-12-31T00:00:05.694015+00:00"
+        },
+        {
+          "id": "si-01e3aa0a9b9d7c9a",
+          "match": "Espanjol – Barselona",
+          "kickoff": "2027-01-02T20:00:00+00:00",
+          "outcome": "2",
+          "probability": 0.7070622433234868,
+          "odds": 1.18,
+          "fixed": false,
+          "forecast_at": "2026-12-29T20:30:24.525955+00:00"
+        },
+        {
+          "id": "si-ac637cd1a2b79d26",
+          "match": "Fiorentina – Lacio",
+          "kickoff": "2027-01-02T14:00:00+00:00",
+          "outcome": "2",
+          "probability": 0.7060357570441871,
+          "odds": 1.91,
+          "fixed": false,
+          "forecast_at": "2026-12-29T21:30:41.738975+00:00"
+        },
+        {
+          "id": "si-5683014c88f6e5d9",
+          "match": "Brentford – Kristal Palas",
+          "kickoff": "2027-01-02T15:00:00+00:00",
+          "outcome": "1",
+          "probability": 0.6695033716279466,
+          "odds": 1.6,
+          "fixed": false,
+          "forecast_at": "2026-12-31T00:00:05.694015+00:00"
+        },
+        {
+          "id": "si-653c7a3c746985f5",
+          "match": "Brajton – Mančester junajted",
+          "kickoff": "2027-01-02T12:30:00+00:00",
+          "outcome": "1",
+          "probability": 0.6900346575483641,
+          "odds": 1.83,
+          "fixed": false,
+          "forecast_at": "2026-12-31T00:00:05.694015+00:00"
+        },
+        {
+          "id": "si-a6af212f42fa44af",
+          "match": "Lids – Everton",
+          "kickoff": "2027-01-01T20:00:00+00:00",
+          "outcome": "1",
+          "probability": 0.6111775253324904,
+          "odds": 1.8,
+          "fixed": false,
+          "forecast_at": "2026-12-31T00:00:05.694015+00:00"
+        }
+      ]
     }
   }
 }

@@ -8315,7 +8315,7 @@
         "generated_at": "2026-12-30T17:31:59.353499+00:00"
       },
       "pre_match_review": {
-        "checked_at": "2026-12-30T17:32:49.868Z",
+        "checked_at": "2026-12-31T04:59:50.477Z",
         "facts": [
           {
             "summary": "Santander 29.12. potvrdio prvi trening Pitarcha; Pablo Ramón, Andrés, Maguette i Pablo García radili odvojeno. Registracija i nastup novajlije nisu potvrđeni.",
@@ -8326,9 +8326,46 @@
             "summary": "AS 30.12. navodi suspenziju Iñakija Williamsa i izostanak šestorice igrača sa treninga Atletika zbog fizičkih problema.",
             "url": "https://as.com/futbol/terzic-abre-la-puerta-de-san-mames-f202612-n/",
             "published_at": "2026-12-30T11:20:10Z"
+          },
+          {
+            "summary": "Atletik je 28.12. potvrdio povratak Edera Garcíje iz Kordobe: 18 startova, 5 golova i 3 asistencije u drugoj ligi. EFE je 30.12. potvrdio trening sa ekipom; nastup protiv Santandera nije potvrđen.",
+            "url": "https://www.athletic-club.eus/en/news/2026/12/28/eder-garcia-recalled-from-loan-deal/",
+            "published_at": "2026-12-28"
           }
         ],
-        "assessment": "Atletik u poslednjih pet ligaških mečeva daje 2,6 i prima 1,2 gola; Santander 1,6 i 2,0. Model očekuje 1,37 prema 1,80 gola i daje gostu 47,4%, ostalim ishodima ukupno 52,6%. Veliki broj izostanaka na treningu Atletika je protivargument; kadrovski ishodi nisu svi potvrđeni niti numerički kalibrisani."
+        "assessment": "Atletik u poslednjih pet ligaških mečeva daje 2,6 i prima 1,2 gola; Santander 1,6 i 2,0. Model očekuje 1,37 prema 1,80 gola i daje gostu 47,4%, ostalim ishodima ukupno 52,6%. Veliki broj izostanaka na treningu Atletika je protivargument; kadrovski ishodi nisu svi potvrđeni niti numerički kalibrisani. Povratak Garcíje proširuje izbor u sredini; statistika iz druge lige nije direktno uporediva sa La Ligom. Sastav i minutaža još nisu poznati."
+      },
+      "player_context": {
+        "version": 1,
+        "checked_at": "2026-12-31T04:59:50.477Z",
+        "players": [
+          {
+            "player": "Eder García",
+            "team": "Athletic",
+            "role": "Vezni igrač",
+            "availability": "Vratio se sa pozajmice; trenirao 30.12, nastup nije potvrđen",
+            "metrics": [
+              {
+                "label": "Startovi u drugoj ligi 2026/27 za Kordobu",
+                "value": 18,
+                "denominator": 18
+              },
+              {
+                "label": "Golovi u drugoj ligi za Kordobu",
+                "value": 5,
+                "denominator": 18
+              },
+              {
+                "label": "Asistencije u drugoj ligi za Kordobu",
+                "value": 3,
+                "denominator": 18
+              }
+            ],
+            "source_url": "https://www.athletic-club.eus/en/news/2026/12/28/eder-garcia-recalled-from-loan-deal/",
+            "source_published_at": "2026-12-28",
+            "assessment": "Povećava izbor veznih igrača, ali podaci iz druge lige nisu direktno uporedivi."
+          }
+        ]
       }
     },
     "si-5cf987768969b868": {

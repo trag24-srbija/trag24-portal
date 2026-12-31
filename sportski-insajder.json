@@ -56,6 +56,15 @@
           "source_url": "https://www.itfc.co.uk/news/2026/december/29/Early-Ipswich-Town-team-news-Chelsea-Premier-League/",
           "source_published_date": "2026-12-29",
           "evidence_id": "editorial-20261231-ipswich-emersonn"
+        },
+        {
+          "kind": "club",
+          "label": "Napadački pritisak prethodnog rivala",
+          "subject": "Ipswich Town",
+          "summary": "Premijer liga navodi da je Čelsi 30.12. protiv Ipsviča imao 22 šuta, od kojih 13 u okvir gola. Ipsvič je završio godinu na dnu tabele, a Arsenal je u osam uzastopnih ligaških utakmica primao gol.",
+          "source_url": "https://www.premierleague.com/en/news/4811134/key-talking-points-from-wednesdays-matches/",
+          "source_published_date": "2026-12-30",
+          "evidence_id": "editorial-20261231-ipswich-shots-conceded"
         }
       ],
       "analysis": null,
@@ -65,7 +74,8 @@
         "https://www.football-data.org/": "Football data provided by the Football-Data.org API",
         "https://www.reuters.com/sports/soccer/no-clean-sheet-again-arsenal-keeper-raya-has-hand-winner-fulham-2026-12-30/": "Reuters",
         "https://en.as.com/soccer/why-is-bukayo-saka-not-playing-today-for-arsenal-vs-fulham-in-the-premier-league-f202612-n/": "AS – Roddy Cons",
-        "https://www.itfc.co.uk/news/2026/december/29/Early-Ipswich-Town-team-news-Chelsea-Premier-League/": "Ipswich Town"
+        "https://www.itfc.co.uk/news/2026/december/29/Early-Ipswich-Town-team-news-Chelsea-Premier-League/": "Ipswich Town",
+        "https://www.premierleague.com/en/news/4811134/key-talking-points-from-wednesdays-matches/": "Premier League"
       },
       "region": "Svet",
       "social_description": "Arsenal je 30.12. preokrenuo protiv Fulama i pobedio 2:1, dok je Ipsvič izgubio 0:4 od Čelsija. Ipsvič je primio dva gola posle prekida; početne postave za meč 2.1. još nisu potvrđene.",
@@ -85,7 +95,7 @@
       "kickoff": "2027-01-02T17:30:00+00:00",
       "title": "Bornmut – Aston Vila: Mings isključen u prethodnom meču",
       "published_at": "2026-12-30T22:31:36.324Z",
-      "updated_at": "2026-12-31T09:00:54.712Z",
+      "updated_at": "2026-12-31T09:31:11.758Z",
       "statements": [
         {
           "coach": "Marco Rose",
@@ -141,6 +151,24 @@
           "source_url": "https://www.afcb.co.uk/news/2026/december/30/match-report-v-palace/",
           "source_published_date": "2026-12-30",
           "evidence_id": "editorial-20261231-hill-head"
+        },
+        {
+          "kind": "injury",
+          "label": "Dopuna statusa povrede",
+          "subject": "James Hill",
+          "summary": "Rose je u izjavi objavljenoj 31.12. naveo da Hill nije doživeo potres mozga, već posekotinu na glavi. Njegova spremnost za meč sa Vilom još nije potvrđena.",
+          "source_url": "https://www.fantasyfootballscout.co.uk/2026/12/31/fpl-notes-hill-injury-boost-tavernier-a-sub-kluivert-still-on-pens",
+          "source_published_date": "2026-12-31",
+          "evidence_id": "editorial-20261231-hill-no-concussion"
+        },
+        {
+          "kind": "club",
+          "label": "Napadački pokazatelji",
+          "subject": "Bournemouth",
+          "summary": "U pobedi protiv Palasa 30.12. Bornmut je prema Premijer ligi uputio 20 šuteva i ostvario 3,01 xG prema 0,65 rivala; prethodno je u pet ligaških mečeva dao samo dva gola.",
+          "source_url": "https://www.premierleague.com/en/news/4811134/key-talking-points-from-wednesdays-matches/",
+          "source_published_date": "2026-12-30",
+          "evidence_id": "editorial-20261231-bou-shot-xg"
         }
       ],
       "analysis": null,
@@ -150,15 +178,17 @@
         "https://www.avfc.co.uk/news/2026/december/30/prematch-closing-the-year-against-the-reds-at-villa-park/": "Aston Villa – zvanična najava",
         "https://www.premierleague.com/en/news/4425344/which-players-are-suspended-or-close-to-a-ban-in-fantasy": "Premier League",
         "https://www.afcb.co.uk/news/2026/december/30/match-report-v-palace/": "AFC Bournemouth",
-        "https://www.theguardian.com/football/2026/dec/30/crystal-palace-bournemouth-premier-league-match-report": "The Guardian – Ed Aarons"
+        "https://www.theguardian.com/football/2026/dec/30/crystal-palace-bournemouth-premier-league-match-report": "The Guardian – Ed Aarons",
+        "https://www.fantasyfootballscout.co.uk/2026/12/31/fpl-notes-hill-injury-boost-tavernier-a-sub-kluivert-still-on-pens": "Fantasy Football Scout – izjava trenera",
+        "https://www.premierleague.com/en/news/4811134/key-talking-points-from-wednesdays-matches/": "Premier League"
       },
       "region": "Svet",
       "social_description": "Aston Vila je 30.12. izgubila 2:5 od Liverpula posle prednosti 2:0. Tyrone Mings je dobio direktan crveni karton pre poluvremena; pred meč sa Bornmutom 2.1. proverava se zvanična suspenzija.",
       "latest_update": {
-        "title": "Bournemouth – Aston Villa: povreda odbrambenog igrača",
-        "summary": "Bornmut je 30.12. potvrdio da je Hill napustio duel sa Palasom neposredno pred poluvreme nakon povrede glave; zamenio ga je Diakité. Nastup protiv Aston Vile nije potvrđen.",
-        "source_url": "https://www.afcb.co.uk/news/2026/december/30/match-report-v-palace/",
-        "source_published_date": "2026-12-30"
+        "title": "Bournemouth – Aston Villa: dopuna statusa povrede",
+        "summary": "Rose je u izjavi objavljenoj 31.12. naveo da Hill nije doživeo potres mozga, već posekotinu na glavi. Njegova spremnost za meč sa Vilom još nije potvrđena.",
+        "source_url": "https://www.fantasyfootballscout.co.uk/2026/12/31/fpl-notes-hill-injury-boost-tavernier-a-sub-kluivert-still-on-pens",
+        "source_published_date": "2026-12-31"
       }
     },
     {
@@ -216,7 +246,7 @@
       "kickoff": "2027-01-03T14:00:00+00:00",
       "title": "Čelsi – Njukasl: Burn dobio direktan crveni karton",
       "published_at": "2026-12-30T22:01:59.254Z",
-      "updated_at": "2026-12-31T09:00:54.712Z",
+      "updated_at": "2026-12-31T09:31:11.758Z",
       "statements": [
         {
           "coach": "Xabi Alonso",
@@ -263,6 +293,15 @@
           "source_url": "https://www.premierleague.com/en/news/4425344/which-players-are-suspended-or-close-to-a-ban-in-fantasy",
           "source_published_date": "2026-12-30",
           "evidence_id": "editorial-20261231-burn-ban"
+        },
+        {
+          "kind": "club",
+          "label": "Individualna forma",
+          "subject": "Harvey Barnes / Chelsea",
+          "summary": "Barnes je postigao 10 ligaških golova ove sezone; Čelsi je u šest decembarskih ligaških mečeva postigao 15 golova. Podaci lige zaključno sa 30.12.",
+          "source_url": "https://www.premierleague.com/en/news/4811134/key-talking-points-from-wednesdays-matches/",
+          "source_published_date": "2026-12-30",
+          "evidence_id": "editorial-20261231-barnes-chelsea-form"
         }
       ],
       "analysis": null,
@@ -271,14 +310,15 @@
         "https://www.football-data.org/": "Football data provided by the Football-Data.org API",
         "https://www.premierleague.com/en/news/4425344/which-players-are-suspended-or-close-to-a-ban-in-fantasy": "Premier League",
         "https://www.chelseafc.com/en/news/article/match-report-ipswich-town-0-4-chelsea": "Chelsea FC",
-        "https://www.chelseafc.com/en/news/article/alonso-provides-latest-on-joao-pedro-estevao-and-welbeck-after-ipswich": "Chelsea FC"
+        "https://www.chelseafc.com/en/news/article/alonso-provides-latest-on-joao-pedro-estevao-and-welbeck-after-ipswich": "Chelsea FC",
+        "https://www.premierleague.com/en/news/4811134/key-talking-points-from-wednesdays-matches/": "Premier League"
       },
       "region": "Svet",
       "social_description": "Kapiten Njukasla Dan Burn isključen je u nadoknadi u remiju 2:2 sa Forestom 30.12; klub potvrđuje da je VAR promenio žuti u direktni crveni karton. Pre gostovanja Čelsiju 3.1. treba proveriti zvaničnu suspenziju i odbrambenu postavu.",
       "latest_update": {
-        "title": "Chelsea – Newcastle: zvanično potvrđena suspenzija",
-        "summary": "Premijer liga je 30.12. potvrdila da Burn propušta 19. i 20. kolo nakon direktnog crvenog kartona, uključujući duel sa Čelsijem.",
-        "source_url": "https://www.premierleague.com/en/news/4425344/which-players-are-suspended-or-close-to-a-ban-in-fantasy",
+        "title": "Chelsea – Newcastle: individualna forma",
+        "summary": "Barnes je postigao 10 ligaških golova ove sezone; Čelsi je u šest decembarskih ligaških mečeva postigao 15 golova. Podaci lige zaključno sa 30.12.",
+        "source_url": "https://www.premierleague.com/en/news/4811134/key-talking-points-from-wednesdays-matches/",
         "source_published_date": "2026-12-30"
       }
     },
@@ -291,7 +331,7 @@
       "kickoff": "2027-01-02T15:00:00+00:00",
       "title": "Brentford – Palas: različit učinak u poslednjem meču",
       "published_at": "2026-12-30T22:01:59.254Z",
-      "updated_at": "2026-12-31T09:00:54.712Z",
+      "updated_at": "2026-12-31T09:31:11.758Z",
       "statements": [
         {
           "coach": "Thomas Frank",
@@ -346,6 +386,15 @@
           "source_url": "https://www.premierleague.com/en/news/4425344/which-players-are-suspended-or-close-to-a-ban-in-fantasy",
           "source_published_date": "2026-12-30",
           "evidence_id": "editorial-20261231-kamada-ban"
+        },
+        {
+          "kind": "club",
+          "label": "Pokazatelji prethodnog meča",
+          "subject": "Crystal Palace / Igor Thiago",
+          "summary": "Liga navodi da je Palas protiv Bornmuta 30.12. imao 0,65 xG prema protivnikovih 3,01 i samo jednu utakmicu bez primljenog gola ove sezone. Thiago je protiv Koventrija postigao gol i asistirao.",
+          "source_url": "https://www.premierleague.com/en/news/4811134/key-talking-points-from-wednesdays-matches/",
+          "source_published_date": "2026-12-30",
+          "evidence_id": "editorial-20261231-palace-xg-thiago"
         }
       ],
       "analysis": null,
@@ -355,14 +404,15 @@
         "https://www.football-data.org/": "Football data provided by the Football-Data.org API",
         "https://www.cpfc.co.uk/news/first-team/frank-we-are-still-on-the-right-trajectory/": "Crystal Palace FC",
         "https://www.brentfordfc.com/en/news/first-team-coventry-city-v-brentford-team-news-mathias-jensen-injury": "Brentford FC – zvanični izveštaj",
-        "https://www.premierleague.com/en/news/4425344/which-players-are-suspended-or-close-to-a-ban-in-fantasy": "Premier League"
+        "https://www.premierleague.com/en/news/4425344/which-players-are-suspended-or-close-to-a-ban-in-fantasy": "Premier League",
+        "https://www.premierleague.com/en/news/4811134/key-talking-points-from-wednesdays-matches/": "Premier League"
       },
       "region": "Svet",
       "social_description": "Brentford je 30.12. pobedio Koventri 3:1 uz povratak golmana Kellehera i start Schadea; Palas je izgubio 0:2 od Bornmuta i završio niz od šest utakmica bez poraza. Oba tima okreću se duelu 2.1; konačne postave nisu potvrđene.",
       "latest_update": {
-        "title": "Brentford – Crystal Palace: zvanično potvrđena suspenzija",
-        "summary": "Premijer liga je 30.12. potvrdila da je Kamada suspendovan za 19. kolo, odnosno duel sa Brentfordom. Bio je starter protiv Bornmuta.",
-        "source_url": "https://www.premierleague.com/en/news/4425344/which-players-are-suspended-or-close-to-a-ban-in-fantasy",
+        "title": "Brentford – Crystal Palace: pokazatelji prethodnog meča",
+        "summary": "Liga navodi da je Palas protiv Bornmuta 30.12. imao 0,65 xG prema protivnikovih 3,01 i samo jednu utakmicu bez primljenog gola ove sezone. Thiago je protiv Koventrija postigao gol i asistirao.",
+        "source_url": "https://www.premierleague.com/en/news/4811134/key-talking-points-from-wednesdays-matches/",
         "source_published_date": "2026-12-30"
       }
     },
@@ -375,7 +425,7 @@
       "kickoff": "2027-01-02T15:00:00+00:00",
       "title": "Notingem – Fulam: Forest stigao do boda nakon zaostatka",
       "published_at": "2026-12-30T22:01:59.254Z",
-      "updated_at": "2026-12-31T01:00:05.209Z",
+      "updated_at": "2026-12-31T09:31:11.758Z",
       "statements": [],
       "information": [
         {
@@ -404,6 +454,15 @@
           "source_url": "https://www.theguardian.com/football/live/2026/dec/30/manchester-united-v-sunderland-fulham-v-arsenal-and-more-premier-league-live",
           "source_published_date": "2026-12-30",
           "evidence_id": "editorial-560729-verified-20261230-1"
+        },
+        {
+          "kind": "club",
+          "label": "Napadačka forma",
+          "subject": "Liam Delap / Morgan Gibbs-White",
+          "summary": "Liga navodi da je Delap pogodio tri puta u poslednje četiri ligaške utakmice, a Gibbs-White direktno učestvovao u 23 ligaška gola tokom 2026.",
+          "source_url": "https://www.premierleague.com/en/news/4811134/key-talking-points-from-wednesdays-matches/",
+          "source_published_date": "2026-12-30",
+          "evidence_id": "editorial-20261231-forest-attacker-form"
         }
       ],
       "analysis": null,
@@ -411,15 +470,16 @@
         "https://www.newcastleunited.com/en/news/nottingham-forest-h-report-26-27": "Newcastle United",
         "https://www.theguardian.com/football/live/2026/dec/30/manchester-united-v-sunderland-fulham-v-arsenal-and-more-premier-league-live": "The Guardian",
         "https://www.football-data.org/": "Football data provided by the Football-Data.org API",
-        "https://www.nottinghamforest.co.uk/news/2026/december/30/team-news---glasner-makes-three-changes-at-st--james--park/": "Nottingham Forest FC"
+        "https://www.nottinghamforest.co.uk/news/2026/december/30/team-news---glasner-makes-three-changes-at-st--james--park/": "Nottingham Forest FC",
+        "https://www.premierleague.com/en/news/4811134/key-talking-points-from-wednesdays-matches/": "Premier League"
       },
       "region": "Svet",
       "social_description": "Forest je 30.12. nadoknadio dva gola zaostatka protiv Njukasla i osvojio bod, dok je Fulam izgubio 1:2 od Arsenala. Pred meč 2.1. važni su oporavak kadra i kratki odmor.",
       "latest_update": {
-        "title": "Notingem – Fulam: McAtee se vratio u startnu postavu, Wood i Domínguez među rezervama prethodnog meča",
-        "summary": "Notingem je 30.12. potvrdio da je McAtee prvi put počeo posle više od mesec dana oporavka od povrede. Domínguez i Chris Wood vratili su se među rezerve; početna postava za Fulam nije potvrđena.",
-        "source_url": "https://www.nottinghamforest.co.uk/news/2026/december/30/team-news---glasner-makes-three-changes-at-st--james--park/",
-        "source_published_at": "2026-12-30"
+        "title": "Nottingham – Fulham: napadačka forma",
+        "summary": "Liga navodi da je Delap pogodio tri puta u poslednje četiri ligaške utakmice, a Gibbs-White direktno učestvovao u 23 ligaška gola tokom 2026.",
+        "source_url": "https://www.premierleague.com/en/news/4811134/key-talking-points-from-wednesdays-matches/",
+        "source_published_date": "2026-12-30"
       }
     },
     {
@@ -431,7 +491,7 @@
       "kickoff": "2027-01-02T15:00:00+00:00",
       "title": "Liverpul – Koventri: Onyeka isključen u prethodnom meču",
       "published_at": "2026-12-30T22:01:59.254Z",
-      "updated_at": "2026-12-31T09:00:54.712Z",
+      "updated_at": "2026-12-31T09:31:11.758Z",
       "statements": [
         {
           "coach": "Andoni Iraola",
@@ -505,6 +565,15 @@
           "source_url": "https://www.premierleague.com/en/news/4425344/which-players-are-suspended-or-close-to-a-ban-in-fantasy",
           "source_published_date": "2026-12-30",
           "evidence_id": "editorial-20261231-onyeka-ban"
+        },
+        {
+          "kind": "club",
+          "label": "individualni učinak",
+          "subject": "Florian Wirtz / Jack Rudoni",
+          "summary": "Liga navodi osam asistencija Wirtza ove sezone, uključujući dve protiv Vile; Rudoni je direktno učestvovao u osam od 19 ligaških golova Koventrija.",
+          "source_url": "https://www.premierleague.com/en/news/4811134/key-talking-points-from-wednesdays-matches/",
+          "source_published_date": "2026-12-30",
+          "evidence_id": "editorial-20261231-wirtz-rudoni-form"
         }
       ],
       "analysis": null,
@@ -516,14 +585,15 @@
         "https://www.liverpoolfc.com/news/milos-kerkez-suspended-for-aston-villa-v-liverpool": "Liverpool FC – zvanična potvrda",
         "https://stadion-edge.liverpoolfc.com/news/andoni-iraola-press-conference-aston-villa-2-5-liverpool-premier-league": "Liverpool FC",
         "https://www.liverpoolfc.com/news/team-news-confirmed-liverpool-line-up-v-aston-villa": "Liverpool FC – zvanični sastav 30.12.",
-        "https://www.theguardian.com/football/live/2026/dec/30/aston-villa-v-liverpool-premier-league-live-score-updates": "The Guardian – tok utakmice"
+        "https://www.theguardian.com/football/live/2026/dec/30/aston-villa-v-liverpool-premier-league-live-score-updates": "The Guardian – tok utakmice",
+        "https://www.premierleague.com/en/news/4811134/key-talking-points-from-wednesdays-matches/": "Premier League"
       },
       "region": "Svet",
       "social_description": "Koventri je 30.12. izgubio 1:3 od Brentforda; Frank Onyeka je dobio drugi žuti karton. To znači rizik suspenzije za naredni meč sa Liverpulom 2.1, uz proveru zvanične disciplinske liste.",
       "latest_update": {
-        "title": "Liverpool – Coventry City: zvanično potvrđena suspenzija",
-        "summary": "Premijer liga je 30.12. potvrdila da je Onyeka suspendovan za 19. kolo i propušta duel Koventrija sa Liverpulom.",
-        "source_url": "https://www.premierleague.com/en/news/4425344/which-players-are-suspended-or-close-to-a-ban-in-fantasy",
+        "title": "Liverpool – Coventry City: individualni učinak",
+        "summary": "Liga navodi osam asistencija Wirtza ove sezone, uključujući dve protiv Vile; Rudoni je direktno učestvovao u osam od 19 ligaških golova Koventrija.",
+        "source_url": "https://www.premierleague.com/en/news/4811134/key-talking-points-from-wednesdays-matches/",
         "source_published_date": "2026-12-30"
       }
     },
@@ -1581,7 +1651,7 @@
       "kickoff": "2027-01-02T12:30:00+00:00",
       "title": "Brajton – Mančester junajted: Boscagli je propustio prethodni meč zbog povrede",
       "published_at": "2026-12-29T23:29:46.573Z",
-      "updated_at": "2026-12-31T07:29:33.373Z",
+      "updated_at": "2026-12-31T09:31:11.758Z",
       "statements": [
         {
           "coach": "Fabian Hürzeler",
@@ -1670,6 +1740,15 @@
           "source_url": "https://www.brightonandhovealbion.com/media-article/hurzeler-we-have-the-belief-and-confidence-to-win-december-2026",
           "source_published_at": "2026-12-29T18:45:00Z",
           "evidence_id": "editorial-560730-ea79462c665b3cb6"
+        },
+        {
+          "kind": "club",
+          "label": "Napadački i odbrambeni pokazatelji",
+          "subject": "Man United / Marcus Rashford",
+          "summary": "Premijer liga beleži pet direktnih učešća Rashforda u golovima u četiri meča. Junajted je u šest decembarskih ligaških susreta dao 11 golova i dva poslednja završio bez primljenog gola.",
+          "source_url": "https://www.premierleague.com/en/news/4811134/key-talking-points-from-wednesdays-matches/",
+          "source_published_date": "2026-12-30",
+          "evidence_id": "editorial-20261231-united-rashford-form"
         }
       ],
       "analysis": null,
@@ -1683,15 +1762,16 @@
         "https://www.reuters.com/sports/soccer/confidence-returns-manchester-united-end-year-high-2026-12-30/": "Reuters",
         "https://roundtable.io/sports/soccer/premier-league/brighton-and-hove-albion/news/brighton-team-news-confirmed-fabian-huzeler-handed-boost-in-defence": "Brighton Roundtable – Ryan Adsett",
         "https://www.youtube.com/watch?v=Gu3Qwt3ZPew": "Brighton & Hove Albion – zvanična konferencija 30.12.",
-        "https://www.rotowire.com/soccer/headlines/olivier-boscagli-injury-available-against-manchester-united-555740": "RotoWire – izveštaj o Hürzelerovoj izjavi"
+        "https://www.rotowire.com/soccer/headlines/olivier-boscagli-injury-available-against-manchester-united-555740": "RotoWire – izveštaj o Hürzelerovoj izjavi",
+        "https://www.premierleague.com/en/news/4811134/key-talking-points-from-wednesdays-matches/": "Premier League"
       },
       "region": "Svet",
       "social_description": "Fabian Hürzeler je 29.12. pred prethodnim mečem s Totenhemom potvrdio manju povredu važnog defanzivca Oliviera Boscaglija; zamenio ga je Jaouen Hadjam. Nastup Boscaglija protiv Mančester junajteda 2. januara još nije potvrđen.",
       "latest_update": {
-        "title": "Brajton – Junajted: Pochettino o napretku i Rashfordu",
-        "summary": "Posle pobede nad Sanderlendom 30.12, Pochettino je ocenio da ekipa postepeno vraća međusobno poverenje i pohvalio Rashfordovu posvećenost. Rashford je postigao gol u dva uzastopna ligaška meča; ovo je osvrt na prethodnu utakmicu, ne nova konferencija pred Brajton.",
-        "source_url": "https://www.reuters.com/sports/soccer/confidence-returns-manchester-united-end-year-high-2026-12-30/",
-        "source_published_at": "2026-12-30"
+        "title": "Brighton Hove – Man United: napadački i odbrambeni pokazatelji",
+        "summary": "Premijer liga beleži pet direktnih učešća Rashforda u golovima u četiri meča. Junajted je u šest decembarskih ligaških susreta dao 11 golova i dva poslednja završio bez primljenog gola.",
+        "source_url": "https://www.premierleague.com/en/news/4811134/key-talking-points-from-wednesdays-matches/",
+        "source_published_date": "2026-12-30"
       }
     },
     {

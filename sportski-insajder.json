@@ -157,9 +157,18 @@
       "kickoff": "2027-01-03T19:45:00+00:00",
       "title": "Bolonja – Juventus: čvrsta odbrana gostiju i bolji učinak Bolonje na strani",
       "published_at": "2026-12-30T22:01:59.254Z",
-      "updated_at": "2026-12-30T22:01:59.254Z",
+      "updated_at": "2026-12-31T02:59:47.089Z",
       "statements": [],
       "information": [
+        {
+          "kind": "injury",
+          "label": "Povratak igrača i oporavak",
+          "subject": "Riccardo Orsolini, Rahim Alhassane, Jay Enem, Artem Dovbyk, Lewis Ferguson",
+          "summary": "Bolonja je 30.12. potvrdila povratak Orsolinija na grupni trening. Alhassane, Enem i Dovbyk radili su po odvojenom programu, a Ferguson je nastavio terapije. Početna postava za Juventus nije potvrđena.",
+          "source_url": "https://www.bolognafc.it/orsolini-in-gruppo-8/",
+          "source_published_at": "2026-12-30T11:39:00Z",
+          "evidence_id": "editorial-558477-orsolini-return-20261230"
+        },
         {
           "kind": "club",
           "label": "Provereni kontekst pred meč",
@@ -173,15 +182,16 @@
       "analysis": null,
       "sources": {
         "https://en.legaseriea.it/serie-a/news/bologna-vs-juventus-rounds-off-matchday-17": "Lega Serie A",
-        "https://www.football-data.org/": "Football data provided by the Football-Data.org API"
+        "https://www.football-data.org/": "Football data provided by the Football-Data.org API",
+        "https://www.bolognafc.it/orsolini-in-gruppo-8/": "Bologna FC – zvanični trening"
       },
       "region": "Svet",
       "social_description": "Zvanična najava Serije A od 30.12. navodi da Juventus ima osam mečeva bez primljenog gola i dopušta prosečno 9,8 šuteva po utakmici, dok je Bolonja kod kuće osvojila devet od svojih 25 bodova. Nema suspendovanih igrača prema najavi; sastavi nisu potvrđeni.",
       "latest_update": {
-        "title": "Bolonja – Juventus: čvrsta odbrana gostiju i bolji učinak Bolonje na strani",
-        "summary": "Zvanična najava Serije A od 30.12. navodi da Juventus ima osam mečeva bez primljenog gola i dopušta prosečno 9,8 šuteva po utakmici, dok je Bolonja kod kuće osvojila devet od svojih 25 bodova. Nema suspendovanih igrača prema najavi; sastavi nisu potvrđeni.",
-        "source_url": "https://en.legaseriea.it/serie-a/news/bologna-vs-juventus-rounds-off-matchday-17",
-        "source_published_date": "2026-12-30"
+        "title": "Bolonja – Juventus: Orsolini se vratio grupnom treningu",
+        "summary": "Bolonja je 30.12. potvrdila povratak Orsolinija na grupni trening. Alhassane, Enem i Dovbyk radili su po odvojenom programu, a Ferguson je nastavio terapije. Početna postava za Juventus nije potvrđena.",
+        "source_url": "https://www.bolognafc.it/orsolini-in-gruppo-8/",
+        "source_published_at": "2026-12-30T11:39:00Z"
       }
     },
     {

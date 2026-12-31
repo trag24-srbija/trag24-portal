@@ -95,7 +95,7 @@
       "kickoff": "2027-01-02T17:30:00+00:00",
       "title": "Bornmut – Aston Vila: Mings isključen u prethodnom meču",
       "published_at": "2026-12-30T22:31:36.324Z",
-      "updated_at": "2026-12-31T09:31:11.758Z",
+      "updated_at": "2026-12-31T10:01:12.977Z",
       "statements": [
         {
           "coach": "Marco Rose",
@@ -169,6 +169,15 @@
           "source_url": "https://www.premierleague.com/en/news/4811134/key-talking-points-from-wednesdays-matches/",
           "source_published_date": "2026-12-30",
           "evidence_id": "editorial-20261231-bou-shot-xg"
+        },
+        {
+          "kind": "injury",
+          "label": "Neizvesna dostupnost krila",
+          "subject": "Ben Gannon-Doak, Amine Adli",
+          "summary": "Fantasy Football Scout je 31.12. izvestio da je Gannon-Doak propustio Palas zbog protokola za potres mozga, a Adli zbog bolesti. Za duel sa Vilom čeka se nova klupska potvrda; medij očekuje izostanak Gannon-Doaka.",
+          "source_url": "https://www.fantasyfootballscout.co.uk/2026/12/31/fpl-notes-hill-injury-boost-tavernier-a-sub-kluivert-still-on-pens",
+          "source_published_date": "2026-12-31",
+          "evidence_id": "editorial-20261231-doak-adli-report"
         }
       ],
       "analysis": null,
@@ -179,14 +188,14 @@
         "https://www.premierleague.com/en/news/4425344/which-players-are-suspended-or-close-to-a-ban-in-fantasy": "Premier League",
         "https://www.afcb.co.uk/news/2026/december/30/match-report-v-palace/": "AFC Bournemouth",
         "https://www.theguardian.com/football/2026/dec/30/crystal-palace-bournemouth-premier-league-match-report": "The Guardian – Ed Aarons",
-        "https://www.fantasyfootballscout.co.uk/2026/12/31/fpl-notes-hill-injury-boost-tavernier-a-sub-kluivert-still-on-pens": "Fantasy Football Scout – izjava trenera",
+        "https://www.fantasyfootballscout.co.uk/2026/12/31/fpl-notes-hill-injury-boost-tavernier-a-sub-kluivert-still-on-pens": "Fantasy Football Scout",
         "https://www.premierleague.com/en/news/4811134/key-talking-points-from-wednesdays-matches/": "Premier League"
       },
       "region": "Svet",
       "social_description": "Aston Vila je 30.12. izgubila 2:5 od Liverpula posle prednosti 2:0. Tyrone Mings je dobio direktan crveni karton pre poluvremena; pred meč sa Bornmutom 2.1. proverava se zvanična suspenzija.",
       "latest_update": {
-        "title": "Bournemouth – Aston Villa: dopuna statusa povrede",
-        "summary": "Rose je u izjavi objavljenoj 31.12. naveo da Hill nije doživeo potres mozga, već posekotinu na glavi. Njegova spremnost za meč sa Vilom još nije potvrđena.",
+        "title": "Bournemouth – Aston Villa: neizvesna dostupnost krila",
+        "summary": "Fantasy Football Scout je 31.12. izvestio da je Gannon-Doak propustio Palas zbog protokola za potres mozga, a Adli zbog bolesti. Za duel sa Vilom čeka se nova klupska potvrda; medij očekuje izostanak Gannon-Doaka.",
         "source_url": "https://www.fantasyfootballscout.co.uk/2026/12/31/fpl-notes-hill-injury-boost-tavernier-a-sub-kluivert-still-on-pens",
         "source_published_date": "2026-12-31"
       }
@@ -255,6 +264,13 @@
           "source_published_date": "2026-12-30",
           "statement_date": "2026-12-30",
           "evidence_id": "editorial-560728-alonso-knee-welbeck-20261230"
+        },
+        {
+          "coach": "Xabi Alonso",
+          "summary": "Alonso je 29.12. pred prethodni meč sa Ipsvičem potvrdio da će Palestra zbog povrede izostati nekoliko nedelja; James i Hato nisu bili spremni i očekuje njihov povratak u novoj godini. Sastav za Njukasl još nije potvrđen.",
+          "source_url": "https://www.chelseafc.com/en/news/article/xabi-alonso-updates-on-marco-palestra-reece-james-and-jorrel-hato",
+          "source_published_date": "2026-12-29",
+          "evidence_id": "editorial-20261231-alonso-palestra-james-hato"
         }
       ],
       "information": [
@@ -302,6 +318,24 @@
           "source_url": "https://www.premierleague.com/en/news/4811134/key-talking-points-from-wednesdays-matches/",
           "source_published_date": "2026-12-30",
           "evidence_id": "editorial-20261231-barnes-chelsea-form"
+        },
+        {
+          "kind": "injury",
+          "label": "Kadrovski status",
+          "subject": "Marco Palestra, Reece James i Jorrel Hato",
+          "summary": "Alonso je 29.12. potvrdio višenedeljno odsustvo Palestre, dok se povratak Jamesa i Hatoa očekuje u novoj godini, bez preciznog termina. Startovi protiv Njukasla nisu potvrđeni.",
+          "source_url": "https://www.chelseafc.com/en/news/article/xabi-alonso-updates-on-marco-palestra-reece-james-and-jorrel-hato",
+          "source_published_date": "2026-12-29",
+          "evidence_id": "editorial-20261231-palestra-james-hato-info"
+        },
+        {
+          "kind": "club",
+          "label": "Individualni učinak",
+          "subject": "Morgan Rogers",
+          "summary": "Čelsi je 29.12. naveo da je Rogers u 20 utakmica svih takmičenja postigao sedam golova i šest asistencija, uz najveću ligašku minutažu u ekipi do tog trenutka. Alonso je istakao njegov doprinos.",
+          "source_url": "https://www.chelseafc.com/en/news/article/alonso-highlights-rogers-energy-and-commitment",
+          "source_published_date": "2026-12-29",
+          "evidence_id": "editorial-20261231-rogers-form"
         }
       ],
       "analysis": null,
@@ -311,7 +345,9 @@
         "https://www.premierleague.com/en/news/4425344/which-players-are-suspended-or-close-to-a-ban-in-fantasy": "Premier League",
         "https://www.chelseafc.com/en/news/article/match-report-ipswich-town-0-4-chelsea": "Chelsea FC",
         "https://www.chelseafc.com/en/news/article/alonso-provides-latest-on-joao-pedro-estevao-and-welbeck-after-ipswich": "Chelsea FC",
-        "https://www.premierleague.com/en/news/4811134/key-talking-points-from-wednesdays-matches/": "Premier League"
+        "https://www.premierleague.com/en/news/4811134/key-talking-points-from-wednesdays-matches/": "Premier League",
+        "https://www.chelseafc.com/en/news/article/xabi-alonso-updates-on-marco-palestra-reece-james-and-jorrel-hato": "Chelsea FC",
+        "https://www.chelseafc.com/en/news/article/alonso-highlights-rogers-energy-and-commitment": "Chelsea FC"
       },
       "region": "Svet",
       "social_description": "Kapiten Njukasla Dan Burn isključen je u nadoknadi u remiju 2:2 sa Forestom 30.12; klub potvrđuje da je VAR promenio žuti u direktni crveni karton. Pre gostovanja Čelsiju 3.1. treba proveriti zvaničnu suspenziju i odbrambenu postavu.",
@@ -331,7 +367,7 @@
       "kickoff": "2027-01-02T15:00:00+00:00",
       "title": "Brentford – Palas: različit učinak u poslednjem meču",
       "published_at": "2026-12-30T22:01:59.254Z",
-      "updated_at": "2026-12-31T09:31:11.758Z",
+      "updated_at": "2026-12-31T10:01:12.977Z",
       "statements": [
         {
           "coach": "Thomas Frank",
@@ -395,6 +431,15 @@
           "source_url": "https://www.premierleague.com/en/news/4811134/key-talking-points-from-wednesdays-matches/",
           "source_published_date": "2026-12-30",
           "evidence_id": "editorial-20261231-palace-xg-thiago"
+        },
+        {
+          "kind": "injury",
+          "label": "Povreda napadača",
+          "subject": "Jean-Philippe Mateta",
+          "summary": "Ed Aarons je 30.12. izvestio da se očekuje još najmanje dve nedelje Matetinog odsustva zbog povrede zadnje lože. Dostupnost za Brentford nije zvanično potvrđena.",
+          "source_url": "https://www.theguardian.com/football/2026/dec/30/crystal-palace-bournemouth-premier-league-match-report",
+          "source_published_date": "2026-12-30",
+          "evidence_id": "editorial-20261231-mateta-expected"
         }
       ],
       "analysis": null,
@@ -405,14 +450,15 @@
         "https://www.cpfc.co.uk/news/first-team/frank-we-are-still-on-the-right-trajectory/": "Crystal Palace FC",
         "https://www.brentfordfc.com/en/news/first-team-coventry-city-v-brentford-team-news-mathias-jensen-injury": "Brentford FC – zvanični izveštaj",
         "https://www.premierleague.com/en/news/4425344/which-players-are-suspended-or-close-to-a-ban-in-fantasy": "Premier League",
-        "https://www.premierleague.com/en/news/4811134/key-talking-points-from-wednesdays-matches/": "Premier League"
+        "https://www.premierleague.com/en/news/4811134/key-talking-points-from-wednesdays-matches/": "Premier League",
+        "https://www.theguardian.com/football/2026/dec/30/crystal-palace-bournemouth-premier-league-match-report": "Guardian – Ed Aarons"
       },
       "region": "Svet",
       "social_description": "Brentford je 30.12. pobedio Koventri 3:1 uz povratak golmana Kellehera i start Schadea; Palas je izgubio 0:2 od Bornmuta i završio niz od šest utakmica bez poraza. Oba tima okreću se duelu 2.1; konačne postave nisu potvrđene.",
       "latest_update": {
-        "title": "Brentford – Crystal Palace: pokazatelji prethodnog meča",
-        "summary": "Liga navodi da je Palas protiv Bornmuta 30.12. imao 0,65 xG prema protivnikovih 3,01 i samo jednu utakmicu bez primljenog gola ove sezone. Thiago je protiv Koventrija postigao gol i asistirao.",
-        "source_url": "https://www.premierleague.com/en/news/4811134/key-talking-points-from-wednesdays-matches/",
+        "title": "Brentford – Crystal Palace: povreda napadača",
+        "summary": "Ed Aarons je 30.12. izvestio da se očekuje još najmanje dve nedelje Matetinog odsustva zbog povrede zadnje lože. Dostupnost za Brentford nije zvanično potvrđena.",
+        "source_url": "https://www.theguardian.com/football/2026/dec/30/crystal-palace-bournemouth-premier-league-match-report",
         "source_published_date": "2026-12-30"
       }
     },

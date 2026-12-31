@@ -1700,7 +1700,9 @@ EXCISE_CASE_20261228 = {
 BARIC_RECOVERY_TITLE = 'Barič: Prihvatni centar zatvoren, sanacija se nastavlja i tokom praznika'
 BORCA_PROCEDURE_TITLE = 'Borča: Policija saopštila da je uhapšeno sedam osumnjičenih'
 BELGRADE_ARREST_TITLE = 'Beograd: MUP saopštio da su uhapšena dvojica osumnjičenih u postupku zbog pokušaja ubistva'
+SMEDEREVO_CUSTODY_RELEASE = 'Smederevo: Viši sud potvrdio ukidanje pritvora bivšoj gradonačelnici i još dvema osobama'
 PUBLIC_CASE_STATIC = {
+    SMEDEREVO_CUSTODY_RELEASE,
     BARIC_RECOVERY_TITLE, BORCA_PROCEDURE_TITLE, BELGRADE_ARREST_TITLE,
     *EXCISE_TITLES, TRAFFIC_CONTROL_TITLE, CUSTOMS_GRADINA_TITLE, NIS_REVIEW_TITLE, NIS_FORTRESS_PROCEDURE, ZAJECAR_PEDESTRIAN_ARREST, ZLATIBOR_FIRE_PROCEDURE,
     'Vršac: Policija najavila krivičnu prijavu u vezi sa slučajem držanja pasa',
@@ -1840,6 +1842,18 @@ def public_case_title(source, title, lead):
         return 'Beograd: Najavljeno izricanje presude u postupku zbog sumnje na pranje novca'
     if '?' in title:
         return ''
+    # Court-confirmed termination of custody, not acquittal or a claim
+    # about other restrictions. Match the same office, person and city
+    # in the source fields, but publish only the procedural public role.
+    if source in {'RTS – Hronika', 'RTS'}:
+        release = re.fullmatch(
+            r'ukinut pritvor bivsoj gradonacelnici smedereva ([a-z]+ [a-z]+) i jos dvoje osumnjicenih', h)
+        if (release and re.fullmatch(
+                r'bivsoj gradonacelnici smedereva ' + re.escape(release.group(1)) +
+                r', bivsoj nacelnici gradske uprave [a-z]+ [a-z]+ i bivsem v\. d\. direktoru jkp '
+                r'["„“]zelenilo i groblja["“”] [a-z]+ [a-z]+ ukinut je pritvor, '
+                r'potvrdjeno je za rts u visem sudu u smederevu\.', e)):
+            return SMEDEREVO_CUSTODY_RELEASE
     # Court custody of a municipal public official: office and municipality
     # must match in both fields; no private name, allegation, duration or guilt.
     if (source in {'RTS – Hronika', 'RTS'}
@@ -2060,6 +2074,7 @@ def keep_public_case(item, now):
         return (item.get('verification_status') == 'izvor_javni_postupak'
                 and ((item['source'] in PUBLIC_CASE_SOURCES and item['title'] != NIS_REVIEW_TITLE)
                      or (item['source'] == 'Južne vesti' and item['title'] == NIS_REVIEW_TITLE))
+                and (item['title'] != SMEDEREVO_CUSTODY_RELEASE or item['source'] in {'RTS – Hronika', 'RTS'})
                 and judicial_url(item['source'], url) == url
                 and item['id'] == hashlib.sha256(url.encode()).hexdigest()[:20]
                 and item['title'] in PUBLIC_CASE_TITLES and item['category'] == 'Hronika'

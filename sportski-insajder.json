@@ -837,9 +837,18 @@
       "kickoff": "2027-01-03T17:00:00+00:00",
       "title": "Parma – Napoli: Di Lorenzo i Britschgi ponovo u grupnom treningu",
       "published_at": "2026-12-30T17:02:34.563Z",
-      "updated_at": "2026-12-30T17:02:34.563Z",
+      "updated_at": "2026-12-31T05:30:23.845Z",
       "statements": [],
       "information": [
+        {
+          "kind": "club",
+          "label": "Promena u sastavu",
+          "subject": "Lorenzo Lucca",
+          "summary": "Napoli je 30.12. potvrdio pozajmicu napadača Lorenza Lucce Đenovi, uz opcije otkupa i povratnog otkupa. Napoli pred Parmu ima jednu napadačku opciju manje; početni sastav nije potvrđen.",
+          "source_url": "https://sscnapoli.it/en/news/lorenzo-lucca-al-genoa",
+          "source_published_date": "2026-12-30",
+          "evidence_id": "editorial-lucca-si-fc314736b14e573e-20261230"
+        },
         {
           "kind": "injury",
           "label": "Povratak igrača",
@@ -863,15 +872,17 @@
       "sources": {
         "https://www.football-data.org/": "Football data provided by the Football-Data.org API",
         "https://sscnapoli.it/news/report-allenamento-30-dicembre": "SSC Napoli",
-        "https://www.parmalive.com/ultim-ora/ultime-collecchio-britschgi-torna-allenarsi-gruppo-infortunati-parma-calcio-258370": "ParmaLive – Edoardo Mammoli"
+        "https://www.parmalive.com/ultim-ora/ultime-collecchio-britschgi-torna-allenarsi-gruppo-infortunati-parma-calcio-258370": "ParmaLive – Edoardo Mammoli",
+        "https://sscnapoli.it/en/news/lorenzo-lucca-al-genoa": "SSC Napoli – zvanično saopštenje",
+        "https://www.ansa.it/liguria/notizie/2026/12/30/genoa-ufficiale-lucca-spero-di-trascinare-i-tifosi_14934275-045a-446b-8d44-833d225c641e.html": "ANSA – izveštaj 30.12."
       },
       "region": "Svet",
       "social_description": "Napoli je 30.12. potvrdio da je Di Lorenzo trenirao sa ekipom. Buongiorno nastavlja oporavak i trebalo bi da se priključi grupi sledeće nedelje. Di Lorenzov start za Parmu nije potvrđen. Edoardo Mammoli je 30.12. izvestio da je Britschgi ponovo trenirao sa ekipom Parme, dok su Diego Carlos i Almqvist radili odvojeno. Nastupi još nisu potvrđeni.",
       "latest_update": {
-        "title": "Parma – Napoli: Di Lorenzo i Britschgi ponovo u grupnom treningu",
-        "summary": "Edoardo Mammoli je 30.12. izvestio da je Britschgi ponovo trenirao sa ekipom Parme, dok su Diego Carlos i Almqvist radili odvojeno. Nastupi još nisu potvrđeni.",
-        "source_url": "https://www.parmalive.com/ultim-ora/ultime-collecchio-britschgi-torna-allenarsi-gruppo-infortunati-parma-calcio-258370",
-        "source_published_at": "2026-12-30T15:42:00Z"
+        "title": "Parma – Napoli: Lorenzo Lucca prešao u Đenovu",
+        "summary": "Napoli je 30.12. potvrdio pozajmicu napadača Lorenza Lucce Đenovi, uz opcije otkupa i povratnog otkupa. Napoli pred Parmu ima jednu napadačku opciju manje; početni sastav nije potvrđen.",
+        "source_url": "https://sscnapoli.it/en/news/lorenzo-lucca-al-genoa",
+        "source_published_date": "2026-12-30"
       }
     },
     {
@@ -1006,6 +1017,15 @@
       "information": [
         {
           "kind": "club",
+          "label": "Promena u sastavu",
+          "subject": "Lorenzo Lucca",
+          "summary": "Napoli je 30.12. potvrdio pozajmicu napadača Lorenza Lucce Đenovi. ANSA istog dana navodi da je prošao lekarske preglede i potpisao ugovor, te da bi mogao biti na raspolaganju De Rosiju već protiv Kaljarija. Početni sastav još nije potvrđen.",
+          "source_url": "https://sscnapoli.it/en/news/lorenzo-lucca-al-genoa",
+          "source_published_date": "2026-12-30",
+          "evidence_id": "editorial-lucca-si-0e46d6b61e315171-20261230"
+        },
+        {
+          "kind": "club",
           "label": "Forma i realizacija",
           "subject": "Cagliari i Genoa",
           "summary": "Prema najavi Serije A od 30.12, Kaljari je u prethodnih pet ligaških kola osvojio jedan bod i postigao jedan gol; Đenova je sve ovosezonske golove postigla preko igrača iz početne postave. To su pokazatelji prethodnog učinka, ne prognoza sastava.",
@@ -1036,16 +1056,18 @@
       "sources": {
         "https://www.football-data.org/": "Football data provided by the Football-Data.org API",
         "https://www.tuttomercatoweb.com/serie-a/genoa-de-rossi-messias-settimana-lucca-osmajic-monza-2308332": "TuttoMercatoWeb – Pierpaolo Matrone",
-        "https://www.legaseriea.it/serie-a/news/cagliari-genoa-inaugura-il-2027-della-serie-a-enilive": "Lega Serie A"
+        "https://www.legaseriea.it/serie-a/news/cagliari-genoa-inaugura-il-2027-della-serie-a-enilive": "Lega Serie A",
+        "https://sscnapoli.it/en/news/lorenzo-lucca-al-genoa": "SSC Napoli – zvanično saopštenje",
+        "https://www.ansa.it/liguria/notizie/2026/12/30/genoa-ufficiale-lucca-spero-di-trascinare-i-tifosi_14934275-045a-446b-8d44-833d225c641e.html": "ANSA – izveštaj 30.12."
       },
       "region": "Svet",
       "social_description": "Kaljari – Đenova: De Rosi potvrdio izostanak Messiasa i povratak Østigårda. De Rosi je potvrdio da Messias neće biti na raspolaganju nekoliko nedelja; očekuje se nova medicinska procena početkom januara.",
-      "updated_at": "2026-12-31T00:30:14.674Z",
+      "updated_at": "2026-12-31T05:30:23.845Z",
       "latest_update": {
-        "title": "Kaljari – Đenova: De Rosi potvrdio izostanak Messiasa i povratak Østigårda",
-        "summary": "De Rosi je potvrdio da Messias neće biti na raspolaganju nekoliko nedelja; očekuje se nova medicinska procena početkom januara.",
-        "source_url": "https://www.tuttomercatoweb.com/serie-a/genoa-de-rossi-messias-settimana-lucca-osmajic-monza-2308332",
-        "source_published_at": "2026-12-30T12:45:00Z"
+        "title": "Kaljari – Đenova: Lucca stigao na pozajmicu iz Napolija",
+        "summary": "Napoli je 30.12. potvrdio pozajmicu napadača Lorenza Lucce Đenovi. ANSA istog dana navodi da je prošao lekarske preglede i potpisao ugovor, te da bi mogao biti na raspolaganju De Rosiju već protiv Kaljarija. Početni sastav još nije potvrđen.",
+        "source_url": "https://sscnapoli.it/en/news/lorenzo-lucca-al-genoa",
+        "source_published_date": "2026-12-30"
       }
     },
     {

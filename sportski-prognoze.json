@@ -7241,7 +7241,7 @@
         "generated_at": "2026-12-30T14:34:31.907866+00:00"
       },
       "pre_match_review": {
-        "checked_at": "2026-12-30T14:35:05.552Z",
+        "checked_at": "2026-12-31T00:30:50.301Z",
         "facts": [
           {
             "summary": "Trener Đenove je 30.12. na konferenciji pred Kaljari rekao da će Messias odsustvovati nekoliko nedelja i da će Østigård biti među pozvanim igračima, ali da još ne zna koliko minuta može da odigra.",
@@ -7257,9 +7257,14 @@
             "summary": "Trener je potvrdio povratak u konkurenciju za Kaljari, ali ne i početnu postavu ili minutažu.",
             "url": "https://www.tuttomercatoweb.com/serie-a/genoa-de-rossi-messias-settimana-lucca-osmajic-monza-2308332",
             "published_at": "2026-12-30T12:45:00Z"
+          },
+          {
+            "summary": "Liga 30.12. navodi da je Kaljari osvojio samo bod i postigao jedan gol u poslednjih pet ligaških mečeva.",
+            "url": "https://www.legaseriea.it/serie-a/news/cagliari-genoa-inaugura-il-2027-della-serie-a-enilive",
+            "published_at": "2026-12-30"
           }
         ],
-        "assessment": "Zvanični ligaški podaci do 2026-12-20; model očekuje 1,38 prema 1,07 golova. Izostanak Messiasa sužava opcije Đenove, a Østigård se vraća u konkurenciju bez garancije minutaže. Konačni sastavi nisu potvrđeni. Nema kalibrisanog brojčanog uticaja ovih kadrovskih promena."
+        "assessment": "Zvanični ligaški podaci do 2026-12-20; model očekuje 1,38 prema 1,07 golova. Izostanak Messiasa sužava opcije Đenove, a Østigård se vraća u konkurenciju bez garancije minutaže. Konačni sastavi nisu potvrđeni. Nema kalibrisanog brojčanog uticaja ovih kadrovskih promena. Slaba realizacija Kaljarija u poslednjih pet kola je važan protivargument prednosti domaćina."
       }
     },
     "si-460312577767661a": {
@@ -8597,15 +8602,36 @@
         "generated_at": "2026-12-30T19:31:44.526354+00:00"
       },
       "pre_match_review": {
-        "checked_at": "2026-12-30T19:32:03.647Z",
+        "checked_at": "2026-12-31T00:30:50.301Z",
         "facts": [
           {
             "summary": "Zvanična liga navodi da je Torino osvojio pet bodova u poslednja tri kola i da je Venecija bez gola na poslednja četiri gostovanja.",
             "url": "https://en.legaseriea.it/serie-a/news/torino-and-venezia-look-to-start-the-year-on-the-right-foot",
             "published_at": "2026-12-30"
+          },
+          {
+            "summary": "Venecija je 23.12. potvrdila da Juan Jesus zbog jednog meča suspenzije neće igrati protiv Torina.",
+            "url": "https://www.veneziafc.it/news/serie-a-2026-27-le-decisioni-del-giudice-sportivo-x9767",
+            "published_at": "2026-12-23"
           }
         ],
-        "assessment": "Dosadašnja domaća forma Torina i slab gostujući napad Venecije podržavaju statističku prednost domaćina. Zvanični sastavi nisu potvrđeni; ne primenjujemo proizvoljne brojčane korekcije."
+        "assessment": "Domaća forma Torina i izostanak defanzivca Juan Jesusa podržavaju statističku prednost domaćina; gostujuća realizacija je slaba. Sastavi još nisu potvrđeni i brojčani uticaj kazne nije validiran."
+      },
+      "player_context": {
+        "version": 1,
+        "checked_at": "2026-12-31T00:30:50.301Z",
+        "players": [
+          {
+            "player": "Juan Jesus",
+            "team": "Venezia FC",
+            "role": "odbrana",
+            "availability": "suspendovan",
+            "metrics": [],
+            "source_url": "https://www.veneziafc.it/news/serie-a-2026-27-le-decisioni-del-giudice-sportivo-x9767",
+            "source_published_at": "2026-12-23",
+            "assessment": "Potvrđen izostanak za Torino; kraći izbor opcija u odbrani Venecije, zamena još nije potvrđena."
+          }
+        ]
       }
     },
     "si-197a6f10404f086d": {

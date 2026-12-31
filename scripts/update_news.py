@@ -1298,7 +1298,9 @@ SAJKAS_ACCIDENT = 'Saobraćajna nezgoda na putu između Šajkaša i Budisave'
 MIRIJEVO_EXTINGUISHED = 'Beograd: Ugašen požar u stanu u Mirijevu'
 PECINCI_TRAFFIC = 'Saobraćajna nezgoda kod Pećinaca'
 SMEDEREVO_BYPASS_TRAFFIC = 'Saobraćajna nesreća na obilaznici kod Smedereva'
+CACAK_ENTRANCE_TRAFFIC = 'Čačak: Saobraćajna nezgoda na ulazu u grad'
 LOCAL_REPORT_TITLES = {
+    CACAK_ENTRANCE_TRAFFIC: {'Blic'},
     PECINCI_TRAFFIC: {'RTS – Hronika', 'RTS'},
     SMEDEREVO_BYPASS_TRAFFIC: {'RTS – Hronika', 'RTS'},
     MIRIJEVO_EXTINGUISHED: {'Blic'},
@@ -1309,6 +1311,12 @@ LOCAL_REPORT_TITLES = {
 
 
 def local_report_title(source, head, body):
+    # A verified local report: headline and complete lead agree on place
+    # and occurrence. Render neither consequences nor incident mechanics.
+    if (source == 'Blic'
+            and re.fullmatch(r'\(video\) auto na krovu u kanalu pored puta: prava je sreca da niko nije povredjen, saobracajka na ulazu u cacak', head)
+            and re.fullmatch(r'na ulazu u cacak jutros se dogodila saobracajna nezgoda u kojoj, na srecu, niko nije povredjen\.', body)):
+        return CACAK_ENTRANCE_TRAFFIC
     # A verified broadcaster report of a domestic road accident: both fields
     # agree on the accident and Smederevo, with the precise bypass in the lead.
     # Render only the occurrence and locality, never counts, people or cause.
@@ -1671,6 +1679,7 @@ EXCISE_TITLES = {EXCISE_ACTION_TITLE, EXCISE_ARREST_TITLE}
 TRAFFIC_CONTROL_TITLE = 'Saobraćajna policija: Objavljeni rezultati pojačane kontrole vozača'
 CUSTOMS_GRADINA_TITLE = 'Gradina: Uprava carina saopštila da su zaplenjeni duvan i cigarete'
 ZAJECAR_PEDESTRIAN_ARREST = 'Zaječar: Policija saopštila da je uhapšen vozač nakon nezgode na pešačkom prelazu'
+NIS_FORTRESS_PROCEDURE = 'Niš: Tužilaštvo formiralo predmet i vodi istragu povodom požara na tvrđavi'
 NIS_REVIEW_TITLE = 'Niš: Komisija Vrhovnog javnog tužilaštva najavila uvid u predmete'
 # Verified identical case in two reports from 28 December. Do not
 # group unrelated tobacco cases merely because the headline matches.
@@ -1683,7 +1692,7 @@ BORCA_PROCEDURE_TITLE = 'Borča: Policija saopštila da je uhapšeno sedam osumn
 BELGRADE_ARREST_TITLE = 'Beograd: MUP saopštio da su uhapšena dvojica osumnjičenih u postupku zbog pokušaja ubistva'
 PUBLIC_CASE_STATIC = {
     BARIC_RECOVERY_TITLE, BORCA_PROCEDURE_TITLE, BELGRADE_ARREST_TITLE,
-    *EXCISE_TITLES, TRAFFIC_CONTROL_TITLE, CUSTOMS_GRADINA_TITLE, NIS_REVIEW_TITLE, ZAJECAR_PEDESTRIAN_ARREST,
+    *EXCISE_TITLES, TRAFFIC_CONTROL_TITLE, CUSTOMS_GRADINA_TITLE, NIS_REVIEW_TITLE, NIS_FORTRESS_PROCEDURE, ZAJECAR_PEDESTRIAN_ARREST,
     'Vršac: Policija najavila krivičnu prijavu u vezi sa slučajem držanja pasa',
     'Novi Pazar: Tužilaštvo formiralo predmet povodom kašnjenja otvaranja biračkih mesta',
     'Beograd: Najavljeno izricanje presude u postupku zbog sumnje na pranje novca',
@@ -1713,7 +1722,7 @@ PUBLIC_FINANCE_TITLES = {
 }
 LOCAL_CUSTODY_TITLES = {f'{city}: Sud odredio pritvor predsedniku opštinskog veća' for city in PUBLIC_CASE_CITIES}
 NEW_LOCAL_PROCEDURES = LOCAL_CUSTODY_TITLES | {
-    NIS_REVIEW_TITLE, ZAJECAR_PEDESTRIAN_ARREST,
+    NIS_REVIEW_TITLE, NIS_FORTRESS_PROCEDURE, ZAJECAR_PEDESTRIAN_ARREST,
     'Vršac: Policija najavila krivičnu prijavu u vezi sa slučajem držanja pasa',
     'Novi Pazar: Tužilaštvo formiralo predmet povodom kašnjenja otvaranja biračkih mesta',
 }
@@ -1793,6 +1802,14 @@ def public_case_title(source, title, lead):
             or re.search(r'\b(?:bez sumnje|ne postoji sumnja|nije osumnjic\w*|nije uhap\w*)\b', h + ' ' + e)
             or re.search(r'\b(?:ko je|biografija|imovinska karta|video igre|film)\b', h)):
         return ''
+    # Source that directly obtained the prosecutor's confirmation; do not
+    # infer responsibility, reproduce identities, political setting or allegations.
+    if (source == 'Južne vesti – Hronika' and '?' not in title
+            and re.fullmatch(r'ojt konacno potvrdio: sef u policiji i dva policajca pod istragom u slucaju pozara na bedemu niske tvrdjave', h)
+            and e.startswith('osnovno javno tuzilastvo u nisu formiralo je predmet i vodi istragu nakon podnosenja krivicne prijave ')
+            and re.search(r'\bpovodom paljenja bedema niske tvrdjave\b', e)
+            and not re.search(r'\b(?:nije|nisu|nece|mozda|moguc\w*|obustav\w*|navodno|nezvanic\w*)\b', h + ' ' + e.replace('tuzilastvo u nisu ', 'tuzilastvo '))):
+        return NIS_FORTRESS_PROCEDURE
     # A procedural announcement can be reported without asserting a verdict.
     # The only permitted rhetorical question is a publisher's prefix before
     # a declarative same-day headline, corroborated by an explicit court lead.

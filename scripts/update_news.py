@@ -1299,8 +1299,10 @@ MIRIJEVO_EXTINGUISHED = 'Beograd: Ugašen požar u stanu u Mirijevu'
 PECINCI_TRAFFIC = 'Saobraćajna nezgoda kod Pećinaca'
 SMEDEREVO_BYPASS_TRAFFIC = 'Saobraćajna nesreća na obilaznici kod Smedereva'
 CACAK_ENTRANCE_TRAFFIC = 'Čačak: Saobraćajna nezgoda na ulazu u grad'
+NOVI_SAD_RIVER_RESCUE = 'Novi Sad: Rečna policija izvukla osobu iz Dunava'
 LOCAL_REPORT_TITLES = {
     CACAK_ENTRANCE_TRAFFIC: {'Blic'},
+    NOVI_SAD_RIVER_RESCUE: {'Blic'},
     PECINCI_TRAFFIC: {'RTS – Hronika', 'RTS'},
     SMEDEREVO_BYPASS_TRAFFIC: {'RTS – Hronika', 'RTS'},
     MIRIJEVO_EXTINGUISHED: {'Blic'},
@@ -1317,6 +1319,13 @@ def local_report_title(source, head, body):
             and re.fullmatch(r'\(video\) auto na krovu u kanalu pored puta: prava je sreca da niko nije povredjen, saobracajka na ulazu u cacak', head)
             and re.fullmatch(r'na ulazu u cacak jutros se dogodila saobracajna nezgoda u kojoj, na srecu, niko nije povredjen\.', body)):
         return CACAK_ENTRANCE_TRAFFIC
+    # Two matching fields and explicit public-service response. The source
+    # also obtained confirmation of the intervention from emergency medicine.
+    # Output only the rescue; never the person's age, health, or circumstances.
+    if (source == 'Blic'
+            and re.fullmatch(r'muskarac upao u dunav, recna policija ga jedva izvukla! drama u novom sadu: sa brojnim povredama i u alkoholisanom stanju odmah prevezen u urgentni', head)
+            and re.fullmatch(r'muskarac \((?:1[89]|[2-9][0-9])\) upao je danas u dunav u novom sadu, nakon cega su ga pripadnici recne policije izvukli iz vode\. on je sa brojnim povredama prevezen u urgentni centar univerzitetskog klinickog centra vojvodine\.', body)):
+        return NOVI_SAD_RIVER_RESCUE
     # A verified broadcaster report of a domestic road accident: both fields
     # agree on the accident and Smederevo, with the precise bypass in the lead.
     # Render only the occurrence and locality, never counts, people or cause.
@@ -1591,7 +1600,7 @@ def report_card(source, title, lead, link, date, now):
                     'source_url': url, 'published_at': date.isoformat(timespec='minutes'),
                     'verification_status': 'izvor_javna_bezbednost'}
     detail = local_report_title(source, head, body)
-    if detail and (detail != PECINCI_TRAFFIC or now - dt.timedelta(hours=24) <= date):
+    if detail and (detail not in {PECINCI_TRAFFIC, NOVI_SAD_RIVER_RESCUE} or now - dt.timedelta(hours=24) <= date):
         return {'id': hashlib.sha256(url.encode()).hexdigest()[:20],
                 'title': detail, 'summary': '', 'category': 'Hronika',
                 'region': 'Srbija', 'source': source, 'source_url': url,
@@ -1679,6 +1688,7 @@ EXCISE_TITLES = {EXCISE_ACTION_TITLE, EXCISE_ARREST_TITLE}
 TRAFFIC_CONTROL_TITLE = 'Saobraćajna policija: Objavljeni rezultati pojačane kontrole vozača'
 CUSTOMS_GRADINA_TITLE = 'Gradina: Uprava carina saopštila da su zaplenjeni duvan i cigarete'
 ZAJECAR_PEDESTRIAN_ARREST = 'Zaječar: Policija saopštila da je uhapšen vozač nakon nezgode na pešačkom prelazu'
+ZLATIBOR_FIRE_PROCEDURE = 'Zlatibor: Policija saopštila da je bilo hapšenja povodom požara u lokalu'
 NIS_FORTRESS_PROCEDURE = 'Niš: Tužilaštvo formiralo predmet i vodi istragu povodom požara na tvrđavi'
 NIS_REVIEW_TITLE = 'Niš: Komisija Vrhovnog javnog tužilaštva najavila uvid u predmete'
 # Verified identical case in two reports from 28 December. Do not
@@ -1692,7 +1702,7 @@ BORCA_PROCEDURE_TITLE = 'Borča: Policija saopštila da je uhapšeno sedam osumn
 BELGRADE_ARREST_TITLE = 'Beograd: MUP saopštio da su uhapšena dvojica osumnjičenih u postupku zbog pokušaja ubistva'
 PUBLIC_CASE_STATIC = {
     BARIC_RECOVERY_TITLE, BORCA_PROCEDURE_TITLE, BELGRADE_ARREST_TITLE,
-    *EXCISE_TITLES, TRAFFIC_CONTROL_TITLE, CUSTOMS_GRADINA_TITLE, NIS_REVIEW_TITLE, NIS_FORTRESS_PROCEDURE, ZAJECAR_PEDESTRIAN_ARREST,
+    *EXCISE_TITLES, TRAFFIC_CONTROL_TITLE, CUSTOMS_GRADINA_TITLE, NIS_REVIEW_TITLE, NIS_FORTRESS_PROCEDURE, ZAJECAR_PEDESTRIAN_ARREST, ZLATIBOR_FIRE_PROCEDURE,
     'Vršac: Policija najavila krivičnu prijavu u vezi sa slučajem držanja pasa',
     'Novi Pazar: Tužilaštvo formiralo predmet povodom kašnjenja otvaranja biračkih mesta',
     'Beograd: Najavljeno izricanje presude u postupku zbog sumnje na pranje novca',
@@ -1722,7 +1732,7 @@ PUBLIC_FINANCE_TITLES = {
 }
 LOCAL_CUSTODY_TITLES = {f'{city}: Sud odredio pritvor predsedniku opštinskog veća' for city in PUBLIC_CASE_CITIES}
 NEW_LOCAL_PROCEDURES = LOCAL_CUSTODY_TITLES | {
-    NIS_REVIEW_TITLE, NIS_FORTRESS_PROCEDURE, ZAJECAR_PEDESTRIAN_ARREST,
+    NIS_REVIEW_TITLE, NIS_FORTRESS_PROCEDURE, ZAJECAR_PEDESTRIAN_ARREST, ZLATIBOR_FIRE_PROCEDURE,
     'Vršac: Policija najavila krivičnu prijavu u vezi sa slučajem držanja pasa',
     'Novi Pazar: Tužilaštvo formiralo predmet povodom kašnjenja otvaranja biračkih mesta',
 }
@@ -1775,6 +1785,12 @@ def public_case_title(source, title, lead):
                 r'udario muskarca \((?:1[89]|[2-9][0-9])\), koji je tom prilikom '
                 r'zadobio teske telesne povrede, saopstila je policijska uprava zajecar\.', e)):
         return ZAJECAR_PEDESTRIAN_ARREST
+    # N1's verified police announcement, including the exact short RSS lead.
+    # No names, ages, allegations of guilt, injuries or incident method.
+    if (source == 'N1'
+            and re.fullmatch(r'uhapseno dvoje nislija zbog izazivanja pozara u ugostiteljskom objektu na zlatiboru', h)
+            and re.fullmatch(r'policija je uhapsila dve osobe iz nisa zbog sumnje da su izazvale pozar u jednom ugostiteljskom objektu na zlatiboru u kom nije bilo povredjenih ali je(?: pricinjena velika materijalna steta, saopsteno je\.)?', e)):
+        return ZLATIBOR_FIRE_PROCEDURE
     # Local source's attributed announcement of an institutional audit, not
     # a claim of criminal conduct or a completed inspection. Both fields
     # must identify the same commission, location and future action.

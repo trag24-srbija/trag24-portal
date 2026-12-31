@@ -4610,8 +4610,18 @@
         "generated_at": "2026-12-29T17:29:40.404006+00:00"
       },
       "pre_match_review": {
-        "checked_at": "2026-12-30T23:31:28.268Z",
+        "checked_at": "2026-12-31T15:00:32.569Z",
         "facts": [
+          {
+            "summary": "San José 31.12. potvrdio napredak Lejeunea i Batallu u grupi; Fran Pérez ima grip, Luiz Felipe izostao. Lejeuneov status zavisi od završnog treninga.",
+            "url": "https://as.com/futbol/benat-san-jose-el-atletico-es-un-equipo-muy-versatil-f202612-n/",
+            "published_at": "2026-12-31T13:42:30Z"
+          },
+          {
+            "summary": "Sørloth i Lookman 31.12. postepeno trenirali sa ekipom Atletika, Hancko takođe u grupi, Baena i Hjulmand još odvojeno. Sastav nepotvrđen.",
+            "url": "https://as.com/futbol/simeone-acaba-el-ano-sonriendo-sorloth-y-lookman-con-el-grupo-f202612-n/",
+            "published_at": "2026-12-31T12:25:55Z"
+          },
           {
             "summary": "Jesús Colino (AS) 30.12. navodi da je Hancko odradio deo grupnog treninga, Hjulmand trčao odvojeno, a Sørloth, Lookman i Baena nisu bili u grupi. Start nije potvrđen.",
             "url": "https://as.com/futbol/primera/hancko-vuelve-hjulmand-trota-y-simeone-tiene-claro-el-once-f202612-n/",
@@ -4633,7 +4643,7 @@
             "published_at": "2026-12-29T12:07:06Z"
           }
         ],
-        "assessment": "Statistika La Lige do 21.12: Rajo u poslednjih pet prosečno daje 1,20 i prima 2,00 gola, Atletiko daje 2,60 i prima 2,40. Sezonski je Atletiko bolji u napadu (2,17 prema 1,24) i odbrani (1,22 prema 1,88 primljenih). Ipak, nedavni odbrambeni učinak gosta i duža praznična pauza oba tima (oko 13 dana do meča) predstavljaju protivargumente. Nema uporedivih podataka o xG, šutevima, potvrđenom sastavu i numeričkom uticaju povratka Álvareza ili problema Lejeunea i Hancka; zato se rizik navodi odvojeno, bez ručne korekcije modela. Sastave ponovo proveriti pred početak. Hancko, Lookman i Hjulmand još nisu u grupi, što zadržava neizvesnost raspoloživosti odbrambenih, napadačkih i veznih opcija gosta. Povratak golmana Mussa ne znači promenu startnog golmana. Izveštaj 30.12. menja prethodni status Hancka: odradio je deo ekipnog treninga, Hjulmand trči odvojeno, dok tri ofanzivca ostaju van grupe. Konačni sastav se čeka; procente ne menjamo proizvoljno."
+        "assessment": "Statistika La Lige do 21.12: Rajo u poslednjih pet prosečno daje 1,20 i prima 2,00 gola, Atletiko daje 2,60 i prima 2,40. Sezonski je Atletiko bolji u napadu (2,17 prema 1,24) i odbrani (1,22 prema 1,88 primljenih). Ipak, nedavni odbrambeni učinak gosta i duža praznična pauza oba tima (oko 13 dana do meča) predstavljaju protivargumente. Nema uporedivih podataka o xG, šutevima, potvrđenom sastavu i numeričkom uticaju povratka Álvareza ili problema Lejeunea i Hancka; zato se rizik navodi odvojeno, bez ručne korekcije modela. Sastave ponovo proveriti pred početak. Hancko, Lookman i Hjulmand još nisu u grupi, što zadržava neizvesnost raspoloživosti odbrambenih, napadačkih i veznih opcija gosta. Povratak golmana Mussa ne znači promenu startnog golmana. Izveštaj 30.12. menja prethodni status Hancka: odradio je deo ekipnog treninga, Hjulmand trči odvojeno, dok tri ofanzivca ostaju van grupe. Konačni sastav se čeka; procente ne menjamo proizvoljno. Novi trening 31.12. poboljšava kadrovske opcije oba tima, posebno odbranu Raja i napad Atletika. Fran Pérez je dodatna neizvesnost; prethodni opis 30.12. je istorijski status, ne trenutno stanje. Čeka se konačna postava."
       },
       "player_context": {
         "version": 1,
@@ -4657,9 +4667,69 @@
             "source_url": "https://as.com/futbol/primera/hancko-vuelve-hjulmand-trota-y-simeone-tiene-claro-el-once-f202612-n/",
             "source_published_at": "2026-12-30",
             "assessment": "Oporavak napreduje, ali nastup ostaje nepotvrđen."
+          },
+          {
+            "player": "David Hancko",
+            "team": "Atleti",
+            "role": "Štoper",
+            "availability": "Trenirao sa grupom 31.12; start nepotvrđen",
+            "metrics": [],
+            "source_url": "https://as.com/futbol/simeone-acaba-el-ano-sonriendo-sorloth-y-lookman-con-el-grupo-f202612-n/",
+            "source_published_at": "2026-12-31T12:25:55Z",
+            "assessment": "Povoljniji status od 30.12, povratak u start nije potvrđen."
+          },
+          {
+            "player": "Alexander Sørloth",
+            "team": "Atleti",
+            "role": "Napadač",
+            "availability": "Postepeno vraćen grupi, nastup nepotvrđen",
+            "metrics": [],
+            "source_url": "https://as.com/futbol/simeone-acaba-el-ano-sonriendo-sorloth-y-lookman-con-el-grupo-f202612-n/",
+            "source_published_at": "2026-12-31T12:25:55Z",
+            "assessment": "Moguća dodatna opcija u završnici."
+          },
+          {
+            "player": "Ademola Lookman",
+            "team": "Atleti",
+            "role": "Napadač",
+            "availability": "Postepeno vraćen grupi, nastup nepotvrđen",
+            "metrics": [],
+            "source_url": "https://as.com/futbol/simeone-acaba-el-ano-sonriendo-sorloth-y-lookman-con-el-grupo-f202612-n/",
+            "source_published_at": "2026-12-31T12:25:55Z",
+            "assessment": "Moguća dodatna brzina i širina napada."
+          },
+          {
+            "player": "Florian Lejeune",
+            "team": "Rayo Vallecano",
+            "role": "Štoper",
+            "availability": "Završio trening, konačna procena posle poslednjeg treninga",
+            "metrics": [],
+            "source_url": "https://as.com/futbol/benat-san-jose-el-atletico-es-un-equipo-muy-versatil-f202612-n/",
+            "source_published_at": "2026-12-31T13:42:30Z",
+            "assessment": "Povratak bi proširio odbrambene opcije domaćina."
+          },
+          {
+            "player": "Augusto Batalla",
+            "team": "Rayo Vallecano",
+            "role": "Golman",
+            "availability": "Završio grupni trening, start nepotvrđen",
+            "metrics": [],
+            "source_url": "https://as.com/futbol/benat-san-jose-el-atletico-es-un-equipo-muy-versatil-f202612-n/",
+            "source_published_at": "2026-12-31T13:42:30Z",
+            "assessment": "Povratak u konkurenciju, ne potvrda promene golmana."
+          },
+          {
+            "player": "Fran Pérez",
+            "team": "Rayo Vallecano",
+            "role": "Krilo",
+            "availability": "Grip, nastup neizvestan",
+            "metrics": [],
+            "source_url": "https://as.com/futbol/benat-san-jose-el-atletico-es-un-equipo-muy-versatil-f202612-n/",
+            "source_published_at": "2026-12-31T13:42:30Z",
+            "assessment": "Moguće ograničenje napadačkih opcija."
           }
         ],
-        "checked_at": "2026-12-30T23:31:28.268Z"
+        "checked_at": "2026-12-31T15:00:32.569Z"
       }
     },
     "si-4399bfd4b3ed8409": {
@@ -6818,9 +6888,29 @@
             "team": "Everton",
             "source_url": "https://www.evertonfc.com/news/2026/december/29/everton-make-five-changes-for-visit-of-city/",
             "source_published_at": "2026-12-29"
+          },
+          {
+            "player": "Dominic Calvert-Lewin",
+            "team": "Leeds United",
+            "role": "Napadač",
+            "availability": "Igrao i postigao gol protiv Hala; sastav za Everton nepotvrđen",
+            "metrics": [
+              {
+                "label": "Golovi u poslednjih osam ligaških mečeva",
+                "value": 7,
+                "denominator": 8
+              },
+              {
+                "label": "Ligaški golovi ove sezone",
+                "value": 11
+              }
+            ],
+            "source_url": "https://www.theguardian.com/football/2026/dec/31/dominic-calvert-lewin-id-like-everyone-on-the-planet-to-feel-the-way-im-feeling-now",
+            "source_published_at": "2026-12-31T14:06:04Z",
+            "assessment": "Sedam pogodaka u poslednjih osam ligaških nastupa ukazuje na aktuelnu realizaciju; podatak nije garancija gola u sledećem meču."
           }
         ],
-        "checked_at": "2026-12-31T07:07:23.641Z"
+        "checked_at": "2026-12-31T15:00:32.569Z"
       }
     },
     "si-088d9deb4193625c": {

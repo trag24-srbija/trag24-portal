@@ -69,12 +69,44 @@ function render(d,archive){
  b.onclick=async()=>{syncArchive();let payload=sharePayload(d,s);if(navigator.share){try{await navigator.share({title:payload.title,text:payload.text,url:payload.url});status.textContent='';return}catch(e){if(e.name==='AbortError')return}}
  syncArchive();payload=sharePayload(d,s);const content=payload.text+'\n'+payload.url;try{await navigator.clipboard.writeText(content);status.textContent=payload.closed?'Link arhive je kopiran.':'Tiket i link su kopirani.'}catch(e){status.replaceChildren(el('div','',payload.closed?'Kopirajte link arhive:':'Kopirajte tekst i link:'));const t=el('textarea','copybox');t.readOnly=true;t.value=content;status.append(t);t.select()}};
 }
+function compareSystems(picks){
+ const n=picks.length,N=1<<n,states=Array.from({length:N},(_,m)=>m),size=states.map(m=>m.toString(2).split('1').length-1);
+ const probabilities=states.map(m=>picks.reduce((v,p,i)=>v*((m>>i)&1?p.probability:1-p.probability),1));
+ const odds=states.map(m=>picks.reduce((v,p,i)=>v*((m>>i)&1?p.odds:1),1));
+ const best=[];
+ for(const fixed of states){
+ const f=size[fixed];if(f>3)continue;
+ for(let k=1;k<=n-f;k++){
+ const lines=states.filter(m=>(m&fixed)===fixed&&size[m]===k+f);
+ let win=0,loss=0,mean=0,low=[Infinity,Infinity,Infinity],high=[0,0,0];
+ for(const m of states){
+ let pay=0;for(const l of lines)if((l&m)===l)pay+=odds[l]/lines.length;
+ if(pay>1+1e-10)win+=probabilities[m];if(!pay)loss+=probabilities[m];mean+=pay*probabilities[m];
+ let misses=n-size[m];if(misses<=2){low[misses]=Math.min(low[misses],pay);high[misses]=Math.max(high[misses],pay)}
+ }
+ const x={f,k,fixed,win,loss,mean,low,high,count:lines.length};
+ if(!best[f]||win>best[f].win+1e-10||(Math.abs(win-best[f].win)<1e-10&&loss<best[f].loss))best[f]=x;
+ }}
+ return best.sort((a,b)=>b.win-a.win||a.loss-b.loss)
+}
 function auditTicket(d,archive,entries){
  const panel=el('section','audit'), add=(e,t,v)=>{let n=el(t,'',v);e.append(n);return n}, line=(e,v)=>add(e,'p',v), fold=(e,v)=>{let n=add(e,'details');add(n,'summary',v);return n};
  const cite=(e,url)=>{if(/^https:\/\//i.test(url||'')){let a=add(e,'a',' Izvor ↗');a.href=url;a.target='_blank';a.rel='noopener noreferrer'}};
  const dt=t=>new Date(t).toLocaleString('sr-Latn-RS',{timeZone:'Europe/Belgrade',dateStyle:'short',timeStyle:'short'});
  add(panel,'h2','Analiza parova');
  line(panel,'Kvote sa tiketa · '+dt(d.odds_checked_at)+' · '+d.odds_source);
+ const pct=x=>x>0&&x<0.0005?"<0,05%":(100*x).toFixed(1).replace('.',',')+'%';
+ const systems=compareSystems(d.picks);
+ const sim=fold(panel,'Poređenje sistema · 0 do 3 fiksa');
+ line(sim,'Prvi je sistem sa najvećom procenjenom šansom za neto plus pri jednakim ulozima po kombinaciji. Za svaki broj fikseva prikazan je najbolji po tom kriterijumu. Pretpostavka je nezavisnost ishoda. Ovo je simulacija na sačuvanim kvotama bez poreza i naknada. Originalni tiket ostaje isti.');
+ for(const x of systems){
+ const label=x.f+' fiksnih · '+x.k+'/'+(d.picks.length-x.f)+' · '+x.count+' kombinacija';
+ add(sim,'h3',label);
+ if(x.f)line(sim,'Fiksni parovi · '+d.picks.filter((p,i)=>x.fixed>>i&1).map(p=>p.match+' ('+p.outcome+')').join(', '));
+ line(sim,'Neto plus '+pct(x.win)+' · potpuni gubitak '+pct(x.loss)+' · očekivani prinos '+pct(x.mean-1));
+ for(let i=0;i<=2;i++)line(sim,['Sve pogođeno','Jedan promašaj','Dva promašaja'][i]+' · neto '+pct(x.low[i]-1)+(x.high[i]-x.low[i]>1e-8?' do '+pct(x.high[i]-1):''));
+ }
+ if(Date.now()-Date.parse(d.odds_checked_at)>3600000)line(panel,'Kvote su starije od sat vremena. Prikaz je istorijski presek.');
  line(panel,'Za proveru pre meča nedostaju potvrđene postave, kvalitet zamena, kilometraža, minutaža, motivacija, sudija i lokalna prognoza vremena. Proveriti klupske objave i delegiranje sudije. Nepoznati podaci ne menjaju procenu.');
  function check(f){const h=f?.context?.home,a=f?.context?.away;if(![h?.scored_per_game,h?.conceded_per_game,a?.scored_per_game,a?.conceded_per_game].every(Number.isFinite))return null;
  const rate=(x,y)=>(x.scored_per_game+y.conceded_per_game)/2;
@@ -95,6 +127,15 @@ function auditTicket(d,archive,entries){
  line(e,'Forma '+(x.last_five||[]).join(' ')+' · dana od meča u istom takmičenju '+(x.days_since_competition_match??'—'))}
  line(e,'P pobeda · N nerešeno · I poraz. Prosek golova ne meri snagu pojedinačnih igrača.')}
  const players=m.player_context?.players||[];
+ const age=(Date.parse(p.kickoff)-Date.parse(f.data_through))/86400000;
+ if(age>7)line(e,'Proveriti novije rezultate · statistika je više od sedam dana pre meča.');
+ for(const team of [m.home,m.away]){
+ const subset=players.filter(x=>x.team===team);
+ const mins=subset.flatMap(x=>(x.metrics||[]).filter(z=>/minut/i.test(z.label)).map(z=>x.player+' '+z.value));
+ line(e,team+' · evidentirano igrača '+subset.length+' · minutaža '+(mins.join(', ')||'nije evidentirana'));
+ }
+ if(r&&!r.hit&&f.score)line(e,'Provera promašaja · '+(tip(f.score)!==p.outcome?'Poslednja prognoza odstupa od tipa na tiketu. ':'')+(r.outcome==='X'?'Utakmica je završena nerešeno.':'Pobedio je '+(r.outcome==='1'?m.home:m.away)+'.')+' Kontrolni model '+(check(f)?check(f)===r.outcome?'pogodio.':'promašio.':'nema podatke.'));
+ 
  let pl=fold(e,'Igrači sa statistikama · '+players.filter(x=>x.metrics?.length).length+' od '+players.length+' evidentiranih');
  for(const x of players){add(pl,'strong',[x.player,x.team,x.role].filter(Boolean).join(' · '));let l=line(pl,[x.availability,x.assessment,x.source_published_at].filter(Boolean).join(' '));cite(l,x.source_url);
  for(const z of x.metrics||[])line(pl,z.label+' · '+z.value+(z.denominator?' / '+z.denominator:''))}
@@ -110,6 +151,16 @@ function auditTicket(d,archive,entries){
  add(panel,'h3','Provera kroz istoriju · 1X2');
  line(panel,'Tiket '+hits+'/'+count+' · kontrolni model '+correct+'/'+checks+'. Kontrola koristi prosek datih golova ekipe i primljenih golova protivnika iz prve prognoze. Retrospektivni obračun.');
  line(panel,'Prva prognoza '+main+'/'+count+' · osnovna '+base+'/'+count+' pogodaka na završenim parovima sa tiketa. Dve verzije istog modela. Crta označava nedostupan podatak.');
+ const groups=new Map(),ids=new Set();
+ for(const entry of Object.values(entries).sort((a,b)=>a.created_at.localeCompare(b.created_at))){
+ for(const p of entry.picks){
+ const r=confirmedResult(p,archive);
+ if(!r||ids.has(p.id)||Date.parse(entry.created_at)>=Date.parse(p.kickoff))continue;
+ ids.add(p.id);const key=Math.min(9,Math.floor(p.probability*10)),g=groups.get(key)||{n:0,s:0,h:0};g.n++;g.s+=p.probability;g.h+=Number(r.hit);groups.set(key,g)
+ }}
+ if(groups.size){const history=fold(panel,'Pouzdanost procena · '+ids.size+' završenih mečeva');
+ for(const [k,g] of [...groups].sort((a,b)=>a[0]-b[0]))line(history,k*10+'–'+(k+1)*10+'% · prosečna procena '+pct(g.s/g.n)+' · ostvareno '+g.h+'/'+g.n+' ('+pct(g.h/g.n)+')');
+ line(history,'Računa se prvi sačuvani tip za svaki meč. Mali uzorci nisu pouzdani za korekciju modela.')}
  document.getElementById('ticket').append(panel)
 }
 async function load(){

@@ -6105,25 +6105,25 @@
         "model_version": "TRAG-24-2.0",
         "score_correlation": -0.02836469834157168,
         "baseline_score": [
-          2,
+          1,
           0
         ],
         "baseline_expected_goals": [
-          2.03,
-          0.92
+          1.96,
+          0.97
         ],
         "expected_goals": [
-          2.41,
-          0.79
+          2.26,
+          0.85
         ],
-        "data_through": "2026-12-29",
+        "data_through": "2026-12-30",
         "home_recent_goals": [
           2.2,
           0.4
         ],
         "away_recent_goals": [
-          1.8,
-          1.6
+          2,
+          1.2
         ],
         "context": {
           "version": 1,
@@ -6142,18 +6142,18 @@
             "days_since_competition_match": 4
           },
           "away": {
-            "played": 17,
-            "points_per_game": 0.82,
+            "played": 18,
+            "points_per_game": 0.94,
             "last_five": [
-              "I",
               "P",
               "I",
               "I",
+              "P",
               "P"
             ],
-            "scored_per_game": 1.35,
-            "conceded_per_game": 2.06,
-            "days_since_competition_match": 6
+            "scored_per_game": 1.39,
+            "conceded_per_game": 1.94,
+            "days_since_competition_match": 3
           },
           "head_to_head_count": 0,
           "last_head_to_head": null,
@@ -6161,10 +6161,10 @@
         },
         "source": "Football data provided by the Football-Data.org API",
         "source_url": "https://www.football-data.org/",
-        "generated_at": "2026-12-30T00:00:31.564338+00:00"
+        "generated_at": "2026-12-31T00:00:05.694015+00:00"
       },
       "pre_match_review": {
-        "checked_at": "2026-12-30T23:01:12.420Z",
+        "checked_at": "2026-12-31T00:00:05.694015+00:00",
         "facts": [
           {
             "summary": "Pochettino je 30.12. potvrdio da će Mason Mount biti van ekipe nekoliko nedelja zbog povrede; prema klubu očekuje se da propusti gostovanje Brajtonu.",
@@ -6187,7 +6187,7 @@
             "published_at": "2026-12-29T21:50:00Z"
           }
         ],
-        "assessment": "Brajton je 29.12. remizirao 1:1 sa Totenhemom uz Boscaglijevu povredu, a Junajted 30.12. savladao Sanderlend 2:0. Pochettino je potvrdio višenedeljni izostanak Mounta; izveštaji navode i Santosovu suspenziju, za koju treba proveriti zvaničnu listu. Hürzeler je ukazao na pad energije u drugom poluvremenu. Novi statistički presek posle dnevnog vremenskog praga; konačne postave i uporedive napredne statistike još nisu potvrđene. Bez nevalidirane brojčane korekcije."
+        "assessment": "Brajton je 29.12. remizirao 1:1 sa Totenhemom uz Boscaglijevu povredu, a Junajted 30.12. savladao Sanderlend 2:0. Pochettino je potvrdio višenedeljni izostanak Mounta; izveštaji navode i Santosovu suspenziju, za koju treba proveriti zvaničnu listu. Hürzeler je ukazao na pad energije u drugom poluvremenu. Statistički presek je osvežen kroz 30.12; konačne postave i uporedive napredne statistike još nisu potvrđene. Bez nevalidirane brojčane korekcije. Novi obračun obuhvata svih sedam potvrđenih mečeva 30.12. Očekivani golovi 2,26 : 0,85. Poslednjih pet ligaških mečeva: domaćin daje 2,20 i prima 0,40; gost daje 2,00 i prima 1,20."
       },
       "player_context": {
         "version": 1,
@@ -6292,13 +6292,13 @@
         ],
         "baseline_expected_goals": [
           1.73,
-          0.79
+          0.8
         ],
         "expected_goals": [
-          1.8,
-          0.76
+          1.79,
+          0.78
         ],
-        "data_through": "2026-12-29",
+        "data_through": "2026-12-30",
         "home_recent_goals": [
           2,
           0.6
@@ -6343,10 +6343,10 @@
         },
         "source": "Football data provided by the Football-Data.org API",
         "source_url": "https://www.football-data.org/",
-        "generated_at": "2026-12-30T00:00:31.564338+00:00"
+        "generated_at": "2026-12-31T00:00:05.694015+00:00"
       },
       "pre_match_review": {
-        "checked_at": "2026-12-30T23:01:12.420Z",
+        "checked_at": "2026-12-31T00:00:05.694015+00:00",
         "facts": [
           {
             "summary": "Farke je 30.12. potvrdio da nema novih povreda, ali Stach nije trenirao iz predostrožnosti i minutaža će mu se kontrolisati naredne dve nedelje; Okafor, Rodon i Gudmundsson zahtevaju oprez. Aaronson je još povređen. Konačne postave nisu potvrđene.",
@@ -6379,7 +6379,7 @@
             "published_at": "2026-12-29"
           }
         ],
-        "assessment": "Proračun uključuje oba završena meča 29.12: Lids 5:0 u Halu i Everton 0:0 protiv Sitija. Stachov povratak i dva gola sa klupe podržavaju napadačke opcije Lidsa, dok Evertonova odbrana protiv Sitija ukazuje na protivargument. Moyes je odmorio Barryja. Proveriti konačne sastave i izostanke; brojčani uticaj povratka nije kalibrisan, uporedive napredne statistike nisu dostupne. Farkeova ocena učinka dodatno potvrđuje kvalitet prethodne partije, ali sama po sebi ne određuje rezultat protiv Evertona. Stachova izjava o nezavršenom oporavku umanjuje sigurnost da će odmah startovati. Zvanična konferencija 30.12. potvrđuje da Stach nije trenirao i da će mu minutaža biti kontrolisana; odluke o sastavu Lidsa ostaju otvorene. To povećava neizvesnost, bez proizvoljnog uticaja na procente."
+        "assessment": "Proračun uključuje oba završena meča 29.12: Lids 5:0 u Halu i Everton 0:0 protiv Sitija. Stachov povratak i dva gola sa klupe podržavaju napadačke opcije Lidsa, dok Evertonova odbrana protiv Sitija ukazuje na protivargument. Moyes je odmorio Barryja. Proveriti konačne sastave i izostanke; brojčani uticaj povratka nije kalibrisan, uporedive napredne statistike nisu dostupne. Farkeova ocena učinka dodatno potvrđuje kvalitet prethodne partije, ali sama po sebi ne određuje rezultat protiv Evertona. Stachova izjava o nezavršenom oporavku umanjuje sigurnost da će odmah startovati. Zvanična konferencija 30.12. potvrđuje da Stach nije trenirao i da će mu minutaža biti kontrolisana; odluke o sastavu Lidsa ostaju otvorene. To povećava neizvesnost, bez proizvoljnog uticaja na procente. Novi obračun obuhvata svih sedam potvrđenih mečeva 30.12. Očekivani golovi 1,79 : 0,78. Poslednjih pet ligaških mečeva: domaćin daje 2,00 i prima 0,60; gost daje 0,80 i prima 1,60."
       },
       "player_context": {
         "version": 1,
@@ -6634,16 +6634,16 @@
           1
         ],
         "baseline_expected_goals": [
-          1.31,
-          1.24
+          1.28,
+          1.25
         ],
         "expected_goals": [
-          1.23,
-          1.27
+          1.21,
+          1.28
         ],
-        "data_through": "2026-12-29",
+        "data_through": "2026-12-30",
         "home_recent_goals": [
-          1.6,
+          1.4,
           1.2
         ],
         "away_recent_goals": [
@@ -6653,18 +6653,18 @@
         "context": {
           "version": 1,
           "home": {
-            "played": 17,
-            "points_per_game": 1,
+            "played": 18,
+            "points_per_game": 0.94,
             "last_five": [
-              "I",
               "P",
               "N",
               "N",
-              "P"
+              "P",
+              "I"
             ],
-            "scored_per_game": 0.94,
-            "conceded_per_game": 1.47,
-            "days_since_competition_match": 7
+            "scored_per_game": 0.89,
+            "conceded_per_game": 1.5,
+            "days_since_competition_match": 3
           },
           "away": {
             "played": 18,
@@ -6686,10 +6686,10 @@
         },
         "source": "Football data provided by the Football-Data.org API",
         "source_url": "https://www.football-data.org/",
-        "generated_at": "2026-12-30T00:00:31.564338+00:00"
+        "generated_at": "2026-12-31T00:00:05.694015+00:00"
       },
       "pre_match_review": {
-        "checked_at": "2026-12-30T00:00:31.564338+00:00",
+        "checked_at": "2026-12-31T00:00:05.694015+00:00",
         "facts": [
           {
             "summary": "Posle poraza Hala od Lidsa 0:5 29.12, Sergej Jakirović je ocenio da je ekipi nedostajalo energije i intenziteta i da su kadrovski problemi otežali pripremu. To je osvrt na prethodnu utakmicu, a ne potvrda sastava za gostovanje Sanderlendu.",
@@ -6697,7 +6697,7 @@
             "published_at": "2026-12-29T22:55:00Z"
           }
         ],
-        "assessment": "Hal je 29.12. ubedljivo izgubio od Lidsa, uz brojne kadrovske probleme i nizak intenzitet prema Jakiroviću. Sanderlend tek igra 30.12. pa ponoviti proračun posle potvrde tog ishoda. Proveriti koji će se igrači Hala oporaviti i konačne sastave; napredne statistike i brojčani uticaj izostanaka nisu pouzdano dostupni."
+        "assessment": "Novi obračun obuhvata svih sedam potvrđenih mečeva 30.12. Očekivani golovi 1,21 : 1,28. Poslednjih pet ligaških mečeva: domaćin daje 1,40 i prima 1,20; gost daje 1,20 i prima 1,60. Hal je 29.12. izgubio 0:5 od Lidsa, Sanderlend 30.12. izgubio 0:2 od Junajteda. Jakirović je ukazao na kadrovske probleme i slab intenzitet; konačne sastave proveriti. Brojčani uticaj izostanaka nije kalibrisan."
       }
     },
     "si-4caf74998a62cdcb7": {
@@ -7655,7 +7655,7 @@
         "version": "TRAG-24-1.0",
         "score": [
           1,
-          0
+          1
         ],
         "model_version": "TRAG-24-2.0",
         "score_correlation": -0.02836469834157168,
@@ -7665,13 +7665,13 @@
         ],
         "baseline_expected_goals": [
           1.52,
-          1.07
+          1.08
         ],
         "expected_goals": [
           1.7,
-          0.94
+          0.95
         ],
-        "data_through": "2026-12-29",
+        "data_through": "2026-12-30",
         "home_recent_goals": [
           1.6,
           1.2
@@ -7716,10 +7716,10 @@
         },
         "source": "Football data provided by the Football-Data.org API",
         "source_url": "https://www.football-data.org/",
-        "generated_at": "2026-12-30T16:31:53.170538+00:00"
+        "generated_at": "2026-12-31T00:00:05.694015+00:00"
       },
       "pre_match_review": {
-        "checked_at": "2026-12-30T16:32:31.273Z",
+        "checked_at": "2026-12-31T00:00:05.694015+00:00",
         "facts": [
           {
             "summary": "Mareska je posle 0:0 s Evertonom 29.12. istakao zamor ekipe posle gustog rasporeda; oporavak je prioritet pred Totenhem.",
@@ -7732,7 +7732,7 @@
             "published_at": "2026-12-29"
           }
         ],
-        "assessment": "Siti ima 1,6 datih i 1,2 primljena gola u poslednjih pet ligaških mečeva, Totenhem 0,8 i 1,2; oba kluba imaju pet dana odmora od prethodnog ligaškog meča. Model očekuje 1,70 prema 0,94 gola, uz 54,9% pobede domaćina; preostalih 45,1% pripada remiju ili gostu. Umor Sitija i mogući povratnici Totenhema su konkretni protivargumenti; sastavi i uporedivi sezonski xG pojedinaca nisu potvrđeni. Bez validirane brojčane korekcije."
+        "assessment": "Novi obračun obuhvata svih sedam potvrđenih mečeva 30.12. Očekivani golovi 1,70 : 0,95. Poslednjih pet ligaških mečeva: domaćin daje 1,60 i prima 1,20; gost daje 0,80 i prima 1,20. Oba kluba imaju pet dana odmora od prethodne ligaške utakmice. Umor Sitija i mogući povratnici Totenhema su protivargumenti; sastavi nisu potvrđeni. Bez nevalidirane brojčane korekcije."
       },
       "player_context": {
         "version": 1,
@@ -9046,51 +9046,51 @@
           1
         ],
         "baseline_expected_goals": [
-          1.74,
-          1.28
+          1.81,
+          1.25
         ],
         "expected_goals": [
-          2.13,
-          0.98
+          2.25,
+          0.93
         ],
-        "data_through": "2026-12-29",
+        "data_through": "2026-12-30",
         "home_recent_goals": [
-          1,
+          1.4,
           1.2
         ],
         "away_recent_goals": [
-          1.8,
+          1.6,
           1.8
         ],
         "context": {
           "version": 1,
           "home": {
-            "played": 17,
-            "points_per_game": 1.53,
+            "played": 18,
+            "points_per_game": 1.61,
             "last_five": [
-              "N",
               "N",
               "P",
               "I",
-              "N"
+              "N",
+              "P"
             ],
-            "scored_per_game": 1.71,
+            "scored_per_game": 1.78,
             "conceded_per_game": 1,
-            "days_since_competition_match": 7
+            "days_since_competition_match": 3
           },
           "away": {
-            "played": 17,
-            "points_per_game": 0.76,
+            "played": 18,
+            "points_per_game": 0.72,
             "last_five": [
-              "I",
               "N",
               "P",
               "N",
-              "N"
+              "N",
+              "I"
             ],
-            "scored_per_game": 1.35,
-            "conceded_per_game": 2.29,
-            "days_since_competition_match": 6
+            "scored_per_game": 1.28,
+            "conceded_per_game": 2.28,
+            "days_since_competition_match": 3
           },
           "head_to_head_count": 0,
           "last_head_to_head": null,
@@ -9098,10 +9098,10 @@
         },
         "source": "Football data provided by the Football-Data.org API",
         "source_url": "https://www.football-data.org/",
-        "generated_at": "2026-12-30T22:29:31.114604+00:00"
+        "generated_at": "2026-12-31T00:00:05.694015+00:00"
       },
       "pre_match_review": {
-        "checked_at": "2026-12-30T22:30:44.702Z",
+        "checked_at": "2026-12-31T00:00:05.694015+00:00",
         "facts": [
           {
             "summary": "Brentford je 30.12. pobedio 3:1; Kelleher se vratio na gol, Schade počeo, Anthony, Thiago i Carvalho strelci.",
@@ -9114,7 +9114,7 @@
             "published_at": "2026-12-30"
           }
         ],
-        "assessment": "Prvi proračun očekuje 2,13 prema 0,98 gola; ligaški podaci do 2026-12-29, pre današnjih završenih mečeva. Brentford u poslednjih pet daje 1 i prima 1.2, Crystal Palace daje 1.8 i prima 1.8. Današnji izveštaji su dodatni kontekst, proračun treba osvežiti kada dnevni presek obuhvati sve potvrđene rezultate. Sastavi i uporedivi napredni pokazatelji za novi meč još nisu dostupni; nema proizvoljne brojčane korekcije."
+        "assessment": "Novi obračun obuhvata svih sedam potvrđenih mečeva 30.12. Očekivani golovi 2,25 : 0,93. Poslednjih pet ligaških mečeva: domaćin daje 1,40 i prima 1,20; gost daje 1,60 i prima 1,80. Sastavi i uporedivi napredni pokazatelji za novi meč još nisu potvrđeni; kadrovski kontekst je odvojen, bez proizvoljne brojčane korekcije."
       }
     },
     "si-42d25e94154b041b": {
@@ -9202,51 +9202,51 @@
           0
         ],
         "baseline_expected_goals": [
-          2.15,
-          0.95
+          2.25,
+          0.96
         ],
         "expected_goals": [
-          2.5,
-          0.71
+          2.63,
+          0.7
         ],
-        "data_through": "2026-12-29",
+        "data_through": "2026-12-30",
         "home_recent_goals": [
-          2,
+          2.2,
           1.2
         ],
         "away_recent_goals": [
           0.2,
-          2.2
+          2.6
         ],
         "context": {
           "version": 1,
           "home": {
-            "played": 17,
-            "points_per_game": 2.24,
+            "played": 18,
+            "points_per_game": 2.28,
             "last_five": [
               "N",
+              "P",
+              "P",
               "N",
-              "P",
-              "P",
-              "N"
+              "P"
             ],
-            "scored_per_game": 1.71,
-            "conceded_per_game": 0.88,
-            "days_since_competition_match": 6
+            "scored_per_game": 1.72,
+            "conceded_per_game": 0.89,
+            "days_since_competition_match": 3
           },
           "away": {
-            "played": 17,
-            "points_per_game": 0.76,
+            "played": 18,
+            "points_per_game": 0.72,
             "last_five": [
               "I",
               "I",
               "I",
-              "I",
-              "N"
+              "N",
+              "I"
             ],
-            "scored_per_game": 1.06,
-            "conceded_per_game": 2.06,
-            "days_since_competition_match": 7
+            "scored_per_game": 1,
+            "conceded_per_game": 2.17,
+            "days_since_competition_match": 3
           },
           "head_to_head_count": 0,
           "last_head_to_head": null,
@@ -9254,10 +9254,10 @@
         },
         "source": "Football data provided by the Football-Data.org API",
         "source_url": "https://www.football-data.org/",
-        "generated_at": "2026-12-30T22:29:31.114604+00:00"
+        "generated_at": "2026-12-31T00:00:05.694015+00:00"
       },
       "pre_match_review": {
-        "checked_at": "2026-12-30T22:30:44.702Z",
+        "checked_at": "2026-12-31T00:00:05.694015+00:00",
         "facts": [
           {
             "summary": "Arsenal je 30.12. savladao Fulam 2:1 posle preokreta; Hincapié i Tzolis strelci.",
@@ -9270,7 +9270,7 @@
             "published_at": "2026-12-30"
           }
         ],
-        "assessment": "Prvi proračun očekuje 2,50 prema 0,71 gola; ligaški podaci do 2026-12-29, pre današnjih završenih mečeva. Arsenal u poslednjih pet daje 2 i prima 1.2, Ipswich Town daje 0.2 i prima 2.2. Današnji izveštaji su dodatni kontekst, proračun treba osvežiti kada dnevni presek obuhvati sve potvrđene rezultate. Sastavi i uporedivi napredni pokazatelji za novi meč još nisu dostupni; nema proizvoljne brojčane korekcije."
+        "assessment": "Novi obračun obuhvata svih sedam potvrđenih mečeva 30.12. Očekivani golovi 2,63 : 0,70. Poslednjih pet ligaških mečeva: domaćin daje 2,20 i prima 1,20; gost daje 0,20 i prima 2,60. Sastavi i uporedivi napredni pokazatelji za novi meč još nisu potvrđeni; kadrovski kontekst je odvojen, bez proizvoljne brojčane korekcije."
       }
     },
     "si-0b25f817da4d9954": {
@@ -9358,51 +9358,51 @@
           0
         ],
         "baseline_expected_goals": [
-          1.71,
-          0.98
+          1.92,
+          0.99
         ],
         "expected_goals": [
-          2.07,
-          0.84
+          2.31,
+          0.83
         ],
-        "data_through": "2026-12-29",
+        "data_through": "2026-12-30",
         "home_recent_goals": [
-          1,
-          1.2
+          1.6,
+          1.4
         ],
         "away_recent_goals": [
-          1,
-          2.6
+          0.8,
+          3.2
         ],
         "context": {
           "version": 1,
           "home": {
-            "played": 17,
-            "points_per_game": 1.76,
+            "played": 18,
+            "points_per_game": 1.83,
             "last_five": [
-              "P",
               "I",
               "N",
               "P",
-              "N"
+              "N",
+              "P"
             ],
-            "scored_per_game": 1.41,
-            "conceded_per_game": 1,
-            "days_since_competition_match": 7
+            "scored_per_game": 1.61,
+            "conceded_per_game": 1.06,
+            "days_since_competition_match": 3
           },
           "away": {
-            "played": 17,
-            "points_per_game": 0.94,
+            "played": 18,
+            "points_per_game": 0.89,
             "last_five": [
-              "P",
               "I",
               "I",
               "N",
+              "I",
               "I"
             ],
             "scored_per_game": 1.06,
-            "conceded_per_game": 2.18,
-            "days_since_competition_match": 6
+            "conceded_per_game": 2.22,
+            "days_since_competition_match": 3
           },
           "head_to_head_count": 0,
           "last_head_to_head": null,
@@ -9410,10 +9410,10 @@
         },
         "source": "Football data provided by the Football-Data.org API",
         "source_url": "https://www.football-data.org/",
-        "generated_at": "2026-12-30T22:29:31.114604+00:00"
+        "generated_at": "2026-12-31T00:00:05.694015+00:00"
       },
       "pre_match_review": {
-        "checked_at": "2026-12-30T22:30:44.702Z",
+        "checked_at": "2026-12-31T00:00:05.694015+00:00",
         "facts": [
           {
             "summary": "Liverpul je 30.12. preokrenuo 0:2 u 5:2 protiv Vile, nakon Mingsovog isključenja. Chiesa i Koumas pogodili sa klupe.",
@@ -9426,7 +9426,7 @@
             "published_at": "2026-12-30"
           }
         ],
-        "assessment": "Prvi proračun očekuje 2,07 prema 0,84 gola; ligaški podaci do 2026-12-29, pre današnjih završenih mečeva. Liverpool u poslednjih pet daje 1 i prima 1.2, Coventry City daje 1 i prima 2.6. Današnji izveštaji su dodatni kontekst, proračun treba osvežiti kada dnevni presek obuhvati sve potvrđene rezultate. Sastavi i uporedivi napredni pokazatelji za novi meč još nisu dostupni; nema proizvoljne brojčane korekcije."
+        "assessment": "Novi obračun obuhvata svih sedam potvrđenih mečeva 30.12. Očekivani golovi 2,31 : 0,83. Poslednjih pet ligaških mečeva: domaćin daje 1,60 i prima 1,40; gost daje 0,80 i prima 3,20. Sastavi i uporedivi napredni pokazatelji za novi meč još nisu potvrđeni; kadrovski kontekst je odvojen, bez proizvoljne brojčane korekcije."
       },
       "player_context": {
         "version": 1,
@@ -9521,7 +9521,7 @@
         "version": "TRAG-24-1.0",
         "score": [
           1,
-          0
+          1
         ],
         "model_version": "TRAG-24-2.0",
         "score_correlation": -0.02836469834157168,
@@ -9530,51 +9530,51 @@
           0
         ],
         "baseline_expected_goals": [
-          1.4,
-          0.94
+          1.47,
+          0.99
         ],
         "expected_goals": [
-          1.54,
-          0.94
+          1.59,
+          0.97
         ],
-        "data_through": "2026-12-29",
+        "data_through": "2026-12-30",
         "home_recent_goals": [
-          1,
-          1.2
+          1.2,
+          1.4
         ],
         "away_recent_goals": [
           0.6,
-          2.4
+          2.6
         ],
         "context": {
           "version": 1,
           "home": {
-            "played": 17,
+            "played": 18,
             "points_per_game": 1.06,
             "last_five": [
               "N",
               "N",
-              "N",
               "P",
-              "I"
+              "I",
+              "N"
             ],
-            "scored_per_game": 1,
-            "conceded_per_game": 1.35,
-            "days_since_competition_match": 6
+            "scored_per_game": 1.06,
+            "conceded_per_game": 1.39,
+            "days_since_competition_match": 3
           },
           "away": {
-            "played": 17,
-            "points_per_game": 0.76,
+            "played": 18,
+            "points_per_game": 0.72,
             "last_five": [
               "N",
-              "N",
+              "I",
               "I",
               "I",
               "I"
             ],
-            "scored_per_game": 0.88,
-            "conceded_per_game": 1.59,
-            "days_since_competition_match": 7
+            "scored_per_game": 0.89,
+            "conceded_per_game": 1.61,
+            "days_since_competition_match": 3
           },
           "head_to_head_count": 0,
           "last_head_to_head": null,
@@ -9582,10 +9582,10 @@
         },
         "source": "Football data provided by the Football-Data.org API",
         "source_url": "https://www.football-data.org/",
-        "generated_at": "2026-12-30T22:29:31.114604+00:00"
+        "generated_at": "2026-12-31T00:00:05.694015+00:00"
       },
       "pre_match_review": {
-        "checked_at": "2026-12-30T22:30:44.702Z",
+        "checked_at": "2026-12-31T00:00:05.694015+00:00",
         "facts": [
           {
             "summary": "Forest je 30.12. nadoknadio zaostatak 0:2 protiv Njukasla, Delap i Gibbs-White strelci.",
@@ -9598,7 +9598,7 @@
             "published_at": "2026-12-30"
           }
         ],
-        "assessment": "Prvi proračun očekuje 1,54 prema 0,94 gola; ligaški podaci do 2026-12-29, pre današnjih završenih mečeva. Nottingham u poslednjih pet daje 1 i prima 1.2, Fulham daje 0.6 i prima 2.4. Današnji izveštaji su dodatni kontekst, proračun treba osvežiti kada dnevni presek obuhvati sve potvrđene rezultate. Sastavi i uporedivi napredni pokazatelji za novi meč još nisu dostupni; nema proizvoljne brojčane korekcije."
+        "assessment": "Novi obračun obuhvata svih sedam potvrđenih mečeva 30.12. Očekivani golovi 1,59 : 0,97. Poslednjih pet ligaških mečeva: domaćin daje 1,20 i prima 1,40; gost daje 0,60 i prima 2,60. Sastavi i uporedivi napredni pokazatelji za novi meč još nisu potvrđeni; kadrovski kontekst je odvojen, bez proizvoljne brojčane korekcije."
       }
     },
     "si-eb4f6f87f8984330": {
@@ -9686,51 +9686,51 @@
           1
         ],
         "baseline_expected_goals": [
-          1.1,
-          1.74
+          1.31,
+          1.75
         ],
         "expected_goals": [
-          1.27,
-          1.51
+          1.45,
+          1.45
         ],
-        "data_through": "2026-12-29",
+        "data_through": "2026-12-30",
         "home_recent_goals": [
-          0.4,
+          0.8,
           1.6
         ],
         "away_recent_goals": [
           3,
-          0.8
+          1.6
         ],
         "context": {
           "version": 1,
           "home": {
-            "played": 17,
-            "points_per_game": 1.35,
+            "played": 18,
+            "points_per_game": 1.44,
             "last_five": [
-              "N",
               "I",
               "I",
               "N",
-              "I"
-            ],
-            "scored_per_game": 1.29,
-            "conceded_per_game": 1.35,
-            "days_since_competition_match": 7
-          },
-          "away": {
-            "played": 17,
-            "points_per_game": 1.65,
-            "last_five": [
-              "P",
-              "N",
-              "P",
-              "P",
+              "I",
               "P"
             ],
-            "scored_per_game": 1.82,
-            "conceded_per_game": 1.35,
-            "days_since_competition_match": 7
+            "scored_per_game": 1.33,
+            "conceded_per_game": 1.28,
+            "days_since_competition_match": 3
+          },
+          "away": {
+            "played": 18,
+            "points_per_game": 1.56,
+            "last_five": [
+              "N",
+              "P",
+              "P",
+              "P",
+              "I"
+            ],
+            "scored_per_game": 1.83,
+            "conceded_per_game": 1.56,
+            "days_since_competition_match": 3
           },
           "head_to_head_count": 0,
           "last_head_to_head": null,
@@ -9738,10 +9738,10 @@
         },
         "source": "Football data provided by the Football-Data.org API",
         "source_url": "https://www.football-data.org/",
-        "generated_at": "2026-12-30T22:29:31.114604+00:00"
+        "generated_at": "2026-12-31T00:00:05.694015+00:00"
       },
       "pre_match_review": {
-        "checked_at": "2026-12-30T22:30:44.702Z",
+        "checked_at": "2026-12-31T00:00:05.694015+00:00",
         "facts": [
           {
             "summary": "Bornmut je pobedio Palas 2:0 golovima Brooksa i Kluiverta; protivnik je propustio prilike.",
@@ -9754,7 +9754,7 @@
             "published_at": "2026-12-30"
           }
         ],
-        "assessment": "Prvi proračun očekuje 1,27 prema 1,51 gola; ligaški podaci do 2026-12-29, pre današnjih završenih mečeva. Bournemouth u poslednjih pet daje 0.4 i prima 1.6, Aston Villa daje 3 i prima 0.8. Današnji izveštaji su dodatni kontekst, proračun treba osvežiti kada dnevni presek obuhvati sve potvrđene rezultate. Sastavi i uporedivi napredni pokazatelji za novi meč još nisu dostupni; nema proizvoljne brojčane korekcije."
+        "assessment": "Novi obračun obuhvata svih sedam potvrđenih mečeva 30.12. Očekivani golovi 1,45 : 1,45. Poslednjih pet ligaških mečeva: domaćin daje 0,80 i prima 1,60; gost daje 3,00 i prima 1,60. Sastavi i uporedivi napredni pokazatelji za novi meč još nisu potvrđeni; kadrovski kontekst je odvojen, bez proizvoljne brojčane korekcije."
       },
       "player_context": {
         "version": 1,
@@ -9858,51 +9858,51 @@
           1
         ],
         "baseline_expected_goals": [
-          1.62,
-          1.65
+          1.72,
+          1.62
         ],
         "expected_goals": [
-          1.69,
-          1.39
+          1.8,
+          1.35
         ],
-        "data_through": "2026-12-29",
+        "data_through": "2026-12-30",
         "home_recent_goals": [
-          2.2,
-          1.4
+          2.6,
+          1.2
         ],
         "away_recent_goals": [
           2,
-          1
+          1.2
         ],
         "context": {
           "version": 1,
           "home": {
-            "played": 17,
-            "points_per_game": 1.53,
+            "played": 18,
+            "points_per_game": 1.61,
             "last_five": [
-              "P",
               "P",
               "N",
               "I",
+              "P",
               "P"
             ],
-            "scored_per_game": 1.94,
-            "conceded_per_game": 1.76,
-            "days_since_competition_match": 7
+            "scored_per_game": 2.06,
+            "conceded_per_game": 1.67,
+            "days_since_competition_match": 4
           },
           "away": {
-            "played": 17,
-            "points_per_game": 1.47,
+            "played": 18,
+            "points_per_game": 1.44,
             "last_five": [
-              "P",
               "I",
               "P",
               "P",
-              "I"
+              "I",
+              "N"
             ],
-            "scored_per_game": 1.53,
-            "conceded_per_game": 1.35,
-            "days_since_competition_match": 8
+            "scored_per_game": 1.56,
+            "conceded_per_game": 1.39,
+            "days_since_competition_match": 4
           },
           "head_to_head_count": 0,
           "last_head_to_head": null,
@@ -9910,10 +9910,10 @@
         },
         "source": "Football data provided by the Football-Data.org API",
         "source_url": "https://www.football-data.org/",
-        "generated_at": "2026-12-30T22:29:31.114604+00:00"
+        "generated_at": "2026-12-31T00:00:05.694015+00:00"
       },
       "pre_match_review": {
-        "checked_at": "2026-12-30T22:30:44.702Z",
+        "checked_at": "2026-12-31T00:00:05.694015+00:00",
         "facts": [
           {
             "summary": "Čelsi je 30.12. pobedio 4:0 u Ipsviču; Caicedo dva gola iz prekida, Rogers i rezervista João Pedro po jedan.",
@@ -9926,7 +9926,7 @@
             "published_at": "2026-12-30"
           }
         ],
-        "assessment": "Prvi proračun očekuje 1,69 prema 1,39 gola; ligaški podaci do 2026-12-29, pre današnjih završenih mečeva. Chelsea u poslednjih pet daje 2.2 i prima 1.4, Newcastle daje 2 i prima 1. Današnji izveštaji su dodatni kontekst, proračun treba osvežiti kada dnevni presek obuhvati sve potvrđene rezultate. Sastavi i uporedivi napredni pokazatelji za novi meč još nisu dostupni; nema proizvoljne brojčane korekcije."
+        "assessment": "Novi obračun obuhvata svih sedam potvrđenih mečeva 30.12. Očekivani golovi 1,80 : 1,35. Poslednjih pet ligaških mečeva: domaćin daje 2,60 i prima 1,20; gost daje 2,00 i prima 1,20. Sastavi i uporedivi napredni pokazatelji za novi meč još nisu potvrđeni; kadrovski kontekst je odvojen, bez proizvoljne brojčane korekcije."
       },
       "player_context": {
         "version": 1,

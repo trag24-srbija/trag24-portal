@@ -8908,8 +8908,28 @@
         "generated_at": "2026-12-30T19:31:44.526354+00:00"
       },
       "pre_match_review": {
-        "checked_at": "2026-12-31T00:30:50.301Z",
+        "checked_at": "2026-12-31T05:59:58.763Z",
         "facts": [
+          {
+            "summary": "Klub je 21.12. saopštio da obojica imaju povrede zadnje lože; Maurizio Mellano (CuoreToro) 30.12. izveštava da treniraju odvojeno i da neće biti na raspolaganju protiv Venecije. Početni sastav nije potvrđen.",
+            "url": "https://www.cuoretoro.it/news/389107060230/belghali-riabilitazione-belgio-spalla",
+            "published_at": "2026-12-30"
+          },
+          {
+            "summary": "Prema izveštaju Maurizija Mellana od 30.12, napadač je na treningu 29.12. radio odvojeno posle mišićnog problema. Njegov nastup protiv Venecije zavisi od narednih treninga.",
+            "url": "https://www.cuoretoro.it/news/389107060230/belghali-riabilitazione-belgio-spalla",
+            "published_at": "2026-12-30"
+          },
+          {
+            "summary": "CuoreToro 30.12. prenosi da se Belghali još rehabilituje u Belgiji posle operacije ramena 14.12. i da povratak grupnim treninzima nije blizu.",
+            "url": "https://www.cuoretoro.it/news/389107060230/belghali-riabilitazione-belgio-spalla",
+            "published_at": "2026-12-30"
+          },
+          {
+            "summary": "Torino FC je 21.12. objavio medicinski nalaz o povredama Mandragore i Ismajlija.",
+            "url": "https://www.torinofc.it/news/21/12/2026/report-medico_46439",
+            "published_at": "2026-12-21"
+          },
           {
             "summary": "Zvanična liga navodi da je Torino osvojio pet bodova u poslednja tri kola i da je Venecija bez gola na poslednja četiri gostovanja.",
             "url": "https://en.legaseriea.it/serie-a/news/torino-and-venezia-look-to-start-the-year-on-the-right-foot",
@@ -8921,12 +8941,52 @@
             "published_at": "2026-12-23"
           }
         ],
-        "assessment": "Domaća forma Torina i izostanak defanzivca Juan Jesusa podržavaju statističku prednost domaćina; gostujuća realizacija je slaba. Sastavi još nisu potvrđeni i brojčani uticaj kazne nije validiran."
+        "assessment": "Domaća forma Torina i slab gostujući učinak Venecije podržavaju domaćina, ali izostanci Mandragore, Ismajlija i Belghalija prema izveštaju 30.12. su protivargument; status Zapate neizvestan. Proveriti zvanične sastave i saopštenja pre početka. Brojčani uticaj povreda nije validiran; procena nije menjana proizvoljno."
       },
       "player_context": {
         "version": 1,
-        "checked_at": "2026-12-31T00:30:50.301Z",
+        "checked_at": "2026-12-31T05:59:58.763Z",
         "players": [
+          {
+            "player": "Rolando Mandragora",
+            "team": "Torino",
+            "role": "vezni red",
+            "availability": "prema izveštaju nedostupan",
+            "metrics": [],
+            "source_url": "https://www.cuoretoro.it/news/389107060230/belghali-riabilitazione-belgio-spalla",
+            "source_published_at": "2026-12-30",
+            "assessment": "Povreda zadnje lože; izostanak smanjuje izbor u veznom redu."
+          },
+          {
+            "player": "Ardian Ismajli",
+            "team": "Torino",
+            "role": "odbrana",
+            "availability": "prema izveštaju nedostupan",
+            "metrics": [],
+            "source_url": "https://www.cuoretoro.it/news/389107060230/belghali-riabilitazione-belgio-spalla",
+            "source_published_at": "2026-12-30",
+            "assessment": "Povreda zadnje lože; izbor centralnih defanzivaca sužen."
+          },
+          {
+            "player": "Rafik Belghali",
+            "team": "Torino",
+            "role": "odbrana",
+            "availability": "rehabilitacija",
+            "metrics": [],
+            "source_url": "https://www.cuoretoro.it/news/389107060230/belghali-riabilitazione-belgio-spalla",
+            "source_published_at": "2026-12-30",
+            "assessment": "Oporavak posle operacije ramena; nije blizu povratka grupi."
+          },
+          {
+            "player": "Duván Zapata",
+            "team": "Torino",
+            "role": "napad",
+            "availability": "neizvestan",
+            "metrics": [],
+            "source_url": "https://www.cuoretoro.it/news/389107060230/belghali-riabilitazione-belgio-spalla",
+            "source_published_at": "2026-12-30",
+            "assessment": "Odvojeni trening; nastup i minutaža neizvesni, potrebno proveriti sastav."
+          },
           {
             "player": "Juan Jesus",
             "team": "Venezia FC",

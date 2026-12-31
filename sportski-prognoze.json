@@ -9309,7 +9309,7 @@
         "generated_at": "2026-12-30T18:34:53.543470+00:00"
       },
       "pre_match_review": {
-        "checked_at": "2026-12-31T13:31:34.089Z",
+        "checked_at": "2026-12-31T18:03:03.228Z",
         "facts": [
           {
             "summary": "Real Madrid je 30.12. potvrdio da Asencio i Huijsen nastavljaju oporavak dok se ekipa vratila treningu.",
@@ -9342,11 +9342,11 @@
             "published_at": "2026-12-31T13:21:00Z"
           }
         ],
-        "assessment": "Proračun na osnovu ligaških rezultata do 21.12. očekuje 2,66 prema 0,58 gola. Real je u poslednjih pet davao 2,8 i primao 0,6, Hetafe davao 0,2 i primao 1,6. Kadrovske promene u odbrani i mogući povratak napadača su važan dodatni kontekst; oba konačna sastava i napredni podaci nisu potvrđeni. Brojčani uticaj izostanaka nije kalibrisan. Kurtoa je napustio trening 31.12, a još dvojica igrača nisu učestvovala; moguća promena prvog golmana i dodatna ograničenja u odbrani su važni rizici, bez potvrđene dijagnoze ili numeričkog efekta. Noviji medicinski izveštaj ukazuje na očekivani izostanak prvog golmana; uticaj na numeričku prognozu nije kalibrisan."
+        "assessment": "Proračun na osnovu ligaških rezultata do 21.12. očekuje 2,66 prema 0,58 gola. Real je u poslednjih pet davao 2,8 i primao 0,6, Hetafe davao 0,2 i primao 1,6. Kadrovske promene u odbrani i mogući povratak napadača su važan dodatni kontekst; oba konačna sastava i napredni podaci nisu potvrđeni. Brojčani uticaj izostanaka nije kalibrisan. Kurtoa je napustio trening 31.12, a još dvojica igrača nisu učestvovala; moguća promena prvog golmana i dodatna ograničenja u odbrani su važni rizici, bez potvrđene dijagnoze ili numeričkog efekta. Noviji medicinski izveštaj ukazuje na očekivani izostanak prvog golmana; uticaj na numeričku prognozu nije kalibrisan. Noviji klupski medicinski nalaz pokazuje da Endrik ima prelom kosti stopala i čeka operaciju, što smanjuje izbor u napadu; brojčana korekcija nije kalibrisana."
       },
       "player_context": {
         "version": 1,
-        "checked_at": "2026-12-31T13:31:34.089Z",
+        "checked_at": "2026-12-31T18:03:03.228Z",
         "players": [
           {
             "player": "Raúl Asencio",
@@ -9427,6 +9427,16 @@
             "source_url": "https://elpais.com/deportes/futbol/2026-12-31/thibaut-courtois-al-menos-tres-semanas-de-baja.html",
             "source_published_at": "2026-12-31T13:21:00Z",
             "assessment": "Promena prvog golmana je relevantan rizik; konačan sastav i numerički uticaj nisu potvrđeni."
+          },
+          {
+            "player": "Endrick",
+            "team": "Real Madrid",
+            "role": "Napadač",
+            "availability": "Potvrđen prelom kosti levog stopala; predstoji operacija.",
+            "metrics": [],
+            "source_url": "https://as.com/futbol/primera/otro-palo-para-endrick-lesionado-de-tres-a-cinco-meses-f202612-n/",
+            "source_published_at": "2026-12-31T17:35:00Z",
+            "assessment": "Izostanak sužava izbor rezervnih napadača; brojčani uticaj nije kalibrisan."
           }
         ]
       }
@@ -9833,7 +9843,7 @@
         "generated_at": "2026-12-30T21:32:41.592168+00:00"
       },
       "pre_match_review": {
-        "checked_at": "2026-12-31T17:31:39.091Z",
+        "checked_at": "2026-12-31T18:03:03.228Z",
         "facts": [
           {
             "summary": "Zvanični medicinski bilten Selte od 30.12: Aspas trenira individualno, Iglesias je na fizioterapiji, Cáceres delimično trenira, Núñez je u grupi, Starfelt čeka dalje kontrole.",
@@ -9849,13 +9859,18 @@
             "summary": "Deportivo je 31.12. potvrdio novu mišićnu povredu Eddahchourija i nekoliko dana terapije pre readaptacije. AS navodi da propušta derbi; sastav nije potvrđen.",
             "url": "https://www.rcdeportivo.es/es/noticias/parte-medico-de-zakaria-eddahchouri-2",
             "published_at": "2026-12-31"
+          },
+          {
+            "summary": "Klupski medicinski bilten 31.12. potvrđuje odobrenje za Núñeza i grupni trening Cáceresa.",
+            "url": "https://as.com/futbol/primera/giraldez-recupera-piezas-para-el-derbi-f202612-n/",
+            "published_at": "2026-12-31T17:21:35Z"
           }
         ],
-        "assessment": "Model očekuje 1,39 prema 1,24 gola na podacima do 21.12. Selta je u poslednjih pet ligaških utakmica davala 0,8 i primala 2,2 gola, Deportivo 1,0 i 2,6; Deportivo ima bolji sezonski bodovni učinak. Oba tima imaju period pauze u ligi, a sastavi, sveži uporedivi xG i šutevi nisu dostupni. Moguć izostanak dva napadača Selte je značajan protivargument blagoj statističkoj prednosti domaćina. Brojčani uticaj nije kalibrisan. Povreda Eddahchourija sužava i mogućnosti napada gostiju; Navarro radi individualno. Ne treba nadograditi brojčani efekat bez validiranih podataka."
+        "assessment": "Model očekuje 1,39 prema 1,24 gola na podacima do 21.12. Selta je u poslednjih pet ligaških utakmica davala 0,8 i primala 2,2 gola, Deportivo 1,0 i 2,6; Deportivo ima bolji sezonski bodovni učinak. Oba tima imaju period pauze u ligi, a sastavi, sveži uporedivi xG i šutevi nisu dostupni. Moguć izostanak dva napadača Selte je značajan protivargument blagoj statističkoj prednosti domaćina. Brojčani uticaj nije kalibrisan. Povreda Eddahchourija sužava i mogućnosti napada gostiju; Navarro radi individualno. Ne treba nadograditi brojčani efekat bez validiranih podataka. Povratak Núñeza i Cáceresa u konkurenciju je pozitivan defanzivni kontekst za Seltu, ne potvrđena prva postava; Aspas i Iglesias ostaju u oporavku."
       },
       "player_context": {
         "version": 1,
-        "checked_at": "2026-12-31T17:31:39.091Z",
+        "checked_at": "2026-12-31T18:03:03.228Z",
         "players": [
           {
             "player": "Iago Aspas",
@@ -9926,6 +9941,26 @@
             "source_url": "https://www.rcdeportivo.es/es/noticias/os-nosos-ultiman-los-detalles-de-un-partido-en-abanca-balaidos-bonito-importante-para-anosaforza",
             "source_published_at": "2026-12-31",
             "assessment": "Konačna dostupnost nije potvrđena."
+          },
+          {
+            "player": "Álvaro Núñez",
+            "team": "Celta",
+            "role": "Odbrana",
+            "availability": "Dobio medicinsko odobrenje 31.12; start još nije potvrđen.",
+            "metrics": [],
+            "source_url": "https://as.com/futbol/primera/giraldez-recupera-piezas-para-el-derbi-f202612-n/",
+            "source_published_at": "2026-12-31T17:21:35Z",
+            "assessment": "Dostupnija odbrambena opcija."
+          },
+          {
+            "player": "Sebastián Cáceres",
+            "team": "Celta",
+            "role": "Štoper",
+            "availability": "Ponovo završio grupni trening 31.12; start nije potvrđen.",
+            "metrics": [],
+            "source_url": "https://as.com/futbol/primera/giraldez-recupera-piezas-para-el-derbi-f202612-n/",
+            "source_published_at": "2026-12-31T17:21:35Z",
+            "assessment": "Povratak proširuje izbor u odbrani; oprez zbog nedavne povrede."
           }
         ]
       }

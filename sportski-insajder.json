@@ -9,9 +9,27 @@
       "kickoff": "2027-01-02T17:30:00+00:00",
       "title": "Bornmut – Aston Vila: Mings isključen u prethodnom meču",
       "published_at": "2026-12-30T22:31:36.324Z",
-      "updated_at": "2026-12-30T22:31:36.324Z",
+      "updated_at": "2026-12-31T00:01:26.355Z",
       "statements": [],
       "information": [
+        {
+          "kind": "suspension",
+          "label": "Suspenzije i povratak",
+          "subject": "Adrien Truffert",
+          "summary": "Zvanična lista Premijer lige 30.12. navodi suspenziju za 18. kolo, odsluženu protiv Palasa. Truffert ponovo ima pravo nastupa protiv Vile; početna postava tek treba da bude potvrđena.",
+          "source_url": "https://www.premierleague.com/en/news/4425344/which-players-are-suspended-or-close-to-a-ban-in-fantasy",
+          "source_published_date": "2026-12-30",
+          "evidence_id": "editorial-bou-villa-truffert-return-20261230"
+        },
+        {
+          "kind": "suspension",
+          "label": "Suspenzije i povratak",
+          "subject": "João Gomes",
+          "summary": "Aston Vila je 30.12. potvrdila da Gomes protiv Liverpula odslužuje poslednju od dve utakmice kazne; protiv Bornmuta ponovo ima pravo nastupa. Start nije potvrđen.",
+          "source_url": "https://www.avfc.co.uk/news/2026/december/30/prematch-closing-the-year-against-the-reds-at-villa-park/",
+          "source_published_date": "2026-12-30",
+          "evidence_id": "editorial-bou-villa-gomes-return-20261230"
+        },
         {
           "kind": "suspension",
           "label": "Suspenzije i forma",
@@ -25,14 +43,16 @@
       "analysis": null,
       "sources": {
         "https://www.avfc.co.uk/news/2026/december/30/report-aston-villa-liverpool-premier-league/": "Aston Villa",
-        "https://www.football-data.org/": "Football data provided by the Football-Data.org API"
+        "https://www.football-data.org/": "Football data provided by the Football-Data.org API",
+        "https://www.avfc.co.uk/news/2026/december/30/prematch-closing-the-year-against-the-reds-at-villa-park/": "Aston Villa – zvanična najava",
+        "https://www.premierleague.com/en/news/4425344/which-players-are-suspended-or-close-to-a-ban-in-fantasy": "Premier League – zvanična pravila i lista suspenzija"
       },
       "region": "Svet",
       "social_description": "Aston Vila je 30.12. izgubila 2:5 od Liverpula posle prednosti 2:0. Tyrone Mings je dobio direktan crveni karton pre poluvremena; pred meč sa Bornmutom 2.1. proverava se zvanična suspenzija.",
       "latest_update": {
-        "title": "Bornmut – Aston Vila: Mings isključen u prethodnom meču",
-        "summary": "Aston Vila je 30.12. izgubila 2:5 od Liverpula posle prednosti 2:0. Tyrone Mings je dobio direktan crveni karton pre poluvremena; pred meč sa Bornmutom 2.1. proverava se zvanična suspenzija.",
-        "source_url": "https://www.avfc.co.uk/news/2026/december/30/report-aston-villa-liverpool-premier-league/",
+        "title": "Bornmut – Aston Vila: Gomes i Truffert odslužili suspenzije",
+        "summary": "Aston Vila je 30.12. potvrdila da Gomes protiv Liverpula odslužuje poslednju od dve utakmice kazne; protiv Bornmuta ponovo ima pravo nastupa. Start nije potvrđen. Zvanična lista Premijer lige 30.12. navodi suspenziju za 18. kolo, odsluženu protiv Palasa. Truffert ponovo ima pravo nastupa protiv Vile; početna postava tek treba da bude potvrđena.",
+        "source_url": "https://www.avfc.co.uk/news/2026/december/30/prematch-closing-the-year-against-the-reds-at-villa-park/",
         "source_published_date": "2026-12-30"
       }
     },
@@ -256,9 +276,18 @@
       "kickoff": "2027-01-02T15:00:00+00:00",
       "title": "Liverpul – Koventri: Onyeka isključen u prethodnom meču",
       "published_at": "2026-12-30T22:01:59.254Z",
-      "updated_at": "2026-12-30T22:31:36.324Z",
+      "updated_at": "2026-12-31T00:01:26.355Z",
       "statements": [],
       "information": [
+        {
+          "kind": "suspension",
+          "label": "Suspenzije i povratak",
+          "subject": "Miloš Kerkez",
+          "summary": "Liverpul je potvrdio kaznu od jednog ligaškog meča zbog petog žutog kartona. Odslužio ju je protiv Aston Vile 30.12. pa za Koventri ponovo ima pravo nastupa; start nije potvrđen.",
+          "source_url": "https://www.liverpoolfc.com/news/milos-kerkez-suspended-for-aston-villa-v-liverpool",
+          "source_published_date": "2026-12-26",
+          "evidence_id": "editorial-liv-cov-kerkez-return-20261230"
+        },
         {
           "kind": "suspension",
           "label": "Suspenzije i forma",
@@ -282,15 +311,16 @@
       "sources": {
         "https://www.brentfordfc.com/en/news/match-reports-coventry-city-1-brentford-3-premier-league-30-12-2026": "Brentford FC",
         "https://www.football-data.org/": "Football data provided by the Football-Data.org API",
-        "https://www.premierleague.com/en/news/4425344/which-players-are-suspended-or-close-to-a-ban-in-fantasy": "Premier League – disciplinska pravila",
-        "https://www.liverpoolfc.com/news/aston-villa-2-5-liverpool-premier-league-match-report": "Liverpool FC"
+        "https://www.premierleague.com/en/news/4425344/which-players-are-suspended-or-close-to-a-ban-in-fantasy": "Premier League – zvanična pravila i lista suspenzija",
+        "https://www.liverpoolfc.com/news/aston-villa-2-5-liverpool-premier-league-match-report": "Liverpool FC",
+        "https://www.liverpoolfc.com/news/milos-kerkez-suspended-for-aston-villa-v-liverpool": "Liverpool FC – zvanična potvrda"
       },
       "region": "Svet",
       "social_description": "Koventri je 30.12. izgubio 1:3 od Brentforda; Frank Onyeka je dobio drugi žuti karton. To znači rizik suspenzije za naredni meč sa Liverpulom 2.1, uz proveru zvanične disciplinske liste.",
       "latest_update": {
-        "title": "Liverpul – Koventri: pet golova Liverpula posle isključenja protivnika",
-        "summary": "Liverpul je 30.12. preokrenuo 0:2 u 5:2 protiv Vile, koja je ostala sa igračem manje. Chiesa i Koumas pogodili su sa klupe, Wirtz je postigao poslednji gol; nova postava za Koventri nije potvrđena.",
-        "source_url": "https://www.liverpoolfc.com/news/aston-villa-2-5-liverpool-premier-league-match-report",
+        "title": "Liverpul – Koventri: Kerkez ponovo ima pravo nastupa",
+        "summary": "Liverpul je potvrdio kaznu od jednog ligaškog meča zbog petog žutog kartona. Odslužio ju je protiv Aston Vile 30.12. pa za Koventri ponovo ima pravo nastupa; start nije potvrđen.",
+        "source_url": "https://www.liverpoolfc.com/news/milos-kerkez-suspended-for-aston-villa-v-liverpool",
         "source_published_date": "2026-12-30"
       }
     },
@@ -1198,7 +1228,7 @@
       "kickoff": "2027-01-02T12:30:00+00:00",
       "title": "Brajton – Mančester junajted: Boscagli je propustio prethodni meč zbog povrede",
       "published_at": "2026-12-29T23:29:46.573Z",
-      "updated_at": "2026-12-30T23:00:52.965Z",
+      "updated_at": "2026-12-31T00:01:26.355Z",
       "statements": [
         {
           "coach": "Mauricio Pochettino",
@@ -1218,6 +1248,15 @@
         }
       ],
       "information": [
+        {
+          "kind": "suspension",
+          "label": "Suspenzije i povratak",
+          "subject": "Andrey Santos",
+          "summary": "Sports Mole navodi da je Santos dobio peti žuti karton protiv Sanderlenda 30.12. u prvih 19 kola; prema pravilima lige izostaje protiv Brajtona. Zvanična lista 30.12. pre meča imala ga je na četiri kartona.",
+          "source_url": "https://www.sportsmole.co.uk/football/man-utd/relegation-battle/news/not-all-good-news-man-utd-suffer-huge-blow-as-important-midfielder-is-ruled-out-of-brighton-contest_612129.html",
+          "source_published_date": "2026-12-30",
+          "evidence_id": "editorial-560730-santos-fifth-20261230"
+        },
         {
           "kind": "injury",
           "label": "Povrede i izostanci",
@@ -1251,15 +1290,16 @@
         "https://www.brightonandhovealbion.com/media-article/hurzeler-we-have-the-belief-and-confidence-to-win-december-2026": "Brighton & Hove Albion – zvanična izjava",
         "https://www.football-data.org/": "Football data provided by the Football-Data.org API",
         "https://www.brightonandhovealbion.com/media-article/hurzeler-we-showed-character-to-earn-a-point": "Brighton & Hove Albion – zvanična izjava",
-        "https://www.sportsmole.co.uk/football/man-utd/relegation-battle/news/not-all-good-news-man-utd-suffer-huge-blow-as-important-midfielder-is-ruled-out-of-brighton-contest_612129.html": "Sports Mole",
-        "https://www.manutd.com/en/news/pochettino-provides-mount-update-dec-2026?t=y": "Manchester United – zvanična izjava"
+        "https://www.sportsmole.co.uk/football/man-utd/relegation-battle/news/not-all-good-news-man-utd-suffer-huge-blow-as-important-midfielder-is-ruled-out-of-brighton-contest_612129.html": "Sports Mole – Matt Law",
+        "https://www.manutd.com/en/news/pochettino-provides-mount-update-dec-2026?t=y": "Manchester United – zvanična izjava",
+        "https://www.premierleague.com/en/news/4425344/which-players-are-suspended-or-close-to-a-ban-in-fantasy": "Premier League – zvanična pravila i lista suspenzija"
       },
       "region": "Svet",
       "social_description": "Fabian Hürzeler je 29.12. pred prethodnim mečem s Totenhemom potvrdio manju povredu važnog defanzivca Oliviera Boscaglija; zamenio ga je Jaouen Hadjam. Nastup Boscaglija protiv Mančester junajteda 2. januara još nije potvrđen.",
       "latest_update": {
-        "title": "Brajton – Mančester junajted: Mount van ekipe nekoliko nedelja",
-        "summary": "Mauricio Pochettino je 30.12. potvrdio da će Mason Mount zbog povrede biti van ekipe nekoliko nedelja; prema zvaničnoj klupskoj objavi, očekuje se da propusti gostovanje Brajtonu.",
-        "source_url": "https://www.manutd.com/en/news/pochettino-provides-mount-update-dec-2026?t=y",
+        "title": "Brajton – Junajted: Santos suspendovan, Mount povređen",
+        "summary": "Sports Mole navodi da je Santos dobio peti žuti karton protiv Sanderlenda 30.12. u prvih 19 kola; prema pravilima lige izostaje protiv Brajtona. Zvanična lista 30.12. pre meča imala ga je na četiri kartona.",
+        "source_url": "https://www.sportsmole.co.uk/football/man-utd/relegation-battle/news/not-all-good-news-man-utd-suffer-huge-blow-as-important-midfielder-is-ruled-out-of-brighton-contest_612129.html",
         "source_published_date": "2026-12-30"
       }
     },

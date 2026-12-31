@@ -9158,7 +9158,7 @@
         "generated_at": "2026-12-31T00:00:05.694015+00:00"
       },
       "pre_match_review": {
-        "checked_at": "2026-12-31T00:00:05.694015+00:00",
+        "checked_at": "2026-12-31T01:31:26.282Z",
         "facts": [
           {
             "summary": "Brentford je 30.12. pobedio 3:1; Kelleher se vratio na gol, Schade počeo, Anthony, Thiago i Carvalho strelci.",
@@ -9169,9 +9169,14 @@
             "summary": "Palas je poražen 0:2, prekinut niz od šest utakmica bez poraza; Strand Larsen startovao, golovi primljeni u nastavku.",
             "url": "https://www.cpfc.co.uk/news/match-reports/report-palace-v-bournemouth/",
             "published_at": "2026-12-30"
+          },
+          {
+            "summary": "Frank je nakon poraza od Bornmuta 30.12. ocenio da Palas nije zadržao nivo iz prethodne serije šest utakmica bez poraza.",
+            "url": "https://www.cpfc.co.uk/news/first-team/frank-we-are-still-on-the-right-trajectory/",
+            "published_at": "2026-12-30T22:28:41.126Z"
           }
         ],
-        "assessment": "Novi obračun obuhvata svih sedam potvrđenih mečeva 30.12. Očekivani golovi 2,25 : 0,93. Poslednjih pet ligaških mečeva: domaćin daje 1,40 i prima 1,20; gost daje 1,60 i prima 1,80. Sastavi i uporedivi napredni pokazatelji za novi meč još nisu potvrđeni; kadrovski kontekst je odvojen, bez proizvoljne brojčane korekcije."
+        "assessment": "Novi obračun obuhvata svih sedam potvrđenih mečeva 30.12. Očekivani golovi 2,25 : 0,93. Poslednjih pet ligaških mečeva: domaćin daje 1,40 i prima 1,20; gost daje 1,60 i prima 1,80. Sastavi i uporedivi napredni pokazatelji za novi meč još nisu potvrđeni; kadrovski kontekst je odvojen, bez proizvoljne brojčane korekcije. Frankov osvrt potvrđuje pad učinka na prethodnom meču, ali serija od šest mečeva bez poraza je kontekst za oprez; nije utvrđen brojčani efekat."
       }
     },
     "si-42d25e94154b041b": {
@@ -10066,7 +10071,7 @@
         "generated_at": "2026-12-31T00:00:05.694015+00:00"
       },
       "pre_match_review": {
-        "checked_at": "2026-12-31T00:00:05.694015+00:00",
+        "checked_at": "2026-12-31T01:31:26.282Z",
         "facts": [
           {
             "summary": "Čelsi je 30.12. pobedio 4:0 u Ipsviču; Caicedo dva gola iz prekida, Rogers i rezervista João Pedro po jedan.",
@@ -10077,13 +10082,18 @@
             "summary": "Njukasl je remizirao 2:2 s Forestom posle vođstva 2:0; kapiten Dan Burn dobio direktan crveni karton posle izjednačenja, status suspenzije se proverava.",
             "url": "https://www.newcastleunited.com/en/news/nottingham-forest-h-report-26-27",
             "published_at": "2026-12-30"
+          },
+          {
+            "summary": "Alonso je posle Ipsviča potvrdio da Pedro nije osećao problem u kolenu, klupa je bila predostrožnost nakon duže pauze; Welbeck ima manju povredu, Estêvão je izostavljen iz taktičkih razloga.",
+            "url": "https://www.chelseafc.com/en/news/article/alonso-provides-latest-on-joao-pedro-estevao-and-welbeck-after-ipswich",
+            "published_at": "2026-12-30"
           }
         ],
-        "assessment": "Novi obračun obuhvata svih sedam potvrđenih mečeva 30.12. Očekivani golovi 1,80 : 1,35. Poslednjih pet ligaških mečeva: domaćin daje 2,60 i prima 1,20; gost daje 2,00 i prima 1,20. Sastavi i uporedivi napredni pokazatelji za novi meč još nisu potvrđeni; kadrovski kontekst je odvojen, bez proizvoljne brojčane korekcije."
+        "assessment": "Novi obračun obuhvata svih sedam potvrđenih mečeva 30.12. Očekivani golovi 1,80 : 1,35. Poslednjih pet ligaških mečeva: domaćin daje 2,60 i prima 1,20; gost daje 2,00 i prima 1,20. Sastavi i uporedivi napredni pokazatelji za novi meč još nisu potvrđeni; kadrovski kontekst je odvojen, bez proizvoljne brojčane korekcije. Pedro je ponovo pogodio sa klupe i trener je potvrdio da nije osećao problem u kolenu; Welbeck čeka procenu. Nema potvrde starta protiv Njukasla."
       },
       "player_context": {
         "version": 1,
-        "checked_at": "2026-12-30T22:30:44.702Z",
+        "checked_at": "2026-12-31T01:31:26.282Z",
         "players": [
           {
             "player": "Dan Burn",
@@ -10094,6 +10104,42 @@
             "source_url": "https://www.newcastleunited.com/en/news/nottingham-forest-h-report-26-27",
             "source_published_at": "2026-12-30",
             "assessment": "Direktan crveni karton; rizik suspenzije za naredni meč."
+          },
+          {
+            "player": "João Pedro",
+            "role": "napad",
+            "availability": "bez tegoba s kolenom po treneru; minutaža pod kontrolom",
+            "metrics": [
+              {
+                "label": "Ligaški golovi",
+                "value": 9,
+                "denominator": 9
+              }
+            ],
+            "assessment": "Deveto ligaško ostvarenje u devet nastupa; početna postava za Njukasl nije potvrđena.",
+            "team": "Chelsea",
+            "source_url": "https://www.chelseafc.com/en/news/article/alonso-provides-latest-on-joao-pedro-estevao-and-welbeck-after-ipswich",
+            "source_published_at": "2026-12-30"
+          },
+          {
+            "player": "Danny Welbeck",
+            "role": "napad",
+            "availability": "manja povreda, čeka procenu",
+            "metrics": [],
+            "assessment": "Nije bio u sastavu protiv Ipsviča; trener očekuje novu procenu.",
+            "team": "Chelsea",
+            "source_url": "https://www.chelseafc.com/en/news/article/alonso-provides-latest-on-joao-pedro-estevao-and-welbeck-after-ipswich",
+            "source_published_at": "2026-12-30"
+          },
+          {
+            "player": "Estêvão",
+            "role": "krilo",
+            "availability": "izostavljen taktičkom odlukom",
+            "metrics": [],
+            "assessment": "Nije potvrđen nastup protiv Njukasla.",
+            "team": "Chelsea",
+            "source_url": "https://www.chelseafc.com/en/news/article/alonso-provides-latest-on-joao-pedro-estevao-and-welbeck-after-ipswich",
+            "source_published_at": "2026-12-30"
           }
         ]
       }

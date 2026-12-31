@@ -25,6 +25,8 @@ ALIGN_AGAIN=dt.datetime(2026,12,27,21,42,tzinfo=UTC)
 GROUPED=dt.datetime(2026,12,27,22,tzinfo=UTC)
 OFFICIAL="https://www.football-data.org/"
 TRAIN_MIN=30
+SELECT_MIN=60
+SELECT_HOLDOUT=30
 TEST_MIN=100
 COHORT_LIMIT=120
 EPS=1e-15
@@ -167,11 +169,139 @@ def journal_entry(mid,m,review,now):
     return {"id":mid,"league":m.get("league"),"home":m.get("home"),"away":m.get("away"),"kickoff":m["kickoff"],
       "forecast_generated_at":f["generated_at"],"model_version":f.get("model_version",f.get("version")),"data_through":f.get("data_through"),
       "official_history":k>=HISTORY_START,"actual_score":a,"result_source":OFFICIAL,"forecast_source":f.get("source_url"),"published_score":p["score"],"published_top3":p["top3"],
-      "expected_goals":p["expected_goals"],"outcome_probabilities":p["outcome_probabilities"],"main_outcome":p["outcome"],"balanced":p["balanced"],
+      "expected_goals":p["expected_goals"],"rho":p["rho"],"outcome_probabilities":p["outcome_probabilities"],"main_outcome":p["outcome"],"balanced":p["balanced"],
       "actual_outcome":outcome(a),"exact_hit":p["score"]==a,"top3_hit":a in p["top3"] if p["top3"] else None,
       "outcome_hit":p["outcome"]==outcome(a) if not p["balanced"] else None,
       "goal_residual":[a[i]-p["expected_goals"][i] for i in range(2)],"score_error":[a[i]-p["score"][i] for i in range(2)],
       "context":review_fields(m,review,k,a)}
+
+
+def calibration_multipliers(records, pooled=False):
+    if pooled:
+        ratio=(50+sum(sum(v["actual_score"]) for v in records))/(50+sum(sum(v["expected_goals"]) for v in records))
+        return [max(.8,min(1.2,ratio))]*2
+    return [max(.8,min(1.2,(25+sum(v["actual_score"][i] for v in records))/(25+sum(v["expected_goals"][i] for v in records)))) for i in range(2)]
+
+def correction_rates(eg, multipliers, contrast=1.0):
+    # Conserve total rate while testing whether the stronger side is overstated.
+    h,a=[eg[i]*multipliers[i] for i in range(2)]
+    mean=(h+a)/2; gap=(h-a)*contrast/2
+    return [min(8.,max(.05,mean+gap)),min(8.,max(.05,mean-gap))]
+
+def validation_metrics(records, spec):
+    n=len(records); outcome_loss=score_loss=mae=0.; exact=out_hit=0
+    for v in records:
+        eg=correction_rates(v["expected_goals"],spec["multipliers"],spec["contrast"])
+        # Rho is frozen with new journal records; older ones use the original
+        # documented model correlation when unavailable, never a fitted future value.
+        rho=v.get("rho",0.0)
+        p,rows=distribution(eg,rho)
+        actual=v["actual_score"]; o=outcome(actual); top=max(range(3),key=lambda i:p[i])
+        k=stamp(v["kickoff"]); rank=sorted(range(3),key=lambda i:(-p[i],i))
+        balanced=p[rank[0]]-p[rank[1]]<.03
+        aligned=not balanced and ((ALIGN_FIRST<=k<MODAL_FIRST) or k>=ALIGN_AGAIN)
+        best=next((z for z,_ in rows if outcome(z)==top),rows[0][0]) if aligned else rows[0][0]
+        exact+=best==actual; out_hit+=top==o
+        outcome_loss-=math.log(max(EPS,p[o]))
+        score_loss-=math.log(max(EPS,next(v for s,v in rows if s==actual)))
+        mae+=sum(abs(actual[i]-eg[i]) for i in range(2))/2
+    return {"n":n,"outcome_logloss":outcome_loss/n,"score_logloss":score_loss/n,"goal_mae":mae/n,"exact":exact,"outcome_hits":out_hit}
+
+def select_hypothesis(valid):
+    # Model selection uses only known completed fixtures. Validation is a strictly
+    # later, disjoint chronological sample; the prospective gate is still separate.
+    default={"method":"bounded_goal_bias_empirical_bayes","multipliers":calibration_multipliers(valid),"contrast":1.0}
+    if len(valid)<SELECT_MIN:
+        return default,{"status":"collecting","minimum":SELECT_MIN,"available":len(valid),"note":"Širi izbor korekcija tek posle dovoljno završenih mečeva."}
+    hold=valid[-SELECT_HOLDOUT:]
+    # Do not split matches at identical kickoff times across learning/validation.
+    cutoff=stamp(hold[0]["kickoff"])
+    train=[v for v in valid if stamp(v["kickoff"])<cutoff]
+    hold=[v for v in valid if stamp(v["kickoff"])>=cutoff]
+    if len(train)<TRAIN_MIN or len(hold)<SELECT_HOLDOUT:
+        return default,{"status":"collecting","minimum":SELECT_MIN,"available":len(valid),"note":"Nedovoljno nezavisnih termina u dva uzorka."}
+    options=[{"method":"unchanged","multipliers":[1.,1.],"contrast":1.0},
+      {"method":"bounded_goal_bias_empirical_bayes","multipliers":calibration_multipliers(train),"contrast":1.0},
+      {"method":"pooled_goal_rate","multipliers":calibration_multipliers(train,True),"contrast":1.0},
+      {"method":"shrink_gap","multipliers":calibration_multipliers(train),"contrast":.85},
+      {"method":"expand_gap","multipliers":calibration_multipliers(train),"contrast":1.15}]
+    results=[{"method":o["method"],"metrics":validation_metrics(hold,o)} for o in options]
+    base=results[0]["metrics"]
+    acceptable=[i for i in range(1,len(options)) if results[i]["metrics"]["outcome_logloss"]<=base["outcome_logloss"]-.01
+      and results[i]["metrics"]["score_logloss"]<=base["score_logloss"]-.01 and results[i]["metrics"]["goal_mae"]<=base["goal_mae"]
+      and results[i]["metrics"]["exact"]>=base["exact"] and results[i]["metrics"]["outcome_hits"]>=base["outcome_hits"]]
+    winner=min(acceptable,key=lambda i:(results[i]["metrics"]["outcome_logloss"]+results[i]["metrics"]["score_logloss"],i)) if acceptable else 0
+    selected=copy.deepcopy(options[winner])
+    if winner:selected["multipliers"]=calibration_multipliers(valid,selected["method"]=="pooled_goal_rate")
+    return selected,{"status":"selected" if winner else "no_evidence","train_n":len(train),"holdout_n":len(hold),"cutoff":cutoff.isoformat(),
+        "tested":results,"selected":selected["method"],"note":"Istorijski izbor hipoteze; pre primene obavezna prospektivna kontrola."}
+
+def validated_flow(v, review, flow):
+    # Explicit structured observations from verified post-match sources, not
+    # speculative text parsing. Missing events remain unknown, not zero.
+    if not isinstance(flow,dict) or not isinstance(review,dict):return None
+    if stamp(flow.get("kickoff"))!=stamp(v["kickoff"]) or flow.get("score")!=v["actual_score"]:return None
+    if stamp(review.get("kickoff"))!=stamp(v["kickoff"]) or review.get("score")!=v["actual_score"]:return None
+    urls={s.get("url") for s in review.get("sources",[]) if isinstance(s,dict) and str(s.get("url","")).startswith("https://")}
+    source=flow.get("source_url")
+    if source not in urls:return None
+    final=v["actual_score"]; ht=flow.get("half_time")
+    if not score_ok(ht) or any(ht[i]>final[i] for i in (0,1)):return None
+    first=flow.get("first_goal")
+    if first not in ("home","away","none") or (first=="none")!=(sum(final)==0):return None
+    if first=="home" and final[0]==0 or first=="away" and final[1]==0:return None
+    cards=flow.get("red_cards")
+    if not isinstance(cards,list) or len(cards)>10:return None
+    result=[]
+    for c in cards:
+        if not isinstance(c,dict) or c.get("team") not in ("home","away") or c.get("phase") not in ("first_half","second_half","second_half_added_time"):return None
+        minute=c.get("minute"); before=c.get("score_before")
+        if minute is not None and (type(minute) is not int or not 1<=minute<=120):return None
+        if not score_ok(before) or any(before[i]>final[i] for i in (0,1)):return None
+        if c["phase"]=="first_half" and any(before[i]>ht[i] for i in (0,1)):return None
+        if c["phase"]!="first_half" and any(before[i]<ht[i] for i in (0,1)):return None
+        result.append({"team":c["team"],"minute":minute,"phase":c["phase"],"score_before":before,
+              "goals_after":[final[i]-before[i] for i in (0,1)]})
+    return {"kickoff":v["kickoff"],"score":final,"half_time":ht,"first_goal":first,"red_cards":result,"source_url":source}
+
+def diagnostic_audit(official, flows):
+    n=len(official); exact_misses=sum(not v["exact_hit"] for v in official)
+    covered=[v for v in official if v.get("context",{}).get("pre_match_sources")]
+    tags_by={}
+    for tag in sorted(TAGS):
+        present=[v for v in covered if tag in v["context"].get("pre_match_tags",[])]
+        absent=[v for v in covered if tag not in v["context"].get("pre_match_tags",[])]
+        if present:tags_by[tag]={"documented_n":len(present),"exact_misses":sum(not v["exact_hit"] for v in present),
+          "other_documented_n":len(absent),"other_exact_misses":sum(not v["exact_hit"] for v in absent)}
+    post=Counter(tag for v in official if not v["exact_hit"] for tag in v.get("context",{}).get("post_match_tags",[]))
+    bins=[]
+    for lo,hi in ((0,.5),(.5,.6),(.6,.7),(.7,1.00001)):
+        rows=[v for v in official if lo<=max(v["outcome_probabilities"])<hi]
+        if rows:bins.append({"min":lo,"max":min(hi,1.),"n":len(rows),"mean_probability":sum(max(v["outcome_probabilities"]) for v in rows)/len(rows),"actual_hits":sum(v["main_outcome"]==v["actual_outcome"] for v in rows)})
+    events=[]; half_lead_lost=0; leading_first=0; red_before_equalized=0; red_at_draw=0
+    for v in official:
+        e=flows.get(v["id"])
+        if not e:continue
+        first=e["first_goal"]; half=outcome(e["half_time"]); final=outcome(e["score"])
+        leading_first+=v["main_outcome"] in (0,2) and first==("home" if v["main_outcome"]==0 else "away")
+        half_lead_lost+=half!=1 and final!=half
+        for card in e["red_cards"]:
+            before=outcome(card["score_before"])
+            red_before_equalized+=before!=1 and before==(0 if card["team"]=="home" else 2)
+            red_at_draw+=before==1
+        events.append({"id":v["id"],"home":v["home"],"away":v["away"],"first_goal":first,"half_time":e["half_time"],"red_cards":e["red_cards"],"score":e["score"],"source_url":e["source_url"]})
+    suggestions=[]
+    if n<SELECT_MIN:suggestions.append("Mali uzorak: ne menjati težine na osnovu nekoliko promašaja; sačekati dovoljno završenih mečeva.")
+    if n and len(covered)<n:suggestions.append("Dopuniti proverene informacije o sastavu i povredama; nepoznat signal nije odsustvo signala.")
+    if half_lead_lost:suggestions.append("Testirati sposobnost zadržavanja vođstva i promenu ritma posle poluvremena.")
+    if red_before_equalized or red_at_draw:suggestions.append("Odvojiti crveni karton pri vođstvu od kartona posle izjednačenja. Događaji tokom meča nisu ulaz u premeč prognozu.")
+    if post:suggestions.append("Uporediti učinak realizacije, sastava, odbrane i drugih ponavljajućih signala na nezavisnom uzorku.")
+    return {"version":1,"n":n,"exact_misses":exact_misses,"pre_match_coverage":len(covered),"pre_match_associations":tags_by,
+        "post_match_miss_tags":dict(sorted(post.items())),"calibration_bins":bins,
+        "mean_goal_residual":[sum(v["goal_residual"][i] for v in official)/n for i in (0,1)] if n else None,
+        "flow_n":len(events),"leading_category_scored_first":leading_first,"half_time_lead_lost":half_lead_lost,"red_while_leading":red_before_equalized,"red_at_draw":red_at_draw,
+        "recent_flow":sorted(events,key=lambda e:e["id"])[-12:],"suggestions":suggestions,
+        "note":"Opisne veze i promašaji nisu dokaz uzroka. Prvi gol nije zasebna prognoza bez premeč zapisa. Nepoznata evidencija nije negativan nalaz."}
 
 def fit(journal,now):
     valid=[v for v in journal.values() if v["model_version"]=="TRAG-24-2.0" and v.get("forecast_source")==OFFICIAL and stamp(v["kickoff"])<now]
@@ -179,11 +309,12 @@ def fit(journal,now):
     valid.sort(key=lambda x:(x["kickoff"],x["id"]))
     # Empirical-Bayes shrinkage: equivalent to 25 goals of prior exposure per side.
     # A candidate learns observed score-rate residuals, not unvalidated causal tags.
-    multipliers=[max(.8,min(1.2,(25+sum(v["actual_score"][i] for v in valid))/(25+sum(v["expected_goals"][i] for v in valid)))) for i in range(2)]
+    selected,selection=select_hypothesis(valid)
+    multipliers=selected['multipliers']
     train_ids=[v["id"] for v in valid]
     material=json.dumps([(v["id"],v["forecast_generated_at"],v["actual_score"],v["expected_goals"]) for v in valid],sort_keys=True,separators=(",",":"))
     digest=hashlib.sha256(material.encode()).hexdigest()
-    return {"id":"cal-"+digest[:16],"created_at":now.isoformat(),"method":"bounded_goal_bias_empirical_bayes","train_n":len(valid),
+    return {"id":"cal-"+digest[:16],"created_at":now.isoformat(),"method":selected["method"],"contrast":selected["contrast"],"selection":selection,"train_n":len(valid),
             "training_ids":train_ids,"training_hash":digest,"multipliers":multipliers,"status":"shadow"}
 
 def predict_trial(mid,m,candidate,now):
@@ -191,7 +322,7 @@ def predict_trial(mid,m,candidate,now):
     if not k or not now<k or not valid_forecast(f,k,now) or f.get("model_version")!="TRAG-24-2.0" or f.get("source_url")!=OFFICIAL:return None
     if mid in candidate["training_ids"]:return None
     baseline=historical_prediction(f,k)
-    eg=[min(8.,max(.05,f["expected_goals"][i]*candidate["multipliers"][i])) for i in range(2)]
+    eg=correction_rates(f["expected_goals"],candidate["multipliers"],candidate.get("contrast",1.0))
     shadow=historical_prediction(f,k,eg)
     return {"id":mid,"candidate_id":candidate["id"],"kickoff":m["kickoff"],"home":m["home"],"away":m["away"],"league":m["league"],
         "frozen_at":now.isoformat(),"baseline_generated_at":f["generated_at"],"baseline":baseline,"candidate":shadow}
@@ -240,6 +371,8 @@ def run(archive,reviews,state,now):
             elif originally["actual_score"]==v["actual_score"] and originally["published_score"]==v["published_score"] and originally["forecast_generated_at"]==v["forecast_generated_at"]:
                 # Late source-verified review may add context, but frozen prediction stays fixed.
                 if v["context"]["review_verified"] and not originally["context"]["review_verified"]: originally["context"]=v["context"]
+                # Recover the already archived distribution parameter, only if the frozen forecast identity and goal rates agree.
+                if originally.get("expected_goals")==v["expected_goals"]:originally.setdefault("rho",v["rho"])
     active=state["candidates"][-1] if state["candidates"] else None
     if active and active["status"]=="shadow":
         cohort=[t for t in state["trials"].values() if t["candidate_id"]==active["id"]]
@@ -258,6 +391,13 @@ def run(archive,reviews,state,now):
             t=predict_trial(mid,m,active,now)
             if t:state["trials"][active["id"]+"|"+mid]=t;cohort.append(t)
     official=[v for v in journal.values() if v["official_history"]]
+    flows=state.setdefault("match_flow_observations",{})
+    explicit=reviews.get("match_flow",{})
+    if isinstance(explicit,dict):
+        for mid,v in journal.items():
+            if mid not in flows:
+                observed=validated_flow(v,review_matches.get(mid),explicit.get(mid))
+                if observed:flows[mid]=observed
     current=[v for v in journal.values() if v["model_version"]=="TRAG-24-2.0" and v.get("forecast_source")==OFFICIAL]
     misses=[v for v in official if not v["exact_hit"]];tag_counts=Counter(tag for v in misses for tag in v["context"]["pre_match_tags"])
     eval_current=evaluate([t for t in state["trials"].values() if active and t["candidate_id"]==active["id"]]) if active else None
@@ -270,6 +410,7 @@ def run(archive,reviews,state,now):
       "candidate_train_n":active["train_n"] if active else None,
       "candidate_trials":sum(t["candidate_id"]==active["id"] for t in state["trials"].values()) if active else 0,
       "prospective":eval_current,
+      "diagnostics":diagnostic_audit(official,flows),"hypothesis_selection":active.get("selection") if active else {"status":"collecting","minimum":SELECT_MIN,"available":len(current)},
       "production_changed":False,"note":"Učenje u probnom režimu; produkcijski model se ne menja. Oznake konteksta nisu uzročne tvrdnje."}
     return state
 

@@ -7032,8 +7032,18 @@
         "generated_at": "2026-12-30T11:31:49+00:00"
       },
       "pre_match_review": {
-        "checked_at": "2026-12-30T21:01:08.537Z",
+        "checked_at": "2026-12-31T06:30:15.752Z",
         "facts": [
+          {
+            "summary": "Novinar Fabio Costantino 30.12. izveštava da je Carlos Augusto još trenirao odvojeno od ekipe i da će sa Federicom Dimarcom nastaviti individualni rad 31.12. Stručni štab se nada povratku Carlosa Augusta u grupu 1.1; njegova dostupnost protiv Sasuola još nije potvrđena. To povećava neizvesnost na levoj strani Intera.",
+            "url": "https://www.fcinternews.it/esclusive/fcin-carlos-augusto-parte-domani-riposo-1026636",
+            "published_at": "2026-12-30T13:45:00Z"
+          },
+          {
+            "summary": "Sky Sport 28.12. navodi 16 ligaških nastupa i 1.039 minuta za Dimarca ove sezone; njegov izostanak protiv Sasuola očekuje se, ali klub nije potvrdio datum povratka.",
+            "url": "https://sport.sky.it/calcio/serie-a/2026/12/28/inter-dimarco-infortunio-news",
+            "published_at": "2026-12-28T12:10:00Z"
+          },
           {
             "summary": "Inter je 28.12. potvrdio povredu primicača desne butine Federica Dimarca. Njegov nastup protiv Sasuola nije potvrđen.",
             "url": "https://www.inter.it/en/news/federico-dimarco-injury-condition-december-2026",
@@ -7050,12 +7060,45 @@
             "published_at": "2026-12-30"
           }
         ],
-        "assessment": "Ligaški pokazatelji daju prednost Interu: 3,0 gola po meču prema 1,38, ali Inter u poslednjih pet prima 2,4 gola po meču, a Sasuolo je dobio poslednja dva ligaška duela. Povreda Dimarca i poraz u Superkupu dodaju neizvesnost; potvrđeni sastavi i uporedivi napredni podaci nisu dostupni. Brojčana korekcija nije primenjena. Zvanična liga potvrđuje suspenziju Berardija, što smanjuje napadačke opcije Sasuola; domaći učinak Intera je snažan, ali gosti su u uzlaznoj formi. Brojčana prognoza ostaje nepromenjena."
+        "assessment": "Ligaški pokazatelji daju prednost Interu: 3,0 gola po meču prema 1,38, ali Inter u poslednjih pet prima 2,4 gola po meču, a Sasuolo je dobio poslednja dva ligaška duela. Povreda Dimarca i poraz u Superkupu dodaju neizvesnost; potvrđeni sastavi i uporedivi napredni podaci nisu dostupni. Brojčana korekcija nije primenjena. Zvanična liga potvrđuje suspenziju Berardija, što smanjuje napadačke opcije Sasuola; domaći učinak Intera je snažan, ali gosti su u uzlaznoj formi. Brojčana prognoza ostaje nepromenjena. Noviji izveštaj sa treninga donosi dodatnu neizvesnost: Carlos Augusto nije još u grupi, pa treba proveriti dostupnost oba leva bočna igrača. Bez potvrđenog sastava i validiranog koeficijenta ne menjamo brojčanu procenu."
       },
       "player_context": {
         "version": 1,
-        "checked_at": "2026-12-30T21:01:08.537Z",
+        "checked_at": "2026-12-31T06:30:15.752Z",
         "players": [
+          {
+            "player": "Carlos Augusto",
+            "team": "Inter",
+            "role": "Levi bočni",
+            "availability": "Individualni rad 30.12; povratak u grupu očekivan 1.1, nepotvrđen",
+            "metrics": [],
+            "source_url": "https://www.fcinternews.it/esclusive/fcin-carlos-augusto-parte-domani-riposo-1026636",
+            "source_published_at": "2026-12-30T13:45:00Z",
+            "assessment": "Moguća alternativa Dimarcu; dostupnost i minutaža neizvesne."
+          },
+          {
+            "player": "Federico Dimarco",
+            "team": "Inter",
+            "role": "Levi bočni",
+            "availability": "Povreda potvrđena; prema izveštaju trening odvojeno 30.12.",
+            "metrics": [
+              {
+                "label": "Nastupi u Seriji A",
+                "value": 16
+              },
+              {
+                "label": "Minuta u Seriji A",
+                "value": 1039
+              },
+              {
+                "label": "Asistencije u svim takmičenjima",
+                "value": 7
+              }
+            ],
+            "source_url": "https://sport.sky.it/calcio/serie-a/2026/12/28/inter-dimarco-infortunio-news",
+            "source_published_at": "2026-12-28T12:10:00Z",
+            "assessment": "Važan kreator sa leve strane; izostanak očekivan, rok oporavka nije zvanično potvrđen."
+          },
           {
             "player": "Domenico Berardi",
             "team": "Sassuolo",

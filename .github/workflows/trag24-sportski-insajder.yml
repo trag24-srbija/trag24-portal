@@ -42,6 +42,13 @@ jobs:
         env:
           FOOTBALL_DATA_API_KEY: ${{ secrets.FOOTBALL_DATA_API_KEY }}
         run: python scripts/sports_forecast.py
+      - name: Proveri podatke i dnevnu simulaciju
+        continue-on-error: true
+        timeout-minutes: 3
+        run: |
+          python scripts/sports_live.py
+          node scripts/sports_daily.cjs
+          git add sportski-live.json sportski-predlog-dana.json
       - name: Sačuvaj nove i dopunjene najave
         run: |
           git config user.name "github-actions[bot]"

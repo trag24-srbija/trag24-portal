@@ -12118,7 +12118,7 @@
   "fixture_schedule": {
     "version": 1,
     "source": "Football data provided by the Football-Data.org API",
-    "generated_at": "2026-12-31T19:31:15.539972+00:00",
+    "generated_at": "2026-12-31T21:31:33.739087+00:00",
     "fixtures": [
       {
         "id": 560724,
@@ -12655,6 +12655,21 @@
         "away_keys": [
           "deportivo",
           "rc deportivo la coruna"
+        ]
+      },
+      {
+        "id": 564803,
+        "league": "La Liga",
+        "kickoff": "2027-01-04T20:00:00+00:00",
+        "home": "Real Betis",
+        "away": "Alavés",
+        "home_keys": [
+          "real betis",
+          "real betis balompie"
+        ],
+        "away_keys": [
+          "alaves",
+          "deportivo alaves"
         ]
       }
     ]

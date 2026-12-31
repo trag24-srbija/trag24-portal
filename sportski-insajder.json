@@ -734,9 +734,27 @@
       "kickoff": "2027-01-03T20:00:00+00:00",
       "title": "Selta – Deportivo: Aspas i Borja Iglesias još na oporavku",
       "published_at": "2026-12-30T21:31:48.133Z",
-      "updated_at": "2026-12-30T21:31:48.133Z",
+      "updated_at": "2026-12-31T17:30:00.615Z",
       "statements": [],
       "information": [
+        {
+          "kind": "injury",
+          "label": "Individualni trening",
+          "subject": "Ximo Navarro",
+          "summary": "Deportivo je u izveštaju sa treninga 31.12. naveo da je Ximo Navarro radio individualno. Njegov nastup u derbiju nije potvrđen.",
+          "source_url": "https://www.rcdeportivo.es/es/noticias/os-nosos-ultiman-los-detalles-de-un-partido-en-abanca-balaidos-bonito-importante-para-anosaforza",
+          "source_published_date": "2026-12-31",
+          "evidence_id": "editorial-544-celta-depor-navarro-20261231"
+        },
+        {
+          "kind": "injury",
+          "label": "Zvanično potvrđena povreda",
+          "subject": "Zakaria Eddahchouri",
+          "summary": "Deportivo je 31.12. potvrdio novu mišićnu povredu napadača Eddahchourija na treningu; sledi nekoliko dana terapije pre početka povratka fizičkim aktivnostima. AS navodi da propušta derbi sa Seltom; klub još nije objavio konačan sastav.",
+          "source_url": "https://www.rcdeportivo.es/es/noticias/parte-medico-de-zakaria-eddahchouri-2",
+          "source_published_date": "2026-12-31",
+          "evidence_id": "editorial-544-celta-depor-eddahchouri-20261231"
+        },
         {
           "kind": "injury",
           "label": "Povrede i izostanci",
@@ -769,15 +787,18 @@
       "sources": {
         "https://rccelta.es/equipos/primer-equipo/parte-medico/": "RC Celta – zvanični medicinski bilten",
         "https://as.com/futbol/primera/pesimismo-con-aspas-y-borja-iglesias-f202612-n/": "AS – Clemente Garrido",
-        "https://www.football-data.org/": "Football data provided by the Football-Data.org API"
+        "https://www.football-data.org/": "Football data provided by the Football-Data.org API",
+        "https://www.rcdeportivo.es/es/noticias/parte-medico-de-zakaria-eddahchouri-2": "RC Deportivo – medicinsko saopštenje",
+        "https://as.com/futbol/primera/el-gafe-fisico-frena-a-zakaria-baja-ante-el-celta-f202612-n/": "AS – Adrián Candal",
+        "https://www.rcdeportivo.es/es/noticias/os-nosos-ultiman-los-detalles-de-un-partido-en-abanca-balaidos-bonito-importante-para-anosaforza": "RC Deportivo – trening"
       },
       "region": "Svet",
       "social_description": "Selta je 30.12. u medicinskom biltenu potvrdila da Iago Aspas i dalje radi individualno zbog povrede butine, a Borja Iglesias je na fizioterapiji zbog povrede lista. Njihov nastup u derbiju protiv Deportiva 3.1. nije potvrđen.",
       "latest_update": {
-        "title": "Selta – Deportivo: Aspas i Borja Iglesias još na oporavku",
-        "summary": "Selta je 30.12. u medicinskom biltenu potvrdila da Iago Aspas i dalje radi individualno zbog povrede butine, a Borja Iglesias je na fizioterapiji zbog povrede lista. Njihov nastup u derbiju protiv Deportiva 3.1. nije potvrđen.",
-        "source_url": "https://rccelta.es/equipos/primer-equipo/parte-medico/",
-        "source_published_date": "2026-12-30"
+        "title": "Selta – Deportivo: Navarro radio individualno",
+        "summary": "Deportivo je u izveštaju sa treninga 31.12. naveo da je Ximo Navarro radio individualno. Njegov nastup u derbiju nije potvrđen.",
+        "source_url": "https://www.rcdeportivo.es/es/noticias/os-nosos-ultiman-los-detalles-de-un-partido-en-abanca-balaidos-bonito-importante-para-anosaforza",
+        "source_published_date": "2026-12-31"
       }
     },
     {
@@ -1368,7 +1389,7 @@
       "kickoff": "2027-01-03T16:30:00+00:00",
       "title": "Mančester Siti – Totenhem: Mareska o umoru, De Zerbi očekuje Tonalija i Kudusa",
       "published_at": "2026-12-30T16:31:44.528Z",
-      "updated_at": "2026-12-30T16:31:44.528Z",
+      "updated_at": "2026-12-31T17:30:00.615Z",
       "statements": [
         {
           "coach": "Enzo Maresca",
@@ -1389,6 +1410,15 @@
       ],
       "information": [
         {
+          "kind": "lineup_expected",
+          "label": "Pravo nastupa – pozajmica",
+          "subject": "Omar Marmoush",
+          "summary": "Totenhem potvrđuje da je Marmoush na sezonskoj pozajmici iz Sitija. Najava 31.12. navodi da neće igrati protiv matičnog kluba; pravilo V.7.2 lige dozvoljava izuzetak uz unapred dostavljen pisani dogovor oba kluba, koji nije potvrđen. Konačan sastav još nije poznat.",
+          "source_url": "https://tottenhaminsight.com/2026/12/31/man-city-tottenham-preview-team-news-lineups/",
+          "source_published_date": "2026-12-31",
+          "evidence_id": "editorial-560735-marmoush-loan-20261231"
+        },
+        {
           "kind": "injury",
           "label": "Povratak igrača",
           "subject": "Omar Marmoush",
@@ -1402,15 +1432,18 @@
       "sources": {
         "https://www.football-data.org/": "Football data provided by the Football-Data.org API",
         "https://live.mancity.com/citytv/mens/enzo-maresca-post-match-everton-december-29-2026-63934184": "Manchester City FC",
-        "https://www.tottenhamhotspur.com/news/1272390/spurs-1-1-brighton-every-word-of-robertos-post-match-press-conference": "Tottenham Hotspur FC"
+        "https://www.tottenhamhotspur.com/news/1272390/spurs-1-1-brighton-every-word-of-robertos-post-match-press-conference": "Tottenham Hotspur FC",
+        "https://tottenhaminsight.com/2026/12/31/man-city-tottenham-preview-team-news-lineups/": "Tottenham Insight – Anmol Kanodia",
+        "https://www.tottenhamhotspur.com/news/1272210/roberto-de-zerbi-on-omar-marmoush-absence-against-bournemouth": "Tottenham Hotspur – status pozajmice",
+        "https://resources.premierleague.pulselive.com/premierleague/document/2026/12/22/2449e8a1-f9d5-43ee-a23e-4fcf16d2f0e8/TM2040_PL-Handbook-and-Collateral-2026-27_17.12.pdf#page=148": "Premier League – pravilo V.7.2"
       },
       "region": "Svet",
       "social_description": "Posle remija 0:0 s Evertonom 29.12, Mareska je rekao da je umor otežao igru Sitija i da je oporavak prioritet pred Totenhem. Siti ima četiri meča u 11 dana; to je osvrt na prethodni meč, ne potvrda rotacije za nedelju.",
       "latest_update": {
-        "title": "Mančester Siti – Totenhem: Mareska o umoru, De Zerbi očekuje Tonalija i Kudusa",
-        "summary": "Posle remija 0:0 s Evertonom 29.12, Mareska je rekao da je umor otežao igru Sitija i da je oporavak prioritet pred Totenhem. Siti ima četiri meča u 11 dana; to je osvrt na prethodni meč, ne potvrda rotacije za nedelju.",
-        "source_url": "https://live.mancity.com/citytv/mens/enzo-maresca-post-match-everton-december-29-2026-63934184",
-        "source_published_at": "2026-12-29"
+        "title": "Mančester Siti – Totenhem: status pozajmljenog Marmousha",
+        "summary": "Totenhem potvrđuje da je Marmoush na sezonskoj pozajmici iz Sitija. Najava 31.12. navodi da neće igrati protiv matičnog kluba; pravilo V.7.2 lige dozvoljava izuzetak uz unapred dostavljen pisani dogovor oba kluba, koji nije potvrđen. Konačan sastav još nije poznat.",
+        "source_url": "https://tottenhaminsight.com/2026/12/31/man-city-tottenham-preview-team-news-lineups/",
+        "source_published_date": "2026-12-31"
       }
     },
     {
@@ -1598,6 +1631,15 @@
       "statements": [],
       "information": [
         {
+          "kind": "tactics",
+          "label": "Priprema odbrane",
+          "subject": "Atalanta / Carnesecchi / Hien",
+          "summary": "Atalanta je 31.12. na treningu radila odbrambenu organizaciju u igri 11 na 11 i vežbe visokog intenziteta. Carnesecchi je i dalje radio odvojeno na terenu, a Hien se oporavlja uz terapiju i rad u teretani; spremnost za Udineze nije potvrđena.",
+          "source_url": "https://en.atalanta.it/news/the-zingonia-report-december-31",
+          "source_published_date": "2026-12-31",
+          "evidence_id": "editorial-558-atalanta-defensive-training-20261231"
+        },
+        {
           "kind": "injury",
           "label": "Povrede i izostanci",
           "subject": "Marco Carnesecchi i Isak Hien",
@@ -1630,16 +1672,17 @@
         "https://www.football-data.org/": "Football data provided by the Football-Data.org API",
         "https://www.atalanta.it/news/qui-zingonia-notiziario-del-30-dicembre-x0739": "Atalanta BC",
         "https://en.atalanta.it/news/qui-zingonia-notiziario-del-28-dicembre-2026": "Atalanta BC",
-        "https://www.udinese.it/news/squadra/inler-a-genova-la-vera-udinese.-vedo-la-squadra-carica": "Udinese Calcio"
+        "https://www.udinese.it/news/squadra/inler-a-genova-la-vera-udinese.-vedo-la-squadra-carica": "Udinese Calcio",
+        "https://en.atalanta.it/news/the-zingonia-report-december-31": "Atalanta – zvanični trening"
       },
       "region": "Svet",
       "social_description": "Udineze – Atalanta: Carnesecchi i Hien rade odvojeno, Raspadori u grupi. Atalanta je 30.12. objavila da je Carnesecchi individualno radio na terenu, dok je Hien bio na terapijama i u teretani. Nastup nijednog nije potvrđen.",
-      "updated_at": "2026-12-30T14:34:26.260Z",
+      "updated_at": "2026-12-31T17:30:00.615Z",
       "latest_update": {
-        "title": "Udineze – Atalanta: Carnesecchi i Hien rade odvojeno, Raspadori u grupi",
-        "summary": "Atalanta je 30.12. objavila da je Carnesecchi individualno radio na terenu, dok je Hien bio na terapijama i u teretani. Nastup nijednog nije potvrđen.",
-        "source_url": "https://www.atalanta.it/news/qui-zingonia-notiziario-del-30-dicembre-x0739",
-        "source_published_at": "2026-12-30"
+        "title": "Udineze – Atalanta: rad na organizaciji odbrane",
+        "summary": "Atalanta je 31.12. na treningu radila odbrambenu organizaciju u igri 11 na 11 i vežbe visokog intenziteta. Carnesecchi je i dalje radio odvojeno na terenu, a Hien se oporavlja uz terapiju i rad u teretani; spremnost za Udineze nije potvrđena.",
+        "source_url": "https://en.atalanta.it/news/the-zingonia-report-december-31",
+        "source_published_date": "2026-12-31"
       }
     },
     {

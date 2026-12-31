@@ -452,5 +452,55 @@
         }
       ]
     }
+  },
+  "match_flow": {
+    "si-b4acd1de4943b1a4": {
+      "kickoff": "2026-12-30T20:15:00+00:00",
+      "score": [
+        2,
+        5
+      ],
+      "first_goal": "home",
+      "half_time": [
+        2,
+        1
+      ],
+      "red_cards": [
+        {
+          "team": "home",
+          "minute": 40,
+          "phase": "first_half",
+          "score_before": [
+            2,
+            0
+          ]
+        }
+      ],
+      "source_url": "https://www.liverpoolfc.com/news/aston-villa-2-5-liverpool-premier-league-match-report"
+    },
+    "si-3c39b2536cc46635": {
+      "kickoff": "2026-12-30T19:30:00+00:00",
+      "score": [
+        2,
+        2
+      ],
+      "first_goal": "home",
+      "half_time": [
+        2,
+        0
+      ],
+      "red_cards": [
+        {
+          "team": "home",
+          "minute": null,
+          "phase": "second_half_added_time",
+          "score_before": [
+            2,
+            2
+          ]
+        }
+      ],
+      "source_url": "https://www.newcastleunited.com/en/news/nottingham-forest-h-report-26-27"
+    }
   }
 }

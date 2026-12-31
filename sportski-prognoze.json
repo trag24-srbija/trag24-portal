@@ -6022,7 +6022,7 @@
         "generated_at": "2026-12-29T21:30:41.738975+00:00"
       },
       "pre_match_review": {
-        "checked_at": "2026-12-31T07:07:23.641Z",
+        "checked_at": "2026-12-31T08:02:48.000Z",
         "facts": [
           {
             "summary": "Disciplinska odluka objavljena 22.12. potvrđuje da vezista Christ Inao Oulaï zbog suspenzije propušta meč sa Laciom, nakon isključenja protiv Bolonje.",
@@ -6055,11 +6055,11 @@
             "published_at": "2026-12-30T14:42:00Z"
           }
         ],
-        "assessment": "Lacio je bez poraza u sezoni; serija pokazuje stabilnost, ali pauza i utakmica na gostovanju ostavljaju neizvesnost. Sastavi, izostanci i napredni podaci nisu potvrđeni. U dodatnoj proveri pronađena je ranije potvrđena suspenzija Oulaïja, što sužava izbor u veznom redu Fiorentine. Sastavi ostaju nepotvrđeni i brojčani model nije menjan. Kadrovski problemi Lacija i povratak Pongračića na trening predstavljaju moguće protivargumente jasnoj statističkoj prednosti gosta. Taylor je ponovo u grupi, ali početni sastavi i uticaj na brojčanu prognozu nisu potvrđeni. Zvanična liga sada dodatno potvrđuje ranije zabeleženu suspenziju Oulaïja; izuzetno jak gostujući učinak Lacija dopunjuje procenu. Brojčana prognoza ostaje nepromenjena. Vanoli očekuje Pongračića u konkurenciji, a Gonçalves i João Mário imaju fizičke probleme. To menja dostupne opcije Fiorentine, ali potvrda sastava i numerički kalibrisan uticaj nisu dostupni. Zvanična ligaška statistika međusobnih mečeva pokazuje konkretan protivargument: četiri pobede Fiorentine i remi u poslednjih pet duela. H2H nije kalibrisan kao numerički faktor i ne poništava aktuelni učinak Lacija."
+        "assessment": "Lacio je bez poraza u sezoni; serija pokazuje stabilnost, ali pauza i utakmica na gostovanju ostavljaju neizvesnost. Sastavi, izostanci i napredni podaci nisu potvrđeni. U dodatnoj proveri pronađena je ranije potvrđena suspenzija Oulaïja, što sužava izbor u veznom redu Fiorentine. Sastavi ostaju nepotvrđeni i brojčani model nije menjan. Kadrovski problemi Lacija i povratak Pongračića na trening predstavljaju moguće protivargumente jasnoj statističkoj prednosti gosta. Taylor je ponovo u grupi, ali početni sastavi i uticaj na brojčanu prognozu nisu potvrđeni. Zvanična liga sada dodatno potvrđuje ranije zabeleženu suspenziju Oulaïja; izuzetno jak gostujući učinak Lacija dopunjuje procenu. Brojčana prognoza ostaje nepromenjena. Vanoli očekuje Pongračića u konkurenciji, a Gonçalves i João Mário imaju fizičke probleme. To menja dostupne opcije Fiorentine, ali potvrda sastava i numerički kalibrisan uticaj nisu dostupni. Zvanična ligaška statistika međusobnih mečeva pokazuje konkretan protivargument: četiri pobede Fiorentine i remi u poslednjih pet duela. H2H nije kalibrisan kao numerički faktor i ne poništava aktuelni učinak Lacija. Opta preko Eurosporta 31.12. navodi 13 izgubljenih bodova Fiorentine nakon vođstva, 17 golova Lacija od 31. do 60. minuta i 13 primljenih golova Fiorentine u tom periodu; Pellegrino je pogodio na tri poslednja domaća ligaška meča. Kontekst ritma i zadržavanja prednosti, ne validirani brojčani faktor."
       },
       "player_context": {
         "version": 1,
-        "checked_at": "2026-12-31T07:07:23.641Z",
+        "checked_at": "2026-12-31T08:02:48.000Z",
         "players": [
           {
             "player": "Christ Inao Oulaï",
@@ -6131,6 +6131,22 @@
             "team": "Lazio",
             "source_url": "https://en.legaseriea.it/serie-a/news/top-meets-bottom-as-lazio-travel-to-florence",
             "source_published_at": "2026-12-30"
+          },
+          {
+            "player": "Mateo Pellegrino",
+            "team": "Fiorentina",
+            "role": "Napadač",
+            "availability": "Početni sastav nije potvrđen",
+            "metrics": [
+              {
+                "label": "Uzastopni domaći ligaški mečevi sa golom",
+                "value": 3,
+                "denominator": 3
+              }
+            ],
+            "source_url": "https://www.eurosport.it/calcio/serie-a/2026-2027/fiorentina-lazio-probabili-formazioni-statistiche-quando-e-dove-vederla_sto23368495/story.shtml",
+            "source_published_at": "2026-12-31",
+            "assessment": "Opta preko Eurosporta: postigao gol protiv Juventusa, Kaljarija i Bolonje kod kuće. Protivargument čistoj mreži gosta; ne menja numeričku procenu."
           }
         ]
       }
@@ -9765,7 +9781,7 @@
       },
       "player_context": {
         "version": 1,
-        "checked_at": "2026-12-31T07:07:23.641Z",
+        "checked_at": "2026-12-31T08:02:48.000Z",
         "players": [
           {
             "player": "Mathias Jensen",
@@ -9776,6 +9792,25 @@
             "team": "Brentford",
             "source_url": "https://www.brentfordfc.com/en/news/first-team-coventry-city-v-brentford-team-news-mathias-jensen-injury",
             "source_published_at": "2026-12-29"
+          },
+          {
+            "player": "Jaidon Anthony",
+            "team": "Brentford",
+            "role": "Napad",
+            "availability": "Igrao 30.12; start protiv Palasa nije potvrđen",
+            "metrics": [
+              {
+                "label": "Golovi u svim takmičenjima do 30.12",
+                "value": 3
+              },
+              {
+                "label": "Asistencije u svim takmičenjima do 30.12",
+                "value": 7
+              }
+            ],
+            "source_url": "https://www.brentfordfc.com/en/news/match-reports-coventry-city-1-brentford-3-premier-league-30-12-2026",
+            "source_published_at": "2026-12-30",
+            "assessment": "Klupski izveštaj potvrđuje deset doprinosa golu i pogodak protiv Koventrija; bez kalibrisanog brojčanog uticaja."
           }
         ]
       }

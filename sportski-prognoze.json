@@ -5757,7 +5757,7 @@
         "generated_at": "2026-12-29T21:30:41.738975+00:00"
       },
       "pre_match_review": {
-        "checked_at": "2026-12-30T04:00:28.049Z",
+        "checked_at": "2026-12-31T02:00:16.669Z",
         "facts": [
           {
             "summary": "Prema zvaničnom pregledu lige od 27.12, Roma je izgubila tri ligaške utakmice zaredom, ali je u 16 kola postigla 41 gol. Frozinone ima 27 bodova i 37 postignutih golova; napad gostiju je važan kontekst za susret.",
@@ -5768,13 +5768,28 @@
             "summary": "Lorenzo Ciluzzo je 29.12. izvestio da je Pellegrini ponovo u grupi, Wesley je trenirao delimično, Hermoso je izostao, a Mancini i Molina su još u oporavku. Početna postava nije potvrđena.",
             "url": "https://www.siamolaroma.it/2026/12/29/verso-roma-frosinone-hermoso-assente-a-trigoria-wesley-si-allena-a-parte-mancini-spera/",
             "published_at": "2026-12-29T15:59:00Z"
+          },
+          {
+            "summary": "Wesley i Pellegrini su 30.12. trenirali sa ekipom; Wesley je učestvovao i u igri na treningu. Hermoso nastavlja individualno, nastup neizvestan.",
+            "url": "https://www.ilromanista.eu/news/as-roma/175196/verso-roma-frosinone-wesley-e-pellegrini-in-gruppo-sensazioni-negative-per-hermoso",
+            "published_at": "2026-12-30T14:31:00Z"
+          },
+          {
+            "summary": "Ghedjemis je na konferenciji pred Romu naglasio ofanzivni pristup Frozinonea i potrebu da ekipa bolje proceni kada da ubrza i kada da zadrži posed.",
+            "url": "https://www.frosinonecalcio.com/conferenza-stampa-pre-partita-fares-ghedjemis/",
+            "published_at": "2026-12-30"
+          },
+          {
+            "summary": "Frozinone je 29.12. zvanično najavio trajni transfer napadača Paulosa Abrahama; registracija i nastup protiv Rome još nisu potvrđeni.",
+            "url": "https://www.frosinonecalcio.com/abraham-e-giallazzurro/",
+            "published_at": "2026-12-29"
           }
         ],
-        "assessment": "Roma ima jak sezonski napad, ali tri uzastopna poraza i 37 golova Frozinonea predstavljaju važan protivargument. Sastavi i napredni podaci nisu potvrđeni. Povratak Pellegrinija na trening proširuje izbor u sredini, ali problemi u odbrani i dalje povećavaju neizvesnost; bez potvrđenog sastava i kalibrisanih podataka brojčana prognoza ostaje ista."
+        "assessment": "Roma ima jak sezonski napad, ali tri uzastopna poraza i 37 golova Frozinonea predstavljaju važan protivargument. Sastavi i napredni podaci nisu potvrđeni. Povratak Pellegrinija na trening proširuje izbor u sredini, ali problemi u odbrani i dalje povećavaju neizvesnost; bez potvrđenog sastava i kalibrisanih podataka brojčana prognoza ostaje ista. Wesleyjev prelazak na grupni rad je pozitivan signal za bok Rome, uz Hermosovu neizvesnost. Ghedjemis je naglasio ofanzivni pristup; pravo nastupa novog napadača Abrahama nije utvrđeno."
       },
       "player_context": {
         "version": 1,
-        "checked_at": "2026-12-30T16:00:11.190Z",
+        "checked_at": "2026-12-31T02:00:16.669Z",
         "players": [
           {
             "player": "Donyell Malen",
@@ -5828,6 +5843,36 @@
             "source_url": "https://www.frosinonecalcio.com/frosinone-lazio-2-6/",
             "source_published_at": "2026-12-18",
             "assessment": "Zvanični zapisnik potvrđuje nastup u poslednjem meču; to nije potvrda da će biti starter u Rimu."
+          },
+          {
+            "player": "Wesley",
+            "team": "Roma",
+            "role": "bočni igrač",
+            "availability": "trenirao sa ekipom 30.12.",
+            "metrics": [],
+            "source_url": "https://www.ilromanista.eu/news/as-roma/175196/verso-roma-frosinone-wesley-e-pellegrini-in-gruppo-sensazioni-negative-per-hermoso",
+            "source_published_at": "2026-12-30T14:31:00Z",
+            "assessment": "Prelazak sa delimičnog treninga na rad sa ekipom; start nepoznat."
+          },
+          {
+            "player": "Mario Hermoso",
+            "team": "Roma",
+            "role": "odbrana",
+            "availability": "individualni rad, nastup neizvestan",
+            "metrics": [],
+            "source_url": "https://www.ilromanista.eu/news/as-roma/175196/verso-roma-frosinone-wesley-e-pellegrini-in-gruppo-sensazioni-negative-per-hermoso",
+            "source_published_at": "2026-12-30T14:31:00Z",
+            "assessment": "Zamena i start nisu potvrđeni."
+          },
+          {
+            "player": "Paulos Johannes Abraham",
+            "team": "Frosinone",
+            "role": "napad",
+            "availability": "transfer potvrđen, registracija za meč nije potvrđena",
+            "metrics": [],
+            "source_url": "https://www.frosinonecalcio.com/abraham-e-giallazzurro/",
+            "source_published_at": "2026-12-29",
+            "assessment": "Potencijalno nova opcija; ne uračunava se bez potvrde dostupnosti."
           }
         ]
       }

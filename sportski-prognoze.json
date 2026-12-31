@@ -5661,8 +5661,13 @@
         "generated_at": "2026-12-29T21:30:41.738975+00:00"
       },
       "pre_match_review": {
-        "checked_at": "2026-12-30T03:31:42.261Z",
+        "checked_at": "2026-12-31T16:00:43.877Z",
         "facts": [
+          {
+            "summary": "Peppe Di Stefano (Sky Sport 24) 31.12. navodi da je Rabiot i dalje radio individualno; nastup protiv Monce se ne očekuje.",
+            "url": "https://www.pianetamilan.it/news-milan/infortuni/monza-milan-le-ultime-da-milanello-su-rabiot-e-gli-infortunati-i-dettagli/",
+            "published_at": "2026-12-31T11:20:00Z"
+          },
           {
             "summary": "Zvanični pregled lige od 27.12. navodi da Milan ima 35 bodova i jedan poraz u 16 kola; posle pet vezanih pobeda usledila su dva remija protiv Napolija i Koma. Početni sastav za Moncu još nije objavljen.",
             "url": "https://www.legaseriea.it/serie-a/news/le-prime-dieci-in-classifica-tra-certezze-e-ambizioni",
@@ -5679,11 +5684,11 @@
             "published_at": "2026-12-29"
           }
         ],
-        "assessment": "Milan je imao niz pobeda, ali dva uzastopna remija upozoravaju na neizvesnost. Nastup Rabiota nije zvanično potvrđen; sastav, xG i šutevi nisu potvrđeni. Rabiotovo odsustvo sa grupnog treninga je konkretan signal neizvesnosti, ne potvrđen izostanak ili kalibrisana promena očekivanih golova. Najnoviji izveštaj neizvesnost proširuje na još petoricu igrača Milana, posebno u odbrani i rotaciji. Bez potvrđenog sastava i kalibrisanih podataka brojčana procena ostaje ista."
+        "assessment": "Milan je imao niz pobeda, ali dva uzastopna remija upozoravaju na neizvesnost. Nastup Rabiota nije zvanično potvrđen; sastav, xG i šutevi nisu potvrđeni. Rabiotovo odsustvo sa grupnog treninga je konkretan signal neizvesnosti, ne potvrđen izostanak ili kalibrisana promena očekivanih golova. Najnoviji izveštaj neizvesnost proširuje na još petoricu igrača Milana, posebno u odbrani i rotaciji. Bez potvrđenog sastava i kalibrisanih podataka brojčana procena ostaje ista. Izostanak veziste je sve izgledniji, ali konačni sastav se čeka; nema opravdane numeričke korekcije."
       },
       "player_context": {
         "version": 1,
-        "checked_at": "2026-12-30T16:00:11.190Z",
+        "checked_at": "2026-12-31T16:00:43.877Z",
         "players": [
           {
             "player": "Gustavo Varela",
@@ -5753,6 +5758,16 @@
             "source_url": "https://www.acmilan.com/it/news/articoli/serie-a/2026-12-06/milan-parma-match-preview",
             "source_published_at": "2026-12-06",
             "assessment": "Klupski presek od 6.12 pokazuje njegov dvostruki doprinos u realizaciji i kreaciji; ne mešamo sa kasnijim neusklađenim brojkama. Povreda je zasebno dokumentovana u predmeč proceni."
+          },
+          {
+            "player": "Adrien Rabiot",
+            "team": "Milan",
+            "role": "Vezni igrač",
+            "availability": "I dalje individualni trening, nastup malo verovatan prema Sky",
+            "metrics": [],
+            "source_url": "https://www.pianetamilan.it/news-milan/infortuni/monza-milan-le-ultime-da-milanello-su-rabiot-e-gli-infortunati-i-dettagli/",
+            "source_published_at": "2026-12-31T11:20:00Z",
+            "assessment": "Važna opcija u veznom redu Milana koja još nije dostupna."
           }
         ]
       }
@@ -6560,9 +6575,19 @@
             "assessment": "Noviji učinak napadača je protivargument prednosti Brajtona.",
             "source_url": "https://www.premierleague.com/en/news/4811134/key-talking-points-from-wednesdays-matches/",
             "source_published_at": "2026-12-30"
+          },
+          {
+            "player": "Kobbie Mainoo",
+            "team": "Man United",
+            "role": "Vezni igrač",
+            "availability": "Igrao protiv Sanderlenda, sastav za Brajton nepotvrđen",
+            "metrics": [],
+            "source_url": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/31/manchester-united-mainoo-i-metodi-di-pochettino-cominciano-a-dare-frutti_bcc6ad51-d37a-4232-9bb5-d289cac53471.html",
+            "source_published_at": "2026-12-31T15:42:00Z",
+            "assessment": "Proglašen igračem prethodnog meča. Izjava o radu na treningu je subjektivna ocena."
           }
         ],
-        "checked_at": "2026-12-31T09:31:57.152Z"
+        "checked_at": "2026-12-31T16:00:43.877Z"
       }
     },
     "si-a6af212f42fa44af": {
@@ -7831,7 +7856,7 @@
       },
       "player_context": {
         "version": 1,
-        "checked_at": "2026-12-31T07:00:05.086Z",
+        "checked_at": "2026-12-31T16:00:43.877Z",
         "players": [
           {
             "player": "Lorenzo Lucca",
@@ -7877,6 +7902,16 @@
             "source_url": "https://www.lanuovasardegna.it/sport/2026/12/30/news/cagliari-terremoto-nella-rosa-mina-nzola-e-kevin-carlos-fuori-squadra-ecco-i-nomi-per-il-mercato-di-gennaio-1.100960072",
             "source_published_at": "2026-12-30T09:07:00Z",
             "assessment": "Izveštaj o odvojenom radu i ranijoj povredi sužava potencijalni napadački izbor."
+          },
+          {
+            "player": "Paul Mendy",
+            "team": "Cagliari",
+            "role": "Napadač",
+            "availability": "Odslužio suspenziju prema ANSA; očekivan povratak",
+            "metrics": [],
+            "source_url": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/31/calcio-cagliari-in-emergenza-con-il-genoa-tra-infortuni-e-mercato_91ace35e-dea0-408f-95d5-35080002d0ac.html",
+            "source_published_at": "2026-12-31T14:51:00Z",
+            "assessment": "Važna opcija pošto Nzola i Kevin Carlos nisu sa ekipom. Start nije potvrđen."
           }
         ]
       }
@@ -8546,8 +8581,13 @@
         "generated_at": "2026-12-30T17:01:34.679747+00:00"
       },
       "pre_match_review": {
-        "checked_at": "2026-12-31T05:30:35.662Z",
+        "checked_at": "2026-12-31T16:00:43.877Z",
         "facts": [
+          {
+            "summary": "ANSA 31.12. prenosi potvrdu Napolija o trajnom transferu Andréa iz Korintijansa; pravo nastupa i sastav za Parmu još nisu potvrđeni.",
+            "url": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/31/calcio-il-napoli-ufficializza-lacquisto-di-andre_79afe1ea-f0bf-43f7-a6b1-5ad77acc9001.html",
+            "published_at": "2026-12-31T15:11:00Z"
+          },
           {
             "summary": "Napoli je 30.12. potvrdio Di Lorenzov povratak grupnom treningu; Buongiorno nastavlja oporavak i planira rad sa ekipom sledeće nedelje. Konačna postava nije potvrđena.",
             "url": "https://sscnapoli.it/news/report-allenamento-30-dicembre",
@@ -8564,11 +8604,11 @@
             "published_at": "2026-12-30"
           }
         ],
-        "assessment": "Parma u poslednjih pet ligaških utakmica u proseku daje 0,6 i prima 2,6 golova, Napoli daje i prima po 0,8. Model sa podacima do 20.12. očekuje 1,05 prema 1,58 golova; gost ima statističku prednost, ali nedovoljno pouzdanu za sigurnost. Povratak Di Lorenza i Britschgija proširuje mogućnosti u odbrani, ne potvrđuje start; Buongiorno i drugi povređeni još su neizvesni ili van punog treninga. Bez arbitrarne brojčane korekcije. Napoli ima jednu opciju manje u napadu; nema osnova za proizvoljnu brojčanu korekciju."
+        "assessment": "Parma u poslednjih pet ligaških utakmica u proseku daje 0,6 i prima 2,6 golova, Napoli daje i prima po 0,8. Model sa podacima do 20.12. očekuje 1,05 prema 1,58 golova; gost ima statističku prednost, ali nedovoljno pouzdanu za sigurnost. Povratak Di Lorenza i Britschgija proširuje mogućnosti u odbrani, ne potvrđuje start; Buongiorno i drugi povređeni još su neizvesni ili van punog treninga. Bez arbitrarne brojčane korekcije. Napoli ima jednu opciju manje u napadu; nema osnova za proizvoljnu brojčanu korekciju. Dolazak novog igrača je kadrovski kontekst; ne računa se kao potvrđena minutaža."
       },
       "player_context": {
         "version": 1,
-        "checked_at": "2026-12-31T05:30:35.662Z",
+        "checked_at": "2026-12-31T16:00:43.877Z",
         "players": [
           {
             "player": "Lorenzo Lucca",
@@ -8579,6 +8619,22 @@
             "source_url": "https://sscnapoli.it/en/news/lorenzo-lucca-al-genoa",
             "source_published_at": "2026-12-30",
             "assessment": "Napoli ima jednu opciju manje u napadu; nema osnova za proizvoljnu brojčanu korekciju."
+          },
+          {
+            "player": "André Luiz Santos Dias",
+            "team": "Napoli",
+            "role": "Novo pojačanje",
+            "availability": "Transfer potvrđen; registracija i nastup nepotvrđeni",
+            "metrics": [
+              {
+                "label": "Golovi za Korintijans",
+                "value": 8,
+                "denominator": 56
+              }
+            ],
+            "source_url": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/31/calcio-il-napoli-ufficializza-lacquisto-di-andre_79afe1ea-f0bf-43f7-a6b1-5ad77acc9001.html",
+            "source_published_at": "2026-12-31T15:11:00Z",
+            "assessment": "Brojke se odnose na prethodni klub, nisu uporedive sa Serijom A."
           }
         ]
       }
@@ -9461,7 +9517,7 @@
       },
       "player_context": {
         "version": 1,
-        "checked_at": "2026-12-31T05:59:58.763Z",
+        "checked_at": "2026-12-31T16:00:43.877Z",
         "players": [
           {
             "player": "Rolando Mandragora",
@@ -9512,6 +9568,36 @@
             "source_url": "https://www.veneziafc.it/news/serie-a-2026-27-le-decisioni-del-giudice-sportivo-x9767",
             "source_published_at": "2026-12-23",
             "assessment": "Potvrđen izostanak za Torino; kraći izbor opcija u odbrani Venecije, zamena još nije potvrđena."
+          },
+          {
+            "player": "John Yeboah",
+            "team": "Venezia FC",
+            "role": "Napadač",
+            "availability": "Oporavio se od gripa prema ANSA; start nije potvrđen",
+            "metrics": [],
+            "source_url": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/31/calcio-venezia-a-torino-senza-juan-jesus-torna-yeboah-in-attacco_cc7d13ce-94da-40a9-bdb4-c4ca285ec5b2.html",
+            "source_published_at": "2026-12-31T14:50:00Z",
+            "assessment": "Moguća dodatna napadačka opcija."
+          },
+          {
+            "player": "Kike Pérez",
+            "team": "Venezia FC",
+            "role": "Vezni igrač",
+            "availability": "Oporavio se od gripa prema ANSA; start nije potvrđen",
+            "metrics": [],
+            "source_url": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/31/calcio-venezia-a-torino-senza-juan-jesus-torna-yeboah-in-attacco_cc7d13ce-94da-40a9-bdb4-c4ca285ec5b2.html",
+            "source_published_at": "2026-12-31T14:50:00Z",
+            "assessment": "Proširuje izbor u sredini."
+          },
+          {
+            "player": "Simon Sohm",
+            "team": "Venezia FC",
+            "role": "Vezni igrač",
+            "availability": "Nastup još neizvestan posle mišićnog problema",
+            "metrics": [],
+            "source_url": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/31/calcio-venezia-a-torino-senza-juan-jesus-torna-yeboah-in-attacco_cc7d13ce-94da-40a9-bdb4-c4ca285ec5b2.html",
+            "source_published_at": "2026-12-31T14:50:00Z",
+            "assessment": "Čeka se konačna postava."
           }
         ]
       }

@@ -6164,16 +6164,16 @@
         "generated_at": "2026-12-31T00:00:05.694015+00:00"
       },
       "pre_match_review": {
-        "checked_at": "2026-12-31T00:00:05.694015+00:00",
+        "checked_at": "2026-12-31T00:01:47.123Z",
         "facts": [
           {
-            "summary": "Pochettino je 30.12. potvrdio da će Mason Mount biti van ekipe nekoliko nedelja zbog povrede; prema klubu očekuje se da propusti gostovanje Brajtonu.",
-            "url": "https://www.manutd.com/en/news/pochettino-provides-mount-update-dec-2026?t=y",
+            "summary": "Santos je prema izveštaju Mattu Lawu dobio peti žuti karton protiv Sanderlenda 30.12. Zvanična lista lige pre meča navodi četiri; po pravilu pet kartona u prvih 19 kola znači zabranu narednog ligaškog nastupa.",
+            "url": "https://www.sportsmole.co.uk/football/man-utd/relegation-battle/news/not-all-good-news-man-utd-suffer-huge-blow-as-important-midfielder-is-ruled-out-of-brighton-contest_612129.html",
             "published_at": "2026-12-30"
           },
           {
-            "summary": "Sports Mole i izveštač sa utakmice navode da je Andrey Santos dobio peti žuti karton 30.12. i da bi zbog suspenzije propustio Brajton; zvanična potvrda liste suspenzija još nije pronađena.",
-            "url": "https://www.thescottishsun.co.uk/sport/17263019/man-utd-ratings-rashford-sunderland/",
+            "summary": "Pochettino je 30.12. potvrdio da će Mason Mount biti van ekipe nekoliko nedelja zbog povrede; prema klubu očekuje se da propusti gostovanje Brajtonu.",
+            "url": "https://www.manutd.com/en/news/pochettino-provides-mount-update-dec-2026?t=y",
             "published_at": "2026-12-30"
           },
           {
@@ -6187,7 +6187,7 @@
             "published_at": "2026-12-29T21:50:00Z"
           }
         ],
-        "assessment": "Brajton je 29.12. remizirao 1:1 sa Totenhemom uz Boscaglijevu povredu, a Junajted 30.12. savladao Sanderlend 2:0. Pochettino je potvrdio višenedeljni izostanak Mounta; izveštaji navode i Santosovu suspenziju, za koju treba proveriti zvaničnu listu. Hürzeler je ukazao na pad energije u drugom poluvremenu. Statistički presek je osvežen kroz 30.12; konačne postave i uporedive napredne statistike još nisu potvrđene. Bez nevalidirane brojčane korekcije. Novi obračun obuhvata svih sedam potvrđenih mečeva 30.12. Očekivani golovi 2,26 : 0,85. Poslednjih pet ligaških mečeva: domaćin daje 2,20 i prima 0,40; gost daje 2,00 i prima 1,20."
+        "assessment": "Brajton je 29.12. remizirao 1:1 sa Totenhemom uz Boscaglijevu povredu, a Junajted 30.12. savladao Sanderlend 2:0. Pochettino je potvrdio višenedeljni izostanak Mounta; izveštaji potvrđuju peti Santosov žuti karton i suspenziju prema pravilima lige. Hürzeler je ukazao na pad energije u drugom poluvremenu. Statistički presek je osvežen kroz 30.12; konačne postave i uporedive napredne statistike još nisu potvrđene. Bez nevalidirane brojčane korekcije. Novi obračun obuhvata svih sedam potvrđenih mečeva 30.12. Očekivani golovi 2,26 : 0,85. Poslednjih pet ligaških mečeva: domaćin daje 2,20 i prima 0,40; gost daje 2,00 i prima 1,20. Santosova suspenzija podržana je izveštajem sa utakmice i pravilima lige; manje opcija u veznom redu Junajteda uz Mountovu povredu."
       },
       "player_context": {
         "version": 1,
@@ -6201,9 +6201,19 @@
             "source_url": "https://www.manutd.com/en/news/pochettino-provides-mount-update-dec-2026?t=y",
             "source_published_at": "2026-12-30",
             "assessment": "Očekuje se da propusti Brajton; manje opcija u veznom redu, bez kalibrisanog brojčanog uticaja."
+          },
+          {
+            "player": "Andrey Santos",
+            "team": "Man United",
+            "role": "Vezni igrač",
+            "availability": "Peti žuti karton; propušta Brajton prema pravilu lige.",
+            "metrics": [],
+            "source_url": "https://www.sportsmole.co.uk/football/man-utd/relegation-battle/news/not-all-good-news-man-utd-suffer-huge-blow-as-important-midfielder-is-ruled-out-of-brighton-contest_612129.html",
+            "source_published_at": "2026-12-30",
+            "assessment": "Kadrovski kontekst; brojčani uticaj nije kalibrisan."
           }
         ],
-        "checked_at": "2026-12-30T23:01:12.420Z"
+        "checked_at": "2026-12-31T00:01:47.123Z"
       }
     },
     "si-a6af212f42fa44af": {
@@ -9413,8 +9423,13 @@
         "generated_at": "2026-12-31T00:00:05.694015+00:00"
       },
       "pre_match_review": {
-        "checked_at": "2026-12-31T00:00:05.694015+00:00",
+        "checked_at": "2026-12-31T00:01:47.123Z",
         "facts": [
+          {
+            "summary": "Liverpul je zvanično potvrdio Kerkezovu jednokratnu suspenziju za Aston Vilu 30.12. Pošto je meč završen, ponovo ima pravo nastupa protiv Koventrija.",
+            "url": "https://www.liverpoolfc.com/news/milos-kerkez-suspended-for-aston-villa-v-liverpool",
+            "published_at": "2026-12-26"
+          },
           {
             "summary": "Liverpul je 30.12. preokrenuo 0:2 u 5:2 protiv Vile, nakon Mingsovog isključenja. Chiesa i Koumas pogodili sa klupe.",
             "url": "https://www.liverpoolfc.com/news/aston-villa-2-5-liverpool-premier-league-match-report",
@@ -9426,11 +9441,11 @@
             "published_at": "2026-12-30"
           }
         ],
-        "assessment": "Novi obračun obuhvata svih sedam potvrđenih mečeva 30.12. Očekivani golovi 2,31 : 0,83. Poslednjih pet ligaških mečeva: domaćin daje 1,60 i prima 1,40; gost daje 0,80 i prima 3,20. Sastavi i uporedivi napredni pokazatelji za novi meč još nisu potvrđeni; kadrovski kontekst je odvojen, bez proizvoljne brojčane korekcije."
+        "assessment": "Novi obračun obuhvata svih sedam potvrđenih mečeva 30.12. Očekivani golovi 2,31 : 0,83. Poslednjih pet ligaških mečeva: domaćin daje 1,60 i prima 1,40; gost daje 0,80 i prima 3,20. Sastavi i uporedivi napredni pokazatelji za novi meč još nisu potvrđeni; kadrovski kontekst je odvojen, bez proizvoljne brojčane korekcije. Kerkez ponovo ima pravo nastupa posle kazne; start nije potvrđen."
       },
       "player_context": {
         "version": 1,
-        "checked_at": "2026-12-30T22:30:44.702Z",
+        "checked_at": "2026-12-31T00:01:47.123Z",
         "players": [
           {
             "player": "Frank Onyeka",
@@ -9441,6 +9456,16 @@
             "source_url": "https://www.brentfordfc.com/en/news/match-reports-coventry-city-1-brentford-3-premier-league-30-12-2026",
             "source_published_at": "2026-12-30",
             "assessment": "Drugi žuti i isključenje; očekivana suspenzija, lista još nije proverena."
+          },
+          {
+            "player": "Miloš Kerkez",
+            "team": "Liverpool",
+            "role": "Levi bek",
+            "availability": "Odslužena kazna; start nije potvrđen.",
+            "metrics": [],
+            "source_url": "https://www.liverpoolfc.com/news/milos-kerkez-suspended-for-aston-villa-v-liverpool",
+            "source_published_at": "2026-12-26",
+            "assessment": "Kadrovski kontekst; brojčani uticaj nije kalibrisan."
           }
         ]
       }
@@ -9741,8 +9766,18 @@
         "generated_at": "2026-12-31T00:00:05.694015+00:00"
       },
       "pre_match_review": {
-        "checked_at": "2026-12-31T00:00:05.694015+00:00",
+        "checked_at": "2026-12-31T00:01:47.123Z",
         "facts": [
+          {
+            "summary": "Liga je za 18. kolo navela Truffertovu suspenziju; Bornmut je odigrao meč protiv Palasa 30.12. i sada ponovo ima pravo nastupa.",
+            "url": "https://www.premierleague.com/en/news/4425344/which-players-are-suspended-or-close-to-a-ban-in-fantasy",
+            "published_at": "2026-12-30"
+          },
+          {
+            "summary": "Aston Vila je potvrdila da Gomes protiv Liverpula odslužuje poslednju od dve utakmice kazne. Protiv Bornmuta ponovo ima pravo nastupa.",
+            "url": "https://www.avfc.co.uk/news/2026/december/30/prematch-closing-the-year-against-the-reds-at-villa-park/",
+            "published_at": "2026-12-30"
+          },
           {
             "summary": "Bornmut je pobedio Palas 2:0 golovima Brooksa i Kluiverta; protivnik je propustio prilike.",
             "url": "https://www.cpfc.co.uk/news/match-reports/report-palace-v-bournemouth/",
@@ -9754,11 +9789,11 @@
             "published_at": "2026-12-30"
           }
         ],
-        "assessment": "Novi obračun obuhvata svih sedam potvrđenih mečeva 30.12. Očekivani golovi 1,45 : 1,45. Poslednjih pet ligaških mečeva: domaćin daje 0,80 i prima 1,60; gost daje 3,00 i prima 1,60. Sastavi i uporedivi napredni pokazatelji za novi meč još nisu potvrđeni; kadrovski kontekst je odvojen, bez proizvoljne brojčane korekcije."
+        "assessment": "Novi obračun obuhvata svih sedam potvrđenih mečeva 30.12. Očekivani golovi 1,45 : 1,45. Poslednjih pet ligaških mečeva: domaćin daje 0,80 i prima 1,60; gost daje 3,00 i prima 1,60. Sastavi i uporedivi napredni pokazatelji za novi meč još nisu potvrđeni; kadrovski kontekst je odvojen, bez proizvoljne brojčane korekcije. Gomes i Truffert imaju pravo nastupa nakon završenih kazni; Mings je isključen i čeka se zvanična lista nove suspenzije. Početne postave nisu potvrđene."
       },
       "player_context": {
         "version": 1,
-        "checked_at": "2026-12-30T22:30:44.702Z",
+        "checked_at": "2026-12-31T00:01:47.123Z",
         "players": [
           {
             "player": "Tyrone Mings",
@@ -9769,6 +9804,26 @@
             "source_url": "https://www.avfc.co.uk/news/2026/december/30/report-aston-villa-liverpool-premier-league/",
             "source_published_at": "2026-12-30",
             "assessment": "Direktan crveni karton; rizik suspenzije za naredni meč."
+          },
+          {
+            "player": "João Gomes",
+            "team": "Aston Villa",
+            "role": "Vezni igrač",
+            "availability": "Odslužena dva meča kazne; start nije potvrđen.",
+            "metrics": [],
+            "source_url": "https://www.avfc.co.uk/news/2026/december/30/prematch-closing-the-year-against-the-reds-at-villa-park/",
+            "source_published_at": "2026-12-30",
+            "assessment": "Kadrovski kontekst; brojčani uticaj nije kalibrisan."
+          },
+          {
+            "player": "Adrien Truffert",
+            "team": "Bournemouth",
+            "role": "Levi bek",
+            "availability": "Odslužena kazna; start nije potvrđen.",
+            "metrics": [],
+            "source_url": "https://www.premierleague.com/en/news/4425344/which-players-are-suspended-or-close-to-a-ban-in-fantasy",
+            "source_published_at": "2026-12-30",
+            "assessment": "Kadrovski kontekst; brojčani uticaj nije kalibrisan."
           }
         ]
       }

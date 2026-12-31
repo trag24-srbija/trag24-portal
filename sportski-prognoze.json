@@ -7468,7 +7468,7 @@
         "generated_at": "2026-12-30T14:34:31.907866+00:00"
       },
       "pre_match_review": {
-        "checked_at": "2026-12-31T00:30:50.301Z",
+        "checked_at": "2026-12-31T05:30:35.662Z",
         "facts": [
           {
             "summary": "Trener Đenove je 30.12. na konferenciji pred Kaljari rekao da će Messias odsustvovati nekoliko nedelja i da će Østigård biti među pozvanim igračima, ali da još ne zna koliko minuta može da odigra.",
@@ -7489,9 +7489,30 @@
             "summary": "Liga 30.12. navodi da je Kaljari osvojio samo bod i postigao jedan gol u poslednjih pet ligaških mečeva.",
             "url": "https://www.legaseriea.it/serie-a/news/cagliari-genoa-inaugura-il-2027-della-serie-a-enilive",
             "published_at": "2026-12-30"
+          },
+          {
+            "summary": "Napoli je 30.12. potvrdio pozajmicu Lorenza Lucce Đenovi; ANSA navodi da bi mogao biti na raspolaganju već protiv Kaljarija, ali zvanična postava nije objavljena.",
+            "url": "https://sscnapoli.it/en/news/lorenzo-lucca-al-genoa",
+            "published_at": "2026-12-30"
           }
         ],
-        "assessment": "Zvanični ligaški podaci do 2026-12-20; model očekuje 1,38 prema 1,07 golova. Izostanak Messiasa sužava opcije Đenove, a Østigård se vraća u konkurenciju bez garancije minutaže. Konačni sastavi nisu potvrđeni. Nema kalibrisanog brojčanog uticaja ovih kadrovskih promena. Slaba realizacija Kaljarija u poslednjih pet kola je važan protivargument prednosti domaćina."
+        "assessment": "Zvanični ligaški podaci do 2026-12-20; model očekuje 1,38 prema 1,07 golova. Izostanak Messiasa sužava opcije Đenove, a Østigård se vraća u konkurenciju bez garancije minutaže. Konačni sastavi nisu potvrđeni. Nema kalibrisanog brojčanog uticaja ovih kadrovskih promena. Slaba realizacija Kaljarija u poslednjih pet kola je važan protivargument prednosti domaćina. Dolazak Lucce proširuje izbor u napadu Đenove. Nastup i minutaža nisu potvrđeni; numerički uticaj nije kalibrisan."
+      },
+      "player_context": {
+        "version": 1,
+        "checked_at": "2026-12-31T05:30:35.662Z",
+        "players": [
+          {
+            "player": "Lorenzo Lucca",
+            "team": "Genoa",
+            "role": "Napadač",
+            "availability": "Potpisana pozajmica; potencijalno na raspolaganju prema ANSA, sastav nepotvrđen",
+            "metrics": [],
+            "source_url": "https://sscnapoli.it/en/news/lorenzo-lucca-al-genoa",
+            "source_published_at": "2026-12-30",
+            "assessment": "Dolazak Lucce proširuje izbor u napadu Đenove. Nastup i minutaža nisu potvrđeni; numerički uticaj nije kalibrisan."
+          }
+        ]
       }
     },
     "si-460312577767661a": {
@@ -8159,7 +8180,7 @@
         "generated_at": "2026-12-30T17:01:34.679747+00:00"
       },
       "pre_match_review": {
-        "checked_at": "2026-12-30T17:02:20.795Z",
+        "checked_at": "2026-12-31T05:30:35.662Z",
         "facts": [
           {
             "summary": "Napoli je 30.12. potvrdio Di Lorenzov povratak grupnom treningu; Buongiorno nastavlja oporavak i planira rad sa ekipom sledeće nedelje. Konačna postava nije potvrđena.",
@@ -8170,9 +8191,30 @@
             "summary": "Novinar Edoardo Mammoli je 30.12. u 16:42 izvestio da Britschgi ponovo trenira sa ekipom Parme, a Diego Carlos i Almqvist i dalje odvojeno.",
             "url": "https://www.parmalive.com/ultim-ora/ultime-collecchio-britschgi-torna-allenarsi-gruppo-infortunati-parma-calcio-258370",
             "published_at": "2026-12-30T15:42:00Z"
+          },
+          {
+            "summary": "Napoli je 30.12. potvrdio odlazak Lorenza Lucce na pozajmicu u Đenovu.",
+            "url": "https://sscnapoli.it/en/news/lorenzo-lucca-al-genoa",
+            "published_at": "2026-12-30"
           }
         ],
-        "assessment": "Parma u poslednjih pet ligaških utakmica u proseku daje 0,6 i prima 2,6 golova, Napoli daje i prima po 0,8. Model sa podacima do 20.12. očekuje 1,05 prema 1,58 golova; gost ima statističku prednost, ali nedovoljno pouzdanu za sigurnost. Povratak Di Lorenza i Britschgija proširuje mogućnosti u odbrani, ne potvrđuje start; Buongiorno i drugi povređeni još su neizvesni ili van punog treninga. Bez arbitrarne brojčane korekcije."
+        "assessment": "Parma u poslednjih pet ligaških utakmica u proseku daje 0,6 i prima 2,6 golova, Napoli daje i prima po 0,8. Model sa podacima do 20.12. očekuje 1,05 prema 1,58 golova; gost ima statističku prednost, ali nedovoljno pouzdanu za sigurnost. Povratak Di Lorenza i Britschgija proširuje mogućnosti u odbrani, ne potvrđuje start; Buongiorno i drugi povređeni još su neizvesni ili van punog treninga. Bez arbitrarne brojčane korekcije. Napoli ima jednu opciju manje u napadu; nema osnova za proizvoljnu brojčanu korekciju."
+      },
+      "player_context": {
+        "version": 1,
+        "checked_at": "2026-12-31T05:30:35.662Z",
+        "players": [
+          {
+            "player": "Lorenzo Lucca",
+            "team": "Napoli",
+            "role": "Napadač",
+            "availability": "Odlazak na pozajmicu u Đenovu potvrđen",
+            "metrics": [],
+            "source_url": "https://sscnapoli.it/en/news/lorenzo-lucca-al-genoa",
+            "source_published_at": "2026-12-30",
+            "assessment": "Napoli ima jednu opciju manje u napadu; nema osnova za proizvoljnu brojčanu korekciju."
+          }
+        ]
       }
     },
     "si-5c6620b52f62f708": {

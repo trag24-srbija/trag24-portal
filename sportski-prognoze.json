@@ -6164,7 +6164,7 @@
         "generated_at": "2026-12-31T00:00:05.694015+00:00"
       },
       "pre_match_review": {
-        "checked_at": "2026-12-31T00:01:47.123Z",
+        "checked_at": "2026-12-31T00:31:57.034Z",
         "facts": [
           {
             "summary": "Santos je prema izveštaju Mattu Lawu dobio peti žuti karton protiv Sanderlenda 30.12. Zvanična lista lige pre meča navodi četiri; po pravilu pet kartona u prvih 19 kola znači zabranu narednog ligaškog nastupa.",
@@ -6185,9 +6185,14 @@
             "summary": "Hürzeler je posle remija s Totenhemom 29.12. ukazao na pad intenziteta i energije u drugom poluvremenu, greške u posedu i mogući uticaj gustog rasporeda. Najavio je analizu pred Junajted.",
             "url": "https://www.brightonandhovealbion.com/media-article/hurzeler-we-showed-character-to-earn-a-point",
             "published_at": "2026-12-29T21:50:00Z"
+          },
+          {
+            "summary": "Pochettino je 30.12. ocenio da se vraća samopouzdanje Junajteda; Rashford je pogodio u dva uzastopna ligaška susreta, oba završena pobedom 2:0.",
+            "url": "https://www.reuters.com/sports/soccer/confidence-returns-manchester-united-end-year-high-2026-12-30/",
+            "published_at": "2026-12-30"
           }
         ],
-        "assessment": "Brajton je 29.12. remizirao 1:1 sa Totenhemom uz Boscaglijevu povredu, a Junajted 30.12. savladao Sanderlend 2:0. Pochettino je potvrdio višenedeljni izostanak Mounta; izveštaji potvrđuju peti Santosov žuti karton i suspenziju prema pravilima lige. Hürzeler je ukazao na pad energije u drugom poluvremenu. Statistički presek je osvežen kroz 30.12; konačne postave i uporedive napredne statistike još nisu potvrđene. Bez nevalidirane brojčane korekcije. Novi obračun obuhvata svih sedam potvrđenih mečeva 30.12. Očekivani golovi 2,26 : 0,85. Poslednjih pet ligaških mečeva: domaćin daje 2,20 i prima 0,40; gost daje 2,00 i prima 1,20. Santosova suspenzija podržana je izveštajem sa utakmice i pravilima lige; manje opcija u veznom redu Junajteda uz Mountovu povredu."
+        "assessment": "Brajton je 29.12. remizirao 1:1 sa Totenhemom uz Boscaglijevu povredu, a Junajted 30.12. savladao Sanderlend 2:0. Pochettino je potvrdio višenedeljni izostanak Mounta; izveštaji potvrđuju peti Santosov žuti karton i suspenziju prema pravilima lige. Hürzeler je ukazao na pad energije u drugom poluvremenu. Statistički presek je osvežen kroz 30.12; konačne postave i uporedive napredne statistike još nisu potvrđene. Bez nevalidirane brojčane korekcije. Novi obračun obuhvata svih sedam potvrđenih mečeva 30.12. Očekivani golovi 2,26 : 0,85. Poslednjih pet ligaških mečeva: domaćin daje 2,20 i prima 0,40; gost daje 2,00 i prima 1,20. Santosova suspenzija podržana je izveštajem sa utakmice i pravilima lige; manje opcija u veznom redu Junajteda uz Mountovu povredu. Dve uzastopne pobede Junajteda 2:0 i Rashfordova realizacija su protivargument velikoj prednosti Brajtona; sastavi nisu potvrđeni."
       },
       "player_context": {
         "version": 1,
@@ -6211,9 +6216,25 @@
             "source_url": "https://www.sportsmole.co.uk/football/man-utd/relegation-battle/news/not-all-good-news-man-utd-suffer-huge-blow-as-important-midfielder-is-ruled-out-of-brighton-contest_612129.html",
             "source_published_at": "2026-12-30",
             "assessment": "Kadrovski kontekst; brojčani uticaj nije kalibrisan."
+          },
+          {
+            "player": "Marcus Rashford",
+            "team": "Man United",
+            "role": "napad",
+            "availability": "igrao 30.12, start za Brajton nije potvrđen",
+            "metrics": [
+              {
+                "label": "Golovi u poslednja dva ligaška meča",
+                "value": 2,
+                "denominator": 2
+              }
+            ],
+            "source_url": "https://www.reuters.com/sports/soccer/confidence-returns-manchester-united-end-year-high-2026-12-30/",
+            "source_published_at": "2026-12-30",
+            "assessment": "Pogodio na oba poslednja ligaška susreta, uzorak je mali; nije potvrđena minutaža za sledeći meč."
           }
         ],
-        "checked_at": "2026-12-31T00:01:47.123Z"
+        "checked_at": "2026-12-31T00:31:57.034Z"
       }
     },
     "si-a6af212f42fa44af": {
@@ -9293,7 +9314,7 @@
         "generated_at": "2026-12-31T00:00:05.694015+00:00"
       },
       "pre_match_review": {
-        "checked_at": "2026-12-31T00:00:05.694015+00:00",
+        "checked_at": "2026-12-31T00:31:57.034Z",
         "facts": [
           {
             "summary": "Arsenal je 30.12. savladao Fulam 2:1 posle preokreta; Hincapié i Tzolis strelci.",
@@ -9304,9 +9325,14 @@
             "summary": "Ipsvič je 30.12. primio četiri gola protiv Čelsija; Chelsea je postizao iz prekida, domaćin nije dao gol.",
             "url": "https://www.chelseafc.com/en/news/article/match-report-ipswich-town-0-4-chelsea",
             "published_at": "2026-12-30"
+          },
+          {
+            "summary": "Arteta je posle Fulama pohvalio Rayinu brzu distribuciju za pobednički gol; Reuters navodi da Arsenal u osam uzastopnih ligaških mečeva nije sačuvao mrežu.",
+            "url": "https://www.reuters.com/sports/soccer/no-clean-sheet-again-arsenal-keeper-raya-has-hand-winner-fulham-2026-12-30/",
+            "published_at": "2026-12-30T23:28:44Z"
           }
         ],
-        "assessment": "Novi obračun obuhvata svih sedam potvrđenih mečeva 30.12. Očekivani golovi 2,63 : 0,70. Poslednjih pet ligaških mečeva: domaćin daje 2,20 i prima 1,20; gost daje 0,20 i prima 2,60. Sastavi i uporedivi napredni pokazatelji za novi meč još nisu potvrđeni; kadrovski kontekst je odvojen, bez proizvoljne brojčane korekcije."
+        "assessment": "Novi obračun obuhvata svih sedam potvrđenih mečeva 30.12. Očekivani golovi 2,63 : 0,70. Poslednjih pet ligaških mečeva: domaćin daje 2,20 i prima 1,20; gost daje 0,20 i prima 2,60. Sastavi i uporedivi napredni pokazatelji za novi meč još nisu potvrđeni; kadrovski kontekst je odvojen, bez proizvoljne brojčane korekcije. Arsenalova serija od osam ligaških utakmica sa primljenim golom je protivargument čistoj mreži, iako Ipsvič ima slab napadački učinak."
       }
     },
     "si-0b25f817da4d9954": {

@@ -5411,9 +5411,19 @@
             "assessment": "Smanjen izbor u sredini terena.",
             "source_url": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261230/1004268334/alerta-lamine-fermin-espanyol.html",
             "source_published_at": "2026-12-30"
+          },
+          {
+            "player": "Kike García",
+            "team": "Espanyol",
+            "role": "Napadač",
+            "availability": "Trenira sa ekipom posle operacije; još nema potvrđenu medicinsku dozvolu za meč.",
+            "metrics": [],
+            "source_url": "https://www.futbolfantasy.com/laliga/noticias/158908-el-espanyol-se-ejercita-ante-su-aficion-sin-exposito-moscardo-ni-calatrava",
+            "source_published_at": "2026-12-31T10:00:00Z",
+            "assessment": "Mogući dodatni izbor u napadu, ali nije potvrđen povratak u sastav."
           }
         ],
-        "checked_at": "2026-12-31T10:30:15.985Z"
+        "checked_at": "2026-12-31T13:31:34.089Z"
       }
     },
     "si-2ab91bb41c14b14d": {
@@ -8997,7 +9007,7 @@
         "generated_at": "2026-12-30T18:34:53.543470+00:00"
       },
       "pre_match_review": {
-        "checked_at": "2026-12-31T11:00:35.563Z",
+        "checked_at": "2026-12-31T13:31:34.089Z",
         "facts": [
           {
             "summary": "Real Madrid je 30.12. potvrdio da Asencio i Huijsen nastavljaju oporavak dok se ekipa vratila treningu.",
@@ -9023,13 +9033,18 @@
             "summary": "AS sa otvorenog treninga 31.12. navodi da Trent (preopterećenje desne noge) i Endrick (udarac u levo stopalo) nisu trenirali; sastav još nije potvrđen.",
             "url": "https://as.com/futbol/primera/homenaje-navideno-con-runrun-f202612-n/",
             "published_at": "2026-12-31T10:48:06Z"
+          },
+          {
+            "summary": "El País je 31.12. u 14:21 preneo klupsko saopštenje o uganuću desnog skočnog zgloba Kurtoe; prema izveštaju, oporavak je procenjen na tri do četiri nedelje. Očekuje se izostanak protiv Hetafea.",
+            "url": "https://elpais.com/deportes/futbol/2026-12-31/thibaut-courtois-al-menos-tres-semanas-de-baja.html",
+            "published_at": "2026-12-31T13:21:00Z"
           }
         ],
-        "assessment": "Proračun na osnovu ligaških rezultata do 21.12. očekuje 2,66 prema 0,58 gola. Real je u poslednjih pet davao 2,8 i primao 0,6, Hetafe davao 0,2 i primao 1,6. Kadrovske promene u odbrani i mogući povratak napadača su važan dodatni kontekst; oba konačna sastava i napredni podaci nisu potvrđeni. Brojčani uticaj izostanaka nije kalibrisan. Kurtoa je napustio trening 31.12, a još dvojica igrača nisu učestvovala; moguća promena prvog golmana i dodatna ograničenja u odbrani su važni rizici, bez potvrđene dijagnoze ili numeričkog efekta."
+        "assessment": "Proračun na osnovu ligaških rezultata do 21.12. očekuje 2,66 prema 0,58 gola. Real je u poslednjih pet davao 2,8 i primao 0,6, Hetafe davao 0,2 i primao 1,6. Kadrovske promene u odbrani i mogući povratak napadača su važan dodatni kontekst; oba konačna sastava i napredni podaci nisu potvrđeni. Brojčani uticaj izostanaka nije kalibrisan. Kurtoa je napustio trening 31.12, a još dvojica igrača nisu učestvovala; moguća promena prvog golmana i dodatna ograničenja u odbrani su važni rizici, bez potvrđene dijagnoze ili numeričkog efekta. Noviji medicinski izveštaj ukazuje na očekivani izostanak prvog golmana; uticaj na numeričku prognozu nije kalibrisan."
       },
       "player_context": {
         "version": 1,
-        "checked_at": "2026-12-31T11:00:35.563Z",
+        "checked_at": "2026-12-31T13:31:34.089Z",
         "players": [
           {
             "player": "Raúl Asencio",
@@ -9100,6 +9115,16 @@
             "source_url": "https://as.com/futbol/primera/homenaje-navideno-con-runrun-f202612-n/",
             "source_published_at": "2026-12-31T10:48:06Z",
             "assessment": "Dostupnost za utakmicu još nije potvrđena."
+          },
+          {
+            "player": "Thibaut Courtois",
+            "team": "Real Madrid",
+            "role": "Golman",
+            "availability": "Potvrđeno uganuće; prema El Paísu očekuje se izostanak protiv Hetafea.",
+            "metrics": [],
+            "source_url": "https://elpais.com/deportes/futbol/2026-12-31/thibaut-courtois-al-menos-tres-semanas-de-baja.html",
+            "source_published_at": "2026-12-31T13:21:00Z",
+            "assessment": "Promena prvog golmana je relevantan rizik; konačan sastav i numerički uticaj nisu potvrđeni."
           }
         ]
       }
@@ -11344,7 +11369,7 @@
   "fixture_schedule": {
     "version": 1,
     "source": "Football data provided by the Football-Data.org API",
-    "generated_at": "2026-12-31T11:31:07.991526+00:00",
+    "generated_at": "2026-12-31T13:31:00.153920+00:00",
     "fixtures": [
       {
         "id": 560724,

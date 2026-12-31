@@ -905,7 +905,7 @@
       "kickoff": "2027-01-03T14:00:00+00:00",
       "title": "Le Man – Lion: Bidstrup ponovo trenira, više izostanaka u obe ekipe",
       "published_at": "2026-12-30T19:59:54.883Z",
-      "updated_at": "2026-12-30T19:59:54.883Z",
+      "updated_at": "2026-12-31T20:59:30.379Z",
       "statements": [],
       "information": [
         {
@@ -934,21 +934,31 @@
           "source_url": "https://www.olympique-et-lyonnais.com/ol-encore-de-la-jeunesse-a-lentrainement-mardi%2C418047.html",
           "source_published_at": "2026-12-30T08:25:00+00:00",
           "evidence_id": "editorial-559586-bidstrup-20261230"
+        },
+        {
+          "kind": "lineup_expected",
+          "label": "Ažurirana procena kadra",
+          "subject": "Bourabaa, Mata i Gomes Rodriguez",
+          "summary": "U novoj redakcijskoj proceni lige Bourabaa je neizvestan, dok su Mata i Gomes Rodriguez navedeni među odsutnima kod Liona. Konačna postava nije potvrđena.",
+          "source_url": "https://ligue1.com/fr/articles/l1_article_5704-les-compositions-probables-l1-2026-2027",
+          "source_published_at": "2026-12-31T14:00:00Z",
+          "evidence_id": "editorial-si-48d163156b5d9c88-ligue1-status-20261231"
         }
       ],
       "analysis": null,
       "sources": {
         "https://www.football-data.org/": "Football data provided by the Football-Data.org API",
         "https://ligue1.com/en/articles/l1_article_5732-mpp-les-infos-de-la-journee-l1": "Ligue 1",
-        "https://www.olympique-et-lyonnais.com/ol-encore-de-la-jeunesse-a-lentrainement-mardi%2C418047.html": "Olympique-et-Lyonnais"
+        "https://www.olympique-et-lyonnais.com/ol-encore-de-la-jeunesse-a-lentrainement-mardi%2C418047.html": "Olympique-et-Lyonnais",
+        "https://ligue1.com/fr/articles/l1_article_5704-les-compositions-probables-l1-2026-2027": "Ligue 1 – redakcijska procena"
       },
       "region": "Svet",
       "social_description": "Zvanična ligaška najava od 27.12. navodi više izostanaka kod obe ekipe i povratke Duranvillea i Bidstrupa kod Liona. Lokalni izveštač je 30.12. potvrdio da je Bidstrup prethodnog dana trenirao sa ekipom. Početne postave nisu potvrđene.",
       "latest_update": {
-        "title": "Le Man – Lion: Bidstrup ponovo trenira, više izostanaka u obe ekipe",
-        "summary": "Zvanična ligaška najava od 27.12. navodi više izostanaka kod obe ekipe i povratke Duranvillea i Bidstrupa kod Liona. Lokalni izveštač je 30.12. potvrdio da je Bidstrup prethodnog dana trenirao sa ekipom. Početne postave nisu potvrđene.",
-        "source_url": "https://www.olympique-et-lyonnais.com/ol-encore-de-la-jeunesse-a-lentrainement-mardi%2C418047.html",
-        "source_published_at": "2026-12-30T08:25:00+00:00"
+        "title": "Le Mans – Olympique Lyon: novosti u proceni kadra",
+        "summary": "U novoj redakcijskoj proceni lige Bourabaa je neizvestan, dok su Mata i Gomes Rodriguez navedeni među odsutnima kod Liona. Konačna postava nije potvrđena.",
+        "source_url": "https://ligue1.com/fr/articles/l1_article_5704-les-compositions-probables-l1-2026-2027",
+        "source_published_at": "2026-12-31T14:00:00Z"
       }
     },
     {
@@ -1056,7 +1066,7 @@
       "kickoff": "2027-01-03T16:15:00+00:00",
       "title": "Pariz FC – Avr: čvrsta odbrana domaćina i značaj početka utakmice",
       "published_at": "2026-12-30T19:01:45.055Z",
-      "updated_at": "2026-12-30T19:01:45.055Z",
+      "updated_at": "2026-12-31T20:59:30.379Z",
       "statements": [],
       "information": [
         {
@@ -1076,20 +1086,30 @@
           "source_url": "https://parisfc.fr/equipe-pro/paris-fc-le-havre-j15-les-5-stats-a-connaitre-avant-le-match/",
           "source_published_date": "2026-12-30",
           "evidence_id": "editorial-559591-passing-20261230"
+        },
+        {
+          "kind": "lineup_expected",
+          "label": "Ažurirana procena kadra",
+          "subject": "Kadrovska procena oba kluba",
+          "summary": "Redakcija lige očekuje povratak Pagisa kod Pariza i R. Fofane kod Avra; Chergui, Touba, Pembélé i Zagadou navedeni su kao odsutni. To nije zvanični sastav klubova.",
+          "source_url": "https://ligue1.com/fr/articles/l1_article_5704-les-compositions-probables-l1-2026-2027",
+          "source_published_at": "2026-12-31T14:00:00Z",
+          "evidence_id": "editorial-si-43d9a7aa095fd161-ligue1-status-20261231"
         }
       ],
       "analysis": null,
       "sources": {
         "https://www.football-data.org/": "Football data provided by the Football-Data.org API",
-        "https://parisfc.fr/equipe-pro/paris-fc-le-havre-j15-les-5-stats-a-connaitre-avant-le-match/": "Paris FC"
+        "https://parisfc.fr/equipe-pro/paris-fc-le-havre-j15-les-5-stats-a-connaitre-avant-le-match/": "Paris FC",
+        "https://ligue1.com/fr/articles/l1_article_5704-les-compositions-probables-l1-2026-2027": "Ligue 1 – redakcijska procena"
       },
       "region": "Svet",
       "social_description": "Pariz FC je u predmeč statističkoj najavi 30.12. naveo 41 protivnički šut u okvir gola i pet primljenih golova pre poluvremena ove ligaške sezone, dok je Avr primio pet golova u prvih 15 minuta. To su dosadašnji pokazatelji, ne garantovani ishod.",
       "latest_update": {
-        "title": "Pariz FC – Avr: čvrsta odbrana domaćina i značaj početka utakmice",
-        "summary": "Pariz FC je u predmeč statističkoj najavi 30.12. naveo 41 protivnički šut u okvir gola i pet primljenih golova pre poluvremena ove ligaške sezone, dok je Avr primio pet golova u prvih 15 minuta. To su dosadašnji pokazatelji, ne garantovani ishod.",
-        "source_url": "https://parisfc.fr/equipe-pro/paris-fc-le-havre-j15-les-5-stats-a-connaitre-avant-le-match/",
-        "source_published_at": "2026-12-30"
+        "title": "Paris FC – Le Havre: novosti u proceni kadra",
+        "summary": "Redakcija lige očekuje povratak Pagisa kod Pariza i R. Fofane kod Avra; Chergui, Touba, Pembélé i Zagadou navedeni su kao odsutni. To nije zvanični sastav klubova.",
+        "source_url": "https://ligue1.com/fr/articles/l1_article_5704-les-compositions-probables-l1-2026-2027",
+        "source_published_at": "2026-12-31T14:00:00Z"
       }
     },
     {
@@ -1439,7 +1459,7 @@
       "kickoff": "2027-01-03T16:15:00+00:00",
       "title": "Lil – Strazbur: promena stručnog štaba i povratak Nianzoua na trening",
       "published_at": "2026-12-30T16:31:44.528Z",
-      "updated_at": "2026-12-31T18:59:43.325Z",
+      "updated_at": "2026-12-31T20:59:30.379Z",
       "statements": [],
       "information": [
         {
@@ -1477,6 +1497,15 @@
           "source_url": "https://losc.fr/actualites/2026-12-30/les-stats-savoir-avant-losc-strasbourg",
           "source_published_at": "2026-12-30T09:22:00Z",
           "evidence_id": "editorial-559593-statistics-20261230"
+        },
+        {
+          "kind": "lineup_expected",
+          "label": "Ažurirana procena kadra",
+          "subject": "Panichelli i Baldé",
+          "summary": "Liga u proceni od 31.12. još ne očekuje Panichellija u sastavu Strazbura, dok predviđa povratak F. Baldéa; Doukouré je i dalje neizvestan. Klub još nije potvrdio sastav.",
+          "source_url": "https://ligue1.com/fr/articles/l1_article_5704-les-compositions-probables-l1-2026-2027",
+          "source_published_at": "2026-12-31T14:00:00Z",
+          "evidence_id": "editorial-si-07d2d88feba11a8f-ligue1-status-20261231"
         }
       ],
       "analysis": null,
@@ -1486,15 +1515,16 @@
         "https://lepetitlillois.com/2026/12/29/nianzou-igamane-santos-point-effectif-losc-reprise/": "Le Petit Lillois – Ulysse Hamelin",
         "https://losc.fr/actualites/2026-12-30/les-stats-savoir-avant-losc-strasbourg": "LOSC",
         "https://lepetitlillois.com/2026/12/31/etat-infirmerie-losc-strasbourg/": "Le Petit Lillois – Gabriel Gomez",
-        "https://www.alsasports.fr/football/lille-qui-sera-de-retour/90958/": "AlsaSports – Jonathan Helbling"
+        "https://www.alsasports.fr/football/lille-qui-sera-de-retour/90958/": "AlsaSports – Jonathan Helbling",
+        "https://ligue1.com/fr/articles/l1_article_5704-les-compositions-probables-l1-2026-2027": "Ligue 1 – redakcijska procena"
       },
       "region": "Svet",
       "social_description": "Lil je u najavi 30.12. naveo da je Strazbur ove sezone postigao osam ligaških golova u završnih 15 minuta, dok je Lil u istom periodu primio pet od svojih 13 golova. To je istorijski pokazatelj rizika, ne prognoza vremena gola.",
       "latest_update": {
-        "title": "Lil – Strazbur: Doukouré i Panichelli još neizvesni",
-        "summary": "Le Petit Lillois 31.12. izveštava da kapiten Doukouré nije bio na javnom treningu 30.12. i da je njegov nastup malo verovatan. Essugo je van konkurencije posle operacije kolena, dok je Panichelli trenirao odvojeno i moguć povratak u takmičenje još nije potvrđen.",
-        "source_url": "https://lepetitlillois.com/2026/12/31/etat-infirmerie-losc-strasbourg/",
-        "source_published_at": "2026-12-31T09:36:00Z"
+        "title": "Lille – Strasbourg: novosti u proceni kadra",
+        "summary": "Liga u proceni od 31.12. još ne očekuje Panichellija u sastavu Strazbura, dok predviđa povratak F. Baldéa; Doukouré je i dalje neizvestan. Klub još nije potvrdio sastav.",
+        "source_url": "https://ligue1.com/fr/articles/l1_article_5704-les-compositions-probables-l1-2026-2027",
+        "source_published_at": "2026-12-31T14:00:00Z"
       }
     },
     {
@@ -2689,6 +2719,15 @@
           "source_url": "https://ligue1.com/fr/articles/l1_article_5704-les-compositions-probables-l1-2026-2027",
           "source_published_at": "2026-12-28T06:30:00Z",
           "evidence_id": "editorial-559589-ligue1-expected-20261228"
+        },
+        {
+          "kind": "lineup_expected",
+          "label": "Ažurirana procena kadra",
+          "subject": "Nicolaisen i Allevinah",
+          "summary": "Redakcija lige sada navodi Nicolaisena kao neizvesnog, a ne odsutnog. Kod Anžea očekuje povratak Allevinaha, ali odsustvo Leforta i Biumle; čekaju se klupske potvrde.",
+          "source_url": "https://ligue1.com/fr/articles/l1_article_5704-les-compositions-probables-l1-2026-2027",
+          "source_published_at": "2026-12-31T14:00:00Z",
+          "evidence_id": "editorial-si-ea0248821d22faca-ligue1-status-20261231"
         }
       ],
       "analysis": null,
@@ -2697,13 +2736,13 @@
         "https://www.football-data.org/": "Football data provided by the Football-Data.org API",
         "https://angers-sco.fr/formose-mendy-est-noirblanc/": "Angers SCO – zvanično saopštenje",
         "https://www.fclorient.bzh/formose-mendy-prete-au-angers-sco/": "FC Lorient – zvanično saopštenje",
-        "https://ligue1.com/fr/articles/l1_article_5704-les-compositions-probables-l1-2026-2027": "Ligue 1 – redakcijska prognoza sastava",
+        "https://ligue1.com/fr/articles/l1_article_5704-les-compositions-probables-l1-2026-2027": "Ligue 1 – redakcijska procena",
         "https://www.ouest-france.fr/sport/football/angers-sco/angers-sco-maouassa-et-mendy-a-lentrainement-collectif-plusieurs-defenseurs-absents-a-quatre-jours-du-deplacement-a-toulouse-2084c070-0437-11f2-9efb-48a3d252f214": "Ouest-France – Antoine Raguin",
         "https://www.ouest-france.fr/sport/football/angers-sco/une-recrue-deja-sur-le-pont-une-autre-bientot-officialisee-un-milieu-recherche-lavis-de-stephane-gilli-sur-le-mercato-dangers-sco-29c31d52-04f6-11f2-a857-f1736a6d7287": "Ouest-France – Antoine Raguin"
       },
       "region": "Svet",
       "social_description": "U zvaničnoj najavi 15. kola navodi se da je Tuluz na poslednjih pet domaćih ligaških mečeva poražen samo od PSŽ-a. Anže, pretposlednji na tabeli, dolazi posle pobede.",
-      "updated_at": "2026-12-31T16:30:52.742Z",
+      "updated_at": "2026-12-31T20:59:30.379Z",
       "latest_update": {
         "title": "Toulouse – Angers SCO: dopuna konferencije",
         "summary": "Gilli je 31.12. pozdravio dolazak Formosea Mendyja kao pojačanja u odbrani, a Faitout Maouassa još nije potpisao ugovor. Trener je naveo da želi da se novi igrači što pre uklope u ekipu.",
@@ -2853,23 +2892,32 @@
           "source_url": "https://ligue1.com/fr/articles/l1_article_5704-les-compositions-probables-l1-2026-2027",
           "source_published_at": "2026-12-28T06:30:00Z",
           "evidence_id": "editorial-559590-ligue1-expected-20261228"
+        },
+        {
+          "kind": "lineup_expected",
+          "label": "Ažurirana procena kadra",
+          "subject": "Vanderson",
+          "summary": "Liga 1 u ažuriranoj redakcijskoj najavi 31.12. očekuje povratak Vandersona; njegova konkurencija za desni bok i start još nisu potvrđeni.",
+          "source_url": "https://ligue1.com/fr/articles/l1_article_5704-les-compositions-probables-l1-2026-2027",
+          "source_published_at": "2026-12-31T14:00:00Z",
+          "evidence_id": "editorial-si-8011646ab778fcfb-ligue1-status-20261231"
         }
       ],
       "analysis": null,
       "sources": {
         "https://ligue1.com/fr/articles/l1_article_6216-reprise-ou-et-quand-regarder-la-j15-ligue-1-2026-2027": "Ligue 1 – zvanična najava",
         "https://www.football-data.org/": "Football data provided by the Football-Data.org API",
-        "https://ligue1.com/fr/articles/l1_article_5704-les-compositions-probables-l1-2026-2027": "Ligue 1 – redakcijska prognoza sastava",
+        "https://ligue1.com/fr/articles/l1_article_5704-les-compositions-probables-l1-2026-2027": "Ligue 1 – redakcijska procena",
         "https://www.ogcnice.com/index.php/fr/article/131318/le-derby-le-mercato-les-ambitions.html": "OGC Nice – zvanična konferencija"
       },
       "region": "Svet",
       "social_description": "Zvanična ligaška najava navodi da između Monaka (5. mesto) i Nice (11. mesto) postoje samo tri boda razlike. Obe ekipe su usporile posle bolje serije; sastavi za derbi još nisu potvrđeni.",
-      "updated_at": "2026-12-31T17:01:21.958Z",
+      "updated_at": "2026-12-31T20:59:30.379Z",
       "latest_update": {
-        "title": "Monako – Nica: Pantaloni o pripremi za derbi",
-        "summary": "Pantaloni je pred derbi sa Monakom 31.12. istakao da domaćin ove sezone još nije izgubio na svom terenu. Nica je analizirala način igre Monaka i pripremala rešenja kojima želi da poremeti njegovu organizaciju.",
-        "source_url": "https://www.ogcnice.com/index.php/fr/article/131318/le-derby-le-mercato-les-ambitions.html",
-        "source_published_at": "2026-12-31T13:48:00Z"
+        "title": "Monaco – Nice: novosti u proceni kadra",
+        "summary": "Liga 1 u ažuriranoj redakcijskoj najavi 31.12. očekuje povratak Vandersona; njegova konkurencija za desni bok i start još nisu potvrđeni.",
+        "source_url": "https://ligue1.com/fr/articles/l1_article_5704-les-compositions-probables-l1-2026-2027",
+        "source_published_at": "2026-12-31T14:00:00Z"
       }
     },
     {
@@ -2994,13 +3042,22 @@
           "source_url": "https://www.lephoceen.fr/infos-om/reaction/l-om-pret-a-relever-le-grand-defi-de-janvier-240676",
           "source_published_at": "2026-12-31T12:25:00Z",
           "evidence_id": "editorial-559587-abdelli-20261231"
+        },
+        {
+          "kind": "lineup_expected",
+          "label": "Ažurirana procena kadra",
+          "subject": "Diambou",
+          "summary": "U redakcijskoj proceni lige 31.12. Diambou je dodatno naveden među odsutnima kod Bresta; potvrda klupskog sastava još se čeka.",
+          "source_url": "https://ligue1.com/fr/articles/l1_article_5704-les-compositions-probables-l1-2026-2027",
+          "source_published_at": "2026-12-31T14:00:00Z",
+          "evidence_id": "editorial-si-d603affbe34caf9e-ligue1-status-20261231"
         }
       ],
       "analysis": null,
       "sources": {
         "https://ligue1.com/fr/articles/l1_article_6216-reprise-ou-et-quand-regarder-la-j15-ligue-1-2026-2027": "Ligue 1 – zvanična najava",
         "https://www.football-data.org/": "Football data provided by the Football-Data.org API",
-        "https://ligue1.com/fr/articles/l1_article_5704-les-compositions-probables-l1-2026-2027": "Ligue 1 – redakcijska prognoza sastava",
+        "https://ligue1.com/fr/articles/l1_article_5704-les-compositions-probables-l1-2026-2027": "Ligue 1 – redakcijska procena",
         "https://www.sportsmole.co.uk/football/brest/preview/brest-vs-marseille-prediction-team-news-lineups_612137.html": "Sports Mole",
         "https://rmcsport.bfmtv.com/football/clubs/olympique-marseille/direct-om-suivez-en-live-la-conference-de-presse-de-bruno-genesio-et-himad-abdelli-avant-le-deplacement-a-brest_LN-202612310265.html": "RMC Sport – konferencija Bruna Genesija",
         "https://www.lephoceen.fr/infos-om/saison/garcia-et-cornelius-toujours-a-l-ecart-avant-brest-240675": "Le Phocéen – izveštaj sa treninga",
@@ -3008,12 +3065,12 @@
       },
       "region": "Svet",
       "social_description": "Zvanična najava lige ističe da je Marsej dobio osam od prethodnih devet ligaških utakmica, uključujući tri uzastopne pobede, dok je Brest izgubio poslednje dve. To je kontekst forme, ne potvrda ishoda.",
-      "updated_at": "2026-12-31T14:29:31.654Z",
+      "updated_at": "2026-12-31T20:59:30.379Z",
       "latest_update": {
-        "title": "Brest – Marsej: Genesio upozorava na presing i igru u vazduhu",
-        "summary": "Genesio je 31.12. pred Brest upozorio na intenzivan presing, fizički zahtevnu igru i opasnost domaćina u vazdušnim duelima. García i Cornelius su još u oporavku, a povratak Garcíje očekuje naredne nedelje; sastav nije potvrđen.",
-        "source_url": "https://rmcsport.bfmtv.com/football/clubs/olympique-marseille/direct-om-suivez-en-live-la-conference-de-presse-de-bruno-genesio-et-himad-abdelli-avant-le-deplacement-a-brest_LN-202612310265.html",
-        "source_published_at": "2026-12-31T12:51:00Z"
+        "title": "Brest – Marseille: novosti u proceni kadra",
+        "summary": "U redakcijskoj proceni lige 31.12. Diambou je dodatno naveden među odsutnima kod Bresta; potvrda klupskog sastava još se čeka.",
+        "source_url": "https://ligue1.com/fr/articles/l1_article_5704-les-compositions-probables-l1-2026-2027",
+        "source_published_at": "2026-12-31T14:00:00Z"
       }
     },
     {

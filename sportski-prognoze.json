@@ -8967,7 +8967,7 @@
         "generated_at": "2026-12-30T18:34:53.543470+00:00"
       },
       "pre_match_review": {
-        "checked_at": "2026-12-31T10:30:15.985Z",
+        "checked_at": "2026-12-31T11:00:35.563Z",
         "facts": [
           {
             "summary": "Real Madrid je 30.12. potvrdio da Asencio i Huijsen nastavljaju oporavak dok se ekipa vratila treningu.",
@@ -8983,13 +8983,23 @@
             "summary": "Terrats suspendovan, potvrđeno u predmeč pregledu 30.12.",
             "url": "https://www.futbolfantasy.com/laliga/noticias/158674-posibles-alineaciones-y-previa-fantasy-del-real-madrid-getafe",
             "published_at": "2026-12-30"
+          },
+          {
+            "summary": "Kurtoa je napustio otvoreni trening 31.12. zbog desnog skočnog zgloba; čeka se nalaz, nastup nepotvrđen.",
+            "url": "https://cadenaser.com/nacional/2026/12/31/courtois-lesionado-en-el-entrenamiento-a-puertas-abiertas-del-real-madrid-para-despedir-el-2026-cadena-ser/",
+            "published_at": "2026-12-31T10:01:24Z"
+          },
+          {
+            "summary": "AS sa otvorenog treninga 31.12. navodi da Trent (preopterećenje desne noge) i Endrick (udarac u levo stopalo) nisu trenirali; sastav još nije potvrđen.",
+            "url": "https://as.com/futbol/primera/homenaje-navideno-con-runrun-f202612-n/",
+            "published_at": "2026-12-31T10:48:06Z"
           }
         ],
-        "assessment": "Proračun na osnovu ligaških rezultata do 21.12. očekuje 2,66 prema 0,58 gola. Real je u poslednjih pet davao 2,8 i primao 0,6, Hetafe davao 0,2 i primao 1,6. Kadrovske promene u odbrani i mogući povratak napadača su važan dodatni kontekst; oba konačna sastava i napredni podaci nisu potvrđeni. Brojčani uticaj izostanaka nije kalibrisan."
+        "assessment": "Proračun na osnovu ligaških rezultata do 21.12. očekuje 2,66 prema 0,58 gola. Real je u poslednjih pet davao 2,8 i primao 0,6, Hetafe davao 0,2 i primao 1,6. Kadrovske promene u odbrani i mogući povratak napadača su važan dodatni kontekst; oba konačna sastava i napredni podaci nisu potvrđeni. Brojčani uticaj izostanaka nije kalibrisan. Kurtoa je napustio trening 31.12, a još dvojica igrača nisu učestvovala; moguća promena prvog golmana i dodatna ograničenja u odbrani su važni rizici, bez potvrđene dijagnoze ili numeričkog efekta."
       },
       "player_context": {
         "version": 1,
-        "checked_at": "2026-12-31T10:30:15.985Z",
+        "checked_at": "2026-12-31T11:00:35.563Z",
         "players": [
           {
             "player": "Raúl Asencio",
@@ -9030,6 +9040,36 @@
             "assessment": "Promena kadrovskih opcija u sredini.",
             "source_url": "https://rfef.es/sites/default/files/sanciones/Primera_Division_J17.pdf?cb=22e14655#page=2",
             "source_published_at": "2026-12-23"
+          },
+          {
+            "player": "Thibaut Courtois",
+            "team": "Real Madrid",
+            "role": "Golman",
+            "availability": "Napustio trening zbog desnog skočnog zgloba; čeka se nalaz",
+            "metrics": [],
+            "source_url": "https://cadenaser.com/nacional/2026/12/31/courtois-lesionado-en-el-entrenamiento-a-puertas-abiertas-del-real-madrid-para-despedir-el-2026-cadena-ser/",
+            "source_published_at": "2026-12-31T10:01:24Z",
+            "assessment": "Moguća promena prvog golmana, ali izostanak nije potvrđen."
+          },
+          {
+            "player": "Trent Alexander-Arnold",
+            "team": "Real Madrid",
+            "role": "Desni bek",
+            "availability": "Nije učestvovao na treningu 31.12; nastup neizvestan",
+            "metrics": [],
+            "source_url": "https://as.com/futbol/primera/homenaje-navideno-con-runrun-f202612-n/",
+            "source_published_at": "2026-12-31T10:48:06Z",
+            "assessment": "Ograničene opcije na desnoj strani."
+          },
+          {
+            "player": "Endrick",
+            "team": "Real Madrid",
+            "role": "Napadač",
+            "availability": "Izostao sa treninga 31.12 zbog udarca u levo stopalo",
+            "metrics": [],
+            "source_url": "https://as.com/futbol/primera/homenaje-navideno-con-runrun-f202612-n/",
+            "source_published_at": "2026-12-31T10:48:06Z",
+            "assessment": "Dostupnost za utakmicu još nije potvrđena."
           }
         ]
       }

@@ -420,6 +420,24 @@
           "source_url": "https://www.liverpoolfc.com/news/aston-villa-2-5-liverpool-premier-league-match-report",
           "source_published_date": "2026-12-30",
           "evidence_id": "editorial-560727-liverpool-comeback-20261230"
+        },
+        {
+          "kind": "injury",
+          "label": "Nova neizvesnost u napadu",
+          "subject": "Bradley Barcola",
+          "summary": "Guardianov tok meča sa Vilom 30.12. potvrđuje da je Barcola u 69. minutu napustio teren uz pomoć medicinskog osoblja. Klupski izveštaj potvrđuje zamenu Chiesom. Dijagnoza i nastup protiv Koventrija nisu potvrđeni.",
+          "source_url": "https://www.theguardian.com/football/live/2026/dec/30/aston-villa-v-liverpool-premier-league-live-score-updates",
+          "source_published_at": "2026-12-30T21:50:00Z",
+          "evidence_id": "editorial-si-0b25f817da4d9954-barcola-20261230-exit"
+        },
+        {
+          "kind": "club",
+          "label": "Povratak u prethodnom meču",
+          "subject": "Giovanni Leoni",
+          "summary": "Klupski izveštaj potvrđuje da je Leoni u nadoknadi protiv Aston Vile odigrao prve seniorske minute nakon dugog oporavka. Njegovo mesto u početnoj postavi za Koventri nije potvrđeno.",
+          "source_url": "https://www.liverpoolfc.com/news/aston-villa-2-5-liverpool-premier-league-match-report",
+          "source_published_date": "2026-12-30",
+          "evidence_id": "editorial-si-0b25f817da4d9954-leoni-20261230-return"
         }
       ],
       "analysis": null,
@@ -430,7 +448,8 @@
         "https://www.liverpoolfc.com/news/aston-villa-2-5-liverpool-premier-league-match-report": "Liverpool FC",
         "https://www.liverpoolfc.com/news/milos-kerkez-suspended-for-aston-villa-v-liverpool": "Liverpool FC – zvanična potvrda",
         "https://stadion-edge.liverpoolfc.com/news/andoni-iraola-press-conference-aston-villa-2-5-liverpool-premier-league": "Liverpool FC",
-        "https://www.liverpoolfc.com/news/team-news-confirmed-liverpool-line-up-v-aston-villa": "Liverpool FC – zvanični sastav 30.12."
+        "https://www.liverpoolfc.com/news/team-news-confirmed-liverpool-line-up-v-aston-villa": "Liverpool FC – zvanični sastav 30.12.",
+        "https://www.theguardian.com/football/live/2026/dec/30/aston-villa-v-liverpool-premier-league-live-score-updates": "The Guardian – tok utakmice"
       },
       "region": "Svet",
       "social_description": "Koventri je 30.12. izgubio 1:3 od Brentforda; Frank Onyeka je dobio drugi žuti karton. To znači rizik suspenzije za naredni meč sa Liverpulom 2.1, uz proveru zvanične disciplinske liste.",

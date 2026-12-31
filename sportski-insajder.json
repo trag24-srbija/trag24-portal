@@ -249,9 +249,27 @@
       "kickoff": "2027-01-03T14:00:00+00:00",
       "title": "Čelsi – Njukasl: Burn dobio direktan crveni karton",
       "published_at": "2026-12-30T22:01:59.254Z",
-      "updated_at": "2026-12-30T22:31:36.324Z",
-      "statements": [],
+      "updated_at": "2026-12-31T01:31:10.519Z",
+      "statements": [
+        {
+          "coach": "Xabi Alonso",
+          "summary": "Alonso je posle meča sa Ipsvičem 30.12. potvrdio da João Pedro nije osećao problem u kolenu, a klupa je bila mera opreza posle duže pauze. Welbeck ima manju povredu i čeka procenu na treningu, dok je Estêvão izostavljen iz taktičkih razloga; konkurencija za Njukasl još nije utvrđena.",
+          "source_url": "https://www.chelseafc.com/en/news/article/alonso-provides-latest-on-joao-pedro-estevao-and-welbeck-after-ipswich",
+          "source_published_date": "2026-12-30",
+          "statement_date": "2026-12-30",
+          "evidence_id": "editorial-560728-alonso-knee-welbeck-20261230"
+        }
+      ],
       "information": [
+        {
+          "kind": "injury",
+          "label": "Povrede i dostupnost",
+          "subject": "João Pedro, Danny Welbeck, Estêvão",
+          "summary": "Alonso je posle meča sa Ipsvičem 30.12. potvrdio da João Pedro nije osećao problem u kolenu, a klupa je bila mera opreza posle duže pauze. Welbeck ima manju povredu i čeka procenu na treningu, dok je Estêvão izostavljen iz taktičkih razloga; konkurencija za Njukasl još nije utvrđena.",
+          "source_url": "https://www.chelseafc.com/en/news/article/alonso-provides-latest-on-joao-pedro-estevao-and-welbeck-after-ipswich",
+          "source_published_date": "2026-12-30",
+          "evidence_id": "editorial-560728-chelsea-injury-update-20261230"
+        },
         {
           "kind": "suspension",
           "label": "Suspenzije i forma",
@@ -276,15 +294,16 @@
         "https://www.newcastleunited.com/en/news/nottingham-forest-h-report-26-27": "Newcastle United",
         "https://www.football-data.org/": "Football data provided by the Football-Data.org API",
         "https://www.premierleague.com/en/news/4425344/which-players-are-suspended-or-close-to-a-ban-in-fantasy": "Premier League – disciplinska pravila",
-        "https://www.chelseafc.com/en/news/article/match-report-ipswich-town-0-4-chelsea": "Chelsea FC"
+        "https://www.chelseafc.com/en/news/article/match-report-ipswich-town-0-4-chelsea": "Chelsea FC",
+        "https://www.chelseafc.com/en/news/article/alonso-provides-latest-on-joao-pedro-estevao-and-welbeck-after-ipswich": "Chelsea FC"
       },
       "region": "Svet",
       "social_description": "Kapiten Njukasla Dan Burn isključen je u nadoknadi u remiju 2:2 sa Forestom 30.12; klub potvrđuje da je VAR promenio žuti u direktni crveni karton. Pre gostovanja Čelsiju 3.1. treba proveriti zvaničnu suspenziju i odbrambenu postavu.",
       "latest_update": {
-        "title": "Čelsi – Njukasl: četiri gola Čelsija, Burn isključen",
-        "summary": "Čelsi je 30.12. pobedio Ipsvič 4:0 uz dva gola Caiceda iz prekida, pogodak Rogersa i João Pedra sa klupe. Njukasl je remizirao s Forestom, a Burn je isključen; nova postava za 3.1. nije potvrđena.",
-        "source_url": "https://www.chelseafc.com/en/news/article/match-report-ipswich-town-0-4-chelsea",
-        "source_published_date": "2026-12-30"
+        "title": "Čelsi – Njukasl: Alonso potvrdio da je Pedro bio dobro, Welbeck na proceni",
+        "summary": "Alonso je posle meča sa Ipsvičem 30.12. potvrdio da João Pedro nije osećao problem u kolenu, a klupa je bila mera opreza posle duže pauze. Welbeck ima manju povredu i čeka procenu na treningu, dok je Estêvão izostavljen iz taktičkih razloga; konkurencija za Njukasl još nije utvrđena.",
+        "source_url": "https://www.chelseafc.com/en/news/article/alonso-provides-latest-on-joao-pedro-estevao-and-welbeck-after-ipswich",
+        "source_published_at": "2026-12-30"
       }
     },
     {
@@ -363,8 +382,17 @@
       "kickoff": "2027-01-02T15:00:00+00:00",
       "title": "Brentford – Palas: različit učinak u poslednjem meču",
       "published_at": "2026-12-30T22:01:59.254Z",
-      "updated_at": "2026-12-30T22:01:59.254Z",
-      "statements": [],
+      "updated_at": "2026-12-31T01:31:10.519Z",
+      "statements": [
+        {
+          "coach": "Thomas Frank",
+          "summary": "Frank je posle poraza od Bornmuta 30.12. ocenio da Palas nije dostigao nivo iz prethodnih šest utakmica bez poraza. Priznao je da je protivnik zaslužio pobedu, ali smatra da ekipa napreduje; ovo je osvrt na prethodni meč, ne nova konferencija pred Brentford.",
+          "source_url": "https://www.cpfc.co.uk/news/first-team/frank-we-are-still-on-the-right-trajectory/",
+          "source_published_at": "2026-12-30T22:28:41.126Z",
+          "statement_date": "2026-12-30",
+          "evidence_id": "editorial-560723-frank-palace-form-20261230"
+        }
+      ],
       "information": [
         {
           "kind": "club",
@@ -389,15 +417,16 @@
       "sources": {
         "https://www.brentfordfc.com/en/news/match-reports-coventry-city-1-brentford-3-premier-league-30-12-2026": "Brentford FC",
         "https://www.cpfc.co.uk/news/match-reports/report-palace-v-bournemouth/": "Crystal Palace",
-        "https://www.football-data.org/": "Football data provided by the Football-Data.org API"
+        "https://www.football-data.org/": "Football data provided by the Football-Data.org API",
+        "https://www.cpfc.co.uk/news/first-team/frank-we-are-still-on-the-right-trajectory/": "Crystal Palace FC"
       },
       "region": "Svet",
       "social_description": "Brentford je 30.12. pobedio Koventri 3:1 uz povratak golmana Kellehera i start Schadea; Palas je izgubio 0:2 od Bornmuta i završio niz od šest utakmica bez poraza. Oba tima okreću se duelu 2.1; konačne postave nisu potvrđene.",
       "latest_update": {
-        "title": "Brentford – Palas: različit učinak u poslednjem meču",
-        "summary": "Brentford je 30.12. pobedio Koventri 3:1 uz povratak golmana Kellehera i start Schadea; Palas je izgubio 0:2 od Bornmuta i završio niz od šest utakmica bez poraza. Oba tima okreću se duelu 2.1; konačne postave nisu potvrđene.",
-        "source_url": "https://www.brentfordfc.com/en/news/match-reports-coventry-city-1-brentford-3-premier-league-30-12-2026",
-        "source_published_date": "2026-12-30"
+        "title": "Brentford – Palas: Frank ocenio pad učinka posle serije bez poraza",
+        "summary": "Frank je posle poraza od Bornmuta 30.12. ocenio da Palas nije dostigao nivo iz prethodnih šest utakmica bez poraza. Priznao je da je protivnik zaslužio pobedu, ali smatra da ekipa napreduje; ovo je osvrt na prethodni meč, ne nova konferencija pred Brentford.",
+        "source_url": "https://www.cpfc.co.uk/news/first-team/frank-we-are-still-on-the-right-trajectory/",
+        "source_published_at": "2026-12-30T22:28:41.126Z"
       }
     },
     {

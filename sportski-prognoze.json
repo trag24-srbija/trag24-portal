@@ -7103,7 +7103,7 @@
         "generated_at": "2026-12-31T00:00:05.694015+00:00"
       },
       "pre_match_review": {
-        "checked_at": "2026-12-31T02:30:20.034Z",
+        "checked_at": "2026-12-31T17:02:45.136Z",
         "facts": [
           {
             "summary": "Posle poraza Hala od Lidsa 0:5 29.12, Sergej Jakirović je ocenio da je ekipi nedostajalo energije i intenziteta i da su kadrovski problemi otežali pripremu. To je osvrt na prethodnu utakmicu, a ne potvrda sastava za gostovanje Sanderlendu.",
@@ -7124,13 +7124,18 @@
             "summary": "Le Bris je potvrdio da Angulo propušta meč sa Junajtedom 30.12. zbog pet žutih kartona. Jednomečna kazna prema pravilima lige je time odslužena; nastup protiv Hala nije potvrđen.",
             "url": "https://www.safc.com/news/2026/december/29/le-bris-previews-sunderland-vs-man-united/",
             "published_at": "2026-12-29"
+          },
+          {
+            "summary": "Hull Live 31.12. navodi da je Coyle dostupan nakon protokola, Norton-Cuffy i Gourna-Douath posle suspenzija. McBurnie individualno radi; konačna postava nakon treninga 1.1.",
+            "url": "https://uk.sports.yahoo.com/news/hull-city-handed-timely-boost-143423112.html",
+            "published_at": "2026-12-31T14:34:00Z"
           }
         ],
-        "assessment": "Novi obračun obuhvata svih sedam potvrđenih mečeva 30.12. Očekivani golovi 1,21 : 1,28. Poslednjih pet ligaških mečeva: domaćin daje 1,40 i prima 1,20; gost daje 1,20 i prima 1,60. Hal je 29.12. izgubio 0:5 od Lidsa, Sanderlend 30.12. izgubio 0:2 od Junajteda. Jakirović je ukazao na kadrovske probleme i slab intenzitet; konačne sastave proveriti. Brojčani uticaj izostanaka nije kalibrisan. Le Bris je potvrdio nove povrede Diarre i Methalieja; Angulo je odslužio kaznu. Kod Hala Mendy odsustvuje oko četiri nedelje, dvojica suspendovanih se očekuju u konkurenciji, a Coyle tek na treningu. Kadrovske promene povećavaju neizvesnost; model se ne menja bez potvrđenih sastava i kalibrisanih podataka."
+        "assessment": "Novi obračun obuhvata svih sedam potvrđenih mečeva 30.12. Očekivani golovi 1,21 : 1,28. Poslednjih pet ligaških mečeva: domaćin daje 1,40 i prima 1,20; gost daje 1,20 i prima 1,60. Hal je 29.12. izgubio 0:5 od Lidsa, Sanderlend 30.12. izgubio 0:2 od Junajteda. Jakirović je ukazao na kadrovske probleme i slab intenzitet; konačne sastave proveriti. Brojčani uticaj izostanaka nije kalibrisan. Le Bris je potvrdio nove povrede Diarre i Methalieja; Angulo je odslužio kaznu. Kod Hala Mendy odsustvuje oko četiri nedelje, dvojica suspendovanih se očekuju u konkurenciji, a Coyle tek na treningu. Kadrovske promene povećavaju neizvesnost; model se ne menja bez potvrđenih sastava i kalibrisanih podataka. Nova informacija 31.12: trojica povratnika proširuju mogućnosti Hala, ali McBurnie još nije spreman; startovi nisu potvrđeni."
       },
       "player_context": {
         "version": 1,
-        "checked_at": "2026-12-31T02:30:20.034Z",
+        "checked_at": "2026-12-31T17:02:45.136Z",
         "players": [
           {
             "player": "Habib Diarra",
@@ -7196,6 +7201,46 @@
             "source_url": "https://www.safc.com/news/2026/december/29/le-bris-previews-sunderland-vs-man-united/",
             "source_published_at": "2026-12-29",
             "assessment": "Ponovna mogućnost izbora posle suspenzije."
+          },
+          {
+            "player": "Lewie Coyle",
+            "team": "Hull City",
+            "role": "Bek",
+            "availability": "Dostupan nakon protokola za potres mozga prema Hull Live; start nije potvrđen",
+            "metrics": [],
+            "source_url": "https://uk.sports.yahoo.com/news/hull-city-handed-timely-boost-143423112.html",
+            "source_published_at": "2026-12-31T14:34:00Z",
+            "assessment": "Vraća prirodnu opciju na boku posle kadrovskih problema."
+          },
+          {
+            "player": "Brooke Norton-Cuffy",
+            "team": "Hull City",
+            "role": "Bek",
+            "availability": "Ponovo dostupan nakon suspenzije prema Hull Live; start nije potvrđen",
+            "metrics": [],
+            "source_url": "https://uk.sports.yahoo.com/news/hull-city-handed-timely-boost-143423112.html",
+            "source_published_at": "2026-12-31T14:34:00Z",
+            "assessment": "Dodatna opcija na boku."
+          },
+          {
+            "player": "Lucas Gourna-Douath",
+            "team": "Hull City",
+            "role": "Vezni igrač",
+            "availability": "Ponovo dostupan nakon suspenzije prema Hull Live; start nije potvrđen",
+            "metrics": [],
+            "source_url": "https://uk.sports.yahoo.com/news/hull-city-handed-timely-boost-143423112.html",
+            "source_published_at": "2026-12-31T14:34:00Z",
+            "assessment": "Dodatna opcija za zaštitu odbrane i sredinu."
+          },
+          {
+            "player": "Oli McBurnie",
+            "team": "Hull City",
+            "role": "Napadač",
+            "availability": "Individualno na terenu; trener cilja povratak za Arsenal sredinom januara",
+            "metrics": [],
+            "source_url": "https://uk.sports.yahoo.com/news/hull-city-handed-timely-boost-143423112.html",
+            "source_published_at": "2026-12-31T14:34:00Z",
+            "assessment": "Povratak treningu nije potvrda spremnosti za Sanderlend."
           }
         ]
       }
@@ -10203,7 +10248,7 @@
       },
       "player_context": {
         "version": 1,
-        "checked_at": "2026-12-31T16:31:08.306Z",
+        "checked_at": "2026-12-31T17:02:45.136Z",
         "players": [
           {
             "player": "Mathias Jensen",
@@ -10320,6 +10365,74 @@
             "source_url": "https://www.cpfc.co.uk/news/first-team/team-news-frank-updates-on-sarr-timber-and-osorio-before-brentford/",
             "source_published_at": "2026-12-31T15:20:24Z",
             "assessment": "Trener ga opisuje kao jednog od najvažnijih igrača sezone; subjektivna ocena, nezavisna od numeričkog modela."
+          },
+          {
+            "player": "Sepp van den Berg",
+            "team": "Brentford",
+            "role": "Centralni odbrambeni",
+            "availability": "Startovao protiv Koventrija; naredna postava nije potvrđena",
+            "metrics": [
+              {
+                "label": "Osvojeni vazdušni dueli protiv Koventrija",
+                "value": 13,
+                "denominator": 1
+              },
+              {
+                "label": "Otklonjene opasnosti protiv Koventrija",
+                "value": 11,
+                "denominator": 1
+              }
+            ],
+            "source_url": "https://www.brentfordfc.com/en/news/analysis-jaidon-anthony-igor-thiago-10-goal-involvements",
+            "source_published_at": "2026-12-31",
+            "assessment": "Klupski podaci ukazuju na snažan prethodni odbrambeni učinak; jedan meč, uz protivnika s igračem manje u nastavku, nije dovoljan za kalibraciju."
+          },
+          {
+            "player": "Igor Thiago",
+            "team": "Brentford",
+            "role": "Napadač",
+            "availability": "Startovao protiv Koventrija; naredna postava nije potvrđena",
+            "metrics": [
+              {
+                "label": "Ligaški golovi",
+                "value": 4
+              },
+              {
+                "label": "Ligaške asistencije",
+                "value": 4
+              },
+              {
+                "label": "Direktna učešća u golovima u svim takmičenjima",
+                "value": 10
+              }
+            ],
+            "source_url": "https://www.brentfordfc.com/en/news/analysis-jaidon-anthony-igor-thiago-10-goal-involvements",
+            "source_published_at": "2026-12-31",
+            "assessment": "Brentford potvrđuje gol i asistenciju protiv Koventrija, i deset doprinosa u svim takmičenjima."
+          },
+          {
+            "player": "Jaidon Anthony",
+            "team": "Brentford",
+            "role": "Krilo",
+            "availability": "Startovao protiv Koventrija; naredna postava nije potvrđena",
+            "metrics": [
+              {
+                "label": "Ligaški golovi",
+                "value": 3
+              },
+              {
+                "label": "Ligaške asistencije",
+                "value": 4
+              },
+              {
+                "label": "Uspešni driblinzi protiv Koventrija",
+                "value": 3,
+                "denominator": 1
+              }
+            ],
+            "source_url": "https://www.brentfordfc.com/en/news/analysis-jaidon-anthony-igor-thiago-10-goal-involvements",
+            "source_published_at": "2026-12-31",
+            "assessment": "Klupska analiza navodi kreativan doprinos i tri uspešna driblinga prethodnog meča."
           }
         ]
       }

@@ -1,6 +1,33 @@
 {
   "matches": [
     {
+      "id": "si-b643d19717a372a0",
+      "fixture_id": 560738,
+      "home": "Everton",
+      "away": "Aston Villa",
+      "league": "Premijer liga",
+      "title": "Everton – Aston Villa: Emery dobija pojačanje pred gostovanje",
+      "kickoff": "2027-01-05T19:30:00+00:00",
+      "published_at": "2027-01-01T23:13:14+00:00",
+      "statements": [
+        {
+          "coach": "Unai Emery",
+          "summary": "Unai Emery dobija dva pojačanja pred utakmicu protiv Evertona",
+          "source_url": "https://www.sportsmole.co.uk/football/aston-villa/news/aston-villa-in-double-boost-ahead-of-trip-to-everton_612333.html",
+          "statement_at": "2027-01-01T22:46:09+00:00",
+          "source_published_at": "2027-01-01T22:46:09+00:00",
+          "evidence_id": "927b975a77e9bf5c"
+        }
+      ],
+      "information": [],
+      "analysis": null,
+      "sources": {
+        "https://www.football-data.org/": "Football data provided by the Football-Data.org API",
+        "https://www.sportsmole.co.uk/football/aston-villa/news/aston-villa-in-double-boost-ahead-of-trip-to-everton_612333.html": "Sports Mole"
+      },
+      "region": "Svet"
+    },
+    {
       "id": "si-42d25e94154b041b",
       "fixture_id": 560725,
       "home": "Arsenal",
@@ -6848,7 +6875,7 @@
     }
   ],
   "ai_check": {
-    "fingerprint": "d26cb60f45e1a3e09aaa714a2ad89abe696a1384be12937301e146db67aef5b7",
-    "checked_at": "2027-01-01T22:41:27+00:00"
+    "fingerprint": "a32793c27161c71bc401f9e3b833feebe675cc1b0116bd594af185e787d25e3f",
+    "checked_at": "2027-01-01T23:13:14+00:00"
   }
 }

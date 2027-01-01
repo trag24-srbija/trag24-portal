@@ -12813,7 +12813,7 @@
   "fixture_schedule": {
     "version": 1,
     "source": "Football data provided by the Football-Data.org API",
-    "generated_at": "2027-01-01T18:29:16.791561+00:00",
+    "generated_at": "2027-01-01T19:31:06.317316+00:00",
     "fixtures": [
       {
         "id": 560724,
@@ -13393,6 +13393,60 @@
         "away_keys": [
           "as roma",
           "roma"
+        ]
+      },
+      {
+        "id": 560732,
+        "league": "Premijer liga",
+        "kickoff": "2027-01-05T19:30:00+00:00",
+        "home": "Arsenal",
+        "away": "Brentford",
+        "home_keys": [
+          "arsenal"
+        ],
+        "away_keys": [
+          "brentford"
+        ]
+      },
+      {
+        "id": 560735,
+        "league": "Premijer liga",
+        "kickoff": "2027-01-05T19:30:00+00:00",
+        "home": "Brighton Hove",
+        "away": "Bournemouth",
+        "home_keys": [
+          "brighton hove",
+          "brighton hove albion"
+        ],
+        "away_keys": [
+          "bournemouth"
+        ]
+      },
+      {
+        "id": 560736,
+        "league": "Premijer liga",
+        "kickoff": "2027-01-05T19:30:00+00:00",
+        "home": "Nottingham",
+        "away": "Hull City",
+        "home_keys": [
+          "nottingham",
+          "nottingham forest"
+        ],
+        "away_keys": [
+          "hull city"
+        ]
+      },
+      {
+        "id": 560738,
+        "league": "Premijer liga",
+        "kickoff": "2027-01-05T19:30:00+00:00",
+        "home": "Everton",
+        "away": "Aston Villa",
+        "home_keys": [
+          "everton"
+        ],
+        "away_keys": [
+          "aston villa"
         ]
       }
     ]

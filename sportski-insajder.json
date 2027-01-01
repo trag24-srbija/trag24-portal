@@ -911,9 +911,18 @@
       "kickoff": "2027-01-03T19:45:00+00:00",
       "title": "Lans – PSŽ: liga navodi izostanke Kvaratskhelije i Douéa",
       "published_at": "2026-12-30T22:01:59.254Z",
-      "updated_at": "2026-12-31T19:29:44.999Z",
+      "updated_at": "2027-01-01T14:33:00Z",
       "statements": [],
       "information": [
+        {
+          "kind": "injury",
+          "label": "Povrede i izostanci",
+          "subject": "Odsonne Édouard, Maik Nawrocki; Kvaratskhelia i Doué",
+          "summary": "Redakcija Ligue 1 je 1.1. izdvojila Édouarda i Nawrockog kao izostanke kod Lensa; kod PSŽ i dalje navodi Kvaratskheliju i Douéa kao odsutne. Statusi su redakcijska procena, ne potvrđena postava.",
+          "source_url": "https://ligue1.com/fr/articles/l1_article_5704-les-compositions-probables-l1-2026-2027",
+          "source_published_at": "2027-01-01T10:15:00Z",
+          "evidence_id": "editorial-817090ec"
+        },
         {
           "kind": "injury",
           "label": "Status treninga",
@@ -937,15 +946,16 @@
       "sources": {
         "https://ligue1.com/fr/articles/l1_article_5732-mpp-les-infos-de-la-journee-l1": "Ligue 1",
         "https://www.football-data.org/": "Football data provided by the Football-Data.org API",
-        "https://www.sofoot.com/breves/le-psg-a-repris-lentrainement-a-quatre-jours-de-son-deplacement-a-lens": "So Foot"
+        "https://www.sofoot.com/breves/le-psg-a-repris-lentrainement-a-quatre-jours-de-son-deplacement-a-lens": "So Foot",
+        "https://ligue1.com/fr/articles/l1_article_5704-les-compositions-probables-l1-2026-2027": "Ligue 1 – redakcijska najava"
       },
       "region": "Svet",
       "social_description": "Zvanična najava francuske lige od 27.12. navodi Kvaratskheliju i Douéa među odsutnima PSŽ-a, a Nawrockog i Édouarda kod Lansa. PSŽ ima 11 uzastopnih pobeda, dok je Lans dobio četiri od poslednjih pet mečeva u svim takmičenjima; konačne postave još nisu poznate.",
       "latest_update": {
-        "title": "Lans – PSŽ: stanje na povratku treningu",
-        "summary": "So Foot je 30.12. izvestio da se PSG vratio grupnom treningu bez Douéa i Kvaratskhelije, čiji oporavak napreduje. Nema potvrde da će biti u konkurenciji za Lens.",
-        "source_url": "https://www.sofoot.com/breves/le-psg-a-repris-lentrainement-a-quatre-jours-de-son-deplacement-a-lens",
-        "source_published_at": "2026-12-30"
+        "title": "RC Lens – PSG: Odsonne Édouard, Maik Nawrocki; Kvaratskhelia i Doué",
+        "summary": "Redakcija Ligue 1 je 1.1. izdvojila Édouarda i Nawrockog kao izostanke kod Lensa; kod PSŽ i dalje navodi Kvaratskheliju i Douéa kao odsutne. Statusi su redakcijska procena, ne potvrđena postava.",
+        "source_url": "https://ligue1.com/fr/articles/l1_article_5704-les-compositions-probables-l1-2026-2027",
+        "source_published_at": "2027-01-01T10:15:00Z"
       }
     },
     {
@@ -1043,9 +1053,18 @@
       "kickoff": "2027-01-03T14:00:00+00:00",
       "title": "Le Man – Lion: Bidstrup ponovo trenira, više izostanaka u obe ekipe",
       "published_at": "2026-12-30T19:59:54.883Z",
-      "updated_at": "2026-12-31T20:59:30.379Z",
+      "updated_at": "2027-01-01T14:33:00Z",
       "statements": [],
       "information": [
+        {
+          "kind": "injury",
+          "label": "Povrede i izostanci",
+          "subject": "Clinton Mata, Rémy Descamps i Ernest Nuamah",
+          "summary": "Ažurirani pregled lige 1.1. kod Liona sada navodi Matu i Descampsa kao neizvesne, uz Nuamahu. Gomes Rodriguez je i dalje naveden među odsutnima. Zvanični sastav tek se očekuje.",
+          "source_url": "https://ligue1.com/fr/articles/l1_article_5704-les-compositions-probables-l1-2026-2027",
+          "source_published_at": "2027-01-01T10:15:00Z",
+          "evidence_id": "editorial-ab502435"
+        },
         {
           "kind": "injury",
           "label": "Izostanci i povratci",
@@ -1088,15 +1107,15 @@
         "https://www.football-data.org/": "Football data provided by the Football-Data.org API",
         "https://ligue1.com/en/articles/l1_article_5732-mpp-les-infos-de-la-journee-l1": "Ligue 1",
         "https://www.olympique-et-lyonnais.com/ol-encore-de-la-jeunesse-a-lentrainement-mardi%2C418047.html": "Olympique-et-Lyonnais",
-        "https://ligue1.com/fr/articles/l1_article_5704-les-compositions-probables-l1-2026-2027": "Ligue 1 – redakcijska procena"
+        "https://ligue1.com/fr/articles/l1_article_5704-les-compositions-probables-l1-2026-2027": "Ligue 1 – redakcijska najava"
       },
       "region": "Svet",
       "social_description": "Zvanična ligaška najava od 27.12. navodi više izostanaka kod obe ekipe i povratke Duranvillea i Bidstrupa kod Liona. Lokalni izveštač je 30.12. potvrdio da je Bidstrup prethodnog dana trenirao sa ekipom. Početne postave nisu potvrđene.",
       "latest_update": {
-        "title": "Le Mans – Olympique Lyon: novosti u proceni kadra",
-        "summary": "U novoj redakcijskoj proceni lige Bourabaa je neizvestan, dok su Mata i Gomes Rodriguez navedeni među odsutnima kod Liona. Konačna postava nije potvrđena.",
+        "title": "Le Mans – Olympique Lyon: Clinton Mata, Rémy Descamps i Ernest Nuamah",
+        "summary": "Ažurirani pregled lige 1.1. kod Liona sada navodi Matu i Descampsa kao neizvesne, uz Nuamahu. Gomes Rodriguez je i dalje naveden među odsutnima. Zvanični sastav tek se očekuje.",
         "source_url": "https://ligue1.com/fr/articles/l1_article_5704-les-compositions-probables-l1-2026-2027",
-        "source_published_at": "2026-12-31T14:00:00Z"
+        "source_published_at": "2027-01-01T10:15:00Z"
       }
     },
     {
@@ -3077,6 +3096,24 @@
       ],
       "information": [
         {
+          "kind": "club",
+          "label": "Klupske vesti",
+          "subject": "Mark McKenzie",
+          "summary": "LesViolets je 1.1. objavio da je McKenzie napustio Tuluz. Filadelfija je ranije zvanično potvrdila da transfer stupa na snagu 1.1.2027; zbog toga on više nije opcija za centralnu odbranu Tuluza protiv Anžea.",
+          "source_url": "https://lesviolets.com/actu/mercato-les-adieux-du-tfc-a-mark-mckenzie,85830.html",
+          "source_published_at": "2027-01-01T11:50:00Z",
+          "evidence_id": "editorial-3ff74388"
+        },
+        {
+          "kind": "injury",
+          "label": "Povrede i izostanci",
+          "subject": "Rasmus Nicolaisen",
+          "summary": "Lokalni izveštač LesViolets 1.1. u 13:43 navodi da je kapiten Nicolaisen ponovo trenirao individualno posle povrede kolena, ali neće biti spreman za Anže. Liga ga danas takođe navodi među izostancima; njegova zamena u odbrani još nije potvrđena.",
+          "source_url": "https://lesviolets.com/actu/tfc-angers-sco-nicolaisen-forfait-voici-le-joueur-qui-le-remplacera-en-defense-et-cest-une-surprise,85832.html",
+          "source_published_at": "2027-01-01T12:43:00Z",
+          "evidence_id": "editorial-24be31b2"
+        },
+        {
           "kind": "injury",
           "label": "Povrede i izostanci",
           "subject": "Maël Gernigon, Jordan Lefort, Emmanuel Biumla, Formose Mendy",
@@ -3141,16 +3178,19 @@
         "https://www.ouest-france.fr/sport/football/angers-sco/angers-sco-maouassa-et-mendy-a-lentrainement-collectif-plusieurs-defenseurs-absents-a-quatre-jours-du-deplacement-a-toulouse-2084c070-0437-11f2-9efb-48a3d252f214": "Ouest-France – Antoine Raguin",
         "https://www.ouest-france.fr/sport/football/angers-sco/une-recrue-deja-sur-le-pont-une-autre-bientot-officialisee-un-milieu-recherche-lavis-de-stephane-gilli-sur-le-mercato-dangers-sco-29c31d52-04f6-11f2-a857-f1736a6d7287": "Ouest-France – Antoine Raguin",
         "https://my-angers.info/12/31/angers-sco-un-nouveau-coup-dur-en-defense-avant-le-deplacement-a-toulouse/206377/amp": "Angers Info – konferencija Gilija",
-        "https://lesviolets.com/actu/tfc-angers-sco-lespoir-samenuise-pour-nicolaisen-qui-pour-epauler-koumbassa,85811.html": "LesViolets – izveštaj o treningu"
+        "https://lesviolets.com/actu/tfc-angers-sco-lespoir-samenuise-pour-nicolaisen-qui-pour-epauler-koumbassa,85811.html": "LesViolets – izveštaj o treningu",
+        "https://lesviolets.com/actu/tfc-angers-sco-nicolaisen-forfait-voici-le-joueur-qui-le-remplacera-en-defense-et-cest-une-surprise,85832.html": "LesViolets – izveštaj o odbrani",
+        "https://lesviolets.com/actu/mercato-les-adieux-du-tfc-a-mark-mckenzie,85830.html": "LesViolets – potvrda odlaska",
+        "https://www.philadelphiaunion.com/news/philadelphia-union-acquire-defender-mark-mckenzie-in-historic-club-signing": "Philadelphia Union – zvanična potvrda transfera"
       },
       "region": "Svet",
       "social_description": "U zvaničnoj najavi 15. kola navodi se da je Tuluz na poslednjih pet domaćih ligaških mečeva poražen samo od PSŽ-a. Anže, pretposlednji na tabeli, dolazi posle pobede.",
-      "updated_at": "2027-01-01T04:59:52.298Z",
+      "updated_at": "2027-01-01T14:33:00Z",
       "latest_update": {
-        "title": "Tuluz – Anže: Lefort odsutan, Mendy dobija pravo nastupa",
-        "summary": "Gilli je 31.12. potvrdio da zamenik kapitena Jordan Lefort zbog povrede neće biti spreman do kraja januara. Angers Info prenosi i da novopridošli štoper Formose Mendy ima pravo nastupa i biće u kadru za Tuluz; start nije potvrđen.",
-        "source_url": "https://my-angers.info/12/31/angers-sco-un-nouveau-coup-dur-en-defense-avant-le-deplacement-a-toulouse/206377/amp",
-        "source_published_at": "2026-12-31T15:20:00Z"
+        "title": "Toulouse – Angers SCO: Rasmus Nicolaisen",
+        "summary": "Lokalni izveštač LesViolets 1.1. u 13:43 navodi da je kapiten Nicolaisen ponovo trenirao individualno posle povrede kolena, ali neće biti spreman za Anže. Liga ga danas takođe navodi među izostancima; njegova zamena u odbrani još nije potvrđena.",
+        "source_url": "https://lesviolets.com/actu/tfc-angers-sco-nicolaisen-forfait-voici-le-joueur-qui-le-remplacera-en-defense-et-cest-une-surprise,85832.html",
+        "source_published_at": "2027-01-01T12:43:00Z"
       }
     },
     {
@@ -3364,6 +3404,15 @@
       ],
       "information": [
         {
+          "kind": "injury",
+          "label": "Povrede i izostanci",
+          "subject": "Jérémy Le Douaron, Titi i Yacouba Koné",
+          "summary": "Redakcija Ligue 1 je 1.1. navela Le Douarona među odsutnima kod Troe, uz Titija i Konéa. Boura, Donkor, Gozzi, Phliponeau i Ripart ostaju neizvesni; zvanični sastav još nije potvrđen.",
+          "source_url": "https://ligue1.com/fr/articles/l1_article_5704-les-compositions-probables-l1-2026-2027",
+          "source_published_at": "2027-01-01T10:15:00Z",
+          "evidence_id": "editorial-a6cf609c"
+        },
+        {
           "kind": "club",
           "label": "Provereni kontekst pred meč",
           "subject": "Promena trenera Rena",
@@ -3387,7 +3436,7 @@
         "https://ligue1.com/fr/articles/l1_article_6216-reprise-ou-et-quand-regarder-la-j15-ligue-1-2026-2027": "Ligue 1 – zvanična najava",
         "https://www.football-data.org/": "Football data provided by the Football-Data.org API",
         "https://www.staderennais.com/en/news/walid-regragui-nomme-entraineur-general-du-stade-rennais-fc": "Stade Rennais FC – imenovanje trenera",
-        "https://ligue1.com/fr/articles/l1_article_5704-les-compositions-probables-l1-2026-2027": "Ligue 1 – redakcijska prognoza sastava",
+        "https://ligue1.com/fr/articles/l1_article_5704-les-compositions-probables-l1-2026-2027": "Ligue 1 – redakcijska najava",
         "https://www.stade-rennais-online.com/Troyes-Stade-rennais-Camara-de-retour-Samba-en-avance-sur-son-programme.html": "Stade Rennais Online – konferencija trenera",
         "https://www.staderennais.com/actualites/equipe-pro/la-conference-de-presse-avant-estacsrfc": "Stade Rennais – konferencija"
       },

@@ -6137,7 +6137,7 @@
         "generated_at": "2026-12-29T21:30:41.738975+00:00"
       },
       "pre_match_review": {
-        "checked_at": "2026-12-31T11:31:33.994Z",
+        "checked_at": "2027-01-01T23:00:36.519Z",
         "facts": [
           {
             "summary": "Prema zvaničnom pregledu lige od 27.12, Roma je izgubila tri ligaške utakmice zaredom, ali je u 16 kola postigla 41 gol. Frozinone ima 27 bodova i 37 postignutih golova; napad gostiju je važan kontekst za susret.",
@@ -6170,11 +6170,11 @@
             "published_at": "2026-12-31T07:20:00Z"
           }
         ],
-        "assessment": "Roma ima jak sezonski napad, ali tri uzastopna poraza i 37 golova Frozinonea predstavljaju važan protivargument. Sastavi i napredni podaci nisu potvrđeni. Povratak Pellegrinija na trening proširuje izbor u sredini, ali problemi u odbrani i dalje povećavaju neizvesnost; bez potvrđenog sastava i kalibrisanih podataka brojčana prognoza ostaje ista. Wesleyjev prelazak na grupni rad je pozitivan signal za bok Rome, uz Hermosovu neizvesnost. Ghedjemis je naglasio ofanzivni pristup; pravo nastupa novog napadača Abrahama nije utvrđeno. Gasperini odrađuje suspenziju; pomoćnik vodi sa klupe, što je važan kontekst za reakcije tokom meča."
+        "assessment": "Roma ima jak sezonski napad, ali tri uzastopna poraza i 37 golova Frozinonea predstavljaju važan protivargument. Sastavi i napredni podaci nisu potvrđeni. Povratak Pellegrinija na trening proširuje izbor u sredini, ali problemi u odbrani i dalje povećavaju neizvesnost; bez potvrđenog sastava i kalibrisanih podataka brojčana prognoza ostaje ista. Wesleyjev prelazak na grupni rad je pozitivan signal za bok Rome, uz Hermosovu neizvesnost. Ghedjemis je naglasio ofanzivni pristup; pravo nastupa novog napadača Abrahama nije utvrđeno. Gasperini odrađuje suspenziju; pomoćnik vodi sa klupe, što je važan kontekst za reakcije tokom meča. Prema izveštaju Roberta Molinarija 1.1. u 17:30, Wesley i Pellegrini nastavljaju grupni rad, Mancini i Molina treniraju odvojeno, a Hermoso je u teretani i na terapiji. Očekuju se izostanci trojice odbrambenih igrača, ali klupski spisak još nije objavljen. To ostaje protivargument domaćinu, bez nevalidirane korekcije modela."
       },
       "player_context": {
         "version": 1,
-        "checked_at": "2026-12-31T21:30:37.874Z",
+        "checked_at": "2027-01-01T23:00:36.519Z",
         "players": [
           {
             "player": "Donyell Malen",
@@ -6283,6 +6283,56 @@
             "source_url": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/31/calcio-frosinone-oyono-si-ferma-per-infortunio_f0678e8f-4115-4964-a268-b9a47e11031c.html",
             "source_published_at": "2026-12-31T16:17:00Z",
             "assessment": "Važan gubitak na desnom boku, zamena nije potvrđena."
+          },
+          {
+            "player": "Wesley",
+            "team": "Roma",
+            "role": "bočni igrač",
+            "availability": "nastavio grupni trening po izveštaju, start nepotvrđen",
+            "metrics": [],
+            "source_url": "https://tuttoasroma.it/ultime-notizie-as-roma/as-roma-calcio-allenamenti/trigoria-training-01-01-pm-wesley-e-pellegrini-in-gruppo-hermoso-mancini-e-molina-differenziato-testofotovideo/",
+            "source_published_at": "2027-01-01T16:30:00Z",
+            "assessment": "Povratak opcije po boku."
+          },
+          {
+            "player": "Lorenzo Pellegrini",
+            "team": "Roma",
+            "role": "vezni red",
+            "availability": "nastavio grupni trening, start nepotvrđen",
+            "metrics": [],
+            "source_url": "https://tuttoasroma.it/ultime-notizie-as-roma/as-roma-calcio-allenamenti/trigoria-training-01-01-pm-wesley-e-pellegrini-in-gruppo-hermoso-mancini-e-molina-differenziato-testofotovideo/",
+            "source_published_at": "2027-01-01T16:30:00Z",
+            "assessment": "Može proširiti kreativne opcije."
+          },
+          {
+            "player": "Gianluca Mancini",
+            "team": "Roma",
+            "role": "odbrana",
+            "availability": "individualni rad; očekivani izostanak, spisak se čeka",
+            "metrics": [],
+            "source_url": "https://tuttoasroma.it/ultime-notizie-as-roma/as-roma-calcio-allenamenti/trigoria-training-01-01-pm-wesley-e-pellegrini-in-gruppo-hermoso-mancini-e-molina-differenziato-testofotovideo/",
+            "source_published_at": "2027-01-01T16:30:00Z",
+            "assessment": "Sužen izbor u odbrani."
+          },
+          {
+            "player": "Nahuel Molina",
+            "team": "Roma",
+            "role": "odbrana",
+            "availability": "individualni rad; očekivani izostanak, spisak se čeka",
+            "metrics": [],
+            "source_url": "https://tuttoasroma.it/ultime-notizie-as-roma/as-roma-calcio-allenamenti/trigoria-training-01-01-pm-wesley-e-pellegrini-in-gruppo-hermoso-mancini-e-molina-differenziato-testofotovideo/",
+            "source_published_at": "2027-01-01T16:30:00Z",
+            "assessment": "Sužen izbor na boku."
+          },
+          {
+            "player": "Mario Hermoso",
+            "team": "Roma",
+            "role": "odbrana",
+            "availability": "teretana i fizikalna terapija; malo verovatan nastup, spisak se čeka",
+            "metrics": [],
+            "source_url": "https://tuttoasroma.it/ultime-notizie-as-roma/as-roma-calcio-allenamenti/trigoria-training-01-01-pm-wesley-e-pellegrini-in-gruppo-hermoso-mancini-e-molina-differenziato-testofotovideo/",
+            "source_published_at": "2027-01-01T16:30:00Z",
+            "assessment": "Sužen izbor centralnih odbrambenih igrača."
           }
         ]
       }

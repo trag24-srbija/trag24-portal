@@ -1728,7 +1728,9 @@ BARIC_RECOVERY_TITLE = 'Barič: Prihvatni centar zatvoren, sanacija se nastavlja
 BORCA_PROCEDURE_TITLE = 'Borča: Policija saopštila da je uhapšeno sedam osumnjičenih'
 BELGRADE_ARREST_TITLE = 'Beograd: MUP saopštio da su uhapšena dvojica osumnjičenih u postupku zbog pokušaja ubistva'
 SMEDEREVO_CUSTODY_RELEASE = 'Smederevo: Viši sud potvrdio ukidanje pritvora bivšoj gradonačelnici i još dvema osobama'
+BELGRADE_BUS_PROCEDURE = 'Beograd: Policija potvrdila hapšenje zbog sumnje na neovlašćeno korišćenje autobusa'
 PUBLIC_CASE_STATIC = {
+    BELGRADE_BUS_PROCEDURE,
     SMEDEREVO_CUSTODY_RELEASE,
     BARIC_RECOVERY_TITLE, BORCA_PROCEDURE_TITLE, BELGRADE_ARREST_TITLE,
     *EXCISE_TITLES, TRAFFIC_CONTROL_TITLE, CUSTOMS_GRADINA_TITLE, NIS_REVIEW_TITLE, NIS_FORTRESS_PROCEDURE, ZAJECAR_PEDESTRIAN_ARREST, ZLATIBOR_FIRE_PROCEDURE,
@@ -1814,6 +1816,16 @@ def public_case_title(source, title, lead):
                 r'udario muskarca \((?:1[89]|[2-9][0-9])\), koji je tom prilikom '
                 r'zadobio teske telesne povrede, saopstila je policijska uprava zajecar\.', e)):
         return ZAJECAR_PEDESTRIAN_ARREST
+    # Police confirmation of an arrest, not a finding of guilt. Require
+    # this exact attributed source account; omit names, injuries and mechanics.
+    if (source == 'Blic'
+            and re.fullmatch(r'ukrao autobus, pa napravio rusvaj na kosutnjaku u novogodisnjoj noci! policija ga pronasla vidno povredjenog', h)
+            and re.fullmatch(
+                r'muskarac [a-z]{1,3}\. [a-z]{1,3}\. uhapsen je zbog sumnje da je tokom novogodisnje veceri '
+                r'neovlasceno uzeo autobus stranih registarskih oznaka i njime se kretao ulicama beograda, '
+                r'pri cemu je pricinjena materijalna steta\. policija je potvrdila da je osumnjiceni uhapsen '
+                r'nakon sto je autobusom udario u objekat, dok je vozilo pronadjeno napusteno u ulici blagoja parovica\.', e)):
+        return BELGRADE_BUS_PROCEDURE
     # N1's verified police announcement, including the exact short RSS lead.
     # No names, ages, allegations of guilt, injuries or incident method.
     if (source == 'N1'
@@ -2088,6 +2100,10 @@ def public_case_card(source, title, lead, link, date, now):
     if not url or not now - dt.timedelta(hours=48) <= date <= now:
         return None
     label = public_case_title(source, title, lead)
+    if label == BELGRADE_BUS_PROCEDURE and (
+            (date.astimezone(ZoneInfo('Europe/Belgrade')).month, date.astimezone(ZoneInfo('Europe/Belgrade')).day) != (1, 1)
+            or date < now - dt.timedelta(hours=24)):
+        return None
     if not label or (label in NEW_LOCAL_PROCEDURES and date < now - dt.timedelta(hours=24)):
         return None
     return {'id': hashlib.sha256(url.encode()).hexdigest()[:20], 'title': label,
@@ -2102,6 +2118,7 @@ def keep_public_case(item, now):
                 and ((item['source'] in PUBLIC_CASE_SOURCES and item['title'] != NIS_REVIEW_TITLE)
                      or (item['source'] == 'Južne vesti' and item['title'] == NIS_REVIEW_TITLE))
                 and (item['title'] != SMEDEREVO_CUSTODY_RELEASE or item['source'] in {'RTS – Hronika', 'RTS'})
+                and (item['title'] != BELGRADE_BUS_PROCEDURE or item['source'] == 'Blic')
                 and judicial_url(item['source'], url) == url
                 and item['id'] == hashlib.sha256(url.encode()).hexdigest()[:20]
                 and item['title'] in PUBLIC_CASE_TITLES and item['category'] == 'Hronika'

@@ -4610,7 +4610,7 @@
         "generated_at": "2026-12-29T17:29:40.404006+00:00"
       },
       "pre_match_review": {
-        "checked_at": "2027-01-01T17:31:00Z",
+        "checked_at": "2027-01-01T22:31:47.748Z",
         "facts": [
           {
             "summary": "San José 31.12. potvrdio napredak Lejeunea i Batallu u grupi; Fran Pérez ima grip, Luiz Felipe izostao. Lejeuneov status zavisi od završnog treninga.",
@@ -4643,7 +4643,7 @@
             "published_at": "2026-12-29T12:07:06Z"
           }
         ],
-        "assessment": "Statistika La Lige do 21.12: Rajo u poslednjih pet prosečno daje 1,20 i prima 2,00 gola, Atletiko daje 2,60 i prima 2,40. Sezonski je Atletiko bolji u napadu (2,17 prema 1,24) i odbrani (1,22 prema 1,88 primljenih). Ipak, nedavni odbrambeni učinak gosta i duža praznična pauza oba tima (oko 13 dana do meča) predstavljaju protivargumente. Nema uporedivih podataka o xG, šutevima, potvrđenom sastavu i numeričkom uticaju povratka Álvareza ili problema Lejeunea i Hancka; zato se rizik navodi odvojeno, bez ručne korekcije modela. Sastave ponovo proveriti pred početak. Hancko, Lookman i Hjulmand još nisu u grupi, što zadržava neizvesnost raspoloživosti odbrambenih, napadačkih i veznih opcija gosta. Povratak golmana Mussa ne znači promenu startnog golmana. Izveštaj 30.12. menja prethodni status Hancka: odradio je deo ekipnog treninga, Hjulmand trči odvojeno, dok tri ofanzivca ostaju van grupe. Konačni sastav se čeka; procente ne menjamo proizvoljno. Novi trening 31.12. poboljšava kadrovske opcije oba tima, posebno odbranu Raja i napad Atletika. Fran Pérez je dodatna neizvesnost; prethodni opis 30.12. je istorijski status, ne trenutno stanje. Čeka se konačna postava. Trening 1.1. dodatno poboljšava mogućnost izbora napadača i krila Atletika, ali ne znači povratak u početnu postavu. Baena još radi individualno; ne menjamo procente bez validiranih podataka."
+        "assessment": "Statistika La Lige do 21.12: Rajo u poslednjih pet prosečno daje 1,20 i prima 2,00 gola, Atletiko daje 2,60 i prima 2,40. Sezonski je Atletiko bolji u napadu (2,17 prema 1,24) i odbrani (1,22 prema 1,88 primljenih). Ipak, nedavni odbrambeni učinak gosta i duža praznična pauza oba tima (oko 13 dana do meča) predstavljaju protivargumente. Nema uporedivih podataka o xG, šutevima, potvrđenom sastavu i numeričkom uticaju povratka Álvareza ili problema Lejeunea i Hancka; zato se rizik navodi odvojeno, bez ručne korekcije modela. Sastave ponovo proveriti pred početak. Hancko, Lookman i Hjulmand još nisu u grupi, što zadržava neizvesnost raspoloživosti odbrambenih, napadačkih i veznih opcija gosta. Povratak golmana Mussa ne znači promenu startnog golmana. Izveštaj 30.12. menja prethodni status Hancka: odradio je deo ekipnog treninga, Hjulmand trči odvojeno, dok tri ofanzivca ostaju van grupe. Konačni sastav se čeka; procente ne menjamo proizvoljno. Novi trening 31.12. poboljšava kadrovske opcije oba tima, posebno odbranu Raja i napad Atletika. Fran Pérez je dodatna neizvesnost; prethodni opis 30.12. je istorijski status, ne trenutno stanje. Čeka se konačna postava. Trening 1.1. dodatno poboljšava mogućnost izbora napadača i krila Atletika, ali ne znači povratak u početnu postavu. Baena još radi individualno; ne menjamo procente bez validiranih podataka. Zvaničan spisak Atletika uključuje Álvareza i Hancka, ali ne Sørlotha, Lookmana, Baenu ili Hjulmanda. Povratak Álvareza povećava napadačke opcije; odsustvo drugih napadača i vezista ograničava izbor, start nije potvrđen. Brojčani model ostaje nepromenjen."
       },
       "player_context": {
         "version": 1,
@@ -4727,9 +4727,69 @@
             "source_url": "https://as.com/futbol/benat-san-jose-el-atletico-es-un-equipo-muy-versatil-f202612-n/",
             "source_published_at": "2026-12-31T13:42:30Z",
             "assessment": "Moguće ograničenje napadačkih opcija."
+          },
+          {
+            "player": "Julián Álvarez",
+            "team": "Atleti",
+            "role": "napad",
+            "availability": "pozvan, start nepotvrđen",
+            "metrics": [],
+            "source_url": "https://as.com/futbol/en-2027-julian-vuelve-a-la-convocatoria-del-atletico-f202701-n/",
+            "source_published_at": "2027-01-01T20:10:00Z",
+            "assessment": "Povratak u konkurenciju."
+          },
+          {
+            "player": "David Hancko",
+            "team": "Atleti",
+            "role": "odbrana",
+            "availability": "pozvan, start nepotvrđen",
+            "metrics": [],
+            "source_url": "https://as.com/futbol/en-2027-julian-vuelve-a-la-convocatoria-del-atletico-f202701-n/",
+            "source_published_at": "2027-01-01T20:10:00Z",
+            "assessment": "Dodatna odbrambena opcija."
+          },
+          {
+            "player": "Alexander Sørloth",
+            "team": "Atleti",
+            "role": "napad",
+            "availability": "nije pozvan",
+            "metrics": [],
+            "source_url": "https://as.com/futbol/en-2027-julian-vuelve-a-la-convocatoria-del-atletico-f202701-n/",
+            "source_published_at": "2027-01-01T20:10:00Z",
+            "assessment": "Nije u kadru uprkos napretku na treningu."
+          },
+          {
+            "player": "Ademola Lookman",
+            "team": "Atleti",
+            "role": "napad",
+            "availability": "nije pozvan",
+            "metrics": [],
+            "source_url": "https://as.com/futbol/en-2027-julian-vuelve-a-la-convocatoria-del-atletico-f202701-n/",
+            "source_published_at": "2027-01-01T20:10:00Z",
+            "assessment": "Nije u kadru uprkos napretku na treningu."
+          },
+          {
+            "player": "Álex Baena",
+            "team": "Atleti",
+            "role": "vezni red",
+            "availability": "nije pozvan",
+            "metrics": [],
+            "source_url": "https://as.com/futbol/en-2027-julian-vuelve-a-la-convocatoria-del-atletico-f202701-n/",
+            "source_published_at": "2027-01-01T20:10:00Z",
+            "assessment": "Nije u kadru."
+          },
+          {
+            "player": "Morten Hjulmand",
+            "team": "Atleti",
+            "role": "vezni red",
+            "availability": "nije pozvan",
+            "metrics": [],
+            "source_url": "https://as.com/futbol/en-2027-julian-vuelve-a-la-convocatoria-del-atletico-f202701-n/",
+            "source_published_at": "2027-01-01T20:10:00Z",
+            "assessment": "Nije u kadru."
           }
         ],
-        "checked_at": "2026-12-31T15:00:32.569Z"
+        "checked_at": "2027-01-01T22:31:47.748Z"
       }
     },
     "si-4399bfd4b3ed8409": {
@@ -8171,7 +8231,7 @@
         "generated_at": "2026-12-30T13:02:06.616494+00:00"
       },
       "pre_match_review": {
-        "checked_at": "2026-12-31T04:00:07.159Z",
+        "checked_at": "2027-01-01T22:31:47.748Z",
         "facts": [
           {
             "summary": "RFEF je 23.12. izrekao Comesañi i Agouméu po utakmicu suspenzije zbog opomena, a izveštaji od 30.12. potvrđuju izostanke u ovom duelu.",
@@ -8204,11 +8264,11 @@
             "published_at": "2026-12-29T22:50:00Z"
           }
         ],
-        "assessment": "Zvanični ligaški podaci do 21.12; očekivani golovi 1,63 prema 1,43 ukazuju na blisku procenu. Obe ekipe imaju značajne promene u sredini zbog suspenzija. Povratnici Sevilje proširuju opcije, ali konačni sastav i moguć nastup novog krilnog igrača Viljareala nisu potvrđeni. Praznična pauza povećava neizvesnost forme; ne pripisujemo nekalibrisan brojčani uticaj sastavima ili transferima. Veiga ponovo trenira sa grupom, ali bez potvrđene dozvole za nastup; Buchanan, Diatta i Saliba još nisu u grupi po izveštaju. Potencijalni povratak štopera proširuje izbor u odbrani Viljareala, ne znači potvrđenu postavu. Model ostaje nepromenjen."
+        "assessment": "Zvanični ligaški podaci do 21.12; očekivani golovi 1,63 prema 1,43 ukazuju na blisku procenu. Obe ekipe imaju značajne promene u sredini zbog suspenzija. Povratnici Sevilje proširuju opcije, ali konačni sastav i moguć nastup novog krilnog igrača Viljareala nisu potvrđeni. Praznična pauza povećava neizvesnost forme; ne pripisujemo nekalibrisan brojčani uticaj sastavima ili transferima. Veiga ponovo trenira sa grupom, ali bez potvrđene dozvole za nastup; Buchanan, Diatta i Saliba još nisu u grupi po izveštaju. Potencijalni povratak štopera proširuje izbor u odbrani Viljareala, ne znači potvrđenu postavu. Model ostaje nepromenjen. Diario de Sevilla 1.1. izveštava da je Miguel Sierra dobio odobrenje za takmičenje posle povrede ramena; njegov start i minutaža protiv Viljareala nisu potvrđeni. Brojčani model ostaje nepromenjen."
       },
       "player_context": {
         "version": 1,
-        "checked_at": "2026-12-31T20:30:04.156Z",
+        "checked_at": "2027-01-01T22:31:47.748Z",
         "players": [
           {
             "player": "Ilyes Hamache",
@@ -8305,6 +8365,16 @@
             "source_url": "https://as.com/futbol/primera/el-sevilla-recupera-a-una-de-las-revelaciones-de-laliga-f202612-n/",
             "source_published_at": "2026-12-31T18:51:04Z",
             "assessment": "Potencijalna dodatna opcija na krilu posle duge pauze; minutaža i forma posle oporavka neizvesne."
+          },
+          {
+            "player": "Miguel Sierra",
+            "team": "Sevilla FC",
+            "role": "napad",
+            "availability": "prema Diario de Sevilla dobio medicinsko odobrenje; sastav nepotvrđen",
+            "metrics": [],
+            "source_url": "https://www.diariodesevilla.es/sevillafc/primer-entrenamiento-ano-buen-ambiente_0_2008857024.html",
+            "source_published_at": "2027-01-01T18:20:00Z",
+            "assessment": "Moguć povratak nakon dugog odsustva."
           }
         ]
       }
@@ -8449,7 +8519,7 @@
         "generated_at": "2026-12-30T14:34:31.907866+00:00"
       },
       "pre_match_review": {
-        "checked_at": "2026-12-31T07:00:05.086Z",
+        "checked_at": "2027-01-01T22:31:47.748Z",
         "facts": [
           {
             "summary": "Trener Đenove je 30.12. na konferenciji pred Kaljari rekao da će Messias odsustvovati nekoliko nedelja i da će Østigård biti među pozvanim igračima, ali da još ne zna koliko minuta može da odigra.",
@@ -8482,11 +8552,11 @@
             "published_at": "2026-12-30T09:07:00Z"
           }
         ],
-        "assessment": "Zvanični ligaški podaci do 2026-12-20; model očekuje 1,38 prema 1,07 golova. Izostanak Messiasa sužava opcije Đenove, a Østigård se vraća u konkurenciju bez garancije minutaže. Konačni sastavi nisu potvrđeni. Nema kalibrisanog brojčanog uticaja ovih kadrovskih promena. Slaba realizacija Kaljarija u poslednjih pet kola je važan protivargument prednosti domaćina. Dolazak Lucce proširuje izbor u napadu Đenove. Nastup i minutaža nisu potvrđeni; numerički uticaj nije kalibrisan. Izveštaj o odvojenom treningu Mine i dvojice napadača dodatno sužava potencijalne opcije Kaljarija; zvaničan spisak i uticaj na broj golova nisu potvrđeni."
+        "assessment": "Zvanični ligaški podaci do 2026-12-20; model očekuje 1,38 prema 1,07 golova. Izostanak Messiasa sužava opcije Đenove, a Østigård se vraća u konkurenciju bez garancije minutaže. Konačni sastavi nisu potvrđeni. Nema kalibrisanog brojčanog uticaja ovih kadrovskih promena. Slaba realizacija Kaljarija u poslednjih pet kola je važan protivargument prednosti domaćina. Dolazak Lucce proširuje izbor u napadu Đenove. Nastup i minutaža nisu potvrđeni; numerički uticaj nije kalibrisan. Izveštaj o odvojenom treningu Mine i dvojice napadača dodatno sužava potencijalne opcije Kaljarija; zvaničan spisak i uticaj na broj golova nisu potvrđeni. Na klupskom spisku od 26 igrača za Đenovu nalazi se Paul Mendy; Mina i Nzola nisu pozvani odlukom kluba, a Kevin Carlos, Kofler, Liteta i Felici izostaju zbog povreda prema Centotrentuno. Start nije potvrđen. Brojčani model ostaje nepromenjen."
       },
       "player_context": {
         "version": 1,
-        "checked_at": "2027-01-01T00:00:39.657Z",
+        "checked_at": "2027-01-01T22:31:47.748Z",
         "players": [
           {
             "player": "Lorenzo Lucca",
@@ -8572,6 +8642,46 @@
             "source_url": "https://www.ansa.it/liguria/notizie/2026/12/31/genoa-primo-allenamento-per-lucca-gia-a-disposizione-a-cagliari_62a058c5-6698-4d73-8936-2ca1e55db64f.html",
             "source_published_at": "2026-12-31T16:08:00Z",
             "assessment": "Smanjene mogućnosti za napadačku rotaciju."
+          },
+          {
+            "player": "Paul Mendy",
+            "team": "Cagliari",
+            "role": "napad",
+            "availability": "pozvan, start nepotvrđen",
+            "metrics": [],
+            "source_url": "https://centotrentuno.com/copertina/cagliari-i-convocati-di-pisacane-per-il-genoa-torna-mendy-out-mina-e-nzola/",
+            "source_published_at": "2027-01-01T17:31:00Z",
+            "assessment": "Povratak u kadar."
+          },
+          {
+            "player": "Yerry Mina",
+            "team": "Cagliari",
+            "role": "odbrana",
+            "availability": "nije pozvan odlukom kluba",
+            "metrics": [],
+            "source_url": "https://centotrentuno.com/copertina/cagliari-i-convocati-di-pisacane-per-il-genoa-torna-mendy-out-mina-e-nzola/",
+            "source_published_at": "2027-01-01T17:31:00Z",
+            "assessment": "Potvrđena promena dostupnosti, ne brojčana korekcija."
+          },
+          {
+            "player": "M’Bala Nzola",
+            "team": "Cagliari",
+            "role": "napad",
+            "availability": "nije pozvan odlukom kluba",
+            "metrics": [],
+            "source_url": "https://centotrentuno.com/copertina/cagliari-i-convocati-di-pisacane-per-il-genoa-torna-mendy-out-mina-e-nzola/",
+            "source_published_at": "2027-01-01T17:31:00Z",
+            "assessment": "Sužen izbor napadača."
+          },
+          {
+            "player": "Kevin Carlos",
+            "team": "Cagliari",
+            "role": "napad",
+            "availability": "nije pozvan, povreda prema Centotrentuno",
+            "metrics": [],
+            "source_url": "https://centotrentuno.com/copertina/cagliari-i-convocati-di-pisacane-per-il-genoa-torna-mendy-out-mina-e-nzola/",
+            "source_published_at": "2027-01-01T17:31:00Z",
+            "assessment": "Nedostupan."
           }
         ]
       }
@@ -10231,7 +10341,7 @@
         "generated_at": "2026-12-30T19:31:44.526354+00:00"
       },
       "pre_match_review": {
-        "checked_at": "2026-12-31T05:59:58.763Z",
+        "checked_at": "2027-01-01T22:31:47.748Z",
         "facts": [
           {
             "summary": "Klub je 21.12. saopštio da obojica imaju povrede zadnje lože; Maurizio Mellano (CuoreToro) 30.12. izveštava da treniraju odvojeno i da neće biti na raspolaganju protiv Venecije. Početni sastav nije potvrđen.",
@@ -10264,11 +10374,11 @@
             "published_at": "2026-12-23"
           }
         ],
-        "assessment": "Domaća forma Torina i slab gostujući učinak Venecije podržavaju domaćina, ali izostanci Mandragore, Ismajlija i Belghalija prema izveštaju 30.12. su protivargument; status Zapate neizvestan. Proveriti zvanične sastave i saopštenja pre početka. Brojčani uticaj povreda nije validiran; procena nije menjana proizvoljno."
+        "assessment": "Domaća forma Torina i slab gostujući učinak Venecije podržavaju domaćina, ali izostanci Mandragore, Ismajlija i Belghalija prema izveštaju 30.12. su protivargument; status Zapate neizvestan. Proveriti zvanične sastave i saopštenja pre početka. Brojčani uticaj povreda nije validiran; procena nije menjana proizvoljno. Zvanični spisak Venecije potvrđuje Sohmov izostanak, dok su Franjić, Correia, Pérez i Yeboah pozvani. Šverko i suspendovani Juan Jesus nisu na spisku; početna postava nije potvrđena. Brojčani model ostaje nepromenjen."
       },
       "player_context": {
         "version": 1,
-        "checked_at": "2026-12-31T16:00:43.877Z",
+        "checked_at": "2027-01-01T22:31:47.748Z",
         "players": [
           {
             "player": "Rolando Mandragora",
@@ -10349,6 +10459,66 @@
             "source_url": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/31/calcio-venezia-a-torino-senza-juan-jesus-torna-yeboah-in-attacco_cc7d13ce-94da-40a9-bdb4-c4ca285ec5b2.html",
             "source_published_at": "2026-12-31T14:50:00Z",
             "assessment": "Čeka se konačna postava."
+          },
+          {
+            "player": "Simon Sohm",
+            "team": "Venezia FC",
+            "role": "vezni red",
+            "availability": "nije u zvaničnom kadru; mišićni problem prema Napoli Magazine",
+            "metrics": [],
+            "source_url": "https://napolimagazine.com/calcio/articolo/venezia-i-26-convocati-di-nicola-per-il-match-contro-il-torino-01-01-2027",
+            "source_published_at": "2027-01-01T18:47:00Z",
+            "assessment": "Izostanak sužava izbor u sredini."
+          },
+          {
+            "player": "Bartol Franjić",
+            "team": "Venezia FC",
+            "role": "odbrana",
+            "availability": "u zvaničnom kadru, start nepotvrđen",
+            "metrics": [],
+            "source_url": "https://napolimagazine.com/calcio/articolo/venezia-i-26-convocati-di-nicola-per-il-match-contro-il-torino-01-01-2027",
+            "source_published_at": "2027-01-01T18:47:00Z",
+            "assessment": "Povratak proširuje izbor u odbrani."
+          },
+          {
+            "player": "Thierry Correia",
+            "team": "Venezia FC",
+            "role": "odbrana",
+            "availability": "u zvaničnom kadru, start nepotvrđen",
+            "metrics": [],
+            "source_url": "https://napolimagazine.com/calcio/articolo/venezia-i-26-convocati-di-nicola-per-il-match-contro-il-torino-01-01-2027",
+            "source_published_at": "2027-01-01T18:47:00Z",
+            "assessment": "Dostupan, ne nužno starter."
+          },
+          {
+            "player": "Kike Pérez",
+            "team": "Venezia FC",
+            "role": "vezni red",
+            "availability": "u zvaničnom kadru, start nepotvrđen",
+            "metrics": [],
+            "source_url": "https://napolimagazine.com/calcio/articolo/venezia-i-26-convocati-di-nicola-per-il-match-contro-il-torino-01-01-2027",
+            "source_published_at": "2027-01-01T18:47:00Z",
+            "assessment": "Oporavak proširuje izbor u sredini."
+          },
+          {
+            "player": "John Yeboah",
+            "team": "Venezia FC",
+            "role": "napad",
+            "availability": "u zvaničnom kadru, start nepotvrđen",
+            "metrics": [],
+            "source_url": "https://napolimagazine.com/calcio/articolo/venezia-i-26-convocati-di-nicola-per-il-match-contro-il-torino-01-01-2027",
+            "source_published_at": "2027-01-01T18:47:00Z",
+            "assessment": "Dostupan za napad."
+          },
+          {
+            "player": "Marin Šverko",
+            "team": "Venezia FC",
+            "role": "odbrana",
+            "availability": "nije u zvaničnom kadru",
+            "metrics": [],
+            "source_url": "https://napolimagazine.com/calcio/articolo/venezia-i-26-convocati-di-nicola-per-il-match-contro-il-torino-01-01-2027",
+            "source_published_at": "2027-01-01T18:47:00Z",
+            "assessment": "Povratak još nije potvrđen."
           }
         ]
       }
@@ -10755,7 +10925,7 @@
         "generated_at": "2026-12-30T22:02:23.781969+00:00"
       },
       "pre_match_review": {
-        "checked_at": "2026-12-31T02:59:57.589Z",
+        "checked_at": "2027-01-01T22:31:47.748Z",
         "facts": [
           {
             "summary": "Serija A 30.12. navodi Juventusovih osam mečeva bez primljenog gola i 9,8 dozvoljenih šuteva po utakmici, Bolonja 25 bodova, od čega 16 na strani; nema suspendovanih igrača prema najavi.",
@@ -10766,13 +10936,18 @@
             "summary": "Bolonja je 30.12. potvrdila povratak Orsolinija na grupni trening. Alhassane, Enem i Dovbyk radili su po odvojenom programu, a Ferguson je nastavio terapije. Početna postava za Juventus nije potvrđena.",
             "url": "https://www.bolognafc.it/orsolini-in-gruppo-8/",
             "published_at": "2026-12-30T11:39:00Z"
+          },
+          {
+            "summary": "Bolonja je 1.1. potvrdila da Dovbyk i Alhassane rade individualno na terenu, Enem u teretani, a Ferguson nastavlja terapije. Nema potvrde grupnog treninga ili starta.",
+            "url": "https://www.bolognafc.it/allenamento-a-2-da-bologna-juventus/",
+            "published_at": "2027-01-01T15:30:00Z"
           }
         ],
-        "assessment": "Procena očekuje 1,39 prema 1,29 gola na rezultatima do 20.12. Bolonja u poslednjih pet daje 1,2 i prima 0,8, Juventus 2,4 i 1; zvanični pokazatelj dozvoljenih šuteva i čiste mreže Juventusa predstavljaju protivargument blagoj prednosti domaćina. Obe ekipe imaju dužu pauzu u ligi, sastavi, kadrovske promene i uporedivi napredni podaci nisu potvrđeni. Brojčani model nije menjan. Orsolinijev povratak grupi povećava napadačke opcije Bolonje, dok Dovbyk i ostala dvojica rade odvojeno, a Ferguson je na terapijama. Njihove minutaže nisu potvrđene; brojčana prognoza nije menjana."
+        "assessment": "Procena očekuje 1,39 prema 1,29 gola na rezultatima do 20.12. Bolonja u poslednjih pet daje 1,2 i prima 0,8, Juventus 2,4 i 1; zvanični pokazatelj dozvoljenih šuteva i čiste mreže Juventusa predstavljaju protivargument blagoj prednosti domaćina. Obe ekipe imaju dužu pauzu u ligi, sastavi, kadrovske promene i uporedivi napredni podaci nisu potvrđeni. Brojčani model nije menjan. Orsolinijev povratak grupi povećava napadačke opcije Bolonje, dok Dovbyk i ostala dvojica rade odvojeno, a Ferguson je na terapijama. Njihove minutaže nisu potvrđene; brojčana prognoza nije menjana. Bolonja je 1.1. potvrdila da Dovbyk i Alhassane rade individualno na terenu, Enem u teretani, a Ferguson nastavlja terapije. Nema potvrde grupnog treninga ili starta. Brojčani model ostaje nepromenjen."
       },
       "player_context": {
         "version": 1,
-        "checked_at": "2026-12-31T21:30:37.874Z",
+        "checked_at": "2027-01-01T22:31:47.748Z",
         "players": [
           {
             "player": "Riccardo Orsolini",
@@ -10843,6 +11018,46 @@
             "source_url": "https://sport.sky.it/calcio/serie-a/2026/12/31/probabili-formazioni-serie-a-giornata-17-ultime-news",
             "source_published_at": "2026-12-31T12:45:00Z",
             "assessment": "Dodatna opcija u sredini."
+          },
+          {
+            "player": "Artem Dovbyk",
+            "team": "Bologna",
+            "role": "napad",
+            "availability": "individualni rad na terenu, start nepotvrđen",
+            "metrics": [],
+            "source_url": "https://www.bolognafc.it/allenamento-a-2-da-bologna-juventus/",
+            "source_published_at": "2027-01-01T15:30:00Z",
+            "assessment": "Napredak u oporavku, ne potvrda spremnosti."
+          },
+          {
+            "player": "Rahim Alhassane",
+            "team": "Bologna",
+            "role": "odbrana",
+            "availability": "individualni rad na terenu",
+            "metrics": [],
+            "source_url": "https://www.bolognafc.it/allenamento-a-2-da-bologna-juventus/",
+            "source_published_at": "2027-01-01T15:30:00Z",
+            "assessment": "Status za utakmicu nije potvrđen."
+          },
+          {
+            "player": "Jay Enem",
+            "team": "Bologna",
+            "role": "napad",
+            "availability": "individualni rad u teretani",
+            "metrics": [],
+            "source_url": "https://www.bolognafc.it/allenamento-a-2-da-bologna-juventus/",
+            "source_published_at": "2027-01-01T15:30:00Z",
+            "assessment": "Status za utakmicu nije potvrđen."
+          },
+          {
+            "player": "Lewis Ferguson",
+            "team": "Bologna",
+            "role": "vezni red",
+            "availability": "terapije",
+            "metrics": [],
+            "source_url": "https://www.bolognafc.it/allenamento-a-2-da-bologna-juventus/",
+            "source_published_at": "2027-01-01T15:30:00Z",
+            "assessment": "Nije potvrđeno da je spreman."
           }
         ]
       }

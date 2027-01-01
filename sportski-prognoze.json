@@ -4872,8 +4872,13 @@
         "generated_at": "2026-12-29T17:29:40.404006+00:00"
       },
       "pre_match_review": {
-        "checked_at": "2026-12-31T15:30:53.267Z",
+        "checked_at": "2027-01-01T02:30:27.411Z",
         "facts": [
+          {
+            "summary": "Izveštaj 31.12. navodi da Danjuma i dalje radi odvojeno, dok Otorbi trenira sa ekipom. Nastup Danjume ponovo je neizvestan uprkos izjavi trenera prethodnog dana.",
+            "url": "https://www.futbolfantasy.com/laliga/noticias/158947-danjuma-sigue-al-margen-a-dos-dias-del-derbi",
+            "published_at": "2026-12-31T10:38:00Z"
+          },
           {
             "summary": "Castro 31.12. kaže da su Toljan i Rey trenirali, ali nisu spremni za ceo meč. Reya očekuje u konkurenciji; Toljanov status zavisi od procene lekara. Prpićeva registracija još nije potvrđena.",
             "url": "https://as.com/futbol/primera/castro-se-habla-tanto-del-derbi-que-los-jugadores-van-mas-calientes-de-lo-que-toca-f202612-n/",
@@ -4900,7 +4905,7 @@
             "published_at": "2026-12-30"
           }
         ],
-        "assessment": "Presek podataka do 21.12. pokazuje da Levante u poslednjih pet daje 1,20 i prima 2,00 gola, a Valensija daje 1,40 i prima 1,00. Valensija ima bolju sezonsku odbranu i više bodova po meču; domaći teren i sezonski napadački učinak Levantea su protivargumenti. Oba tima dolaze posle duže pauze (13 i 14 dana od poslednjih ligaških mečeva do derbija). Povratak Reya i Toljana mogao bi proširiti izbor Levantea, dok izostanci i različite faze oporavka u oba tima povećavaju neizvesnost. Nema potvrđenih sastava, uporedivih naprednih statistika niti kalibrisanog brojčanog uticaja kadra; ne menjamo procente proizvoljno. Najnovija konferencija smanjuje neizvesnost oko Danjume i Otorbija; Akhomach je dodatna moguća opcija u napadu. Najveća kategorija ishoda je pobeda domaćina sa 39,1%, dok drugi ishodi zajedno imaju 60,9%. Nema izrazitog favorita. Povratak Reya i Toljana na grupni trening je napredak, ali ne znači da mogu igrati svih 90 minuta. Toljan je naročito važan zbog suspenzije Nacha Péreza. Castro upozorava na tranzicije Valensije i taktičku koncentraciju; nema kalibrisane korekcije."
+        "assessment": "Presek podataka do 21.12. pokazuje da Levante u poslednjih pet daje 1,20 i prima 2,00 gola, a Valensija daje 1,40 i prima 1,00. Valensija ima bolju sezonsku odbranu i više bodova po meču; domaći teren i sezonski napadački učinak Levantea su protivargumenti. Oba tima dolaze posle duže pauze (13 i 14 dana od poslednjih ligaških mečeva do derbija). Povratak Reya i Toljana mogao bi proširiti izbor Levantea, dok izostanci i različite faze oporavka u oba tima povećavaju neizvesnost. Nema potvrđenih sastava, uporedivih naprednih statistika niti kalibrisanog brojčanog uticaja kadra; ne menjamo procente proizvoljno. Najnovija konferencija smanjuje neizvesnost oko Danjume i Otorbija; Akhomach je dodatna moguća opcija u napadu. Najveća kategorija ishoda je pobeda domaćina sa 39,1%, dok drugi ishodi zajedno imaju 60,9%. Nema izrazitog favorita. Povratak Reya i Toljana na grupni trening je napredak, ali ne znači da mogu igrati svih 90 minuta. Toljan je naročito važan zbog suspenzije Nacha Péreza. Castro upozorava na tranzicije Valensije i taktičku koncentraciju; nema kalibrisane korekcije. Noviji izveštaj sa treninga 31.12. vraća neizvesnost oko Danjume, dok je Otorbi radio sa ekipom. Provera na poslednjem treningu i zvaničnom sastavu ostaje važna; nema proizvoljne brojčane korekcije."
       },
       "player_context": {
         "version": 1,
@@ -5010,9 +5015,29 @@
             "source_url": "https://as.com/futbol/primera/castro-se-habla-tanto-del-derbi-que-los-jugadores-van-mas-calientes-de-lo-que-toca-f202612-n/",
             "source_published_at": "2026-12-31T11:46:42Z",
             "assessment": "Važan zbog suspenzije Nacha Péreza."
+          },
+          {
+            "player": "Arnaut Danjuma",
+            "team": "Valencia",
+            "role": "Napadač / krilo",
+            "availability": "Prema izveštaju 31.12. i dalje odvojeni rad; nastup neizvestan",
+            "metrics": [],
+            "source_url": "https://www.futbolfantasy.com/laliga/noticias/158947-danjuma-sigue-al-margen-a-dos-dias-del-derbi",
+            "source_published_at": "2026-12-31T10:38:00Z",
+            "assessment": "Noviji trening ukazuje na neizvesnost nakon prethodne pozitivne izjave trenera."
+          },
+          {
+            "player": "David Otorbi",
+            "team": "Valencia",
+            "role": "Krilo",
+            "availability": "Prema izveštaju 31.12. trenirao sa ekipom; start nije potvrđen",
+            "metrics": [],
+            "source_url": "https://www.futbolfantasy.com/laliga/noticias/158947-danjuma-sigue-al-margen-a-dos-dias-del-derbi",
+            "source_published_at": "2026-12-31T10:38:00Z",
+            "assessment": "Dodatna opcija na krilu, konačan sastav nepoznat."
           }
         ],
-        "checked_at": "2026-12-31T15:30:53.267Z"
+        "checked_at": "2027-01-01T02:30:27.411Z"
       }
     },
     "si-32ec84365e49e41a": {

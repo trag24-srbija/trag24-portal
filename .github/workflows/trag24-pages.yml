@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - scripts/build_pages.py
+      - scripts/test_build_pages_lossless.py
       - .github/workflows/trag24-pages.yml
   push:
     branches: [main]
@@ -145,13 +146,25 @@ jobs:
       - name: Ključ dnevne keš memorije slika
         id: cache_day
         run: echo "key=$(date -u +%F)" >> "$GITHUB_OUTPUT"
+      - name: Proveri optimizaciju bez gubitka
+        run: python -m unittest discover -s scripts -p 'test_build_pages_lossless.py'
+      - name: Učitaj postojeću keš memoriju za probni build
+        if: github.event_name == 'pull_request'
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/trag24-image-cache
+          key: trag24-pages-png-v2-${{ steps.cache_day.outputs.key }}
+          restore-keys: |
+            trag24-pages-png-v2-
+            trag24-pages-png-v1-
       - name: Sačuvaj obrađene fotografije između objava
         if: github.ref == 'refs/heads/main' && vars.TRAG24_CUSTOM_PAGES == '1'
         uses: actions/cache@v4
         with:
           path: ${{ runner.temp }}/trag24-image-cache
-          key: trag24-pages-png-v1-${{ steps.cache_day.outputs.key }}
+          key: trag24-pages-png-v2-${{ steps.cache_day.outputs.key }}
           restore-keys: |
+            trag24-pages-png-v2-
             trag24-pages-png-v1-
       - name: Pripremi i proveri velicinu sajta
         run: python scripts/build_pages.py --output "${RUNNER_TEMP}/trag24-site" --cache "${RUNNER_TEMP}/trag24-image-cache"

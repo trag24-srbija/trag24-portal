@@ -1219,7 +1219,7 @@
       "kickoff": "2027-01-02T14:00:00+00:00",
       "title": "Torino – Venecija: domaćin u boljoj formi, gosti četiri putovanja bez gola",
       "published_at": "2026-12-30T19:31:38.135Z",
-      "updated_at": "2027-01-01T16:30:00Z",
+      "updated_at": "2027-01-01T22:29:57.627Z",
       "statements": [
         {
           "coach": "Davide Nicola",
@@ -1231,6 +1231,15 @@
         }
       ],
       "information": [
+        {
+          "kind": "lineup_confirmed",
+          "label": "Zvanični spisak putnika",
+          "subject": "Simon Sohm, Bartol Franjić, Thierry Correia, Kike Pérez, John Yeboah",
+          "summary": "Venecija je 1.1. objavila spisak od 26 igrača za Torino. Sohm nije pozvan posle mišićnog problema; Franjić, Correia, Pérez i Yeboah jesu u kadru. Juan Jesus i Šverko nisu na spisku. Početna postava nije potvrđena.",
+          "source_url": "https://www.veneziafc.it/news/i-convocati-per-torino-venezia-fc",
+          "evidence_id": "editorial-558474-venezia-squad-20270101",
+          "source_published_date": "2027-01-01"
+        },
         {
           "kind": "tactics",
           "label": "Trening i očekivani sastav",
@@ -1325,15 +1334,17 @@
         "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/31/calcio-venezia-a-torino-senza-juan-jesus-torna-yeboah-in-attacco_cc7d13ce-94da-40a9-bdb4-c4ca285ec5b2.html": "ANSA",
         "https://www.rainews.it/amp/maratona/2026/12/2027-01-calcio-serie-a-giornata-16-cagliari-genoa-fiorentina-lazio-torino-venezia-roma-frosinone-monza-milan-risultati-cronaca-aggiornamenti-diretta-highlights-sintesi-video-51c2ba9f-d970-4de8-995d-d2e01606c91a.html": "RaiNews – izveštaj 16:45",
         "https://www.trivenetogoal.it/2027/01/01/torino-venezia-nicola-serve-concretezza-dobbiamo-trasformare-in-gol-quello-che-produciamo/271845/": "Triveneto Goal – Andrea Busetto (konferencija 1.1.)",
-        "https://www.sportsmole.co.uk/football/torino/preview/torino-vs-venezia-prediction-team-news-lineups_612190.html": "Sports Mole"
+        "https://www.sportsmole.co.uk/football/torino/preview/torino-vs-venezia-prediction-team-news-lineups_612190.html": "Sports Mole",
+        "https://www.veneziafc.it/news/i-convocati-per-torino-venezia-fc": "Venezia FC – zvanični spisak 1.1. (bez sata)",
+        "https://napolimagazine.com/calcio/articolo/venezia-i-26-convocati-di-nicola-per-il-match-contro-il-torino-01-01-2027": "Napoli Magazine – potvrda u 19:47"
       },
       "region": "Svet",
       "social_description": "Serija A je 30.12. objavila da je Torino osvojio pet bodova u prethodna tri kola i postigao devet golova na šest uzastopnih domaćih mečeva. Venecija je u sedam gostovanja osvojila jedan bod, a na poslednja četiri nije postigla gol. To je istorijski pokazatelj, ne garancija ishoda.",
       "latest_update": {
-        "title": "Torino – Venecija: na treningu proban napadački tandem",
-        "summary": "RaiNews 1.1. izveštava da je Abate na poslednjem treningu probao napadački tandem Giovanni Simeone–Che Adams; Comuzzo se vraća posle suspenzije. Ismajli i Mandragora ostaju odsutni; postava nije potvrđena.",
-        "source_url": "https://www.rainews.it/amp/maratona/2026/12/2027-01-calcio-serie-a-giornata-16-cagliari-genoa-fiorentina-lazio-torino-venezia-roma-frosinone-monza-milan-risultati-cronaca-aggiornamenti-diretta-highlights-sintesi-video-51c2ba9f-d970-4de8-995d-d2e01606c91a.html",
-        "source_published_at": "2027-01-01T15:45:00Z"
+        "title": "Torino – Venecija: Sohm izostaje, Franjić na spisku",
+        "summary": "Venecija je 1.1. objavila spisak od 26 igrača za Torino. Sohm nije pozvan posle mišićnog problema; Franjić, Correia, Pérez i Yeboah jesu u kadru. Juan Jesus i Šverko nisu na spisku. Početna postava nije potvrđena.",
+        "source_url": "https://www.veneziafc.it/news/i-convocati-per-torino-venezia-fc",
+        "source_published_at": "2027-01-01"
       }
     },
     {
@@ -3740,6 +3751,15 @@
       ],
       "information": [
         {
+          "kind": "club",
+          "label": "Putovanje i vremenski uslovi",
+          "subject": "Marseille",
+          "summary": "Foot Mercato 1.1. u 18:08 izveštava da je zbog oluje otkazan planirani let Marseja za Brest. Polazak je pomeren na jutro utakmice 2.1, što menja pripremu gostiju; stvarni uticaj na igru nije poznat. RMC Sport prenosi istu informaciju.",
+          "source_url": "https://www.footmercato.net/a380393871091490818-tempete-en-bretagne-lom-contraint-de-reporter-son-deplacement-a-brest",
+          "source_published_at": "2027-01-01T17:08:00Z",
+          "evidence_id": "editorial-559587-marseille-travel-storm-20270101"
+        },
+        {
           "kind": "lineup_expected",
           "label": "Očekivani sastav",
           "subject": "Brest and Marseille",
@@ -3803,16 +3823,18 @@
         "https://rmcsport.bfmtv.com/football/clubs/olympique-marseille/direct-om-suivez-en-live-la-conference-de-presse-de-bruno-genesio-et-himad-abdelli-avant-le-deplacement-a-brest_LN-202612310265.html": "RMC Sport – konferencija Bruna Genesija",
         "https://www.lephoceen.fr/infos-om/saison/garcia-et-cornelius-toujours-a-l-ecart-avant-brest-240675": "Le Phocéen – izveštaj sa treninga",
         "https://www.lephoceen.fr/infos-om/reaction/l-om-pret-a-relever-le-grand-defi-de-janvier-240676": "Le Phocéen – konferencija Himada Abdellija",
-        "https://www.lephoceen.fr/infos-om/autour-de-l-om/brest-om-pressing-intensite-et-meme-meteo-brest-a-prepare-son-coup-240699": "Le Phocéen – konferencija Juliena Lachuera"
+        "https://www.lephoceen.fr/infos-om/autour-de-l-om/brest-om-pressing-intensite-et-meme-meteo-brest-a-prepare-son-coup-240699": "Le Phocéen – konferencija Juliena Lachuera",
+        "https://www.footmercato.net/a380393871091490818-tempete-en-bretagne-lom-contraint-de-reporter-son-deplacement-a-brest": "Foot Mercato – Josué Cassé",
+        "https://rmcsport.bfmtv.com/football/clubs/olympique-marseille/la-tempete-eric-bouleverse-le-programme-l-om-contraint-de-partir-en-derniere-minute-a-brest_AV-202701010322.html": "RMC Sport – prenosi Foot Mercato"
       },
       "region": "Svet",
       "social_description": "Zvanična najava lige ističe da je Marsej dobio osam od prethodnih devet ligaških utakmica, uključujući tri uzastopne pobede, dok je Brest izgubio poslednje dve. To je kontekst forme, ne potvrda ishoda.",
-      "updated_at": "2027-01-01T20:29:32.711Z",
+      "updated_at": "2027-01-01T22:29:57.627Z",
       "latest_update": {
-        "title": "Brest – Marsej: Lachuer najavljuje snažan presing",
-        "summary": "Lachuer je u konferenciji pred Marsej, objavljenoj 1.1, izdvojio presing, intenzitet i promene ritma kao način da oteža gostima kontrolu igre, uz poseban oprez zbog Guirija. Štoperi Tousart i Lloris trenutno imaju prednost po dosadašnjem učinku, ali početna postava nije potvrđena.",
-        "source_url": "https://www.lephoceen.fr/infos-om/autour-de-l-om/brest-om-pressing-intensite-et-meme-meteo-brest-a-prepare-son-coup-240699",
-        "source_published_at": "2027-01-01T14:33:00Z"
+        "title": "Brest – Marsej: oluja menja plan putovanja gostiju",
+        "summary": "Foot Mercato 1.1. u 18:08 izveštava da je zbog oluje otkazan planirani let Marseja za Brest. Polazak je pomeren na jutro utakmice 2.1, što menja pripremu gostiju; stvarni uticaj na igru nije poznat. RMC Sport prenosi istu informaciju.",
+        "source_url": "https://www.footmercato.net/a380393871091490818-tempete-en-bretagne-lom-contraint-de-reporter-son-deplacement-a-brest",
+        "source_published_at": "2027-01-01T17:08:00Z"
       }
     },
     {

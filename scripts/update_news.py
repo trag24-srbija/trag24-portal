@@ -1300,9 +1300,11 @@ SAJKAS_ACCIDENT = 'Saobraćajna nezgoda na putu između Šajkaša i Budisave'
 MIRIJEVO_EXTINGUISHED = 'Beograd: Ugašen požar u stanu u Mirijevu'
 PECINCI_TRAFFIC = 'Saobraćajna nezgoda kod Pećinaca'
 SMEDEREVO_BYPASS_TRAFFIC = 'Saobraćajna nesreća na obilaznici kod Smedereva'
+KIKINDA_DISTRICT_TRAFFIC = 'Kikinda: Saobraćajna nezgoda u Distričkoj ulici'
 CACAK_ENTRANCE_TRAFFIC = 'Čačak: Saobraćajna nezgoda na ulazu u grad'
 NOVI_SAD_RIVER_RESCUE = 'Novi Sad: Rečna policija izvukla osobu iz Dunava'
 LOCAL_REPORT_TITLES = {
+    KIKINDA_DISTRICT_TRAFFIC: {'Blic'},
     CACAK_ENTRANCE_TRAFFIC: {'Blic'},
     NOVI_SAD_RIVER_RESCUE: {'Blic'},
     PECINCI_TRAFFIC: {'RTS – Hronika', 'RTS'},
@@ -1315,6 +1317,13 @@ LOCAL_REPORT_TITLES = {
 
 
 def local_report_title(source, head, body):
+    # Blic's 1 January report is independently corroborated by Nova.rs.
+    # Both source fields must identify the actual Kikinda road accident.
+    # Retain only the incident and public street, not severity, cause or injury.
+    if (source == 'Blic'
+            and re.fullmatch(r'\(foto\) tezak udes u kikindi: automobilom pokosio betonsku banderu, stub pao direktno na smrskano vozilo', head)
+            and re.fullmatch(r'u districkoj ulici u kikindi dogodila se saobracajna nezgoda u kojoj je putnicki automobil sleteo sa kolovoza i udario u betonski ulicni stub\.', body)):
+        return KIKINDA_DISTRICT_TRAFFIC
     # A verified local report: headline and complete lead agree on place
     # and occurrence. Render neither consequences nor incident mechanics.
     if (source == 'Blic'

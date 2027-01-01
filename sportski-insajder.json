@@ -2250,6 +2250,14 @@
           "evidence_id": "editorial-20270101-lebris-recoveries"
         },
         {
+          "coach": "Régis Le Bris",
+          "summary": "Le Bris očekuje povratak pet igrača blizu je povratka, što je pozitivno za tim.",
+          "source_url": "https://www.safc.com/news/2027/january/01/le-bris-gives-injury-update-and-previews-hull-test/",
+          "statement_at": "2027-01-01T13:30:00+00:00",
+          "source_published_at": "2027-01-01T13:30:00+00:00",
+          "evidence_id": "c341390862d12d25"
+        },
+        {
           "coach": "Sergej Jakirović",
           "summary": "Jakirović je 31.12. rekao za Hull Live da će odluku o sastavu za Sanderlend doneti posle poslednjeg treninga 1.1. Potvrdio je da McBurnie radi individualno na terenu i da je cilj povratak za Arsenal sredinom januara; Targett trenira s ekipom, ali još nije spreman za kadar.",
           "source_url": "https://uk.sports.yahoo.com/news/hull-city-handed-timely-boost-143423112.html",
@@ -2287,6 +2295,24 @@
         },
         {
           "kind": "injury",
+          "label": "Potvrđeni povratci i izostanci",
+          "subject": "Enzo Le Fée / Dan Ballard / Habib Diarra",
+          "summary": "U najavi Premijer lige 31.12. potvrđeni su povratci Ballarda i Le Féea u prethodnim utakmicama, dok Diarra ponovo odsustvuje. Klupski izveštaj 30.12. potvrđuje Le Féeov nastup u poslednjih 20 minuta protiv Junajteda. Početna postava protiv Hala još nije potvrđena.",
+          "source_url": "https://www.premierleague.com/en/news/4814885/preview-sunderland-start-2027-against-hull",
+          "source_published_date": "2026-12-31",
+          "evidence_id": "editorial-560726-lefee-ballard-diarra-20261231"
+        },
+        {
+          "kind": "tactics",
+          "label": "Opta – analiza napada i odbrane",
+          "subject": "Sanderlend i Hal",
+          "summary": "Opta analiza 31.12: Sanderlend je dao 16 golova iz 23,1 xG; Hal je 11. na tabeli, a prema Opta očekivanim bodovima 17.",
+          "source_url": "https://www.premierleague.com/en/news/4811249/one-stat-that-shows-what-each-club-need-in-january-transfer-window",
+          "source_published_date": "2026-12-31",
+          "evidence_id": "opta-4811249-si-088d9deb4193625c"
+        },
+        {
+          "kind": "injury",
           "label": "Povrede i izostanci",
           "subject": "Habib Diarra, Dayann Methalie",
           "summary": "Le Bris je posle meča sa Junajtedom 30.12. potvrdio povrede Diarre i Methalieja. Diarra, starter na prethodna dva meča, dobio je udarac; rok oporavka nijednog nije poznat. Trener je naveo da je tada izostalo 12 igrača. Nastup protiv Hala nije potvrđen.",
@@ -2311,24 +2337,6 @@
           "source_url": "https://www.safc.com/news/2026/december/29/le-bris-previews-sunderland-vs-man-united/",
           "source_published_date": "2026-12-29",
           "evidence_id": "editorial-560726-angulo-ban-served-20261230"
-        },
-        {
-          "kind": "injury",
-          "label": "Potvrđeni povratci i izostanci",
-          "subject": "Enzo Le Fée / Dan Ballard / Habib Diarra",
-          "summary": "U najavi Premijer lige 31.12. potvrđeni su povratci Ballarda i Le Féea u prethodnim utakmicama, dok Diarra ponovo odsustvuje. Klupski izveštaj 30.12. potvrđuje Le Féeov nastup u poslednjih 20 minuta protiv Junajteda. Početna postava protiv Hala još nije potvrđena.",
-          "source_url": "https://www.premierleague.com/en/news/4814885/preview-sunderland-start-2027-against-hull",
-          "source_published_date": "2026-12-31",
-          "evidence_id": "editorial-560726-lefee-ballard-diarra-20261231"
-        },
-        {
-          "kind": "tactics",
-          "label": "Opta – analiza napada i odbrane",
-          "subject": "Sanderlend i Hal",
-          "summary": "Opta analiza 31.12: Sanderlend je dao 16 golova iz 23,1 xG; Hal je 11. na tabeli, a prema Opta očekivanim bodovima 17.",
-          "source_url": "https://www.premierleague.com/en/news/4811249/one-stat-that-shows-what-each-club-need-in-january-transfer-window",
-          "source_published_date": "2026-12-31",
-          "evidence_id": "opta-4811249-si-088d9deb4193625c"
         }
       ],
       "analysis": null,
@@ -2345,7 +2353,8 @@
         "https://www.safc.com/news/2026/december/30/sunderland-beaten-at-old-trafford/": "Sunderland AFC – klupski izveštaj",
         "https://www.premierleague.com/en/news/4811249/one-stat-that-shows-what-each-club-need-in-january-transfer-window": "Premier League / Opta Analyst",
         "https://www.theguardian.com/football/2027/jan/01/premier-league-10-things-to-look-out-for-this-weekend": "The Guardian – predmeč analiza",
-        "https://www.theguardian.com/football/live/2027/jan/01/transfer-window-opens-full-efl-programme-premier-league-news-and-more-football-live": "Guardian / Press Association"
+        "https://www.theguardian.com/football/live/2027/jan/01/transfer-window-opens-full-efl-programme-premier-league-news-and-more-football-live": "Guardian / Press Association",
+        "https://www.safc.com/news/2027/january/01/le-bris-gives-injury-update-and-previews-hull-test/": "Sunderland AFC"
       },
       "region": "Svet",
       "social_description": "Posle poraza Hala od Lidsa 0:5 29.12, Sergej Jakirović je ocenio da je ekipi nedostajalo energije i intenziteta i da su kadrovski problemi otežali pripremu. To je osvrt na prethodnu utakmicu, a ne potvrda sastava za gostovanje Sanderlendu.",
@@ -6558,7 +6567,7 @@
     }
   ],
   "ai_check": {
-    "fingerprint": "4cbc0a4c5cda14df388561beb9da36b1c799f5679a83540225d8eec914b75d69",
-    "checked_at": "2027-01-01T15:10:42+00:00"
+    "fingerprint": "bf1c99f01413605b1abd218a36e02cf0e8d1cf251db9c4285e3ea75f4ac3db76",
+    "checked_at": "2027-01-01T16:10:38+00:00"
   }
 }

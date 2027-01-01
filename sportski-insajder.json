@@ -323,7 +323,7 @@
       "kickoff": "2027-01-03T19:45:00+00:00",
       "title": "Bolonja – Juventus: čvrsta odbrana gostiju i bolji učinak Bolonje na strani",
       "published_at": "2026-12-30T22:01:59.254Z",
-      "updated_at": "2026-12-31T21:30:12.877Z",
+      "updated_at": "2027-01-01T21:59:34.732Z",
       "statements": [],
       "information": [
         {
@@ -361,6 +361,15 @@
           "source_url": "https://sport.sky.it/calcio/serie-a/2026/12/31/probabili-formazioni-serie-a-giornata-17-ultime-news",
           "source_published_at": "2026-12-31T12:45:00Z",
           "evidence_id": "editorial-si-b76af90fd5f04a48-squad-update-20261231-late"
+        },
+        {
+          "kind": "injury",
+          "label": "Napredak u oporavku",
+          "subject": "Artem Dovbyk, Rahim Alhassane, Jay Enem, Lewis Ferguson",
+          "summary": "Bolonja je 1.1. u 16:30 potvrdila da je Dovbyk prešao sa rada u teretani prethodnog dana na individualni trening na terenu sa Alhassanom; Enem ostaje u teretani, a Ferguson na terapijama. Dovbyk još nije na punom grupnom treningu niti je njegov nastup protiv Juventusa potvrđen.",
+          "source_url": "https://www.bolognafc.it/allenamento-a-2-da-bologna-juventus/",
+          "source_published_at": "2027-01-01T15:30:00Z",
+          "evidence_id": "editorial-558477-dovbyk-individual-field-20270101"
         }
       ],
       "analysis": null,
@@ -369,15 +378,17 @@
         "https://www.football-data.org/": "Football data provided by the Football-Data.org API",
         "https://www.bolognafc.it/orsolini-in-gruppo-8/": "Bologna FC – zvanični trening",
         "https://www.juventus.com/it/news/articoli/serie-a-i-precedenti-di-bologna-juventus-x8757": "Juventus – zvanična statistika",
-        "https://sport.sky.it/calcio/serie-a/2026/12/31/probabili-formazioni-serie-a-giornata-17-ultime-news": "Sky Sport"
+        "https://sport.sky.it/calcio/serie-a/2026/12/31/probabili-formazioni-serie-a-giornata-17-ultime-news": "Sky Sport",
+        "https://www.bolognafc.it/allenamento-a-2-da-bologna-juventus/": "Bologna FC – zvanični trening 1.1.",
+        "https://www.bolognafc.it/allenamento-mattutino-a-casteldebole-108/": "Bologna FC – zvanični trening 31.12."
       },
       "region": "Svet",
       "social_description": "Zvanična najava Serije A od 30.12. navodi da Juventus ima osam mečeva bez primljenog gola i dopušta prosečno 9,8 šuteva po utakmici, dok je Bolonja kod kuće osvojila devet od svojih 25 bodova. Nema suspendovanih igrača prema najavi; sastavi nisu potvrđeni.",
       "latest_update": {
-        "title": "Bologna – Juventus: kadrovske novosti",
-        "summary": "Sky Sport 31.12. procenjuje da bi Yildiz mogao ući sa klupe, a Pobega se vraća posle suspenzije. Klubovi još nisu potvrdili sastave.",
-        "source_url": "https://sport.sky.it/calcio/serie-a/2026/12/31/probabili-formazioni-serie-a-giornata-17-ultime-news",
-        "source_published_at": "2026-12-31T12:45:00Z"
+        "title": "Bolonja – Juventus: Dovbyk ponovo radi na terenu, individualno",
+        "summary": "Bolonja je 1.1. u 16:30 potvrdila da je Dovbyk prešao sa rada u teretani prethodnog dana na individualni trening na terenu sa Alhassanom; Enem ostaje u teretani, a Ferguson na terapijama. Dovbyk još nije na punom grupnom treningu niti je njegov nastup protiv Juventusa potvrđen.",
+        "source_url": "https://www.bolognafc.it/allenamento-a-2-da-bologna-juventus/",
+        "source_published_at": "2027-01-01T15:30:00Z"
       }
     },
     {

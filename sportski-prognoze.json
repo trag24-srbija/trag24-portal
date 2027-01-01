@@ -12713,7 +12713,7 @@
   "fixture_schedule": {
     "version": 1,
     "source": "Football data provided by the Football-Data.org API",
-    "generated_at": "2027-01-01T16:59:20.771133+00:00",
+    "generated_at": "2027-01-01T18:29:16.791561+00:00",
     "fixtures": [
       {
         "id": 560724,
@@ -13265,6 +13265,34 @@
         "away_keys": [
           "alaves",
           "deportivo alaves"
+        ]
+      },
+      {
+        "id": 558461,
+        "league": "Serija A",
+        "kickoff": "2027-01-05T17:30:00+00:00",
+        "home": "Genoa",
+        "away": "Monza",
+        "home_keys": [
+          "genoa",
+          "genoa cfc"
+        ],
+        "away_keys": [
+          "monza"
+        ]
+      },
+      {
+        "id": 558462,
+        "league": "Serija A",
+        "kickoff": "2027-01-05T17:30:00+00:00",
+        "home": "Venezia FC",
+        "away": "Roma",
+        "home_keys": [
+          "venezia"
+        ],
+        "away_keys": [
+          "as roma",
+          "roma"
         ]
       }
     ]

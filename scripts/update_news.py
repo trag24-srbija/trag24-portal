@@ -1303,7 +1303,9 @@ SMEDEREVO_BYPASS_TRAFFIC = 'Saobraćajna nesreća na obilaznici kod Smedereva'
 KIKINDA_DISTRICT_TRAFFIC = 'Kikinda: Saobraćajna nezgoda u Distričkoj ulici'
 CACAK_ENTRANCE_TRAFFIC = 'Čačak: Saobraćajna nezgoda na ulazu u grad'
 NOVI_SAD_RIVER_RESCUE = 'Novi Sad: Rečna policija izvukla osobu iz Dunava'
+NIS_NEW_YEAR_TRAFFIC = 'Niš: Policija evidentirala šest saobraćajnih nezgoda tokom novogodišnje noći'
 LOCAL_REPORT_TITLES = {
+    NIS_NEW_YEAR_TRAFFIC: {'Južne vesti – Hronika', 'Južne vesti'},
     KIKINDA_DISTRICT_TRAFFIC: {'Blic'},
     CACAK_ENTRANCE_TRAFFIC: {'Blic'},
     NOVI_SAD_RIVER_RESCUE: {'Blic'},
@@ -1317,6 +1319,16 @@ LOCAL_REPORT_TITLES = {
 
 
 def local_report_title(source, head, body):
+    # Direct local police aggregate for New Year's Eve. Require the same
+    # city and agency in the lead, the explicit interval and matching counts;
+    # never expose injury counts, identities or individual circumstances.
+    if (source in {'Južne vesti – Hronika', 'Južne vesti'}
+            and re.fullmatch(r'pu nis: noc u nisu protekla relativno mirno [–-] 6 saobracajki i 3 narusavanja javnog reda i mira', head)
+            and not re.search(r'\b(?:nije|nisu zabelez\w*|nezvanic\w*|moguc\w*|ranij\w*|arhiv\w*|proslogodisnj\w*|pogin\w*|strad\w*|smrt\w*|nasil\w*|napad\w*|pucnj\w*|bomb\w*|eksploz\w*)\b', body)):
+        sentences = body.split('.', 3)  # date ordinals are part of the interval
+        if (re.fullmatch(r'novogodisnja noc i jutro protekli su u nisu, kako kazu u policijskoj upravi nis, relativno mirno', sentences[0])
+                and re.match(r'\. u periodu od 18 sati 31\. decembra do 6 ujutru 1\. januara zabelezena su 3 narusavanj[ae]? javnog reda i mira, kao i 6 saobracajnih nezgoda\.', body[len(sentences[0]):])):
+            return NIS_NEW_YEAR_TRAFFIC
     # Blic's 1 January report is independently corroborated by Nova.rs.
     # Both source fields must identify the actual Kikinda road accident.
     # Retain only the incident and public street, not severity, cause or injury.
@@ -1611,6 +1623,10 @@ def report_card(source, title, lead, link, date, now):
                     'source_url': url, 'published_at': date.isoformat(timespec='minutes'),
                     'verification_status': 'izvor_javna_bezbednost'}
     detail = local_report_title(source, head, body)
+    if detail == NIS_NEW_YEAR_TRAFFIC and (
+            (date.astimezone(ZoneInfo('Europe/Belgrade')).month, date.astimezone(ZoneInfo('Europe/Belgrade')).day) != (1, 1)
+            or now - dt.timedelta(hours=24) > date):
+        return None
     if detail and (detail not in {PECINCI_TRAFFIC, NOVI_SAD_RIVER_RESCUE} or now - dt.timedelta(hours=24) <= date):
         return {'id': hashlib.sha256(url.encode()).hexdigest()[:20],
                 'title': detail, 'summary': '', 'category': 'Hronika',

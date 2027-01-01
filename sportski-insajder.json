@@ -2318,6 +2318,15 @@
       ],
       "information": [
         {
+          "kind": "lineup_expected",
+          "label": "Očekivani sastav",
+          "subject": "Leeds United",
+          "summary": "Sports Mole najavljuje moguće sastave za Leeds United.",
+          "source_url": "https://www.sportsmole.co.uk/football/leeds-united/top-four-race/team-news/leeds-vs-everton-injury-suspension-list-predicted-xis_612103.html",
+          "source_published_at": "2026-12-31T20:00:00+00:00",
+          "evidence_id": "c3a220823a6d7de0"
+        },
+        {
           "kind": "injury",
           "label": "Povrede i izostanci",
           "subject": "Everton",
@@ -2431,16 +2440,17 @@
         "https://www.leedsunited.com/en/news/late-calls-to-be-made-admits-daniel-farke-ahead-of-everton-clash": "Leeds United – zvanična konferencija",
         "https://www.evertonfc.com/news/2026/december/29/everton-make-five-changes-for-visit-of-city/": "Everton FC – zvanični sastav 29.12.",
         "https://www.evertonfc.com/news/2026/december/31/everton-team-news-for-2027-opener-at-leeds/": "Everton FC",
-        "https://www.leedsunited.com/en/news/daniel-farke-signs-new-contract-with-leeds-united": "Leeds United – zvanično saopštenje"
+        "https://www.leedsunited.com/en/news/daniel-farke-signs-new-contract-with-leeds-united": "Leeds United – zvanično saopštenje",
+        "https://www.sportsmole.co.uk/football/leeds-united/top-four-race/team-news/leeds-vs-everton-injury-suspension-list-predicted-xis_612103.html": "Sports Mole"
       },
       "region": "Svet",
       "social_description": "Lids je 29.12. pobedio Hal 5:0 i prekinuo njegov niz bez domaćeg poraza. Kapiten Ampadu i Okafor vratili su se u startnu postavu tog meča; Gudmundsson i Stach bili su na klupi. To je kontekst za Everton, ne potvrđen sastav za 1. januar.",
-      "updated_at": "2026-12-31T18:31:31.894Z",
+      "updated_at": "2027-01-01T00:10:43+00:00",
       "latest_update": {
-        "title": "Lids – Everton: Farke produžio ugovor do 2029.",
-        "summary": "Lids je 31.12. zvanično objavio da je Daniel Farke produžio ugovor do 2029. Klub potvrđuje da je ekipa osvojila 30 bodova na 18 ligaških utakmica i da je na svom terenu bez poraza od marta. To je kontekst kontinuiteta, ne potvrda ishoda meča sa Evertonom.",
-        "source_url": "https://www.leedsunited.com/en/news/daniel-farke-signs-new-contract-with-leeds-united",
-        "source_published_date": "2026-12-31"
+        "title": "Leeds United protiv Evertona: najave sastava i povrede",
+        "summary": "Sports Mole najavljuje moguće sastave za Leeds United.",
+        "source_url": "https://www.sportsmole.co.uk/football/leeds-united/top-four-race/team-news/leeds-vs-everton-injury-suspension-list-predicted-xis_612103.html",
+        "source_published_at": "2026-12-31T20:00:00+00:00"
       }
     },
     {
@@ -6037,7 +6047,7 @@
     }
   ],
   "ai_check": {
-    "fingerprint": "c6e524bacdf59b861a4cb5033b0547e4a807374faaf8d14b8a014e4b2bbfaf10",
-    "checked_at": "2026-12-31T22:10:02+00:00"
+    "fingerprint": "4542e410137b50fdcb52f41c3254b40e4a4cfb937643c748e358b6dd0dc4234f",
+    "checked_at": "2027-01-01T00:10:43+00:00"
   }
 }

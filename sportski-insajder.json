@@ -705,6 +705,15 @@
           "source_url": "https://www.premierleague.com/en/news/4811134/key-talking-points-from-wednesdays-matches/",
           "source_published_date": "2026-12-30",
           "evidence_id": "editorial-20261231-forest-attacker-form"
+        },
+        {
+          "kind": "lineup_expected",
+          "label": "Sastav i izostanci",
+          "subject": "Ousmane Diomande i Daniel Muñoz",
+          "summary": "Zvanična klupska najava objavljena na sajtu Premijer lige 31.12. navodi mogući povratak Diomandea i Muñoza posle izostanka protiv Njukasla; Ndoye ostaje van konkurencije. Fulam nema novih povreda posle Arsenala. Start povratnika nije potvrđen.",
+          "source_url": "https://www.premierleague.com/en/news/4815004/matchday-preview-nottingham-forest",
+          "source_published_date": "2026-12-31",
+          "evidence_id": "editorial-forest-diomande-20261231"
         }
       ],
       "analysis": null,
@@ -717,7 +726,8 @@
         "https://www.fulhamfc.com/news/2026/december/30/post-arsenal-press-conference/": "Fulham FC",
         "https://www.rotowire.com/soccer/headlines/dan-ndoye-injury-set-to-miss-multiple-games-555880": "RotoWire – izjava Glasnera",
         "https://www.rotowire.com/soccer/team/nottingham-forest-nfo?league=EPL": "RotoWire – izjave Glasnera",
-        "https://malaysia.news.yahoo.com/everything-change-one-two-wins-135626714.html": "BBC – predmeč konferencija"
+        "https://malaysia.news.yahoo.com/everything-change-one-two-wins-135626714.html": "BBC – predmeč konferencija",
+        "https://www.premierleague.com/en/news/4815004/matchday-preview-nottingham-forest": "Premier League / Fulham"
       },
       "region": "Svet",
       "social_description": "Forest je 30.12. nadoknadio dva gola zaostatka protiv Njukasla i osvojio bod, dok je Fulam izgubio 1:2 od Arsenala. Pred meč 2.1. važni su oporavak kadra i kratki odmor.",
@@ -1691,6 +1701,15 @@
           "source_url": "https://www.premierleague.com/en/news/4814534/las-10-preguntas-clave-de-los-partidos-de-la-fecha-19",
           "source_published_date": "2026-12-31",
           "evidence_id": "editorial-560731-pl-19-tactics-20261231"
+        },
+        {
+          "kind": "tactics",
+          "label": "Međusobni dueli",
+          "subject": "Mančester Siti – Totenhem",
+          "summary": "Siti u klupskoj najavi navodi da je poslednji domaći meč sa Totenhemom izgubio 0:2, a da poslednja domaća pobeda nad njim datira iz januara 2023. To je istorijski protivargument prednosti domaćina, ne dokaz budućeg ishoda.",
+          "source_url": "https://live.mancity.com/news/mens/city-v-spurs-match-preview-pl-3-jan-2027-63934167",
+          "source_published_date": "2026-12-31",
+          "evidence_id": "editorial-city-spurs-h2h-20261231"
         }
       ],
       "analysis": null,
@@ -1701,7 +1720,8 @@
         "https://tottenhaminsight.com/2026/12/31/man-city-tottenham-preview-team-news-lineups/": "Tottenham Insight – Anmol Kanodia",
         "https://www.tottenhamhotspur.com/news/1272210/roberto-de-zerbi-on-omar-marmoush-absence-against-bournemouth": "Tottenham Hotspur – status pozajmice",
         "https://resources.premierleague.pulselive.com/premierleague/document/2026/12/22/2449e8a1-f9d5-43ee-a23e-4fcf16d2f0e8/TM2040_PL-Handbook-and-Collateral-2026-27_17.12.pdf#page=148": "Premier League – pravilo V.7.2",
-        "https://www.premierleague.com/en/news/4814534/las-10-preguntas-clave-de-los-partidos-de-la-fecha-19": "Premier League – analiza 19. kola"
+        "https://www.premierleague.com/en/news/4814534/las-10-preguntas-clave-de-los-partidos-de-la-fecha-19": "Premier League – analiza 19. kola",
+        "https://live.mancity.com/news/mens/city-v-spurs-match-preview-pl-3-jan-2027-63934167": "Manchester City"
       },
       "region": "Svet",
       "social_description": "Posle remija 0:0 s Evertonom 29.12, Mareska je rekao da je umor otežao igru Sitija i da je oporavak prioritet pred Totenhem. Siti ima četiri meča u 11 dana; to je osvrt na prethodni meč, ne potvrda rotacije za nedelju.",

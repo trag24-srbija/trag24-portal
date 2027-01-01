@@ -1353,7 +1353,7 @@
       "kickoff": "2027-01-03T15:15:00+00:00",
       "title": "Real Madrid – Hetafe: Asencio i Huijsen još na oporavku, Rodrygo trenirao",
       "published_at": "2026-12-30T18:34:34.789Z",
-      "updated_at": "2026-12-31T18:02:42.862Z",
+      "updated_at": "2027-01-01T17:30:45Z",
       "statements": [],
       "information": [
         {
@@ -1418,6 +1418,15 @@
           "source_url": "https://elpais.com/deportes/futbol/2026-12-31/thibaut-courtois-al-menos-tres-semanas-de-baja.html",
           "source_published_at": "2026-12-31T13:21:00Z",
           "evidence_id": "editorial-564798-courtois-sprain-20261231"
+        },
+        {
+          "kind": "injury",
+          "label": "Nastup vrlo malo verovatan",
+          "subject": "Trent Alexander-Arnold, Dean Huijsen",
+          "summary": "Dopisnik AS-a Fernando S. Tavero 1.1. navodi da su Trent i Huijsen ponovo radili odvojeno i da se ne očekuju protiv Hetafea; Trent ima preopterećenje desne noge, Huijsen se oporavlja od povrede kolena. Konačni sastav nije potvrđen. Kurtoa i Endrik već su povređeni.",
+          "source_url": "https://as.com/futbol/primera/sin-trent-ante-el-getafe-f202701-n/",
+          "source_published_at": "2027-01-01T17:11:00Z",
+          "evidence_id": "editorial-564798-trent-huijsen-20270101"
         }
       ],
       "analysis": null,
@@ -1432,15 +1441,16 @@
         "https://as.com/futbol/primera/homenaje-navideno-con-runrun-f202612-n/": "AS – Sergio López",
         "https://elpais.com/deportes/futbol/2026-12-31/thibaut-courtois-al-menos-tres-semanas-de-baja.html": "El País – Lorenzo Calonge",
         "https://as.com/futbol/primera/otro-palo-para-endrick-lesionado-de-tres-a-cinco-meses-f202612-n/": "AS – klupsko medicinsko saopštenje",
-        "https://cadenaser.com/nacional/2026/12/31/endrick-entre-tres-y-cinco-meses-de-baja-sufre-una-fractura-de-metatarso-y-pasara-por-quirofano-cadena-ser/": "Cadena SER – potvrda nalaza"
+        "https://cadenaser.com/nacional/2026/12/31/endrick-entre-tres-y-cinco-meses-de-baja-sufre-una-fractura-de-metatarso-y-pasara-por-quirofano-cadena-ser/": "Cadena SER – potvrda nalaza",
+        "https://as.com/futbol/primera/sin-trent-ante-el-getafe-f202701-n/": "AS – Fernando S. Tavero"
       },
       "region": "Svet",
       "social_description": "Real Madrid je 30.12. potvrdio da Asencio i Huijsen nastavljaju oporavak dok se ekipa vratila treningu pred Hetafe. Njihov nastup nije potvrđen.",
       "latest_update": {
-        "title": "Real Madrid – Hetafe: potvrđen prelom stopala Endrika",
-        "summary": "AS je 31.12. preneo medicinsko saopštenje Real Madrida: Endriku je dijagnostikovan prelom baze prve metatarzalne kosti levog stopala i predstoji operacija. Time Real ostaje bez jedne napadačke opcije pred Hetafe.",
-        "source_url": "https://as.com/futbol/primera/otro-palo-para-endrick-lesionado-de-tres-a-cinco-meses-f202612-n/",
-        "source_published_at": "2026-12-31T17:35:00Z"
+        "title": "Real – Hetafe: Trent i Huijsen još van grupnog treninga",
+        "summary": "Dopisnik AS-a Fernando S. Tavero 1.1. navodi da su Trent i Huijsen ponovo radili odvojeno i da se ne očekuju protiv Hetafea; Trent ima preopterećenje desne noge, Huijsen se oporavlja od povrede kolena. Konačni sastav nije potvrđen. Kurtoa i Endrik već su povređeni.",
+        "source_url": "https://as.com/futbol/primera/sin-trent-ante-el-getafe-f202701-n/",
+        "source_published_at": "2027-01-01T17:11:00Z"
       }
     },
     {
@@ -2064,7 +2074,16 @@
       "kickoff": "2027-01-03T14:00:00+00:00",
       "title": "Udineze – Atalanta: Carnesecchi i Hien rade odvojeno, Raspadori u grupi",
       "published_at": "2026-12-30T14:34:26.260Z",
-      "statements": [],
+      "statements": [
+        {
+          "coach": "Paolo Zanetti",
+          "summary": "Zanetti je 1.1. pred Atalantu potvrdio da će Idrissa Gueye biti na raspolaganju, ali mu minutaža posle dugog oporavka nije određena. Zanoli još nema snage za početnu postavu, Piotrowski se vraća; trener ističe da je ekipa spremnija nego ranije, ali joj nedostaje kontinuitet.",
+          "source_url": "https://www.trivenetogoal.it/2027/01/01/udinese-atalanta-zanetti-abbiamo-bisogno-disperato-di-punti-oggi-siamo-nella-condizione-migliore-da-quando-sono-qui/271850/",
+          "source_published_at": "2027-01-01T16:15:00Z",
+          "statement_date": "2027-01-01",
+          "evidence_id": "editorial-558469-zanetti-20270101"
+        }
+      ],
       "information": [
         {
           "kind": "tactics",
@@ -2119,16 +2138,17 @@
         "https://en.atalanta.it/news/qui-zingonia-notiziario-del-28-dicembre-2026": "Atalanta BC",
         "https://www.udinese.it/news/squadra/inler-a-genova-la-vera-udinese.-vedo-la-squadra-carica": "Udinese Calcio",
         "https://en.atalanta.it/news/the-zingonia-report-december-31": "Atalanta – zvanični trening",
-        "https://www.atalanta.it/news/qui-zingonia-notiziario-del-31-dicembre": "Atalanta – zvanični izveštaj"
+        "https://www.atalanta.it/news/qui-zingonia-notiziario-del-31-dicembre": "Atalanta – zvanični izveštaj",
+        "https://www.trivenetogoal.it/2027/01/01/udinese-atalanta-zanetti-abbiamo-bisogno-disperato-di-punti-oggi-siamo-nella-condizione-migliore-da-quando-sono-qui/271850/": "Triveneto Goal – konferencija Zanettija"
       },
       "region": "Svet",
       "social_description": "Udineze – Atalanta: Carnesecchi i Hien rade odvojeno, Raspadori u grupi. Atalanta je 30.12. objavila da je Carnesecchi individualno radio na terenu, dok je Hien bio na terapijama i u teretani. Nastup nijednog nije potvrđen.",
-      "updated_at": "2026-12-31T21:59:36.077Z",
+      "updated_at": "2027-01-01T17:30:45Z",
       "latest_update": {
-        "title": "Udineze – Atalanta: rad na organizaciji odbrane",
-        "summary": "Atalanta je 31.12. na treningu radila odbrambenu organizaciju u igri 11 na 11 i vežbe visokog intenziteta. Carnesecchi je i dalje radio odvojeno na terenu, a Hien se oporavlja uz terapiju i rad u teretani; spremnost za Udineze nije potvrđena.",
-        "source_url": "https://en.atalanta.it/news/the-zingonia-report-december-31",
-        "source_published_date": "2026-12-31"
+        "title": "Udineze – Atalanta: povratnici i ograničena minutaža",
+        "summary": "Zanetti je 1.1. pred Atalantu potvrdio da će Idrissa Gueye biti na raspolaganju, ali mu minutaža posle dugog oporavka nije određena. Zanoli još nema snage za početnu postavu, Piotrowski se vraća; trener ističe da je ekipa spremnija nego ranije, ali joj nedostaje kontinuitet.",
+        "source_url": "https://www.trivenetogoal.it/2027/01/01/udinese-atalanta-zanetti-abbiamo-bisogno-disperato-di-punti-oggi-siamo-nella-condizione-migliore-da-quando-sono-qui/271850/",
+        "source_published_at": "2027-01-01T16:15:00Z"
       }
     },
     {
@@ -3971,6 +3991,14 @@
           "source_published_at": "2026-12-31T13:42:30Z",
           "statement_date": "2026-12-31",
           "evidence_id": "editorial-564807-benat-san-jose-20261231"
+        },
+        {
+          "coach": "Diego Simeone",
+          "summary": "Simeone je 1.1. pred Rajo posebno istakao brzinu i pokretljivost protivničkih napadača. Atletiko će prilagoditi igru kako bi iskoristio slabosti rivala; trener nije potvrdio početnu postavu.",
+          "source_url": "https://as.com/futbol/simeone-si-las-llegadas-favorecen-al-club-y-al-equipo-bienvenidas-sean-f202701-n/",
+          "source_published_at": "2027-01-01T17:17:39Z",
+          "statement_date": "2027-01-01",
+          "evidence_id": "editorial-564807-simeone-20270101"
         }
       ],
       "information": [
@@ -4036,6 +4064,15 @@
           "source_url": "https://www.atleticodemadrid.com/noticias/arrancamos-el-ano-en-vallecas",
           "source_published_at": "2026-12-31T11:30:00Z",
           "evidence_id": "editorial-rayo-atletico-h2h-20261231"
+        },
+        {
+          "kind": "injury",
+          "label": "Novi status oporavka",
+          "subject": "Álex Baena, Alexander Sørloth, Ademola Lookman",
+          "summary": "AS 1.1. izveštava da su Sørloth i Lookman radili sa celom ekipom; Sørloth bi mogao biti u kadru protiv Raja. Baena je radio individualno na terenu uz stručni nadzor i očekuje se oprezan povratak naredne nedelje, ne potvrđen nastup sutra.",
+          "source_url": "https://as.com/futbol/2027-empieza-bien-baena-ya-trabaja-sobre-el-cesped-f202701-n/",
+          "source_published_at": "2027-01-01T17:04:00Z",
+          "evidence_id": "editorial-564807-atleti-training-20270101"
         }
       ],
       "analysis": null,
@@ -4049,16 +4086,18 @@
         "https://as.com/futbol/benat-san-jose-el-atletico-es-un-equipo-muy-versatil-f202612-n/": "AS – konferencija trenera",
         "https://as.com/futbol/simeone-acaba-el-ano-sonriendo-sorloth-y-lookman-con-el-grupo-f202612-n/": "AS – izveštaj sa treninga",
         "https://www.mundodeportivo.com/futbol/atletico-madrid/20261231/1004268671/atletico-despide-ano-buen-ambiente-simeone-jugador.html": "Mundo Deportivo – izveštaj sa treninga",
-        "https://www.atleticodemadrid.com/noticias/arrancamos-el-ano-en-vallecas": "Atlético de Madrid – zvanična najava"
+        "https://www.atleticodemadrid.com/noticias/arrancamos-el-ano-en-vallecas": "Atlético de Madrid – zvanična najava",
+        "https://as.com/futbol/simeone-si-las-llegadas-favorecen-al-club-y-al-equipo-bienvenidas-sean-f202701-n/": "AS – F.J. Díaz, konferencija",
+        "https://as.com/futbol/2027-empieza-bien-baena-ya-trabaja-sobre-el-cesped-f202701-n/": "AS – F.J. Díaz, trening"
       },
       "region": "Svet",
       "social_description": "Povrede i izostanci: Atletiko je u klupskom izveštaju sa treninga 28.12. potvrdio da je Julián Álvarez odradio ceo trening sa ekipom u pripremama za Rajo. Sørloth je radio individualno, a Baena vežbao sa loptom tokom oporavka. Njihov nastup 2.1. još nije potvrđen.",
-      "updated_at": "2026-12-31T14:59:44.048Z",
+      "updated_at": "2027-01-01T17:30:45Z",
       "latest_update": {
-        "title": "Rajo – Atletiko: povratnici na treningu oba kluba",
-        "summary": "Trener Raja je 31.12. rekao da će poslednji trening biti presudan za Lejeunea, Batalla radi sa ekipom i oporavak napreduje, dok je nastup Frana Péreza neizvestan zbog gripa. Istakao je raznovrsnost Atletikove igre i potrebu da se obrati posebna pažnja na Juliána Álvareza.",
-        "source_url": "https://as.com/futbol/benat-san-jose-el-atletico-es-un-equipo-muy-versatil-f202612-n/",
-        "source_published_at": "2026-12-31T13:42:30Z"
+        "title": "Rajo – Atletiko: Simeone upozorava na brzinu napada Raja",
+        "summary": "Simeone je 1.1. pred Rajo posebno istakao brzinu i pokretljivost protivničkih napadača. Atletiko će prilagoditi igru kako bi iskoristio slabosti rivala; trener nije potvrdio početnu postavu.",
+        "source_url": "https://as.com/futbol/simeone-si-las-llegadas-favorecen-al-club-y-al-equipo-bienvenidas-sean-f202701-n/",
+        "source_published_at": "2027-01-01T17:17:39Z"
       }
     },
     {

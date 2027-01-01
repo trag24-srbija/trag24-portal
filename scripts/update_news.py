@@ -363,6 +363,14 @@ ROAD_SAFETY_STATES = {
         'Putevi Srbije: Smanjena vidljivost zbog magle u zoni tunela Laz',
         'Putevi Srbije: Vidljivost normalizovana u zoni tunela Laz',
     },
+    'pakovrace-prilipac-fog': {
+        'Putevi Srbije: Smanjena vidljivost zbog magle na deonici Pakovraće–Prilipac',
+        'Putevi Srbije: Vidljivost normalizovana na deonici Pakovraće–Prilipac',
+    },
+    'majur-loznica-fog': {
+        'Putevi Srbije: Smanjena vidljivost zbog magle na deonici Majur–Loznica',
+        'Putevi Srbije: Vidljivost normalizovana na deonici Majur–Loznica',
+    },
     'gostun-landslide': {
         'Putevi Srbije: Obustavljen saobraćaj kod graničnog prelaza Gostun zbog odrona',
         'Putevi Srbije: Naizmenično propuštanje vozila kod Gostuna posle odrona',
@@ -565,6 +573,8 @@ def road_safety_card(title, lead, link, now):
             'i a br. 5, preljina – adrani': ('na deonici Preljina–Adrani', r'\s*[-–—]\s*'),
             'i a br. 5, petlja cicevac – petlja velika drenova': ('na deonici Ćićevac–Velika Drenova', r'\s*,\s*'),
             'i a br. 1, zona tunela manajle': ('u zoni tunela Manajle', r'\s*[-–—]\s*'),
+            'i a br. 2, pakovrace – prilipac': ('na deonici Pakovraće–Prilipac', r'\s*[-–—]\s*'),
+            'i m br. 3, majur – loznica': ('na deonici Majur–Loznica', r'\s*[-–—]\s*'),
             'i a br. 2, zona tunela laz': ('u zoni tunela Laz', r'\s*[-–—]\s*'),
             'i a br. 2, u zoni tunela laz': ('u zoni tunela Laz', r'\s*[-–—]\s*'),
         }
@@ -574,13 +584,20 @@ def road_safety_card(title, lead, link, now):
             first = bullet.strip()
             first = re.split(r'\.\s*(?:savetujemo|detaljnije informacije)', first, maxsplit=1)[0].rstrip('.')
             for location, (place, separator) in local_fog.items():
-                prefix = re.escape(location) + separator
-                if re.fullmatch(prefix + r'zbog pojave magle (?:smanjena vidljivost|vidljivost smanjena)(?: na \d{1,3} m)?', first):
+                prefix = re.escape(location).replace('\\ –\\ ', r'\s*[-–—]\s*') + separator
+                if re.fullmatch(prefix + r'zbog pojave magle (?:smanjena vidljivost|vidljivost smanjena)(?: (?:na|do) \d{1,3} m)?', first):
                     matched.append('Putevi Srbije: Smanjena vidljivost zbog magle ' + place)
                 elif re.fullmatch(prefix + r'nema vise magle,? (?:i )?vidljivost (?:je )?normalna', first):
                     matched.append('Putevi Srbije: Vidljivost normalizovana ' + place)
         if len(matched) == 1:
             label = matched[0]
+    # Official removal of a vehicle from the emergency lane on this specific
+    # corridor: require both the completed removal and unrestricted traffic.
+    if not label and re.fullmatch(
+            r'[• ]*i a br\. 2, preljina\s*[-–—]\s*pakovrace, ka pozegi, '
+            r'vozilo koje je prethodno ucestvovalo u saobracajnoj nezgodi je uklonjeno iz zaustavne trake\. '
+            r'saobracaj se odvija neometano\.?', body):
+        label = 'Putevi Srbije: Normalizovan saobraćaj posle nezgode na deonici Preljina–Pakovraće'
     if not label:
         label = road_accident_label(lead)
     if not label:

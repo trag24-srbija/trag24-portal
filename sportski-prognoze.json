@@ -7336,7 +7336,7 @@
       },
       "player_context": {
         "version": 1,
-        "checked_at": "2027-01-01T01:59:58.369Z",
+        "checked_at": "2027-01-01T09:32:18.919Z",
         "players": [
           {
             "player": "Habib Diarra",
@@ -7477,6 +7477,16 @@
             "team": "Sunderland",
             "source_url": "https://www.premierleague.com/en/news/4814885/preview-sunderland-start-2027-against-hull",
             "source_published_at": "2026-12-31"
+          },
+          {
+            "player": "Brian Brobbey",
+            "team": "Sunderland",
+            "role": "Centarfor",
+            "availability": "Prema Guardianu 1.1. izostaje zbog povrede; čeka se zvanična postava.",
+            "metrics": [],
+            "source_url": "https://www.theguardian.com/football/2027/jan/01/premier-league-10-things-to-look-out-for-this-weekend",
+            "source_published_at": "2027-01-01T00:00:00Z",
+            "assessment": "Ograničen izbor centralnog napadača, bez numeričke korekcije."
           }
         ]
       }
@@ -11297,7 +11307,7 @@
       },
       "player_context": {
         "version": 1,
-        "checked_at": "2027-01-01T03:00:02.016Z",
+        "checked_at": "2027-01-01T09:32:18.919Z",
         "players": [
           {
             "player": "Frank Onyeka",
@@ -11432,6 +11442,26 @@
             "source_url": "https://www.premierleague.com/en/news/4814534/las-10-preguntas-clave-de-los-partidos-de-la-fecha-19",
             "source_published_at": "2026-12-31",
             "assessment": "Slabija trenutna realizacija; protivnik je imao teškoće protiv centarfora u decembru."
+          },
+          {
+            "player": "Tatsuhiro Sakamoto",
+            "team": "Coventry City",
+            "role": "Krilni napadač",
+            "availability": "Klub potvrdio novi ugovor 31.12; sastav protiv Liverpula još nije potvrđen.",
+            "metrics": [
+              {
+                "label": "Ligaški golovi",
+                "value": 3,
+                "denominator": 14
+              },
+              {
+                "label": "Ligaški nastupi",
+                "value": 14
+              }
+            ],
+            "source_url": "https://www.ccfc.co.uk/news/2026/december/31/tatsuhiro-sakamoto-signs-new-coventry-city-contract",
+            "source_published_at": "2026-12-31",
+            "assessment": "Doprinos napadu Koventrija; ne pretpostavljati da je protivnički napad bezopasan."
           }
         ]
       }

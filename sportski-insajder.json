@@ -2458,8 +2458,32 @@
       "kickoff": "2027-01-02T12:30:00+00:00",
       "title": "Brajton – Mančester junajted: Boscagli je propustio prethodni meč zbog povrede",
       "published_at": "2026-12-29T23:29:46.573Z",
-      "updated_at": "2027-01-01T16:01:00Z",
+      "updated_at": "2027-01-01T19:42:02+00:00",
       "statements": [
+        {
+          "coach": "Mauricio Pochettino",
+          "summary": "Mauricio Pochettino potvrdio odsustvo Matheusa Cunhe zbog povrede.",
+          "source_url": "https://www.sportsmole.co.uk/football/man-utd/injury-news/news/poch-issues-cunha-fitness-update-ahead-of-brighton-showdown_612318.html",
+          "statement_at": "2027-01-01T18:13:16+00:00",
+          "source_published_at": "2027-01-01T18:13:16+00:00",
+          "evidence_id": "5b31fe451673f0de"
+        },
+        {
+          "coach": "Mauricio Pochettino",
+          "summary": "Pochettino je 1.1. rekao da Matheus Cunha još trenira van grupe i da nije izvesno kada će se vratiti. Upozorio je na veliki broj povređenih profesionalaca i malu dubinu klupe; pohvalio je Šoa koji je prethodna dva meča igrao na poziciji štopera.",
+          "source_url": "https://thepeoplesperson.com/2027/01/01/mauricio-pochettino-brighton-vs-man-united-press-conference-326680/?pclive=oldest",
+          "source_published_date": "2027-01-01",
+          "statement_date": "2027-01-01",
+          "evidence_id": "editorial-20270101-pochettino-cunha-shaw"
+        },
+        {
+          "coach": "Fabian Hürzeler",
+          "summary": "Hürzeler je 30.12. na konferenciji upozorio da Junajtedovi statistički pokazatelji ukazuju na kvalitet veći od trenutnog plasmana i napredak u trčanju i sprintovima pod Pochettinom. Najavio je i procenu fizičke i mentalne svežine igrača, posebno Kostoulasa, pred gust raspored; njegov start nije potvrđen.",
+          "source_url": "https://www.brightonandhovealbion.com/media-article/every-word-from-fabian-hurzelers-pre-manchester-united-press-conference",
+          "source_published_at": "2026-12-31T10:15:00+00:00",
+          "statement_date": "2026-12-30",
+          "evidence_id": "editorial-560730-hurzeler-united-intensity-kostoulas-20261230"
+        },
         {
           "coach": "Fabian Hürzeler",
           "summary": "Hürzeler je na konferenciji 30.12. pred Junajted potvrdio da je Boscagli ponovo na raspolaganju, dok je za povratak Mitome prerano i Dunk se očekuje u januaru. Sastav nije potvrđen.",
@@ -2491,22 +2515,6 @@
           "source_published_at": "2026-12-29T21:50:00Z",
           "statement_date": "2026-12-29",
           "evidence_id": "editorial-560730-hurzeler-spurs-fatigue-20261229"
-        },
-        {
-          "coach": "Fabian Hürzeler",
-          "summary": "Hürzeler je 30.12. na konferenciji upozorio da Junajtedovi statistički pokazatelji ukazuju na kvalitet veći od trenutnog plasmana i napredak u trčanju i sprintovima pod Pochettinom. Najavio je i procenu fizičke i mentalne svežine igrača, posebno Kostoulasa, pred gust raspored; njegov start nije potvrđen.",
-          "source_url": "https://www.brightonandhovealbion.com/media-article/every-word-from-fabian-hurzelers-pre-manchester-united-press-conference",
-          "source_published_at": "2026-12-31T10:15:00+00:00",
-          "statement_date": "2026-12-30",
-          "evidence_id": "editorial-560730-hurzeler-united-intensity-kostoulas-20261230"
-        },
-        {
-          "coach": "Mauricio Pochettino",
-          "summary": "Pochettino je 1.1. rekao da Matheus Cunha još trenira van grupe i da nije izvesno kada će se vratiti. Upozorio je na veliki broj povređenih profesionalaca i malu dubinu klupe; pohvalio je Šoa koji je prethodna dva meča igrao na poziciji štopera.",
-          "source_url": "https://thepeoplesperson.com/2027/01/01/mauricio-pochettino-brighton-vs-man-united-press-conference-326680/?pclive=oldest",
-          "source_published_date": "2027-01-01",
-          "statement_date": "2027-01-01",
-          "evidence_id": "editorial-20270101-pochettino-cunha-shaw"
         }
       ],
       "information": [
@@ -2520,13 +2528,22 @@
           "evidence_id": "editorial-560730-mainoo-training-20261231"
         },
         {
-          "kind": "injury",
-          "label": "Kadrovski status",
-          "subject": "Olivier Boscagli, Lewis Dunk, Kaoru Mitoma",
-          "summary": "Ryan Adsett je 30.12. preneo Hürzelerovu predmeč informaciju da je Boscagli ponovo u konkurenciji, dok se za Dunka očekuje povratak u januaru; za Mitomu je još rano. Početna postava protiv Junajteda nije potvrđena.",
-          "source_url": "https://roundtable.io/sports/soccer/premier-league/brighton-and-hove-albion/news/brighton-team-news-confirmed-fabian-huzeler-handed-boost-in-defence",
-          "source_published_date": "2026-12-30",
-          "evidence_id": "editorial-si-653c7a3c746985f5-boscagli-dunk-20261231"
+          "kind": "tactics",
+          "label": "Prekidi i visoki presing",
+          "subject": "Brighton / De Cuyper / Groß",
+          "summary": "Klupska analiza 31.12. navodi 12 golova Brajtona iz prekida bez penala u sezoni, najviše u ligi, i 213 osvojenih lopti u napadačkoj trećini tokom 2026. U 18 domaćih ligaških mečeva 2026. primili su 12 golova; De Cuyper je imao devet asistencija u kalendarskoj godini. Groß u tekućoj sezoni ima šest golova i pet asistencija. To ukazuje na snagu prekida, presinga i kreacije, ne garantuje ishod.",
+          "source_url": "https://www.brightonandhovealbion.com/media-article/albion-analytics-2026-wrapped",
+          "source_published_at": "2026-12-31T09:30:00+00:00",
+          "evidence_id": "editorial-560717-brighton-set-pieces-20261231"
+        },
+        {
+          "kind": "tactics",
+          "label": "Opta – analiza napada i odbrane",
+          "subject": "Brajton",
+          "summary": "Opta analiza 31.12: U poslednjih osam ligaških mečeva Brajton je dao 11 golova iz 16,9 xG; Gómez i De Cuyper startovali su svih 18. Proveriti realizaciju i svežinu.",
+          "source_url": "https://www.premierleague.com/en/news/4811249/one-stat-that-shows-what-each-club-need-in-january-transfer-window",
+          "source_published_date": "2026-12-31",
+          "evidence_id": "opta-4811249-si-653c7a3c746985f5"
         },
         {
           "kind": "injury",
@@ -2547,6 +2564,15 @@
           "evidence_id": "cf5634f48d0ea4c1"
         },
         {
+          "kind": "injury",
+          "label": "Kadrovski status",
+          "subject": "Olivier Boscagli, Lewis Dunk, Kaoru Mitoma",
+          "summary": "Ryan Adsett je 30.12. preneo Hürzelerovu predmeč informaciju da je Boscagli ponovo u konkurenciji, dok se za Dunka očekuje povratak u januaru; za Mitomu je još rano. Početna postava protiv Junajteda nije potvrđena.",
+          "source_url": "https://roundtable.io/sports/soccer/premier-league/brighton-and-hove-albion/news/brighton-team-news-confirmed-fabian-huzeler-handed-boost-in-defence",
+          "source_published_date": "2026-12-30",
+          "evidence_id": "editorial-si-653c7a3c746985f5-boscagli-dunk-20261231"
+        },
+        {
           "kind": "suspension",
           "label": "Suspenzije i povratak",
           "subject": "Andrey Santos",
@@ -2563,15 +2589,6 @@
           "source_url": "https://www.manutd.com/en/news/pochettino-provides-mount-update-dec-2026?t=y",
           "source_published_date": "2026-12-30",
           "evidence_id": "editorial-560730-pochettino-mount-20261230-availability"
-        },
-        {
-          "kind": "injury",
-          "label": "Povrede i izostanci",
-          "subject": "Olivier Boscagli",
-          "summary": "Fabian Hürzeler je 29.12. pred prethodnim mečem s Totenhemom potvrdio manju povredu važnog defanzivca Oliviera Boscaglija; zamenio ga je Jaouen Hadjam. Nastup Boscaglija protiv Mančester junajteda 2. januara još nije potvrđen.",
-          "source_url": "https://www.brightonandhovealbion.com/media-article/hurzeler-we-have-the-belief-and-confidence-to-win-december-2026",
-          "source_published_at": "2026-12-29T18:45:00Z",
-          "evidence_id": "editorial-560730-ea79462c665b3cb6"
         },
         {
           "kind": "club",
@@ -2592,22 +2609,13 @@
           "evidence_id": "editorial-20261230-brighton-hurzeler-tzimas-united"
         },
         {
-          "kind": "tactics",
-          "label": "Opta – analiza napada i odbrane",
-          "subject": "Brajton",
-          "summary": "Opta analiza 31.12: U poslednjih osam ligaških mečeva Brajton je dao 11 golova iz 16,9 xG; Gómez i De Cuyper startovali su svih 18. Proveriti realizaciju i svežinu.",
-          "source_url": "https://www.premierleague.com/en/news/4811249/one-stat-that-shows-what-each-club-need-in-january-transfer-window",
-          "source_published_date": "2026-12-31",
-          "evidence_id": "opta-4811249-si-653c7a3c746985f5"
-        },
-        {
-          "kind": "tactics",
-          "label": "Prekidi i visoki presing",
-          "subject": "Brighton / De Cuyper / Groß",
-          "summary": "Klupska analiza 31.12. navodi 12 golova Brajtona iz prekida bez penala u sezoni, najviše u ligi, i 213 osvojenih lopti u napadačkoj trećini tokom 2026. U 18 domaćih ligaških mečeva 2026. primili su 12 golova; De Cuyper je imao devet asistencija u kalendarskoj godini. Groß u tekućoj sezoni ima šest golova i pet asistencija. To ukazuje na snagu prekida, presinga i kreacije, ne garantuje ishod.",
-          "source_url": "https://www.brightonandhovealbion.com/media-article/albion-analytics-2026-wrapped",
-          "source_published_at": "2026-12-31T09:30:00+00:00",
-          "evidence_id": "editorial-560717-brighton-set-pieces-20261231"
+          "kind": "injury",
+          "label": "Povrede i izostanci",
+          "subject": "Olivier Boscagli",
+          "summary": "Fabian Hürzeler je 29.12. pred prethodnim mečem s Totenhemom potvrdio manju povredu važnog defanzivca Oliviera Boscaglija; zamenio ga je Jaouen Hadjam. Nastup Boscaglija protiv Mančester junajteda 2. januara još nije potvrđen.",
+          "source_url": "https://www.brightonandhovealbion.com/media-article/hurzeler-we-have-the-belief-and-confidence-to-win-december-2026",
+          "source_published_at": "2026-12-29T18:45:00Z",
+          "evidence_id": "editorial-560730-ea79462c665b3cb6"
         }
       ],
       "analysis": null,
@@ -2628,15 +2636,16 @@
         "https://www.brightonandhovealbion.com/media-article/every-word-from-fabian-hurzelers-pre-manchester-united-press-conference": "Brighton & Hove Albion – zvanična konferencija",
         "https://www.premierleague.com/en/news/4811249/one-stat-that-shows-what-each-club-need-in-january-transfer-window": "Premier League / Opta Analyst",
         "https://www.brightonandhovealbion.com/media-article/albion-analytics-2026-wrapped": "Brighton & Hove Albion – klupska statistička analiza",
-        "https://thepeoplesperson.com/2027/01/01/mauricio-pochettino-brighton-vs-man-united-press-conference-326680/?pclive=oldest": "The Peoples Person – direktni prenos konferencije"
+        "https://thepeoplesperson.com/2027/01/01/mauricio-pochettino-brighton-vs-man-united-press-conference-326680/?pclive=oldest": "The Peoples Person – direktni prenos konferencije",
+        "https://www.sportsmole.co.uk/football/man-utd/injury-news/news/poch-issues-cunha-fitness-update-ahead-of-brighton-showdown_612318.html": "Sports Mole"
       },
       "region": "Svet",
       "social_description": "Fabian Hürzeler je 29.12. pred prethodnim mečem s Totenhemom potvrdio manju povredu važnog defanzivca Oliviera Boscaglija; zamenio ga je Jaouen Hadjam. Nastup Boscaglija protiv Mančester junajteda 2. januara još nije potvrđen.",
       "latest_update": {
-        "title": "Brajton – Mančester junajted: Cunha još van grupnog treninga",
-        "summary": "Pochettino je 1.1. rekao da Matheus Cunha još trenira van grupe i da nije izvesno kada će se vratiti. Upozorio je na veliki broj povređenih profesionalaca i malu dubinu klupe; pohvalio je Šoa koji je prethodna dva meča igrao na poziciji štopera.",
-        "source_url": "https://thepeoplesperson.com/2027/01/01/mauricio-pochettino-brighton-vs-man-united-press-conference-326680/?pclive=oldest",
-        "source_published_at": "2027-01-01"
+        "title": "Manchester United bez Matheusa Cunhe protiv Brightona",
+        "summary": "Mauricio Pochettino potvrdio odsustvo Matheusa Cunhe zbog povrede.",
+        "source_url": "https://www.sportsmole.co.uk/football/man-utd/injury-news/news/poch-issues-cunha-fitness-update-ahead-of-brighton-showdown_612318.html",
+        "source_published_at": "2027-01-01T18:13:16+00:00"
       }
     },
     {
@@ -6699,7 +6708,7 @@
     }
   ],
   "ai_check": {
-    "fingerprint": "a36b9148040c72bb2fbbcb0692bc10f828ba9028fd9f94afd2b6c22d4edca349",
-    "checked_at": "2027-01-01T19:11:36+00:00"
+    "fingerprint": "66df3be479b67c3f3ffe155026d653006c42a998ec0e3f34c065a3d048459c18",
+    "checked_at": "2027-01-01T19:42:02+00:00"
   }
 }

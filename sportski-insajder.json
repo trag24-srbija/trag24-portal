@@ -2374,6 +2374,15 @@
         },
         {
           "kind": "lineup_expected",
+          "label": "Povratak u konkurenciju",
+          "subject": "Jack Grealish",
+          "summary": "Premijer liga je 31.12. potvrdila da će se Grealish vratiti u kadar Evertona za duel sa Lidsom nakon što nije imao pravo nastupa protiv Sitija. Start još nije potvrđen.",
+          "source_url": "https://www.premierleague.com/en/news/4814880/everton-team-news-for-2027-opener-at-leeds",
+          "source_published_date": "2026-12-31",
+          "evidence_id": "editorial-560724-grealish-squad-return-20261231"
+        },
+        {
+          "kind": "lineup_expected",
           "label": "Očekivani sastav",
           "subject": "Leeds United",
           "summary": "Prema proceni izvora Sports Mole: Očekuje se da Leeds unese dve promene u sastavu protiv Evertona.",
@@ -2443,15 +2452,6 @@
           "source_url": "https://www.leedsunited.com/en/news/anton-stach-makes-health-admission-after-two-goal-cameo-in-rout-of-hull-city",
           "source_published_date": "2026-12-29",
           "evidence_id": "editorial-560724-stach-recovery-20261229"
-        },
-        {
-          "kind": "lineup_expected",
-          "label": "Povratak u konkurenciju",
-          "subject": "Jack Grealish",
-          "summary": "Premijer liga je 31.12. potvrdila da će se Grealish vratiti u kadar Evertona za duel sa Lidsom nakon što nije imao pravo nastupa protiv Sitija. Start još nije potvrđen.",
-          "source_url": "https://www.premierleague.com/en/news/4814880/everton-team-news-for-2027-opener-at-leeds",
-          "source_published_date": "2026-12-31",
-          "evidence_id": "editorial-560724-grealish-squad-return-20261231"
         }
       ],
       "analysis": null,
@@ -6076,7 +6076,7 @@
     }
   ],
   "ai_check": {
-    "fingerprint": "4542e410137b50fdcb52f41c3254b40e4a4cfb937643c748e358b6dd0dc4234f",
-    "checked_at": "2027-01-01T00:10:43+00:00"
+    "fingerprint": "cfe6e081e6e6d83abaccd6ac133b2e09fece27e1361d09c9494ab4fa72544f8b",
+    "checked_at": "2027-01-01T01:10:44+00:00"
   }
 }

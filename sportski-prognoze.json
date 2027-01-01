@@ -4932,7 +4932,7 @@
         "generated_at": "2026-12-29T17:29:40.404006+00:00"
       },
       "pre_match_review": {
-        "checked_at": "2027-01-01T02:30:27.411Z",
+        "checked_at": "2027-01-01T23:31:48.309Z",
         "facts": [
           {
             "summary": "Izveštaj 31.12. navodi da Danjuma i dalje radi odvojeno, dok Otorbi trenira sa ekipom. Nastup Danjume ponovo je neizvestan uprkos izjavi trenera prethodnog dana.",
@@ -4965,7 +4965,7 @@
             "published_at": "2026-12-30"
           }
         ],
-        "assessment": "Presek podataka do 21.12. pokazuje da Levante u poslednjih pet daje 1,20 i prima 2,00 gola, a Valensija daje 1,40 i prima 1,00. Valensija ima bolju sezonsku odbranu i više bodova po meču; domaći teren i sezonski napadački učinak Levantea su protivargumenti. Oba tima dolaze posle duže pauze (13 i 14 dana od poslednjih ligaških mečeva do derbija). Povratak Reya i Toljana mogao bi proširiti izbor Levantea, dok izostanci i različite faze oporavka u oba tima povećavaju neizvesnost. Nema potvrđenih sastava, uporedivih naprednih statistika niti kalibrisanog brojčanog uticaja kadra; ne menjamo procente proizvoljno. Najnovija konferencija smanjuje neizvesnost oko Danjume i Otorbija; Akhomach je dodatna moguća opcija u napadu. Najveća kategorija ishoda je pobeda domaćina sa 39,1%, dok drugi ishodi zajedno imaju 60,9%. Nema izrazitog favorita. Povratak Reya i Toljana na grupni trening je napredak, ali ne znači da mogu igrati svih 90 minuta. Toljan je naročito važan zbog suspenzije Nacha Péreza. Castro upozorava na tranzicije Valensije i taktičku koncentraciju; nema kalibrisane korekcije. Noviji izveštaj sa treninga 31.12. vraća neizvesnost oko Danjume, dok je Otorbi radio sa ekipom. Provera na poslednjem treningu i zvaničnom sastavu ostaje važna; nema proizvoljne brojčane korekcije."
+        "assessment": "Presek podataka do 21.12. pokazuje da Levante u poslednjih pet daje 1,20 i prima 2,00 gola, a Valensija daje 1,40 i prima 1,00. Valensija ima bolju sezonsku odbranu i više bodova po meču; domaći teren i sezonski napadački učinak Levantea su protivargumenti. Oba tima dolaze posle duže pauze (13 i 14 dana od poslednjih ligaških mečeva do derbija). Povratak Reya i Toljana mogao bi proširiti izbor Levantea, dok izostanci i različite faze oporavka u oba tima povećavaju neizvesnost. Nema potvrđenih sastava, uporedivih naprednih statistika niti kalibrisanog brojčanog uticaja kadra; ne menjamo procente proizvoljno. Najnovija konferencija smanjuje neizvesnost oko Danjume i Otorbija; Akhomach je dodatna moguća opcija u napadu. Najveća kategorija ishoda je pobeda domaćina sa 39,1%, dok drugi ishodi zajedno imaju 60,9%. Nema izrazitog favorita. Povratak Reya i Toljana na grupni trening je napredak, ali ne znači da mogu igrati svih 90 minuta. Toljan je naročito važan zbog suspenzije Nacha Péreza. Castro upozorava na tranzicije Valensije i taktičku koncentraciju; nema kalibrisane korekcije. Noviji izveštaj sa treninga 31.12. vraća neizvesnost oko Danjume, dok je Otorbi radio sa ekipom. Provera na poslednjem treningu i zvaničnom sastavu ostaje važna; nema proizvoljne brojčane korekcije. Novi izveštaji 1.1: Danjuma ipak nije pozvan, Akhomach i Prpić čekaju registraciju, a Onda Cero navodi izostanak Diakhabyja zbog temperature. Manje napadačkih i odbrambenih opcija Valensije; proveriti obe zvanične postave."
       },
       "player_context": {
         "version": 1,
@@ -5095,9 +5095,49 @@
             "source_url": "https://www.futbolfantasy.com/laliga/noticias/158947-danjuma-sigue-al-margen-a-dos-dias-del-derbi",
             "source_published_at": "2026-12-31T10:38:00Z",
             "assessment": "Dodatna opcija na krilu, konačan sastav nepoznat."
+          },
+          {
+            "player": "Arnaut Danjuma",
+            "team": "Valencia",
+            "role": "Krilo",
+            "availability": "Prema AS-u nije pozvan zbog povrede",
+            "metrics": [],
+            "source_url": "https://as.com/futbol/primera/el-derbi-del-f5-f202701-n/",
+            "source_published_at": "2027-01-01T18:37:15Z",
+            "assessment": "Izostanak redovnog igrača: LaLiga beleži 13 startova i 3 gola. Smanjene opcije napada gostiju."
+          },
+          {
+            "player": "Ilias Akhomach",
+            "team": "Valencia",
+            "role": "Krilo",
+            "availability": "Pozvan prema AS-u, registracija na čekanju",
+            "metrics": [],
+            "source_url": "https://as.com/futbol/primera/el-derbi-del-f5-f202701-n/",
+            "source_published_at": "2027-01-01T18:37:15Z",
+            "assessment": "Ne računati na nastup bez potvrde registracije i sastava."
+          },
+          {
+            "player": "Dominik Prpić",
+            "team": "Levante",
+            "role": "Štoper",
+            "availability": "Registracija na čekanju prema AS-u",
+            "metrics": [],
+            "source_url": "https://as.com/futbol/primera/el-derbi-del-f5-f202701-n/",
+            "source_published_at": "2027-01-01T18:37:15Z",
+            "assessment": "Odbrambeno pojačanje još nije potvrđeno za nastup."
+          },
+          {
+            "player": "Mouctar Diakhaby",
+            "team": "Valencia",
+            "role": "Štoper",
+            "availability": "Onda Cero izveštava da izostaje zbog temperature",
+            "metrics": [],
+            "source_url": "https://www.ondacero.es/emisoras/comunidad-valenciana/valencia/diakhaby-baja-ultima-hora-valencia-derbi-levante_202701016b37ef0d187d0d4959c6c51e.html",
+            "source_published_at": "2027-01-01T18:23:00Z",
+            "assessment": "Manje raspoloživih opcija u centralnoj odbrani; konačni sastav još nije potvrđen."
           }
         ],
-        "checked_at": "2027-01-01T02:30:27.411Z"
+        "checked_at": "2027-01-01T23:31:48.309Z"
       }
     },
     "si-32ec84365e49e41a": {
@@ -5240,7 +5280,7 @@
         "generated_at": "2026-12-29T18:02:46.944185+00:00"
       },
       "pre_match_review": {
-        "checked_at": "2026-12-30T23:31:28.268Z",
+        "checked_at": "2027-01-01T23:31:48.309Z",
         "facts": [
           {
             "summary": "Jorge Serrano 30.12. navodi da je Soler kompletirao grupni trening, a Ochieng je još van grupe zbog povrede skočnog zgloba. Start nije potvrđen.",
@@ -5273,7 +5313,7 @@
             "published_at": "2026-12-28T17:20:00Z"
           }
         ],
-        "assessment": "Statistika La Lige do 21.12. daje očekivanih 1,84 gola domaćina prema 1,32 gosta. Sosijedad sezonski daje 1,56 prema 1,00 gola Osasune, ali prima više (2,06 prema 1,88). U poslednjih pet oba daju prosečno jedan gol; domaćin prima 2,8, gost 1,8. Osasuna ima dva suspendovana redovna startera, a Sosijedad nedoumice oko veznog reda i napada. Obe ekipe imaju približno 14 dana ligaškog odmora, pa nema dokazive prednosti svežine. Nema potvrđenih sastava, uporedivih xG ili šuteva i kalibrisanog uticaja izostanaka; ne menjamo model na osnovu pretpostavki. Slaba odbrana domaćina i mogući remi ostaju rizik, uprkos boljem sezonskom napadu. Delimičan povratak Odriozole može proširiti opcije na desnom boku tek ako bude spreman; nije potvrđena dostupnost niti postoji kalibrisan brojčani uticaj. Novi izveštaj 30.12. potvrđuje Solerov povratak punom treningu i medicinsko odobrenje Aitora Fernándeza; Ochieng još nije sa ekipom, a dve suspenzije Osasune ostaju. To su signali raspoloživosti, ne potvrda starta."
+        "assessment": "Statistika La Lige do 21.12. daje očekivanih 1,84 gola domaćina prema 1,32 gosta. Sosijedad sezonski daje 1,56 prema 1,00 gola Osasune, ali prima više (2,06 prema 1,88). U poslednjih pet oba daju prosečno jedan gol; domaćin prima 2,8, gost 1,8. Osasuna ima dva suspendovana redovna startera, a Sosijedad nedoumice oko veznog reda i napada. Obe ekipe imaju približno 14 dana ligaškog odmora, pa nema dokazive prednosti svežine. Nema potvrđenih sastava, uporedivih xG ili šuteva i kalibrisanog uticaja izostanaka; ne menjamo model na osnovu pretpostavki. Slaba odbrana domaćina i mogući remi ostaju rizik, uprkos boljem sezonskom napadu. Delimičan povratak Odriozole može proširiti opcije na desnom boku tek ako bude spreman; nije potvrđena dostupnost niti postoji kalibrisan brojčani uticaj. Novi izveštaj 30.12. potvrđuje Solerov povratak punom treningu i medicinsko odobrenje Aitora Fernándeza; Ochieng još nije sa ekipom, a dve suspenzije Osasune ostaju. To su signali raspoloživosti, ne potvrda starta. Konačne liste 1.1: Soler ipak izostaje prema AS-u, Sarr i Gorrotxategi su u kadru. Aitor Fernández je zvanično pozvan kod Osasune, Boyomo i Moncayola ostaju suspendovani. Povratak Solera više se ne očekuje, ali nema potvrđenog brojčanog uticaja."
       },
       "player_context": {
         "version": 1,
@@ -5367,9 +5407,49 @@
             "source_url": "https://as.com/futbol/arrasate-tenemos-un-monton-de-alicientes-f202701-n/",
             "source_published_at": "2027-01-01T13:11:00Z",
             "assessment": "Smanjene opcije u sredini terena."
+          },
+          {
+            "player": "Carlos Soler",
+            "team": "Real Sociedad",
+            "role": "Vezni igrač",
+            "availability": "Nije na konačnom spisku prema AS-u",
+            "metrics": [],
+            "source_url": "https://as.com/futbol/primera/alineacion-posible-de-la-real-sociedad-ante-osasuna-en-laliga-ea-sports-f202701-n/",
+            "source_published_at": "2027-01-01T22:51:38Z",
+            "assessment": "Ranije očekivani povratak nije ostvaren; LaLiga beleži 13 startova, 2 gola i 3 asistencije, pa se smanjuju kreativne mogućnosti."
+          },
+          {
+            "player": "Mamadou Sarr",
+            "team": "Real Sociedad",
+            "role": "Štoper",
+            "availability": "U kadru prema AS-u; start nije potvrđen",
+            "metrics": [],
+            "source_url": "https://as.com/futbol/primera/alineacion-posible-de-la-real-sociedad-ante-osasuna-en-laliga-ea-sports-f202701-n/",
+            "source_published_at": "2027-01-01T22:51:38Z",
+            "assessment": "Dodatna odbrambena opcija posle neizvesnosti."
+          },
+          {
+            "player": "Jon Gorrotxategi",
+            "team": "Real Sociedad",
+            "role": "Vezni igrač",
+            "availability": "Na spisku prema objavljenoj listi; start nije potvrđen",
+            "metrics": [],
+            "source_url": "https://onceprobable.com/noticias/convocatoria-real-sociedad-osasuna-2027-01-02",
+            "source_published_at": "2027-01-01",
+            "assessment": "Povratak u konkurenciju nakon povrede nosa; minutaža nepoznata."
+          },
+          {
+            "player": "Aitor Fernández",
+            "team": "Osasuna",
+            "role": "Golman",
+            "availability": "Zvanično u kadru",
+            "metrics": [],
+            "source_url": "https://www.osasuna.es/convocatoria-realsociedad-osasuna-26-27",
+            "source_published_at": "2027-01-01",
+            "assessment": "Povećana konkurencija sa Sergiom Herrerom; starter nije potvrđen."
           }
         ],
-        "checked_at": "2027-01-01T13:31:17Z"
+        "checked_at": "2027-01-01T23:31:48.309Z"
       }
     },
     "si-01e3aa0a9b9d7c9a": {

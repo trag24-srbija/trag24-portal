@@ -12813,21 +12813,8 @@
   "fixture_schedule": {
     "version": 1,
     "source": "Football data provided by the Football-Data.org API",
-    "generated_at": "2027-01-01T19:31:06.317316+00:00",
+    "generated_at": "2027-01-01T20:00:36.080261+00:00",
     "fixtures": [
-      {
-        "id": 560724,
-        "league": "Premijer liga",
-        "kickoff": "2027-01-01T20:00:00+00:00",
-        "home": "Leeds United",
-        "away": "Everton",
-        "home_keys": [
-          "leeds united"
-        ],
-        "away_keys": [
-          "everton"
-        ]
-      },
       {
         "id": 558473,
         "league": "Serija A",
@@ -13447,6 +13434,20 @@
         ],
         "away_keys": [
           "aston villa"
+        ]
+      },
+      {
+        "id": 558464,
+        "league": "Serija A",
+        "kickoff": "2027-01-05T19:45:00+00:00",
+        "home": "Milan",
+        "away": "Fiorentina",
+        "home_keys": [
+          "milan"
+        ],
+        "away_keys": [
+          "acf fiorentina",
+          "fiorentina"
         ]
       }
     ]

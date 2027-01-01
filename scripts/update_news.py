@@ -359,6 +359,10 @@ ROAD_SAFETY_STATES = {
         'Putevi Srbije: Smanjena vidljivost zbog magle u zoni tunela Manajle',
         'Putevi Srbije: Vidljivost normalizovana u zoni tunela Manajle',
     },
+    'laz-fog': {
+        'Putevi Srbije: Smanjena vidljivost zbog magle u zoni tunela Laz',
+        'Putevi Srbije: Vidljivost normalizovana u zoni tunela Laz',
+    },
     'gostun-landslide': {
         'Putevi Srbije: Obustavljen saobraćaj kod graničnog prelaza Gostun zbog odrona',
         'Putevi Srbije: Naizmenično propuštanje vozila kod Gostuna posle odrona',
@@ -561,6 +565,8 @@ def road_safety_card(title, lead, link, now):
             'i a br. 5, preljina – adrani': ('na deonici Preljina–Adrani', r'\s*[-–—]\s*'),
             'i a br. 5, petlja cicevac – petlja velika drenova': ('na deonici Ćićevac–Velika Drenova', r'\s*,\s*'),
             'i a br. 1, zona tunela manajle': ('u zoni tunela Manajle', r'\s*[-–—]\s*'),
+            'i a br. 2, zona tunela laz': ('u zoni tunela Laz', r'\s*[-–—]\s*'),
+            'i a br. 2, u zoni tunela laz': ('u zoni tunela Laz', r'\s*[-–—]\s*'),
         }
         matched = []
         for bullet in re.split(r'[•\n]', body):

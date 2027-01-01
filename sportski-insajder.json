@@ -643,7 +643,7 @@
       "kickoff": "2027-01-02T15:00:00+00:00",
       "title": "Notingem – Fulam: Forest stigao do boda nakon zaostatka",
       "published_at": "2026-12-30T22:01:59.254Z",
-      "updated_at": "2026-12-31T18:31:31.894Z",
+      "updated_at": "2027-01-01T15:10:42+00:00",
       "statements": [
         {
           "coach": "Álvaro Arbeloa",
@@ -673,12 +673,30 @@
       "information": [
         {
           "kind": "injury",
+          "label": "Povrede i izostanci",
+          "subject": "Fulham",
+          "summary": "Alvaro Arbeloa je izvestio o sumnjama na povrede Sessejnona, Kinga i Bobba pred utakmicu u Notingemu.",
+          "source_url": "https://www.sportsmole.co.uk/football/fulham/injury-news/news/arbeloa-issues-sessegnon-king-bobb-updates-before-forest-trip_612254.html",
+          "source_published_at": "2026-12-31T21:12:00+00:00",
+          "evidence_id": "6136ee97286c2423"
+        },
+        {
+          "kind": "injury",
           "label": "Kadrovska neizvesnost",
           "subject": "Nikola Milenković i Daniel Muñoz",
           "summary": "Prema izjavi Glasnera koju prenosi RotoWire 31.12, Milenković je izvrnuo skočni zglob na zagrevanju protiv Njukasla, odigrao meč i trener se nada da će biti spreman. Muñoz još ima otok kolena; njegov nastup protiv Fulama ostaje neizvestan.",
           "source_url": "https://www.rotowire.com/soccer/team/nottingham-forest-nfo?league=EPL",
           "source_published_date": "2026-12-31",
           "evidence_id": "editorial-560729-nfo-defense-20261231"
+        },
+        {
+          "kind": "lineup_expected",
+          "label": "Sastav i izostanci",
+          "subject": "Ousmane Diomande i Daniel Muñoz",
+          "summary": "Zvanična klupska najava objavljena na sajtu Premijer lige 31.12. navodi mogući povratak Diomandea i Muñoza posle izostanka protiv Njukasla; Ndoye ostaje van konkurencije. Fulam nema novih povreda posle Arsenala. Start povratnika nije potvrđen.",
+          "source_url": "https://www.premierleague.com/en/news/4815004/matchday-preview-nottingham-forest",
+          "source_published_date": "2026-12-31",
+          "evidence_id": "editorial-forest-diomande-20261231"
         },
         {
           "kind": "injury",
@@ -715,15 +733,6 @@
           "source_url": "https://www.premierleague.com/en/news/4811134/key-talking-points-from-wednesdays-matches/",
           "source_published_date": "2026-12-30",
           "evidence_id": "editorial-20261231-forest-attacker-form"
-        },
-        {
-          "kind": "lineup_expected",
-          "label": "Sastav i izostanci",
-          "subject": "Ousmane Diomande i Daniel Muñoz",
-          "summary": "Zvanična klupska najava objavljena na sajtu Premijer lige 31.12. navodi mogući povratak Diomandea i Muñoza posle izostanka protiv Njukasla; Ndoye ostaje van konkurencije. Fulam nema novih povreda posle Arsenala. Start povratnika nije potvrđen.",
-          "source_url": "https://www.premierleague.com/en/news/4815004/matchday-preview-nottingham-forest",
-          "source_published_date": "2026-12-31",
-          "evidence_id": "editorial-forest-diomande-20261231"
         }
       ],
       "analysis": null,
@@ -737,15 +746,16 @@
         "https://www.rotowire.com/soccer/headlines/dan-ndoye-injury-set-to-miss-multiple-games-555880": "RotoWire – izjava Glasnera",
         "https://www.rotowire.com/soccer/team/nottingham-forest-nfo?league=EPL": "RotoWire – izjave Glasnera",
         "https://malaysia.news.yahoo.com/everything-change-one-two-wins-135626714.html": "BBC – predmeč konferencija",
-        "https://www.premierleague.com/en/news/4815004/matchday-preview-nottingham-forest": "Premier League / Fulham"
+        "https://www.premierleague.com/en/news/4815004/matchday-preview-nottingham-forest": "Premier League / Fulham",
+        "https://www.sportsmole.co.uk/football/fulham/injury-news/news/arbeloa-issues-sessegnon-king-bobb-updates-before-forest-trip_612254.html": "Sports Mole"
       },
       "region": "Svet",
       "social_description": "Forest je 30.12. nadoknadio dva gola zaostatka protiv Njukasla i osvojio bod, dok je Fulam izgubio 1:2 od Arsenala. Pred meč 2.1. važni su oporavak kadra i kratki odmor.",
       "latest_update": {
-        "title": "Notingem – Fulam: Arbeloa potvrdio tri izostanka",
-        "summary": "Arbeloa je na predmeč konferenciji 31.12. prema BBC-u potvrdio da Ryan Sessegnon, Josh King i Oscar Bobb napreduju u rehabilitaciji, ali se neće vratiti za gostovanje Notingemu. Očekuje težak meč i naglašava da je ekipi potreban niz dobrih rezultata.",
-        "source_url": "https://malaysia.news.yahoo.com/everything-change-one-two-wins-135626714.html",
-        "source_published_at": "2026-12-31T13:56:00Z"
+        "title": "Ndot izlazak u pitanje za Notingem, neizvesni Sesejnon, King i Bob Fulama",
+        "summary": "Alvaro Arbeloa je izvestio o sumnjama na povrede Sessejnona, Kinga i Bobba pred utakmicu u Notingemu.",
+        "source_url": "https://www.sportsmole.co.uk/football/fulham/injury-news/news/arbeloa-issues-sessegnon-king-bobb-updates-before-forest-trip_612254.html",
+        "source_published_at": "2026-12-31T21:12:00+00:00"
       }
     },
     {
@@ -2561,6 +2571,14 @@
           "evidence_id": "2b22be3d7098b6c2"
         },
         {
+          "coach": "David Moyes",
+          "summary": "David Moyes je potvrdio da je Harrison Armstrong spreman za meč, Jack Grealish se vraća u sastav, odsutan jedino Christian Nørgaard.",
+          "source_url": "https://www.evertonfc.com/news/2026/december/31/everton-team-news-for-2027-opener-at-leeds/",
+          "statement_at": "2026-12-31T13:46:00+00:00",
+          "source_published_at": "2026-12-31T13:46:00+00:00",
+          "evidence_id": "a772e3801c990057"
+        },
+        {
           "coach": "Daniel Farke",
           "summary": "Farke je 30.12. pred Everton rekao da nema novih povreda, ali da će odluke o sastavu doneti kasno zbog kratkog odmora. Oporavak Okafora, Rodona i Gudmundssona zahteva oprez; Stach nije trenirao iz predostrožnosti i minutaža će mu se kontrolisati naredne dve nedelje. Aaronson se i dalje oporavlja od povrede stopala.",
           "source_url": "https://www.leedsunited.com/en/news/late-calls-to-be-made-admits-daniel-farke-ahead-of-everton-clash",
@@ -2575,14 +2593,6 @@
           "source_published_at": "2026-12-29T22:55:00Z",
           "statement_date": "2026-12-29",
           "evidence_id": "editorial-560724-farke-hull-reaction-20261229"
-        },
-        {
-          "coach": "David Moyes",
-          "summary": "Posle remija Evertona sa Mančester sitijem 0:0 29.12, David Moyes je za Sky pohvalio odbrambeni učinak i objasnio da je Thierna Barryja ostavio na klupi radi odmora. Alcaraz i Johnson dobili su pohvale; sastav za Lids još nije poznat.",
-          "source_url": "https://www.theguardian.com/football/live/2026/dec/29/everton-v-manchester-city-premier-league-live",
-          "source_published_at": "2026-12-29T22:44:00Z",
-          "statement_date": "2026-12-29",
-          "evidence_id": "editorial-560724-moyes-city-reaction-20261229"
         }
       ],
       "information": [
@@ -6504,7 +6514,7 @@
     }
   ],
   "ai_check": {
-    "fingerprint": "36271c1b16709ca937c7fe890c5e27e14315f7fbde2fba53a7f79f2faa27a2a2",
-    "checked_at": "2027-01-01T14:12:18+00:00"
+    "fingerprint": "4cbc0a4c5cda14df388561beb9da36b1c799f5679a83540225d8eec914b75d69",
+    "checked_at": "2027-01-01T15:10:42+00:00"
   }
 }

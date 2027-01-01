@@ -7198,7 +7198,7 @@
         "generated_at": "2026-12-31T00:00:05.694015+00:00"
       },
       "pre_match_review": {
-        "checked_at": "2026-12-31T17:02:45.136Z",
+        "checked_at": "2027-01-01T01:59:58.369Z",
         "facts": [
           {
             "summary": "Posle poraza Hala od Lidsa 0:5 29.12, Sergej Jakirović je ocenio da je ekipi nedostajalo energije i intenziteta i da su kadrovski problemi otežali pripremu. To je osvrt na prethodnu utakmicu, a ne potvrda sastava za gostovanje Sanderlendu.",
@@ -7224,13 +7224,18 @@
             "summary": "Hull Live 31.12. navodi da je Coyle dostupan nakon protokola, Norton-Cuffy i Gourna-Douath posle suspenzija. McBurnie individualno radi; konačna postava nakon treninga 1.1.",
             "url": "https://uk.sports.yahoo.com/news/hull-city-handed-timely-boost-143423112.html",
             "published_at": "2026-12-31T14:34:00Z"
+          },
+          {
+            "summary": "Najava Premijer lige 31.12. potvrđuje povratke Ballarda i Le Féea u poslednjim utakmicama i novo odsustvo Diarre; početni sastav protiv Hala još nije potvrđen.",
+            "url": "https://www.premierleague.com/en/news/4814885/preview-sunderland-start-2027-against-hull",
+            "published_at": "2026-12-31"
           }
         ],
-        "assessment": "Novi obračun obuhvata svih sedam potvrđenih mečeva 30.12. Očekivani golovi 1,21 : 1,28. Poslednjih pet ligaških mečeva: domaćin daje 1,40 i prima 1,20; gost daje 1,20 i prima 1,60. Hal je 29.12. izgubio 0:5 od Lidsa, Sanderlend 30.12. izgubio 0:2 od Junajteda. Jakirović je ukazao na kadrovske probleme i slab intenzitet; konačne sastave proveriti. Brojčani uticaj izostanaka nije kalibrisan. Le Bris je potvrdio nove povrede Diarre i Methalieja; Angulo je odslužio kaznu. Kod Hala Mendy odsustvuje oko četiri nedelje, dvojica suspendovanih se očekuju u konkurenciji, a Coyle tek na treningu. Kadrovske promene povećavaju neizvesnost; model se ne menja bez potvrđenih sastava i kalibrisanih podataka. Nova informacija 31.12: trojica povratnika proširuju mogućnosti Hala, ali McBurnie još nije spreman; startovi nisu potvrđeni."
+        "assessment": "Novi obračun obuhvata svih sedam potvrđenih mečeva 30.12. Očekivani golovi 1,21 : 1,28. Poslednjih pet ligaških mečeva: domaćin daje 1,40 i prima 1,20; gost daje 1,20 i prima 1,60. Hal je 29.12. izgubio 0:5 od Lidsa, Sanderlend 30.12. izgubio 0:2 od Junajteda. Jakirović je ukazao na kadrovske probleme i slab intenzitet; konačne sastave proveriti. Brojčani uticaj izostanaka nije kalibrisan. Le Bris je potvrdio nove povrede Diarre i Methalieja; Angulo je odslužio kaznu. Kod Hala Mendy odsustvuje oko četiri nedelje, dvojica suspendovanih se očekuju u konkurenciji, a Coyle tek na treningu. Kadrovske promene povećavaju neizvesnost; model se ne menja bez potvrđenih sastava i kalibrisanih podataka. Nova informacija 31.12: trojica povratnika proširuju mogućnosti Hala, ali McBurnie još nije spreman; startovi nisu potvrđeni. Zvanična ligaška najava potvrđuje povratke Ballarda i Le Féea, uz novo odsustvo Diarre; to poboljšava izbor u odbrani i kreaciji, ali status starta i minutaže povratnika ostaje otvoren."
       },
       "player_context": {
         "version": 1,
-        "checked_at": "2026-12-31T17:02:45.136Z",
+        "checked_at": "2027-01-01T01:59:58.369Z",
         "players": [
           {
             "player": "Habib Diarra",
@@ -7336,6 +7341,41 @@
             "source_url": "https://uk.sports.yahoo.com/news/hull-city-handed-timely-boost-143423112.html",
             "source_published_at": "2026-12-31T14:34:00Z",
             "assessment": "Povratak treningu nije potvrda spremnosti za Sanderlend."
+          },
+          {
+            "player": "Enzo Le Fée",
+            "role": "Vezista",
+            "availability": "Povratak u takmičenje potvrđen 30.12; start protiv Hala nije potvrđen.",
+            "metrics": [
+              {
+                "label": "Minuti protiv Junajteda",
+                "value": 20
+              }
+            ],
+            "assessment": "Vraća kreativnu opciju veznog reda, uz nepoznatu minutažu.",
+            "team": "Sunderland",
+            "source_url": "https://www.premierleague.com/en/news/4814885/preview-sunderland-start-2027-against-hull",
+            "source_published_at": "2026-12-31"
+          },
+          {
+            "player": "Dan Ballard",
+            "role": "Štoper",
+            "availability": "Povratak potvrđen u zvaničnoj najavi lige; start protiv Hala nije potvrđen.",
+            "metrics": [],
+            "assessment": "Dodatna opcija centralne odbrane.",
+            "team": "Sunderland",
+            "source_url": "https://www.premierleague.com/en/news/4814885/preview-sunderland-start-2027-against-hull",
+            "source_published_at": "2026-12-31"
+          },
+          {
+            "player": "Habib Diarra",
+            "role": "Vezista",
+            "availability": "Zvanična najava lige potvrđuje novo odsustvo.",
+            "metrics": [],
+            "assessment": "Ograničava opcije u veznom redu; vremenski okvir nije naveden.",
+            "team": "Sunderland",
+            "source_url": "https://www.premierleague.com/en/news/4814885/preview-sunderland-start-2027-against-hull",
+            "source_published_at": "2026-12-31"
           }
         ]
       }

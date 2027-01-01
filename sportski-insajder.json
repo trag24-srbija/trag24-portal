@@ -154,12 +154,12 @@
           "summary": "U klupskoj objavi 1.1. iz konferencije posle Liverpula 30.12. Emeri je rekao da će proceniti oporavak i energiju ekipe do subote, jer je moguće da će pojedincima biti potreban odmor. Ko će početi protiv Bornmuta nije potvrdio."
         },
         {
-          "coach": "Marco Rose",
-          "summary": "U predmeč razgovoru za BBC Radio Solent 31.12. Roze najavljuje dodatni pregled Hila i još nekoliko igrača posle Palasa; Adli se oseća bolje nakon bolesti. Sastav još nije potvrđen.",
-          "source_url": "https://sports.yahoo.com/soccer/articles/rose-fitness-facing-villa-pinto-134942314.html",
-          "source_published_at": "2026-12-31T13:49:00Z",
-          "statement_date": "2026-12-31",
-          "evidence_id": "editorial-560722-rose-bbc-20261231"
+          "coach": "Unai Emery",
+          "summary": "Emery želi povratak samopouzdanja i taktičke stabilnosti posle poraza od Liverpula.",
+          "source_url": "https://avfc.co.uk/news/2027/january/01/prematch-emery-previews-cherries-clash/",
+          "statement_at": "2027-01-01T13:00:00+00:00",
+          "source_published_at": "2027-01-01T13:00:00+00:00",
+          "evidence_id": "e191e90b823220e2"
         },
         {
           "coach": "Marco Rose",
@@ -168,6 +168,14 @@
           "source_published_at": "2026-12-31T16:00:00Z",
           "statement_date": "2026-12-31",
           "evidence_id": "editorial-560722-milosavljevic-20261231"
+        },
+        {
+          "coach": "Marco Rose",
+          "summary": "U predmeč razgovoru za BBC Radio Solent 31.12. Roze najavljuje dodatni pregled Hila i još nekoliko igrača posle Palasa; Adli se oseća bolje nakon bolesti. Sastav još nije potvrđen.",
+          "source_url": "https://sports.yahoo.com/soccer/articles/rose-fitness-facing-villa-pinto-134942314.html",
+          "source_published_at": "2026-12-31T13:49:00Z",
+          "statement_date": "2026-12-31",
+          "evidence_id": "editorial-560722-rose-bbc-20261231"
         },
         {
           "coach": "Marco Rose",
@@ -196,6 +204,33 @@
           "source_url": "https://www.theguardian.com/football/2026/dec/31/marco-rose-bournemouth-premier-league-tactics",
           "source_published_at": "2026-12-31T11:38:00Z",
           "evidence_id": "editorial-bou-villa-guardian-defence-continuity-20261231"
+        },
+        {
+          "kind": "injury",
+          "label": "Dopuna statusa povrede",
+          "subject": "James Hill",
+          "summary": "Rose je u izjavi objavljenoj 31.12. naveo da Hill nije doživeo potres mozga, već posekotinu na glavi. Njegova spremnost za meč sa Vilom još nije potvrđena.",
+          "source_url": "https://www.fantasyfootballscout.co.uk/2026/12/31/fpl-notes-hill-injury-boost-tavernier-a-sub-kluivert-still-on-pens",
+          "source_published_date": "2026-12-31",
+          "evidence_id": "editorial-20261231-hill-no-concussion"
+        },
+        {
+          "kind": "injury",
+          "label": "Neizvesna dostupnost krila",
+          "subject": "Ben Gannon-Doak, Amine Adli",
+          "summary": "Fantasy Football Scout je 31.12. izvestio da je Gannon-Doak propustio Palas zbog protokola za potres mozga, a Adli zbog bolesti. Za duel sa Vilom čeka se nova klupska potvrda; medij očekuje izostanak Gannon-Doaka.",
+          "source_url": "https://www.fantasyfootballscout.co.uk/2026/12/31/fpl-notes-hill-injury-boost-tavernier-a-sub-kluivert-still-on-pens",
+          "source_published_date": "2026-12-31",
+          "evidence_id": "editorial-20261231-doak-adli-report"
+        },
+        {
+          "kind": "tactics",
+          "label": "Opta – analiza napada i odbrane",
+          "subject": "Bornmut i Aston Vila",
+          "summary": "Opta analiza 31.12: Bornmut je promenio samo 18 mesta u početnoj postavi između ligaških mečeva. Vila je primila sedam golova glavom; fizička svežina i igra po bokovima su važni.",
+          "source_url": "https://www.premierleague.com/en/news/4811249/one-stat-that-shows-what-each-club-need-in-january-transfer-window",
+          "source_published_date": "2026-12-31",
+          "evidence_id": "opta-4811249-si-eb4f6f87f8984330"
         },
         {
           "kind": "suspension",
@@ -243,15 +278,6 @@
           "evidence_id": "editorial-20261231-hill-head"
         },
         {
-          "kind": "injury",
-          "label": "Dopuna statusa povrede",
-          "subject": "James Hill",
-          "summary": "Rose je u izjavi objavljenoj 31.12. naveo da Hill nije doživeo potres mozga, već posekotinu na glavi. Njegova spremnost za meč sa Vilom još nije potvrđena.",
-          "source_url": "https://www.fantasyfootballscout.co.uk/2026/12/31/fpl-notes-hill-injury-boost-tavernier-a-sub-kluivert-still-on-pens",
-          "source_published_date": "2026-12-31",
-          "evidence_id": "editorial-20261231-hill-no-concussion"
-        },
-        {
           "kind": "club",
           "label": "Napadački pokazatelji",
           "subject": "Bournemouth",
@@ -259,24 +285,6 @@
           "source_url": "https://www.premierleague.com/en/news/4811134/key-talking-points-from-wednesdays-matches/",
           "source_published_date": "2026-12-30",
           "evidence_id": "editorial-20261231-bou-shot-xg"
-        },
-        {
-          "kind": "injury",
-          "label": "Neizvesna dostupnost krila",
-          "subject": "Ben Gannon-Doak, Amine Adli",
-          "summary": "Fantasy Football Scout je 31.12. izvestio da je Gannon-Doak propustio Palas zbog protokola za potres mozga, a Adli zbog bolesti. Za duel sa Vilom čeka se nova klupska potvrda; medij očekuje izostanak Gannon-Doaka.",
-          "source_url": "https://www.fantasyfootballscout.co.uk/2026/12/31/fpl-notes-hill-injury-boost-tavernier-a-sub-kluivert-still-on-pens",
-          "source_published_date": "2026-12-31",
-          "evidence_id": "editorial-20261231-doak-adli-report"
-        },
-        {
-          "kind": "tactics",
-          "label": "Opta – analiza napada i odbrane",
-          "subject": "Bornmut i Aston Vila",
-          "summary": "Opta analiza 31.12: Bornmut je promenio samo 18 mesta u početnoj postavi između ligaških mečeva. Vila je primila sedam golova glavom; fizička svežina i igra po bokovima su važni.",
-          "source_url": "https://www.premierleague.com/en/news/4811249/one-stat-that-shows-what-each-club-need-in-january-transfer-window",
-          "source_published_date": "2026-12-31",
-          "evidence_id": "opta-4811249-si-eb4f6f87f8984330"
         }
       ],
       "analysis": null,
@@ -294,7 +302,8 @@
         "https://www.theguardian.com/football/2026/dec/31/marco-rose-bournemouth-premier-league-tactics": "The Guardian – Jeff Rueter",
         "https://www.premierleague.com/en/news/4811249/one-stat-that-shows-what-each-club-need-in-january-transfer-window": "Premier League / Opta Analyst",
         "https://www.avfc.co.uk/news/2027/january/01/prematch-bournemouth-fpl-preview/": "Aston Villa / Fantasy Football Scout",
-        "https://www.avfc.co.uk/news/2027/january/01/prematch-emery-previews-cherries-clash/": "Aston Villa – konferencija"
+        "https://www.avfc.co.uk/news/2027/january/01/prematch-emery-previews-cherries-clash/": "Aston Villa – konferencija",
+        "https://avfc.co.uk/news/2027/january/01/prematch-emery-previews-cherries-clash/": "Aston Villa FC"
       },
       "region": "Svet",
       "social_description": "Aston Vila je 30.12. izgubila 2:5 od Liverpula posle prednosti 2:0. Tyrone Mings je dobio direktan crveni karton pre poluvremena; pred meč sa Bornmutom 2.1. proverava se zvanična suspenzija.",
@@ -1212,6 +1221,15 @@
       ],
       "information": [
         {
+          "kind": "tactics",
+          "label": "Trening i očekivani sastav",
+          "subject": "Torino",
+          "summary": "RaiNews 1.1. izveštava da je Abate na poslednjem treningu probao napadački tandem Giovanni Simeone–Che Adams; Comuzzo se vraća posle suspenzije. Ismajli i Mandragora ostaju odsutni; postava nije potvrđena.",
+          "source_url": "https://www.rainews.it/amp/maratona/2026/12/2027-01-calcio-serie-a-giornata-16-cagliari-genoa-fiorentina-lazio-torino-venezia-roma-frosinone-monza-milan-risultati-cronaca-aggiornamenti-diretta-highlights-sintesi-video-51c2ba9f-d970-4de8-995d-d2e01606c91a.html",
+          "source_published_at": "2027-01-01T15:45:00Z",
+          "evidence_id": "editorial-20270101-torino-training-tandem"
+        },
+        {
           "kind": "injury",
           "label": "Oporavak igrača",
           "subject": "John Yeboah, Kike Pérez, Simon Sohm",
@@ -1219,6 +1237,15 @@
           "source_url": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/31/calcio-venezia-a-torino-senza-juan-jesus-torna-yeboah-in-attacco_cc7d13ce-94da-40a9-bdb4-c4ca285ec5b2.html",
           "source_published_at": "2026-12-31T14:50:00Z",
           "evidence_id": "editorial-558474-yeboah-perez-return-20261231"
+        },
+        {
+          "kind": "lineup_expected",
+          "label": "Očekivani sastav",
+          "subject": "Torino and Venezia",
+          "summary": "Predviđeni sastavi i timske novosti za oba tima.",
+          "source_url": "https://www.sportsmole.co.uk/football/torino/preview/torino-vs-venezia-prediction-team-news-lineups_612190.html",
+          "source_published_at": "2026-12-31T12:22:00+00:00",
+          "evidence_id": "25cd5d30ca7f3f48"
         },
         {
           "kind": "injury",
@@ -1248,15 +1275,6 @@
           "evidence_id": "editorial-558474-belghali-20261230"
         },
         {
-          "kind": "suspension",
-          "label": "Potvrđena suspenzija",
-          "subject": "Juan Jesus",
-          "summary": "Venecija je 23.12. zvanično potvrdila suspenziju defanzivca Juan Jesusa za meč protiv Torina. Pregled izostanaka 365Scores, ažuriran 30.12, ponovo navodi tu kaznu. Početni sastav još nije potvrđen.",
-          "source_url": "https://www.365scores.com/it/news/serie-a/infortunati-e-squalificati-17a-giornata-rabiot-calhanoglu-berardi/",
-          "source_published_date": "2026-12-28",
-          "evidence_id": "editorial-558474-juan-jesus-suspension-20261228"
-        },
-        {
           "kind": "club",
           "label": "Forma i teren",
           "subject": "Torino i Venezia FC",
@@ -1275,13 +1293,13 @@
           "evidence_id": "editorial-558474-goals-20261230"
         },
         {
-          "kind": "tactics",
-          "label": "Trening i očekivani sastav",
-          "subject": "Torino",
-          "summary": "RaiNews 1.1. izveštava da je Abate na poslednjem treningu probao napadački tandem Giovanni Simeone–Che Adams; Comuzzo se vraća posle suspenzije. Ismajli i Mandragora ostaju odsutni; postava nije potvrđena.",
-          "source_url": "https://www.rainews.it/amp/maratona/2026/12/2027-01-calcio-serie-a-giornata-16-cagliari-genoa-fiorentina-lazio-torino-venezia-roma-frosinone-monza-milan-risultati-cronaca-aggiornamenti-diretta-highlights-sintesi-video-51c2ba9f-d970-4de8-995d-d2e01606c91a.html",
-          "source_published_at": "2027-01-01T15:45:00Z",
-          "evidence_id": "editorial-20270101-torino-training-tandem"
+          "kind": "suspension",
+          "label": "Potvrđena suspenzija",
+          "subject": "Juan Jesus",
+          "summary": "Venecija je 23.12. zvanično potvrdila suspenziju defanzivca Juan Jesusa za meč protiv Torina. Pregled izostanaka 365Scores, ažuriran 30.12, ponovo navodi tu kaznu. Početni sastav još nije potvrđen.",
+          "source_url": "https://www.365scores.com/it/news/serie-a/infortunati-e-squalificati-17a-giornata-rabiot-calhanoglu-berardi/",
+          "source_published_date": "2026-12-28",
+          "evidence_id": "editorial-558474-juan-jesus-suspension-20261228"
         }
       ],
       "analysis": null,
@@ -1295,7 +1313,8 @@
         "https://www.toronews.net/toro/la-spina-nel-fianco-in-vista-della-ripresa-uninfermeria-tra-dubbi-e-sentenze/": "Toro News – Eugenio Gammarino, 28.12.",
         "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/31/calcio-venezia-a-torino-senza-juan-jesus-torna-yeboah-in-attacco_cc7d13ce-94da-40a9-bdb4-c4ca285ec5b2.html": "ANSA",
         "https://www.rainews.it/amp/maratona/2026/12/2027-01-calcio-serie-a-giornata-16-cagliari-genoa-fiorentina-lazio-torino-venezia-roma-frosinone-monza-milan-risultati-cronaca-aggiornamenti-diretta-highlights-sintesi-video-51c2ba9f-d970-4de8-995d-d2e01606c91a.html": "RaiNews – izveštaj 16:45",
-        "https://www.trivenetogoal.it/2027/01/01/torino-venezia-nicola-serve-concretezza-dobbiamo-trasformare-in-gol-quello-che-produciamo/271845/": "Triveneto Goal – Andrea Busetto (konferencija 1.1.)"
+        "https://www.trivenetogoal.it/2027/01/01/torino-venezia-nicola-serve-concretezza-dobbiamo-trasformare-in-gol-quello-che-produciamo/271845/": "Triveneto Goal – Andrea Busetto (konferencija 1.1.)",
+        "https://www.sportsmole.co.uk/football/torino/preview/torino-vs-venezia-prediction-team-news-lineups_612190.html": "Sports Mole"
       },
       "region": "Svet",
       "social_description": "Serija A je 30.12. objavila da je Torino osvojio pet bodova u prethodna tri kola i postigao devet golova na šest uzastopnih domaćih mečeva. Venecija je u sedam gostovanja osvojila jedan bod, a na poslednja četiri nije postigla gol. To je istorijski pokazatelj, ne garancija ishoda.",
@@ -6756,7 +6775,7 @@
     }
   ],
   "ai_check": {
-    "fingerprint": "298b56943b8a269d0df1f4498b03cd876775a269fff6f6a316b9c1ba2efeb0ca",
-    "checked_at": "2027-01-01T20:19:43+00:00"
+    "fingerprint": "abbb81b84bd6954423fd00a35d8a9cfda79ac964a57da39b3aa8910a4ff15d9c",
+    "checked_at": "2027-01-01T21:11:55+00:00"
   }
 }

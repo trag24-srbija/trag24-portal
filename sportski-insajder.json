@@ -4050,7 +4050,7 @@
       "title": "Real Sosijedad – Osasuna: dva suspendovana startera, golman se vratio treningu",
       "kickoff": "2027-01-02T17:30:00+00:00",
       "published_at": "2026-12-29T18:02:25.348Z",
-      "updated_at": "2027-01-01T13:30:53Z",
+      "updated_at": "2027-01-01T23:30:19.519Z",
       "statements": [
         {
           "coach": "Pellegrino Matarazzo",
@@ -4132,6 +4132,24 @@
           "source_url": "https://as.com/futbol/primera/oyarzabal-si-me-veis-frustrado-es-porque-quiero-hacerlo-mejor-f202612-n/",
           "source_published_at": "2026-12-29T13:28:00Z",
           "evidence_id": "editorial-564799-oyarzabal-tactics-20261231"
+        },
+        {
+          "kind": "injury",
+          "label": "Konačni spisak igrača",
+          "subject": "Carlos Soler, Mamadou Sarr, Jon Gorrotxategi",
+          "summary": "Marta Gonzalo (AS, 1.1. u 23:51) izveštava da Soler ipak nije pozvan uprkos povratku grupnom treningu. Sarr i Gorrotxategi su u kadru; Ochieng, Odriozola i Barrenetxea izostaju. Soler je prema LaLigi imao 13 startova u 15 nastupa, 2 gola i 3 asistencije. Početni sastav nije potvrđen.",
+          "source_url": "https://as.com/futbol/primera/alineacion-posible-de-la-real-sociedad-ante-osasuna-en-laliga-ea-sports-f202701-n/",
+          "source_published_at": "2027-01-01T22:51:38Z",
+          "evidence_id": "editorial-564799-soler-final-squad-20270101"
+        },
+        {
+          "kind": "club",
+          "label": "Konačni spisak Osasune",
+          "subject": "Aitor Fernández, Anai Morales, Boyomo, Moncayola",
+          "summary": "Osasuna je 1.1. potvrdila 23 pozvana igrača: Aitor Fernández i Anai Morales su u kadru; Boyomo i Moncayola propuštaju susret zbog suspenzija. Startovi nisu potvrđeni.",
+          "source_url": "https://www.osasuna.es/convocatoria-realsociedad-osasuna-26-27",
+          "source_published_date": "2027-01-01",
+          "evidence_id": "editorial-564799-osasuna-final-squad-20270101"
         }
       ],
       "analysis": null,
@@ -4145,15 +4163,19 @@
         "https://www.mundodeportivo.com/futbol/osasuna/20261230/1004268350/osasuna-recupera-toda-plantilla-visitar-real-sociedad.html": "Mundo Deportivo",
         "https://as.com/futbol/primera/oyarzabal-si-me-veis-frustrado-es-porque-quiero-hacerlo-mejor-f202612-n/": "AS – Marta Gonzalo",
         "https://as.com/futbol/primera/matarazzo-quiero-ser-mejor-entrenador-y-para-ello-necesito-mejorar-a-diario-f202701-n/": "AS – Marta Gonzalo, direktna konferencija",
-        "https://as.com/futbol/arrasate-tenemos-un-monton-de-alicientes-f202701-n/": "AS – Uxue M. de Zúñiga, direktna konferencija"
+        "https://as.com/futbol/arrasate-tenemos-un-monton-de-alicientes-f202701-n/": "AS – Uxue M. de Zúñiga, direktna konferencija",
+        "https://as.com/futbol/primera/alineacion-posible-de-la-real-sociedad-ante-osasuna-en-laliga-ea-sports-f202701-n/": "AS",
+        "https://www.realsociedad.eus/es/noticias/detalle/la-lista-para-el-primer-partido-del-ano": "Real Sociedad – zvanični spisak",
+        "https://www.laliga.com/jugador/c-soler": "LaLiga – Carlos Soler",
+        "https://www.osasuna.es/convocatoria-realsociedad-osasuna-26-27": "Osasuna"
       },
       "region": "Svet",
       "social_description": "Osasuna je potvrdila povratak golmana Aitora Fernándeza na trening, dok AS izveštava o suspenzijama Boyoma i Moncayole. Kod Sosijedada Soler i Ochieng nisu trenirali sa ekipom. Sastavi za meč 2. januara još nisu potvrđeni.",
       "latest_update": {
-        "title": "Sosijedad – Osasuna: konferencije oba trenera",
-        "summary": "Arasate je danas potvrdio da će Osasuna protiv Sosijedada morati bez Boyoma i Moncayole, a Anai Morales je u konkurenciji. Na pripremama je radio na konkretnom planu za gostovanje i traži bolji učinak van svog terena nakon dva ligaška poraza.",
-        "source_url": "https://as.com/futbol/arrasate-tenemos-un-monton-de-alicientes-f202701-n/",
-        "source_published_at": "2027-01-01T13:11:00Z"
+        "title": "Sosijedad – Osasuna: Soler ipak izostaje, Sarr pozvan",
+        "summary": "Marta Gonzalo (AS, 1.1. u 23:51) izveštava da Soler ipak nije pozvan uprkos povratku grupnom treningu. Sarr i Gorrotxategi su u kadru; Ochieng, Odriozola i Barrenetxea izostaju. Soler je prema LaLigi imao 13 startova u 15 nastupa, 2 gola i 3 asistencije. Početni sastav nije potvrđen.",
+        "source_url": "https://as.com/futbol/primera/alineacion-posible-de-la-real-sociedad-ante-osasuna-en-laliga-ea-sports-f202701-n/",
+        "source_published_at": "2027-01-01T22:51:38Z"
       }
     },
     {
@@ -4383,6 +4405,24 @@
           "source_url": "https://www.valenciacf.com/comunicado-oficial-ilias-akhomach",
           "source_published_date": "2026-12-29",
           "evidence_id": "editorial-564800-akhomach-20261229"
+        },
+        {
+          "kind": "injury",
+          "label": "Kadrovske promene",
+          "subject": "Arnaut Danjuma, Ilias Akhomach, Dominik Prpić",
+          "summary": "Luis Sancho de Rosa (AS, 1.1. u 19:37) navodi da Danjuma zbog povrede nije pozvan, a Akhomach jeste, ali se čeka registracija; isto važi za registraciju Prpića kod Levantea. Danjuma je prema LaLigi ostvario 13 startova i 3 gola u 16 nastupa. Početni sastav nije potvrđen.",
+          "source_url": "https://as.com/futbol/primera/el-derbi-del-f5-f202701-n/",
+          "source_published_at": "2027-01-01T18:37:15Z",
+          "evidence_id": "editorial-564800-danjuma-not-called-20270101"
+        },
+        {
+          "kind": "injury",
+          "label": "Kasni izostanak",
+          "subject": "Mouctar Diakhaby",
+          "summary": "Víctor Lluch (Onda Cero, 1.1. u 19:23) izveštava da Diakhaby neće biti dostupan zbog povišene temperature; Danjuma, Jesús Vázquez i Aliou Dieng takođe su navedeni kao povređeni. Ovo je medijski izveštaj, početni sastav čeka se pred meč.",
+          "source_url": "https://www.ondacero.es/emisoras/comunidad-valenciana/valencia/diakhaby-baja-ultima-hora-valencia-derbi-levante_202701016b37ef0d187d0d4959c6c51e.html",
+          "source_published_at": "2027-01-01T18:23:00Z",
+          "evidence_id": "editorial-564800-diakhaby-fever-20270101"
         }
       ],
       "analysis": null,
@@ -4397,16 +4437,19 @@
         "https://www.futbolfantasy.com/laliga/noticias/158991-toljan-y-oriol-rey-completan-la-sesion-pero-todavia-no-estan-para-todo-el-partido": "AS / FútbolFantasy – direktni izveštaj",
         "https://as.com/futbol/primera/castro-se-habla-tanto-del-derbi-que-los-jugadores-van-mas-calientes-de-lo-que-toca-f202612-n/": "AS – konferencija trenera",
         "https://www.futbolfantasy.com/laliga/noticias/158947-danjuma-sigue-al-margen-a-dos-dias-del-derbi": "FútbolFantasy – izveštaj o treningu",
-        "https://www.jornadaperfecta.com/blog/danjuma-estado-valencia-j18/": "Jornada Perfecta – dodatna potvrda izveštaja"
+        "https://www.jornadaperfecta.com/blog/danjuma-estado-valencia-j18/": "Jornada Perfecta – dodatna potvrda izveštaja",
+        "https://as.com/futbol/primera/el-derbi-del-f5-f202701-n/": "AS",
+        "https://iaas-public-front-pro.laliga.com/en-US/player/arnaut-danjuma": "LaLiga – Danjuma",
+        "https://www.ondacero.es/emisoras/comunidad-valenciana/valencia/diakhaby-baja-ultima-hora-valencia-derbi-levante_202701016b37ef0d187d0d4959c6c51e.html": "Onda Cero"
       },
       "region": "Svet",
       "social_description": "Povrede i izostanci: Levante je potvrdio da su se Oriol Rey i Jeremy Toljan 27.12. uključili u prvi deo grupnog treninga. Opterećenje će povećavati prema napretku oporavka; klupski plan potvrđuje duel sa Valensijom 2.1, ali njihov nastup još nije potvrđen.",
-      "updated_at": "2027-01-01T02:29:57.681Z",
+      "updated_at": "2027-01-01T23:30:19.519Z",
       "latest_update": {
-        "title": "Luís Castro – nova konferencija pred meč",
-        "summary": "Castro je 31.12. pred derbi upozorio na tranzicije Valensije i važnost taktičke discipline. Očekuje da Rey bude u konkurenciji, a Toljana će još proceniti sa lekarima; nijedan nije spreman za ceo meč.",
-        "source_url": "https://as.com/futbol/primera/castro-se-habla-tanto-del-derbi-que-los-jugadores-van-mas-calientes-de-lo-que-toca-f202612-n/",
-        "source_published_at": "2026-12-31T11:46:42Z"
+        "title": "Levante – Valensija: Danjuma izostavljen, registracije pojačanja neizvesne",
+        "summary": "Luis Sancho de Rosa (AS, 1.1. u 19:37) navodi da Danjuma zbog povrede nije pozvan, a Akhomach jeste, ali se čeka registracija; isto važi za registraciju Prpića kod Levantea. Danjuma je prema LaLigi ostvario 13 startova i 3 gola u 16 nastupa. Početni sastav nije potvrđen.",
+        "source_url": "https://as.com/futbol/primera/el-derbi-del-f5-f202701-n/",
+        "source_published_at": "2027-01-01T18:37:15Z"
       }
     },
     {

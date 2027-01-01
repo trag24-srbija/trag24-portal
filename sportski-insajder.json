@@ -9,8 +9,16 @@
       "kickoff": "2027-01-02T15:00:00+00:00",
       "title": "Arsenal – Ipsvič: različit kraj 2026. godine",
       "published_at": "2026-12-30T22:31:36.324Z",
-      "updated_at": "2027-01-01T17:10:43+00:00",
+      "updated_at": "2027-01-01T22:41:27+00:00",
       "statements": [
+        {
+          "coach": "Mikel Arteta",
+          "summary": "Mikel Arteta kaže da Bukayo Saka može da se vrati nakon povrede protiv Ipswicha.",
+          "source_url": "https://www.skysports.com/football/news/11095/13628882/bukayo-saka-arsenal-boss-mikel-arteta-reveals-england-forward-could-return-from-injury-against-ipswich-on-saturday",
+          "statement_at": "2027-01-01T22:30:00+00:00",
+          "source_published_at": "2027-01-01T22:30:00+00:00",
+          "evidence_id": "98ab4a1ffeea1492"
+        },
         {
           "coach": "Sone Aluko",
           "summary": "Aluko je posle poraza Ipsviča od Čelsija 30.12. izdvojio odbranu i napad iz prekida kao prioritet; ekipa je na tome već radila, ali je primila tri gola iz takvih akcija. Izjava objavljena 31.12. odnosi se i na pripremu za Arsenal, a promena sastava nije potvrđena.",
@@ -123,15 +131,16 @@
         "https://www.premierleague.com/en/news/4814534/las-10-preguntas-clave-de-los-partidos-de-la-fecha-19": "Premier League – analiza 19. kola",
         "https://www.premierleague.com/en/news/4811249/one-stat-that-shows-what-each-club-need-in-january-transfer-window": "Premier League / Opta Analyst",
         "https://www.twtd.co.uk/ipswich-town-news/53523/aluko-theres-more-than-enough-in-the-dressing-room": "TWTD – izjava Sone Aluka",
-        "https://www.sportsmole.co.uk/football/arsenal/injury-news/news/arsenals-new-saka-boost-could-trigger-brutal-dowman-decision_612302.html": "Sports Mole"
+        "https://www.sportsmole.co.uk/football/arsenal/injury-news/news/arsenals-new-saka-boost-could-trigger-brutal-dowman-decision_612302.html": "Sports Mole",
+        "https://www.skysports.com/football/news/11095/13628882/bukayo-saka-arsenal-boss-mikel-arteta-reveals-england-forward-could-return-from-injury-against-ipswich-on-saturday": "Sky Sports"
       },
       "region": "Svet",
       "social_description": "Arsenal je 30.12. preokrenuo protiv Fulama i pobedio 2:1, dok je Ipsvič izgubio 0:4 od Čelsija. Ipsvič je primio dva gola posle prekida; početne postave za meč 2.1. još nisu potvrđene.",
       "latest_update": {
-        "title": "Arsenal dobija povratak Bokaja Sake za meč sa Ipswich Townom",
-        "summary": "Bukayo Saka je povratnik za Arsenal za utakmicu protiv Ipswicha, što donosi tešku odluku za Dowmana.",
-        "source_url": "https://www.sportsmole.co.uk/football/arsenal/injury-news/news/arsenals-new-saka-boost-could-trigger-brutal-dowman-decision_612302.html",
-        "source_published_at": "2027-01-01T13:47:54+00:00"
+        "title": "Arsenal vs. Ipswich - povrede i povratak Sake",
+        "summary": "Mikel Arteta kaže da Bukayo Saka može da se vrati nakon povrede protiv Ipswicha.",
+        "source_url": "https://www.skysports.com/football/news/11095/13628882/bukayo-saka-arsenal-boss-mikel-arteta-reveals-england-forward-could-return-from-injury-against-ipswich-on-saturday",
+        "source_published_at": "2027-01-01T22:30:00+00:00"
       }
     },
     {
@@ -195,6 +204,15 @@
           "source_url": "https://www.avfc.co.uk/news/2027/january/01/prematch-bournemouth-fpl-preview/",
           "source_published_date": "2027-01-01",
           "evidence_id": "editorial-20270101-alysson-away-output"
+        },
+        {
+          "kind": "lineup_expected",
+          "label": "Očekivani sastav",
+          "subject": "Aston Villa",
+          "summary": "Prema proceni izvora Sports Mole: Očekuje se postava Aston Ville za meč sa Bournemouthom.",
+          "source_url": "https://www.sportsmole.co.uk/football/bournemouth/predicted-lineups/mings-replacement-midfield-decisions-how-aston-villa-could-line-up-vs-bournemouth_612213.html",
+          "source_published_at": "2026-12-31T14:56:00+00:00",
+          "evidence_id": "8e52727ebd1641ee"
         },
         {
           "kind": "tactics",
@@ -303,7 +321,8 @@
         "https://www.premierleague.com/en/news/4811249/one-stat-that-shows-what-each-club-need-in-january-transfer-window": "Premier League / Opta Analyst",
         "https://www.avfc.co.uk/news/2027/january/01/prematch-bournemouth-fpl-preview/": "Aston Villa / Fantasy Football Scout",
         "https://www.avfc.co.uk/news/2027/january/01/prematch-emery-previews-cherries-clash/": "Aston Villa – konferencija",
-        "https://avfc.co.uk/news/2027/january/01/prematch-emery-previews-cherries-clash/": "Aston Villa FC"
+        "https://avfc.co.uk/news/2027/january/01/prematch-emery-previews-cherries-clash/": "Aston Villa FC",
+        "https://www.sportsmole.co.uk/football/bournemouth/predicted-lineups/mings-replacement-midfield-decisions-how-aston-villa-could-line-up-vs-bournemouth_612213.html": "Sports Mole"
       },
       "region": "Svet",
       "social_description": "Aston Vila je 30.12. izgubila 2:5 od Liverpula posle prednosti 2:0. Tyrone Mings je dobio direktan crveni karton pre poluvremena; pred meč sa Bornmutom 2.1. proverava se zvanična suspenzija.",
@@ -6818,7 +6837,7 @@
     }
   ],
   "ai_check": {
-    "fingerprint": "aedc5007d64448e5582a34a4ab95605be41bf81d551d2ce4c6d87e9f06c9e4e9",
-    "checked_at": "2027-01-01T22:10:04+00:00"
+    "fingerprint": "d26cb60f45e1a3e09aaa714a2ad89abe696a1384be12937301e146db67aef5b7",
+    "checked_at": "2027-01-01T22:41:27+00:00"
   }
 }

@@ -9,6 +9,8 @@ import tempfile
 import re
 import shutil
 import subprocess
+import struct
+import zlib
 from pathlib import Path
 
 from PIL import Image
@@ -61,6 +63,102 @@ def placeholder(src, dest, limit):
     dest.write_bytes(result.getbuffer())
     print(f"::warning::Using a neutral placeholder for image {src.name}", flush=True)
     return 0
+
+PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
+
+
+def png_parts(data):
+    """Return exact non-image chunks and the concatenated lossless IDAT stream."""
+    if not data.startswith(PNG_SIGNATURE):
+        raise ValueError("Invalid PNG signature")
+    offset = len(PNG_SIGNATURE)
+    before, after, idat = [], [], []
+    ended = False
+    while offset < len(data):
+        if len(data) - offset < 12:
+            raise ValueError("Truncated PNG")
+        length, kind = struct.unpack_from(">I4s", data, offset)
+        end = offset + length + 12
+        if end > len(data):
+            raise ValueError("Truncated PNG chunk")
+        payload = data[offset + 8:end - 4]
+        crc = struct.unpack_from(">I", data, end - 4)[0]
+        if zlib.crc32(kind + payload) & 0xffffffff != crc:
+            raise ValueError("Invalid PNG CRC")
+        if kind == b"IDAT":
+            if after:
+                raise ValueError("Non-consecutive IDAT")
+            idat.append(payload)
+        else:
+            (after if idat else before).append(data[offset:end])
+        offset = end
+        if kind == b"IEND":
+            ended = True
+            break
+    if not ended or offset != len(data) or not idat or not before:
+        raise ValueError("Incomplete PNG")
+    return before, after, b"".join(idat)
+
+
+def png_idat(payload):
+    return (struct.pack(">I4s", len(payload), b"IDAT") + payload
+            + struct.pack(">I", zlib.crc32(b"IDAT" + payload) & 0xffffffff))
+
+
+def unchanged_png(original, candidate):
+    """Stronger than a pixel comparison: all other chunks and filtered rows match."""
+    a, b, raw = png_parts(original)
+    c, d, compressed = png_parts(candidate)
+    return a == c and b == d and zlib.decompress(raw) == zlib.decompress(compressed)
+
+
+def lossless_png(data):
+    # Do not resize, quantize, change filters or strip metadata. Recompress only
+    # the already-selected stage image's IDAT stream, with identical raw rows.
+    before, after, compressed = png_parts(data)
+    raw = zlib.decompress(compressed)
+    candidate = PNG_SIGNATURE + b"".join(before) + png_idat(zlib.compress(raw, 9)) + b"".join(after)
+    if len(candidate) >= len(data):
+        return data
+    if not unchanged_png(data, candidate):
+        raise ValueError("Lossless PNG verification failed")
+    return candidate
+
+
+def apply_lossless(dest, cache):
+    data = dest.read_bytes()
+    if cache is not None:
+        cached = cache / ("v2-lossless-" + hashlib.sha256(data).hexdigest() + ".png")
+        if cached.is_file() and not cached.is_symlink():
+            try:
+                result = cached.read_bytes()
+                if len(result) <= len(data) and unchanged_png(data, result):
+                    dest.write_bytes(result)
+                    return len(data) - len(result), 1
+            except (OSError, ValueError, zlib.error):
+                pass
+    try:
+        result = lossless_png(data)
+    except (ValueError, zlib.error):
+        # An unusual or broken PNG must not be modified by this new step.
+        return 0, 0
+    if cache is not None:
+        with tempfile.NamedTemporaryFile(dir=cache, delete=False) as temp:
+            temp.write(result)
+        os.replace(temp.name, cached)
+    if result != data:
+        dest.write_bytes(result)
+    return len(data) - len(result), 0
+
+
+def stage_page_file(args):
+    hit = copy_page_file(args)
+    _, dest, optimize, _, cache = args
+    if not optimize:
+        return hit, 0, 0
+    saved, lossless_hit = apply_lossless(dest, cache)
+    return hit, saved, lossless_hit
+
 
 def copy_page_file(args):
     src, dest, optimize, limit, cache = args
@@ -155,11 +253,14 @@ def stage(source, output, budget, cache=None):
         cache.mkdir(parents=True, exist_ok=True)
     print(f"Staging {len(files)} files; {count} generated images; image limit {limit:,} bytes.", flush=True)
     with concurrent.futures.ThreadPoolExecutor(max_workers=min(4, os.cpu_count() or 2)) as pool:
-        hits = 0
-        for index, hit in enumerate(pool.map(copy_page_file, ((src, dest, opt, limit, cache) for src, dest, opt in files)), 1):
+        hits = saved = lossless_hits = 0
+        for index, (hit, savings, lossless_hit) in enumerate(pool.map(stage_page_file, ((src, dest, opt, limit, cache) for src, dest, opt in files)), 1):
             hits += hit
+            saved += savings
+            lossless_hits += lossless_hit
             if index % 100 == 0 or index == len(files):
                 print(f"Staging progress: {index}/{len(files)}; cache hits: {hits}", flush=True)
+    print(f"Lossless PNG savings: {saved:,} bytes; {lossless_hits} lossless cache hits; no changes to decoded rows or metadata.", flush=True)
     for name in ("index.html", "news.json", "analize.html", "analize.json", "CNAME", "analize-feed.xml", "analize-story-feed.xml"):
         if not (output / name).is_file():
             raise ValueError(f"Missing required public file: {name}")

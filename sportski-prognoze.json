@@ -13444,7 +13444,7 @@
         "generated_at": "2026-12-31T00:00:05.694015+00:00"
       },
       "pre_match_review": {
-        "checked_at": "2027-01-01T18:01:33.248Z",
+        "checked_at": "2027-01-02T04:00:21.471Z",
         "facts": [
           {
             "summary": "Liga je za 18. kolo navela Truffertovu suspenziju; Bornmut je odigrao meč protiv Palasa 30.12. i sada ponovo ima pravo nastupa.",
@@ -13477,11 +13477,11 @@
             "published_at": "2026-12-30"
           }
         ],
-        "assessment": "Novi obračun obuhvata svih sedam potvrđenih mečeva 30.12. Očekivani golovi 1,45 : 1,45. Poslednjih pet ligaških mečeva: domaćin daje 0,80 i prima 1,60; gost daje 3,00 i prima 1,60. Sastavi i uporedivi napredni pokazatelji za novi meč još nisu potvrđeni; kadrovski kontekst je odvojen, bez proizvoljne brojčane korekcije. Gomes i Truffert imaju pravo nastupa nakon završenih kazni; Mings je isključen i čeka se zvanična lista nove suspenzije. Početne postave nisu potvrđene. Dodatna potvrda: Premijer liga 30.12. potvrdila suspenziju Mingsa za kola 19 i 20 i Christieja za kolo 19. Hill je protiv Palasa napustio teren zbog povrede glave, zamenio ga je Diakité. Status za Vilu nije potvrđen. Brojčani uticaj nije kalibrisan. Roze je 31.12. potvrdio spremnost Veljka Milosavljevića posle dugog oporavka i najavio pregled Hila; Adli se oseća bolje. Uigranost štoperskog para i stvarni sastav ostaju neizvesni. Izvorne činjenice su sačuvane u profilima igrača. Analiza Guardiana 31.12. navodi da su Hill i Silva svaki odigrali preko 90% ligaške minutaže, a Bornmut je izgubio 11 bodova iz vođstva. To čini kontinuitet odbrane i kontrolu nakon vođstva važnim rizicima za praćenje; ne dokazuje brojčani uticaj. Opta 31.12: Bornmut je promenio samo 18 mesta u početnoj postavi između ligaških mečeva. Vila je primila sedam golova glavom; fizička svežina i igra po bokovima su važni. Bez nevalidirane brojčane korekcije. Dodatak 1.1: Emeri je najavio procenu oporavka i moguće odmaranje pojedinaca, bez potvrde konkretne promene postave. Potrebna je završna provera."
+        "assessment": "Novi obračun obuhvata svih sedam potvrđenih mečeva 30.12. Očekivani golovi 1,45 : 1,45. Poslednjih pet ligaških mečeva: domaćin daje 0,80 i prima 1,60; gost daje 3,00 i prima 1,60. Sastavi i uporedivi napredni pokazatelji za novi meč još nisu potvrđeni; kadrovski kontekst je odvojen, bez proizvoljne brojčane korekcije. Gomes i Truffert imaju pravo nastupa nakon završenih kazni; Mings je isključen i čeka se zvanična lista nove suspenzije. Početne postave nisu potvrđene. Dodatna potvrda: Premijer liga 30.12. potvrdila suspenziju Mingsa za kola 19 i 20 i Christieja za kolo 19. Hill je protiv Palasa napustio teren zbog povrede glave, zamenio ga je Diakité. Status za Vilu nije potvrđen. Brojčani uticaj nije kalibrisan. Roze je 31.12. potvrdio spremnost Veljka Milosavljevića posle dugog oporavka i najavio pregled Hila; Adli se oseća bolje. Uigranost štoperskog para i stvarni sastav ostaju neizvesni. Izvorne činjenice su sačuvane u profilima igrača. Analiza Guardiana 31.12. navodi da su Hill i Silva svaki odigrali preko 90% ligaške minutaže, a Bornmut je izgubio 11 bodova iz vođstva. To čini kontinuitet odbrane i kontrolu nakon vođstva važnim rizicima za praćenje; ne dokazuje brojčani uticaj. Opta 31.12: Bornmut je promenio samo 18 mesta u početnoj postavi između ligaških mečeva. Vila je primila sedam golova glavom; fizička svežina i igra po bokovima su važni. Bez nevalidirane brojčane korekcije. Dodatak 1.1: Emeri je najavio procenu oporavka i moguće odmaranje pojedinaca, bez potvrde konkretne promene postave. Potrebna je završna provera. U klupskom razgovoru posle pobede nad Palasom 30.12, objavljenom 31.12, Petrović ističe stabilnost odbrane i malo posla na golu. Bornmut navodi da je golman počeo svih 18 ligaških mečeva i šest puta sačuvao mrežu. To je koristan podatak pred Aston Vilu, ne potvrđena postava za taj duel. Izvor je sačuvan u profilu. Bez korekcije modela."
       },
       "player_context": {
         "version": 1,
-        "checked_at": "2026-12-31T20:00:00.408Z",
+        "checked_at": "2027-01-02T04:00:21.471Z",
         "players": [
           {
             "player": "Tyrone Mings",
@@ -13627,6 +13627,26 @@
             "source_url": "https://www.theguardian.com/football/2026/dec/31/marco-rose-bournemouth-premier-league-tactics",
             "source_published_at": "2026-12-31T11:38:00Z",
             "assessment": "Guardian: preko 90% mogućih ligaških minuta, redovan partner Hila u centralnoj odbrani."
+          },
+          {
+            "player": "Đorđe Petrović",
+            "team": "Bournemouth",
+            "role": "Golman",
+            "availability": "Redovan golman; sastav protiv Vile još nije potvrđen",
+            "metrics": [
+              {
+                "label": "Ligaški nastupi",
+                "value": 18
+              },
+              {
+                "label": "Utakmice bez primljenog gola",
+                "value": 6,
+                "denominator": 18
+              }
+            ],
+            "source_url": "https://www.afcb.co.uk/news/2026/december/31/petrovi--reflects-on-palace-win-and/",
+            "source_published_at": "2026-12-31",
+            "assessment": "Kontinuitet na golu; šest čistih mreža daje kontekst odbrambenoj stabilnosti, ne garantuje novi ishod."
           }
         ]
       }

@@ -9047,7 +9047,7 @@
         "generated_at": "2026-12-30T14:34:31.907866+00:00"
       },
       "pre_match_review": {
-        "checked_at": "2027-01-02T05:00:08.768Z",
+        "checked_at": "2027-01-02T10:32:03.330Z",
         "facts": [
           {
             "summary": "Trener Đenove je 30.12. na konferenciji pred Kaljari rekao da će Messias odsustvovati nekoliko nedelja i da će Østigård biti među pozvanim igračima, ali da još ne zna koliko minuta može da odigra.",
@@ -9080,11 +9080,11 @@
             "published_at": "2026-12-30T09:07:00Z"
           }
         ],
-        "assessment": "Zvanični ligaški podaci do 2026-12-20; model očekuje 1,38 prema 1,07 golova. Izostanak Messiasa sužava opcije Đenove, a Østigård se vraća u konkurenciju bez garancije minutaže. Konačni sastavi nisu potvrđeni. Nema kalibrisanog brojčanog uticaja ovih kadrovskih promena. Slaba realizacija Kaljarija u poslednjih pet kola je važan protivargument prednosti domaćina. Dolazak Lucce proširuje izbor u napadu Đenove. Nastup i minutaža nisu potvrđeni; numerički uticaj nije kalibrisan. Izveštaj o odvojenom treningu Mine i dvojice napadača dodatno sužava potencijalne opcije Kaljarija; zvaničan spisak i uticaj na broj golova nisu potvrđeni. Na klupskom spisku od 26 igrača za Đenovu nalazi se Paul Mendy; Mina i Nzola nisu pozvani odlukom kluba, a Kevin Carlos, Kofler, Liteta i Felici izostaju zbog povreda prema Centotrentuno. Start nije potvrđen. Brojčani model ostaje nepromenjen. Konačni spisak Đenove prema Il Secolo XIX uključuje Luccu i Østigårda, dok Vitinha i povređeni Messias, Colombo i Nuredini izostaju. Start nije potvrđen. U zvaničnoj konferenciji 1.1. Pisakane je precizirao da je odsustvo Mine, Nzole i Kevina Carlosa posledica sportskog planiranja kluba; Kevin Carlos se istovremeno vraća iz povrede. Felici, Liteta i Kofler su u oporavku. To nije šest potvrđenih standardnih startera odsutnih zbog povreda ili suspenzija. Adopo i Romano dugo nisu imali prilike da odmore; pauza je pomogla. Bez brojčane korekcije."
+        "assessment": "Zvanični ligaški podaci do 2026-12-20; model očekuje 1,38 prema 1,07 golova. Izostanak Messiasa sužava opcije Đenove, a Østigård se vraća u konkurenciju bez garancije minutaže. Konačni sastavi nisu potvrđeni. Nema kalibrisanog brojčanog uticaja ovih kadrovskih promena. Slaba realizacija Kaljarija u poslednjih pet kola je važan protivargument prednosti domaćina. Dolazak Lucce proširuje izbor u napadu Đenove. Nastup i minutaža nisu potvrđeni; numerički uticaj nije kalibrisan. Izveštaj o odvojenom treningu Mine i dvojice napadača dodatno sužava potencijalne opcije Kaljarija; zvaničan spisak i uticaj na broj golova nisu potvrđeni. Na klupskom spisku od 26 igrača za Đenovu nalazi se Paul Mendy; Mina i Nzola nisu pozvani odlukom kluba, a Kevin Carlos, Kofler, Liteta i Felici izostaju zbog povreda prema Centotrentuno. Start nije potvrđen. Brojčani model ostaje nepromenjen. Konačni spisak Đenove prema Il Secolo XIX uključuje Luccu i Østigårda, dok Vitinha i povređeni Messias, Colombo i Nuredini izostaju. Start nije potvrđen. U zvaničnoj konferenciji 1.1. Pisakane je precizirao da je odsustvo Mine, Nzole i Kevina Carlosa posledica sportskog planiranja kluba; Kevin Carlos se istovremeno vraća iz povrede. Felici, Liteta i Kofler su u oporavku. To nije šest potvrđenih standardnih startera odsutnih zbog povreda ili suspenzija. Adopo i Romano dugo nisu imali prilike da odmore; pauza je pomogla. Bez brojčane korekcije. Opta (Centotrentuno 30.12): Caprile 68 odbrana i 4,6 sprečenih golova; obe ekipe dale po četiri gola posle poluvremena, Đenova nijedan gol preko zamene. Sastavi nisu još potvrđeni. Bez proizvoljne brojčane korekcije."
       },
       "player_context": {
         "version": 1,
-        "checked_at": "2027-01-02T05:00:08.768Z",
+        "checked_at": "2027-01-02T10:32:03.330Z",
         "players": [
           {
             "player": "Lorenzo Lucca",
@@ -9270,6 +9270,33 @@
             "source_url": "https://cagliaricalcio.com/news/sala-stampa-mister-pisacane-prima-di-cagliari-genoa/",
             "source_published_at": "2027-01-01",
             "assessment": "Dubina sredine ograničena, raniji umor ublažen pauzom."
+          },
+          {
+            "player": "Elia Caprile",
+            "team": "Cagliari",
+            "role": "Golman",
+            "availability": "Očekivan, sastav još nije potvrđen.",
+            "metrics": [
+              {
+                "label": "Ligaške odbrane",
+                "value": 68
+              },
+              {
+                "label": "Post-shot xG protiv",
+                "value": 26.6
+              },
+              {
+                "label": "Primljeni golovi bez autogolova",
+                "value": 22
+              },
+              {
+                "label": "Sprečeni golovi (post-shot xG minus primljeni)",
+                "value": 4.6
+              }
+            ],
+            "source_url": "https://centotrentuno.com/news/cagliari-genoa-i-dati-opta-un-punto-a-testa-nelle-ultime-quattro-cercasi-gol-e-riscatto/",
+            "source_published_at": "2026-12-30T09:49:00Z",
+            "assessment": "Najviše odbrana u ligi, treći po sprečenim golovima prema Opti; protivargument protiv jačeg napada gostiju."
           }
         ]
       }

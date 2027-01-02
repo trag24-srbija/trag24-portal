@@ -9365,7 +9365,7 @@
         "generated_at": "2026-12-30T14:34:31.907866+00:00"
       },
       "pre_match_review": {
-        "checked_at": "2026-12-30T14:35:05.552Z",
+        "checked_at": "2027-01-02T01:33:07.348Z",
         "facts": [
           {
             "summary": "Na predstavljanju 28.12. novi trener Lećea najavio je kompaktniju odbranu uz doprinos svih igrača, hrabrost i brze kontranapade; nije potvrdio konkretnu formaciju za Komo.",
@@ -9386,9 +9386,165 @@
             "summary": "TuttoMercatoWeb je 29.12. izvestio da se Komovo krilo posle više od dva meseca vratilo grupnom treningu. Još nije potvrđen poziv ili nastup protiv Lećea.",
             "url": "https://www.tuttomercatoweb.com/serie-a/como-jesus-rodriguez-torna-lavorare-punta-lecce-2308082",
             "published_at": "2026-12-29T14:38:00Z"
+          },
+          {
+            "summary": "Zvanična liga 30.12: Komo pet uzastopnih domaćih pobeda uz 10:1 i samo 14 primljenih ligaških golova, Leće 10 od 13 bodova osvojio na strani i 16 golova primio u prvih 30 minuta. Douvikas 7 golova u 16 nastupa, Nico Paz 5 ligaških; najbolji strelci Lećea po 2.",
+            "url": "https://en.legaseriea.it/serie-a/news/calabro-takes-charge-of-lecce-for-the-first-time-at-como",
+            "published_at": "2026-12-30"
+          },
+          {
+            "summary": "Leće 1.1. u 15:08 potvrdio da su Ilić, Gandelman i Pierotti još van punog treninga, a Berisha trenira delimično sa grupom. Sastav nije potvrđen.",
+            "url": "https://oo.uslecce.it/news/458015280646/domani-la-rifinitura-e-la-partenza-per-como-us-lecce",
+            "published_at": "2027-01-01T14:08:00Z"
           }
         ],
-        "assessment": "Zvanični ligaški podaci do 2026-12-20; model očekuje 2,32 prema 0,73 golova. Promena trenera Lećea i najavljena kompaktnija igra uz kontranapade čine prethodne statistike manje reprezentativnim. Rodríguez ponovo trenira sa Komom; status više igrača Lećea ostaje otvoren. Nema kalibrisanog brojčanog uticaja ovih kadrovskih promena."
+        "assessment": "Zvanični ligaški podaci do 2026-12-20; model očekuje 2,32 prema 0,73 golova. Promena trenera Lećea i najavljena kompaktnija igra uz kontranapade čine prethodne statistike manje reprezentativnim. Rodríguez ponovo trenira sa Komom; status više igrača Lećea ostaje otvoren. Nema kalibrisanog brojčanog uticaja ovih kadrovskih promena. Zvanični podaci o domaćoj formi Komoa i distribuciji golova Lećea podržavaju napadačku prednost domaćina, ali 77% bodova Lećea na strani i prvi meč pod novim trenerom predstavljaju protivargumente. Četiri igrača Lećea nisu na punom treningu; nema dokaza za šest odsutnih standardnih startera. Ne menjamo model bez validacije."
+      },
+      "player_context": {
+        "version": 1,
+        "checked_at": "2027-01-02T01:33:07.348Z",
+        "players": [
+          {
+            "player": "Tasos Douvikas",
+            "team": "Como 1907",
+            "role": "Napadač",
+            "availability": "Konačan sastav nije potvrđen",
+            "metrics": [
+              {
+                "label": "Ligaški golovi",
+                "value": 7,
+                "denominator": 16
+              },
+              {
+                "label": "Golovi u svim takmičenjima",
+                "value": 13,
+                "denominator": 23
+              },
+              {
+                "label": "Golovi protiv Lećea u Seriji A",
+                "value": 2,
+                "denominator": 3
+              }
+            ],
+            "source_url": "https://en.legaseriea.it/serie-a/news/calabro-takes-charge-of-lecce-for-the-first-time-at-como",
+            "source_published_at": "2026-12-30",
+            "assessment": "Najbolji ligaški strelac Komoa; sedam golova u 16 nastupa prema zvaničnoj ligi."
+          },
+          {
+            "player": "Nico Paz",
+            "team": "Como 1907",
+            "role": "Ofanzivni vezni",
+            "availability": "Konačan sastav nije potvrđen",
+            "metrics": [
+              {
+                "label": "Ligaški golovi",
+                "value": 5
+              },
+              {
+                "label": "Golovi u svim takmičenjima",
+                "value": 8
+              }
+            ],
+            "source_url": "https://en.legaseriea.it/serie-a/news/calabro-takes-charge-of-lecce-for-the-first-time-at-como",
+            "source_published_at": "2026-12-30",
+            "assessment": "Postigao gol u poslednjem ligaškom meču s Milanom; značajna kreativna i realizatorska opcija."
+          },
+          {
+            "player": "Lassana Coulibaly",
+            "team": "Lecce",
+            "role": "Vezni",
+            "availability": "Konačan sastav nije potvrđen",
+            "metrics": [
+              {
+                "label": "Ligaški golovi",
+                "value": 2
+              }
+            ],
+            "source_url": "https://en.legaseriea.it/serie-a/news/calabro-takes-charge-of-lecce-for-the-first-time-at-como",
+            "source_published_at": "2026-12-30",
+            "assessment": "Među najboljim strelcima Lećea, ali bez igrača sa više od dva ligaška gola."
+          },
+          {
+            "player": "Willem Geubbels",
+            "team": "Lecce",
+            "role": "Napadač",
+            "availability": "Konačan sastav nije potvrđen",
+            "metrics": [
+              {
+                "label": "Ligaški golovi",
+                "value": 2
+              }
+            ],
+            "source_url": "https://en.legaseriea.it/serie-a/news/calabro-takes-charge-of-lecce-for-the-first-time-at-como",
+            "source_published_at": "2026-12-30",
+            "assessment": "Među najboljim strelcima Lećea, ali bez igrača sa više od dva ligaška gola."
+          },
+          {
+            "player": "Tiago Gabriel",
+            "team": "Lecce",
+            "role": "Štoper",
+            "availability": "Konačan sastav nije potvrđen",
+            "metrics": [
+              {
+                "label": "Ligaški golovi",
+                "value": 2
+              }
+            ],
+            "source_url": "https://en.legaseriea.it/serie-a/news/calabro-takes-charge-of-lecce-for-the-first-time-at-como",
+            "source_published_at": "2026-12-30",
+            "assessment": "Među najboljim strelcima Lećea, ali bez igrača sa više od dva ligaška gola."
+          },
+          {
+            "player": "Ivan Ilić",
+            "team": "Lecce",
+            "role": "Vezni",
+            "availability": "Odsutan sa treninga 1.1.",
+            "metrics": [],
+            "source_url": "https://oo.uslecce.it/news/458015280646/domani-la-rifinitura-e-la-partenza-per-como-us-lecce",
+            "source_published_at": "2027-01-01T14:08:00Z",
+            "assessment": "Klupski izveštaj potvrđuje stanje treninga; konačan nastup nije potvrđen."
+          },
+          {
+            "player": "Omri Gandelman",
+            "team": "Lecce",
+            "role": "Vezni",
+            "availability": "Na terapiji 1.1.",
+            "metrics": [],
+            "source_url": "https://oo.uslecce.it/news/458015280646/domani-la-rifinitura-e-la-partenza-per-como-us-lecce",
+            "source_published_at": "2027-01-01T14:08:00Z",
+            "assessment": "Klupski izveštaj potvrđuje stanje treninga; konačan nastup nije potvrđen."
+          },
+          {
+            "player": "Santiago Pierotti",
+            "team": "Lecce",
+            "role": "Krilo",
+            "availability": "Individualni trening 1.1.",
+            "metrics": [],
+            "source_url": "https://oo.uslecce.it/news/458015280646/domani-la-rifinitura-e-la-partenza-per-como-us-lecce",
+            "source_published_at": "2027-01-01T14:08:00Z",
+            "assessment": "Klupski izveštaj potvrđuje stanje treninga; konačan nastup nije potvrđen."
+          },
+          {
+            "player": "Medon Berisha",
+            "team": "Lecce",
+            "role": "Vezni",
+            "availability": "Delimično sa ekipom 1.1.",
+            "metrics": [],
+            "source_url": "https://oo.uslecce.it/news/458015280646/domani-la-rifinitura-e-la-partenza-per-como-us-lecce",
+            "source_published_at": "2027-01-01T14:08:00Z",
+            "assessment": "Klupski izveštaj potvrđuje stanje treninga; konačan nastup nije potvrđen."
+          },
+          {
+            "player": "Jesús Rodríguez",
+            "team": "Como 1907",
+            "role": "Krilo",
+            "availability": "Povratak grupnom treningu nakon dva meseca",
+            "metrics": [],
+            "source_url": "https://www.tuttomercatoweb.com/serie-a/como-jesus-rodriguez-torna-lavorare-punta-lecce-2308082",
+            "source_published_at": "2026-12-29T14:38:00Z",
+            "assessment": "Poziv, start i minutaža protiv Lećea još nisu potvrđeni."
+          }
+        ]
       }
     },
     "si-e73b819d51bd3589": {

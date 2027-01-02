@@ -8288,7 +8288,7 @@
         "generated_at": "2026-12-30T11:31:49+00:00"
       },
       "pre_match_review": {
-        "checked_at": "2027-01-02T01:00:58.768Z",
+        "checked_at": "2027-01-02T02:00:50.670Z",
         "facts": [
           {
             "summary": "Novinar Fabio Costantino 30.12. izveštava da je Carlos Augusto još trenirao odvojeno od ekipe i da će sa Federicom Dimarcom nastaviti individualni rad 31.12. Stručni štab se nada povratku Carlosa Augusta u grupu 1.1; njegova dostupnost protiv Sasuola još nije potvrđena. To povećava neizvesnost na levoj strani Intera.",
@@ -8321,11 +8321,11 @@
             "published_at": "2027-01-01T16:31:00Z"
           }
         ],
-        "assessment": "Ligaški pokazatelji daju prednost Interu: 3,0 gola po meču prema 1,38, ali Inter u poslednjih pet prima 2,4 gola po meču, a Sasuolo je dobio poslednja dva ligaška duela. Povreda Dimarca i poraz u Superkupu dodaju neizvesnost; potvrđeni sastavi i uporedivi napredni podaci nisu dostupni. Brojčana korekcija nije primenjena. Zvanična liga potvrđuje suspenziju Berardija, što smanjuje napadačke opcije Sasuola; domaći učinak Intera je snažan, ali gosti su u uzlaznoj formi. Brojčana prognoza ostaje nepromenjena. Noviji izveštaj sa treninga donosi dodatnu neizvesnost: Carlos Augusto nije još u grupi, pa treba proveriti dostupnost oba leva bočna igrača. Bez potvrđenog sastava i validiranog koeficijenta ne menjamo brojčanu procenu. Povratak Carlosa Augusta ublažava neizvesnost leve strane Intera, ali Dimarco još ne radi s grupom. Ne menjamo brojčanu procenu."
+        "assessment": "Ligaški pokazatelji daju prednost Interu: 3,0 gola po meču prema 1,38, ali Inter u poslednjih pet prima 2,4 gola po meču, a Sasuolo je dobio poslednja dva ligaška duela. Povreda Dimarca i poraz u Superkupu dodaju neizvesnost; potvrđeni sastavi i uporedivi napredni podaci nisu dostupni. Brojčana korekcija nije primenjena. Zvanična liga potvrđuje suspenziju Berardija, što smanjuje napadačke opcije Sasuola; domaći učinak Intera je snažan, ali gosti su u uzlaznoj formi. Brojčana prognoza ostaje nepromenjena. Noviji izveštaj sa treninga donosi dodatnu neizvesnost: Carlos Augusto nije još u grupi, pa treba proveriti dostupnost oba leva bočna igrača. Bez potvrđenog sastava i validiranog koeficijenta ne menjamo brojčanu procenu. Povratak Carlosa Augusta ublažava neizvesnost leve strane Intera, ali Dimarco još ne radi s grupom. Ne menjamo brojčanu procenu. Zvanična analiza Intera od 1.1. beleži Sasuolovih 1,41 xG i 1,94 xGA po meču, 34 primljena gola u 16 kola i 16,9 dopuštenih šuteva. Protivargument su dve uzastopne pobede, Laurienté, Thorstvedt i organizacija Matića; Berardi je suspendovan. Lokalni izveštaj navodi još četiri dugoročna izostanka, ne šest potvrđenih startera. Izvori su zabeleženi u profilima; numerički model nije menjan."
       },
       "player_context": {
         "version": 1,
-        "checked_at": "2027-01-02T01:00:58.768Z",
+        "checked_at": "2027-01-02T02:00:50.670Z",
         "players": [
           {
             "player": "Carlos Augusto",
@@ -8389,6 +8389,202 @@
             "source_url": "https://www.passioneinter.com/inter-news/carlos-augusto-gruppo-inter-allenamento-2027/",
             "source_published_at": "2027-01-01T16:31:00Z",
             "assessment": "Važna kreativna opcija još nije u grupi."
+          },
+          {
+            "player": "Armand Laurienté",
+            "team": "Sassuolo",
+            "role": "Levo krilo",
+            "availability": "Uloga iz klupske analize; start nije potvrđen",
+            "metrics": [
+              {
+                "label": "Ligaški startovi",
+                "value": 16
+              },
+              {
+                "label": "Golovi",
+                "value": 2
+              },
+              {
+                "label": "Asistencije",
+                "value": 1
+              }
+            ],
+            "source_url": "https://www.inter.it/it/notizie/inter-sassuolo-analisi-avversario-serie-a-2026-27",
+            "source_published_at": "2027-01-01",
+            "assessment": "Ključni dribler za napad po levom boku."
+          },
+          {
+            "player": "Sebastiano Esposito",
+            "team": "Sassuolo",
+            "role": "Centralni napadač",
+            "availability": "Uloga iz klupske analize; start nije potvrđen",
+            "metrics": [
+              {
+                "label": "Ligaški nastupi",
+                "value": 13
+              },
+              {
+                "label": "Golovi",
+                "value": 3
+              },
+              {
+                "label": "Asistencije",
+                "value": 1
+              }
+            ],
+            "source_url": "https://www.inter.it/it/notizie/inter-sassuolo-analisi-avversario-serie-a-2026-27",
+            "source_published_at": "2027-01-01",
+            "assessment": "Vezuje igru i otvara prostor krilima."
+          },
+          {
+            "player": "Kristian Thorstvedt",
+            "team": "Sassuolo",
+            "role": "Vezni",
+            "availability": "Uloga iz klupske analize; start nije potvrđen",
+            "metrics": [
+              {
+                "label": "Golovi",
+                "value": 3
+              }
+            ],
+            "source_url": "https://www.inter.it/it/notizie/inter-sassuolo-analisi-avversario-serie-a-2026-27",
+            "source_published_at": "2027-01-01",
+            "assessment": "Ulazi iz drugog plana u kazneni prostor."
+          },
+          {
+            "player": "Nemanja Matić",
+            "team": "Sassuolo",
+            "role": "Centralni vezni",
+            "availability": "Uloga iz klupske analize; start nije potvrđen",
+            "metrics": [
+              {
+                "label": "Ligaški nastupi",
+                "value": 15
+              },
+              {
+                "label": "Asistencije",
+                "value": 2
+              },
+              {
+                "label": "Dodavanja",
+                "value": 926
+              }
+            ],
+            "source_url": "https://www.inter.it/it/notizie/inter-sassuolo-analisi-avversario-serie-a-2026-27",
+            "source_published_at": "2027-01-01",
+            "assessment": "Organizacija izgradnje napada."
+          },
+          {
+            "player": "Josh Doig",
+            "team": "Sassuolo",
+            "role": "Levi bek",
+            "availability": "Uloga iz klupske analize; start nije potvrđen",
+            "metrics": [
+              {
+                "label": "Ligaški nastupi",
+                "value": 14
+              },
+              {
+                "label": "Golovi",
+                "value": 1
+              },
+              {
+                "label": "Asistencije",
+                "value": 1
+              }
+            ],
+            "source_url": "https://www.inter.it/it/notizie/inter-sassuolo-analisi-avversario-serie-a-2026-27",
+            "source_published_at": "2027-01-01",
+            "assessment": "Doprinos napadu na levoj strani, prostor iza njega može biti ranjiv."
+          },
+          {
+            "player": "Domenico Berardi",
+            "team": "Sassuolo",
+            "role": "Desno krilo",
+            "availability": "Suspendovan",
+            "metrics": [
+              {
+                "label": "Ligaški nastupi",
+                "value": 14
+              },
+              {
+                "label": "Golovi",
+                "value": 2
+              }
+            ],
+            "source_url": "https://www.inter.it/it/notizie/inter-sassuolo-analisi-avversario-serie-a-2026-27",
+            "source_published_at": "2027-01-01",
+            "assessment": "Suspendovan prema zvaničnoj najavi lige; gubitak važnog kreatora."
+          },
+          {
+            "player": "Jay Idzes",
+            "team": "Sassuolo",
+            "role": "Štoper",
+            "availability": "Uloga iz klupske analize; start nije potvrđen",
+            "metrics": [],
+            "source_url": "https://www.inter.it/it/notizie/inter-sassuolo-analisi-avversario-serie-a-2026-27",
+            "source_published_at": "2027-01-01",
+            "assessment": "Visina i igra u vazduhu; početna postava još nije potvrđena."
+          },
+          {
+            "player": "Duje Ćaleta-Car",
+            "team": "Sassuolo",
+            "role": "Štoper",
+            "availability": "Uloga iz klupske analize; start nije potvrđen",
+            "metrics": [],
+            "source_url": "https://www.inter.it/it/notizie/inter-sassuolo-analisi-avversario-serie-a-2026-27",
+            "source_published_at": "2027-01-01",
+            "assessment": "Igra u vazduhu; početna postava još nije potvrđena."
+          },
+          {
+            "player": "Arijanet Murić",
+            "team": "Sassuolo",
+            "role": "Golman",
+            "availability": "Uloga iz klupske analize; start nije potvrđen",
+            "metrics": [],
+            "source_url": "https://www.inter.it/it/notizie/inter-sassuolo-analisi-avversario-serie-a-2026-27",
+            "source_published_at": "2027-01-01",
+            "assessment": "Prvi izbor naveden u analizi Intera, početna postava nije objavljena."
+          },
+          {
+            "player": "Ismaël Koné",
+            "team": "Sassuolo",
+            "role": "Vezni",
+            "availability": "Očekivan izostanak prema lokalnom izveštaču 1.1.",
+            "metrics": [],
+            "source_url": "https://www.sassuolonews.net/news/sassuolo-infortunati-squalificati-l-inter-assenti-d-aversa-recupera-gennaio-67912",
+            "source_published_at": "2027-01-01T15:31:00Z",
+            "assessment": "Oporavak od preloma potkolenice."
+          },
+          {
+            "player": "Daniel Boloca",
+            "team": "Sassuolo",
+            "role": "Vezni",
+            "availability": "Očekivan izostanak prema lokalnom izveštaču 1.1.",
+            "metrics": [],
+            "source_url": "https://www.sassuolonews.net/news/sassuolo-infortunati-squalificati-l-inter-assenti-d-aversa-recupera-gennaio-67912",
+            "source_published_at": "2027-01-01T15:31:00Z",
+            "assessment": "Oporavak nakon intervencije na kolenu."
+          },
+          {
+            "player": "Vasilije Adžić",
+            "team": "Sassuolo",
+            "role": "Vezni",
+            "availability": "Očekivan izostanak prema lokalnom izveštaču 1.1.",
+            "metrics": [],
+            "source_url": "https://www.sassuolonews.net/news/sassuolo-infortunati-squalificati-l-inter-assenti-d-aversa-recupera-gennaio-67912",
+            "source_published_at": "2027-01-01T15:31:00Z",
+            "assessment": "Oporavak nakon operacije kolena."
+          },
+          {
+            "player": "Fedde Leysen",
+            "team": "Sassuolo",
+            "role": "Štoper",
+            "availability": "Očekivan izostanak prema lokalnom izveštaču 1.1.",
+            "metrics": [],
+            "source_url": "https://www.sassuolonews.net/news/sassuolo-infortunati-squalificati-l-inter-assenti-d-aversa-recupera-gennaio-67912",
+            "source_published_at": "2027-01-01T15:31:00Z",
+            "assessment": "Dugotrajni oporavak od povrede prednjih ukrštenih ligamenata."
           }
         ]
       }

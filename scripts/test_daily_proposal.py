@@ -1,7 +1,7 @@
 import datetime as dt
 import unittest
 import copy
-from daily_proposal import build,candidates,fixture_id,probabilities,UTC,SOURCE
+from daily_proposal import build,build_daily,candidates,fixture_id,probabilities,UTC,SOURCE
 
 class DailyProposalTests(unittest.TestCase):
     def setUp(self):
@@ -38,4 +38,29 @@ class DailyProposalTests(unittest.TestCase):
         self.add(4);self.archive["matches"][next(iter(self.archive["matches"]))]["last_forecast"]["generated_at"]="2027-01-02T17:00:00Z";self.assertEqual(len(candidates(self.archive,self.now)),3)
     def test_normalization(self):
         ps=probabilities({"model_version":"TRAG-24-2.0","expected_goals":[2.5,0.7],"score_correlation":-.03});self.assertAlmostEqual(sum(ps),1);self.assertGreater(ps[0],ps[2])
+    def test_multi_thresholds(self):
+        for count,fmt in [(2,[]),(3,[(3,0,0)]),(4,[(3,0,0),(1,3,2)]),(5,[(3,0,0),(2,3,2)]),(6,[(3,0,0),(2,3,2),(2,4,2)]),(7,[(3,0,0),(2,3,2),(2,5,3)]),(10,[(3,0,0),(2,3,2),(2,5,3)])]:
+            self.setUp();self.add(count)
+            result,status=build_daily(self.archive,self.entries,self.odds,self.now)
+            self.assertEqual([tuple(t["system"][k] for k in ("fixed","pool","required")) for t in result.values()],fmt)
+            self.assertEqual(status,"ready" if fmt else "insufficient_matches")
+    def test_multi_frozen_incremental(self):
+        self.add(3)
+        first,_=build_daily(self.archive,self.entries,self.odds,self.now)
+        self.entries["daily_tickets"]={"2027-01-02":first}
+        old=copy.deepcopy(self.entries)
+        self.add(7)
+        more,status=build_daily(self.archive,self.entries,self.odds,self.now)
+        self.assertEqual(list(more),["2","3"]);self.assertEqual(self.entries,old)
+    def test_multi_quotes_independent(self):
+        self.add(7)
+        for p in candidates(self.archive,self.now)[3:]:
+            self.odds["quotes"].pop(p["id"])
+        r,status=build_daily(self.archive,self.entries,self.odds,self.now)
+        self.assertEqual(list(r),["1"])
+    def test_multi_morning(self):
+        self.now=dt.datetime(2027,1,2,7,0,tzinfo=UTC)
+        self.archive["fixture_schedule"]["generated_at"]=self.now.isoformat()
+        self.odds["checked_at"]=self.now.isoformat()
+        self.add(3);self.assertEqual(build_daily(self.archive,self.entries,self.odds,self.now)[1],"ready")
 if __name__=="__main__": unittest.main()

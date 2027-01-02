@@ -1,6 +1,33 @@
 {
   "matches": [
     {
+      "id": "si-2d50d04a68d8995c",
+      "fixture_id": 560736,
+      "home": "Nottingham",
+      "away": "Hull City",
+      "league": "Premijer liga",
+      "title": "Notingem – Hal: Glasner najavljuje mogućnost rotacije",
+      "kickoff": "2027-01-05T19:30:00+00:00",
+      "published_at": "2027-01-02T06:30:03.188Z",
+      "statements": [
+        {
+          "coach": "Oliver Glasner",
+          "summary": "Glasner je posle Njukasla 30.12, u klupskoj objavi 31.12, ukazao na potrebu da se razmotri rotacija zbog zgusnutog rasporeda koji uključuje Hal 5.1. i Liverpul 9.1. Ndoye čeka nalaz snimanja, a Milenković, Diomande i Muñoz bili su pod procenom. Nije nova konferencija pred Hal niti potvrda sastava za taj susret.",
+          "source_url": "https://www.nottinghamforest.co.uk/news/2026/december/31/latest-injury-news--ndoye-set-for-spell-on-sidelines/",
+          "source_published_date": "2026-12-31",
+          "statement_date": "2026-12-30",
+          "evidence_id": "editorial-560736-glasner-rotation-20261231"
+        }
+      ],
+      "information": [],
+      "analysis": null,
+      "sources": {
+        "https://www.football-data.org/": "Football data provided by the Football-Data.org API",
+        "https://www.nottinghamforest.co.uk/news/2026/december/31/latest-injury-news--ndoye-set-for-spell-on-sidelines/": "Nottingham Forest FC – izjava posle Njukasla"
+      },
+      "region": "Svet"
+    },
+    {
       "id": "si-b643d19717a372a0",
       "fixture_id": 560738,
       "home": "Everton",
@@ -837,6 +864,14 @@
           "source_published_date": "2026-12-30",
           "statement_date": "2026-12-30",
           "evidence_id": "editorial-560729-arbeloa-arsenal-20261230"
+        },
+        {
+          "coach": "Oliver Glasner",
+          "summary": "U klupskoj objavi 31.12. Glasner je posle meča sa Njukaslom naveo da je Fulam treća utakmica u šest dana i da zbog narednog susreta sa Halom može biti potrebna rotacija. Milenković je završio meč uprkos povredi zgloba na zagrevanju; Diomande se oporavlja od bolesti, Muñoz ima otečeno koleno. Startovi nisu potvrđeni.",
+          "source_url": "https://www.nottinghamforest.co.uk/news/2026/december/31/latest-injury-news--ndoye-set-for-spell-on-sidelines/",
+          "source_published_date": "2026-12-31",
+          "statement_date": "2026-12-30",
+          "evidence_id": "editorial-560729-glasner-rotation-20261231"
         }
       ],
       "information": [
@@ -902,6 +937,15 @@
           "source_url": "https://www.premierleague.com/en/news/4811134/key-talking-points-from-wednesdays-matches/",
           "source_published_date": "2026-12-30",
           "evidence_id": "editorial-20261231-forest-attacker-form"
+        },
+        {
+          "kind": "tactics",
+          "label": "Učinak centaršuteva i napadača",
+          "subject": "Notingem i Liam Delap",
+          "summary": "Klupska najava 1.1. navodi da Forest nije postigao nijedan ligaški gol glavom uprkos 224 centaršuta iz igre. Delap je pogodio u tri od četiri ligaška nastupa protiv Fulama, kao i u poslednja tri domaća ligaška nastupa. Sastav i novi učinak nisu potvrđeni.",
+          "source_url": "https://www.nottinghamforest.co.uk/news/2027/january/01/forest-preview---reds-open-new-year-with-visit-from-fulham/",
+          "source_published_date": "2027-01-01",
+          "evidence_id": "editorial-560729-forest-crosses-delap-20270101"
         }
       ],
       "analysis": null,
@@ -916,7 +960,9 @@
         "https://www.rotowire.com/soccer/team/nottingham-forest-nfo?league=EPL": "RotoWire – izjave Glasnera",
         "https://malaysia.news.yahoo.com/everything-change-one-two-wins-135626714.html": "BBC – predmeč konferencija",
         "https://www.premierleague.com/en/news/4815004/matchday-preview-nottingham-forest": "Premier League / Fulham",
-        "https://www.sportsmole.co.uk/football/fulham/injury-news/news/arbeloa-issues-sessegnon-king-bobb-updates-before-forest-trip_612254.html": "Sports Mole"
+        "https://www.sportsmole.co.uk/football/fulham/injury-news/news/arbeloa-issues-sessegnon-king-bobb-updates-before-forest-trip_612254.html": "Sports Mole",
+        "https://www.nottinghamforest.co.uk/news/2027/january/01/forest-preview---reds-open-new-year-with-visit-from-fulham/": "Nottingham Forest FC",
+        "https://www.nottinghamforest.co.uk/news/2026/december/31/latest-injury-news--ndoye-set-for-spell-on-sidelines/": "Nottingham Forest FC – izjava trenera"
       },
       "region": "Svet",
       "social_description": "Forest je 30.12. nadoknadio dva gola zaostatka protiv Njukasla i osvojio bod, dok je Fulam izgubio 1:2 od Arsenala. Pred meč 2.1. važni su oporavak kadra i kratki odmor.",

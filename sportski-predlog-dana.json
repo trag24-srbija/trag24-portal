@@ -172,5 +172,56 @@
         }
       ]
     }
+  },
+  "daily_tickets": {
+    "2027-01-02": {
+      "1": {
+        "date": "2027-01-02",
+        "slot": 1,
+        "created_at": "2027-01-02T07:24:15.286004+00:00",
+        "odds_checked_at": "2027-01-02T07:19:22+00:00",
+        "odds_source": "Mozzart Sport – javni pregled",
+        "odds_source_url": "https://www.mozzartsport.com/specijal/timovi/83?id=news",
+        "model": "TRAG-24-2.0",
+        "example_stake_rsd": 0,
+        "system": {
+          "fixed": 3,
+          "pool": 0,
+          "required": 0
+        },
+        "picks": [
+          {
+            "id": "si-42d25e94154b041b",
+            "match": "Arsenal – Ipswich Town",
+            "kickoff": "2027-01-02T15:00:00+00:00",
+            "forecast_at": "2026-12-31T00:00:05.694015+00:00",
+            "outcome": "1",
+            "probability": 0.7834326220954879,
+            "odds": 1.15,
+            "fixed": true
+          },
+          {
+            "id": "si-01e3aa0a9b9d7c9a",
+            "match": "Espanyol – Barça",
+            "kickoff": "2027-01-02T20:00:00+00:00",
+            "forecast_at": "2026-12-29T20:30:24.525955+00:00",
+            "outcome": "2",
+            "probability": 0.7070622433234863,
+            "odds": 1.17,
+            "fixed": true
+          },
+          {
+            "id": "si-5683014c88f6e5d9",
+            "match": "Brentford – Crystal Palace",
+            "kickoff": "2027-01-02T15:00:00+00:00",
+            "forecast_at": "2026-12-31T00:00:05.694015+00:00",
+            "outcome": "1",
+            "probability": 0.6695033716279466,
+            "odds": 1.6,
+            "fixed": true
+          }
+        ]
+      }
+    }
   }
 }

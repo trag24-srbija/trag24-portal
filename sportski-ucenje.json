@@ -2394,33 +2394,386 @@
         "note": "Oznake se zasnivaju na dokumentovanim tekstovima, nisu dokaz uzroka niti koeficijenti modela."
       },
       "rho": -0.02836469834157168
+    },
+    "si-a6af212f42fa44af": {
+      "id": "si-a6af212f42fa44af",
+      "league": "Premijer liga",
+      "home": "Leeds United",
+      "away": "Everton",
+      "kickoff": "2027-01-01T20:00:00+00:00",
+      "forecast_generated_at": "2026-12-31T00:00:05.694015+00:00",
+      "model_version": "TRAG-24-2.0",
+      "data_through": "2026-12-30",
+      "official_history": true,
+      "actual_score": [
+        3,
+        1
+      ],
+      "result_source": "https://www.football-data.org/",
+      "forecast_source": "https://www.football-data.org/",
+      "published_score": [
+        1,
+        0
+      ],
+      "published_top3": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "expected_goals": [
+        1.79,
+        0.78
+      ],
+      "rho": -0.02836469834157168,
+      "outcome_probabilities": [
+        0.6111775253324904,
+        0.23307621552029226,
+        0.15574625914721743
+      ],
+      "main_outcome": 0,
+      "balanced": false,
+      "actual_outcome": 0,
+      "exact_hit": false,
+      "top3_hit": false,
+      "outcome_hit": true,
+      "goal_residual": [
+        1.21,
+        0.21999999999999997
+      ],
+      "score_error": [
+        2,
+        1
+      ],
+      "context": {
+        "player_context": {
+          "version": 1,
+          "checked_at": "2027-01-01T19:01:34.197Z",
+          "players": [
+            {
+              "player": "Dominic Calvert-Lewin",
+              "team": "Leeds United",
+              "role": "Napadač",
+              "availability": "Počeo protiv Hala; sastav za Everton nije potvrđen",
+              "assessment": "Klupski pregled sa podacima Opta pre meča s Halom ukazuje na važnu ulogu u realizaciji; nije konačna sezonska statistika.",
+              "source_url": "https://www.leedsunited.com/en/news/19-games-unbeaten-the-yorkshire-derby-record-leeds-want-to-extend",
+              "source_published_at": "2026-12-29",
+              "metrics": [
+                {
+                  "label": "Ligaški golovi pre Hala",
+                  "value": 10,
+                  "denominator": 17
+                },
+                {
+                  "label": "Šutevi pre Hala",
+                  "value": 39,
+                  "denominator": 17
+                },
+                {
+                  "label": "Šutevi u okvir pre Hala",
+                  "value": 21,
+                  "denominator": 17
+                }
+              ]
+            },
+            {
+              "player": "James Trafford",
+              "team": "Leeds United",
+              "role": "Golman",
+              "availability": "Branio protiv Hala; sastav za Everton nije potvrđen",
+              "assessment": "Sedam čistih mreža u 17 kola pre Hala predstavlja signal stabilnosti; protiv Hala je takođe sačuvao mrežu.",
+              "source_url": "https://www.leedsunited.com/en/news/19-games-unbeaten-the-yorkshire-derby-record-leeds-want-to-extend",
+              "source_published_at": "2026-12-29",
+              "metrics": [
+                {
+                  "label": "Ligaški mečevi bez primljenog gola pre Hala",
+                  "value": 7,
+                  "denominator": 17
+                }
+              ]
+            },
+            {
+              "player": "Noah Okafor",
+              "team": "Leeds United",
+              "role": "Krilo",
+              "availability": "Vratio se u postavu protiv Hala; za Everton nepotvrđen",
+              "assessment": "Dodatna napadačka opcija uz Calvert-Lewina; brojka iz klupske najave 29.12. pre utakmice.",
+              "source_url": "https://www.leedsunited.com/en/news/19-games-unbeaten-the-yorkshire-derby-record-leeds-want-to-extend",
+              "source_published_at": "2026-12-29",
+              "metrics": [
+                {
+                  "label": "Ligaški golovi pre Hala",
+                  "value": 4
+                }
+              ]
+            },
+            {
+              "player": "Anton Stach",
+              "team": "Leeds United",
+              "role": "Vezni igrač",
+              "availability": "Vratio se sa klupe; još se oporavlja od povrede rebra",
+              "assessment": "Dva gola nakon ulaska u 61. minutu. Ne znači automatski spremnost za novi start.",
+              "source_url": "https://www.leedsunited.com/en/news/five-star-whites-finish-2026-with-ruthless-win-over-hull-city",
+              "source_published_at": "2026-12-29",
+              "metrics": [
+                {
+                  "label": "Golovi protiv Hala",
+                  "value": 2,
+                  "denominator": 1
+                },
+                {
+                  "label": "Minuti regularnog dela protiv Hala",
+                  "value": 29,
+                  "denominator": 90
+                }
+              ]
+            },
+            {
+              "player": "Sean Longstaff",
+              "team": "Leeds United",
+              "role": "Vezni igrač",
+              "availability": "Počeo protiv Hala; naredni sastav nije potvrđen",
+              "assessment": "Pored golova, učestvovao u stvaranju prilika iz prekida i otvorene igre protiv Hala.",
+              "source_url": "https://www.leedsunited.com/en/news/19-games-unbeaten-the-yorkshire-derby-record-leeds-want-to-extend",
+              "source_published_at": "2026-12-29",
+              "metrics": [
+                {
+                  "label": "Ligaški golovi pre Hala",
+                  "value": 2
+                }
+              ]
+            },
+            {
+              "player": "James Tarkowski",
+              "team": "Everton",
+              "role": "Centralni odbrambeni",
+              "availability": "Počeo protiv Sitija; naredni sastav nije potvrđen",
+              "assessment": "Klupski izveštaj protivnika potvrđuje da je zaustavio Haalandov volej na gol-liniji.",
+              "source_url": "https://www.mancity.com/news/mens/everton-v-city-29-december-2026-63934169",
+              "source_published_at": "2026-12-29",
+              "metrics": [
+                {
+                  "label": "Opisani blokovi na gol-liniji protiv Sitija",
+                  "value": 1,
+                  "denominator": 1
+                }
+              ]
+            },
+            {
+              "player": "Jordan Pickford",
+              "team": "Everton",
+              "role": "Golman",
+              "availability": "Počeo protiv Sitija; naredni sastav nije potvrđen",
+              "assessment": "Sačuvana mreža protiv Sitija uz timsku odbranu; potpuni broj odbrana nije naveden.",
+              "source_url": "https://www.mancity.com/news/mens/everton-v-city-29-december-2026-63934169",
+              "source_published_at": "2026-12-29",
+              "metrics": [
+                {
+                  "label": "Mečevi bez primljenog gola protiv Sitija 29.12.",
+                  "value": 1,
+                  "denominator": 1
+                }
+              ]
+            },
+            {
+              "player": "Thierno Barry",
+              "team": "Everton",
+              "role": "Napadač",
+              "availability": "Rezervista protiv Sitija; naredni sastav nije potvrđen",
+              "assessment": "Ušao u 79. minutu umesto Brennana Johnsona; uloga u sledećem meču zavisi od odluke Moyesa.",
+              "source_url": "https://www.mancity.com/news/mens/everton-v-city-29-december-2026-63934169",
+              "source_published_at": "2026-12-29",
+              "metrics": [
+                {
+                  "label": "Minuti regularnog dela protiv Sitija",
+                  "value": 11,
+                  "denominator": 90
+                }
+              ]
+            },
+            {
+              "player": "Dominic Calvert-Lewin",
+              "team": "Leeds United",
+              "role": "Napadač",
+              "availability": "Igrao i postigao gol protiv Hala; sastav za Everton nepotvrđen",
+              "assessment": "Sedam pogodaka u poslednjih osam ligaških nastupa ukazuje na aktuelnu realizaciju; podatak nije garancija gola u sledećem meču.",
+              "source_url": "https://www.theguardian.com/football/2026/dec/31/dominic-calvert-lewin-id-like-everyone-on-the-planet-to-feel-the-way-im-feeling-now",
+              "source_published_at": "2026-12-31T14:06:04Z",
+              "metrics": [
+                {
+                  "label": "Golovi u poslednjih osam ligaških mečeva",
+                  "value": 7,
+                  "denominator": 8
+                },
+                {
+                  "label": "Ligaški golovi ove sezone",
+                  "value": 11
+                }
+              ]
+            },
+            {
+              "player": "Thierno Barry",
+              "team": "Everton",
+              "role": "Napadač",
+              "availability": "Odmoren protiv Sitija, počeo sa klupe; start protiv Lidsa nepotvrđen",
+              "assessment": "Najbolji strelac Evertona prema najavi Lidsa; njegova uloga protiv odbrane Lidsa zavisi od izbora sastava.",
+              "source_url": "https://www.leedsunited.com/en/news/leeds-united-vs-everton-team-news-key-stats-and-everything-you-need-to-know",
+              "source_published_at": "2026-12-31",
+              "metrics": [
+                {
+                  "label": "Ligaški golovi ove sezone",
+                  "value": 7
+                }
+              ]
+            },
+            {
+              "player": "James Trafford",
+              "team": "Leeds United",
+              "role": "Golman",
+              "availability": "Branio protiv Hala, postava za Everton nepotvrđena",
+              "assessment": "Zbirni učinak odbrane Lidsa; ne pripisujemo svih 14 primljenih golova samo golmanu.",
+              "source_url": "https://www.leedsunited.com/en/news/leeds-united-vs-everton-team-news-key-stats-and-everything-you-need-to-know",
+              "source_published_at": "2026-12-31",
+              "metrics": [
+                {
+                  "label": "Mečevi bez primljenog gola — Lids",
+                  "value": 8,
+                  "denominator": 18
+                },
+                {
+                  "label": "Primljeni golovi — Lids",
+                  "value": 14,
+                  "denominator": 18
+                }
+              ]
+            },
+            {
+              "player": "Dominic Calvert-Lewin",
+              "team": "Leeds United",
+              "role": "Napadač",
+              "availability": "Početni sastav za meč 1.1. još nije potvrđen",
+              "assessment": "Velika zavisnost napada od realizacije jednog igrača.",
+              "source_url": "https://www.premierleague.com/en/news/4811249/one-stat-that-shows-what-each-club-need-in-january-transfer-window",
+              "source_published_at": "2026-12-31",
+              "metrics": [
+                {
+                  "label": "Udeo u ligaškim golovima ekipe (%)",
+                  "value": 41
+                },
+                {
+                  "label": "Ligaški golovi",
+                  "value": 11
+                }
+              ]
+            },
+            {
+              "player": "Thierno Barry",
+              "team": "Everton",
+              "role": "Napadač",
+              "availability": "Početni sastav za meč 1.1. još nije potvrđen",
+              "assessment": "Pad realizacije; odmoren protiv Sitija, sastav još nije potvrđen.",
+              "source_url": "https://www.premierleague.com/en/news/4811249/one-stat-that-shows-what-each-club-need-in-january-transfer-window",
+              "source_published_at": "2026-12-31",
+              "metrics": [
+                {
+                  "label": "Golovi u prvih 10 nastupa",
+                  "value": 6,
+                  "denominator": 10
+                },
+                {
+                  "label": "Golovi u poslednjih osam nastupa",
+                  "value": 1,
+                  "denominator": 8
+                }
+              ]
+            },
+            {
+              "player": "Dominic Calvert-Lewin",
+              "team": "Leeds United",
+              "role": "Napadač",
+              "availability": "Postigao gol protiv Hala; večerašnji start nije potvrđen",
+              "assessment": "Liga navodi da je Hal imao osam povređenih i dva suspendovana igrača. Pobedu 5:0 zato ne treba direktno preneti na očekivanu realizaciju protiv Evertona.",
+              "source_url": "https://www.premierleague.com/en/news/4805129/key-talking-points-from-tuesdays-matches",
+              "source_published_at": "2026-12-29",
+              "metrics": [
+                {
+                  "label": "Ligaški golovi u decembarskih pet nastupa",
+                  "value": 5,
+                  "denominator": 5
+                }
+              ]
+            }
+          ]
+        },
+        "pre_match_tags": [
+          "odmor",
+          "podaci",
+          "povreda_izostanak",
+          "remi",
+          "sastav"
+        ],
+        "pre_match_sources": [
+          "https://www.leedsunited.com/en/news/late-calls-to-be-made-admits-daniel-farke-ahead-of-everton-clash",
+          "https://www.leedsunited.com/en/news/five-star-whites-finish-2026-with-ruthless-win-over-hull-city",
+          "https://www.theguardian.com/football/live/2027/jan/01/leeds-united-v-everton-premier-league-live-score-updates",
+          "https://www.theguardian.com/football/live/2026/dec/29/everton-v-manchester-city-premier-league-live",
+          "https://www.leedsunited.com/en/news/anton-stach-makes-health-admission-after-two-goal-cameo-in-rout-of-hull-city"
+        ],
+        "post_match_tags": [
+          "golman",
+          "kartoni",
+          "prekidi",
+          "realizacija",
+          "sastav"
+        ],
+        "post_match_sources": [
+          "https://www.leedsunited.com/en/news/full-time-report-as-leeds-united-blow-everton-away-in-stellar-first-half",
+          "https://www.leedsunited.com/en/news/farke-on-leeds-united-performance-and-calvert-lewins-fire-against-former-club-everton",
+          "https://www.leedsunited.com/en/news/daniel-farke-makes-one-change-for-everton-clash"
+        ],
+        "post_match_factors": [
+          "Napadački sastav Lidsa potvrđen pre meča",
+          "Tri gola do poluvremena i odbijena lopta golmana",
+          "Evertonove zamene i pogodak posle prekida; bez isključenja"
+        ],
+        "review_verified": true,
+        "note": "Oznake se zasnivaju na dokumentovanim tekstovima, nisu dokaz uzroka niti koeficijenti modela."
+      }
     }
   },
   "candidates": [],
   "trials": {},
   "summary": {
-    "official_games": 13,
-    "historical_training_records": 20,
+    "official_games": 14,
+    "historical_training_records": 21,
     "official_exact_hits": 0,
     "official_top3_hits": 4,
-    "official_top3_n": 13,
-    "official_decisive_hits": 6,
-    "official_decisive_n": 13,
+    "official_top3_n": 14,
+    "official_decisive_hits": 7,
+    "official_decisive_n": 14,
     "documented_pre_match_tags_in_exact_misses": {
       "forma": 5,
       "golman": 4,
       "kartoni": 4,
       "odbrana": 4,
-      "odmor": 2,
-      "podaci": 9,
+      "odmor": 3,
+      "podaci": 10,
       "povratak": 10,
-      "povreda_izostanak": 10,
+      "povreda_izostanak": 11,
       "prekidi": 3,
       "realizacija": 4,
-      "remi": 4,
-      "sastav": 8
+      "remi": 5,
+      "sastav": 9
     },
-    "exact_miss_count": 13,
+    "exact_miss_count": 14,
     "train_min": 30,
     "test_min": 100,
     "cohort_limit": 120,
@@ -2431,94 +2784,94 @@
     "prospective": null,
     "diagnostics": {
       "version": 1,
-      "n": 13,
-      "exact_misses": 13,
-      "pre_match_coverage": 13,
+      "n": 14,
+      "exact_misses": 14,
+      "pre_match_coverage": 14,
       "pre_match_associations": {
         "forma": {
           "documented_n": 5,
           "exact_misses": 5,
-          "other_documented_n": 8,
-          "other_exact_misses": 8
+          "other_documented_n": 9,
+          "other_exact_misses": 9
         },
         "golman": {
           "documented_n": 4,
           "exact_misses": 4,
-          "other_documented_n": 9,
-          "other_exact_misses": 9
+          "other_documented_n": 10,
+          "other_exact_misses": 10
         },
         "kartoni": {
           "documented_n": 4,
           "exact_misses": 4,
-          "other_documented_n": 9,
-          "other_exact_misses": 9
+          "other_documented_n": 10,
+          "other_exact_misses": 10
         },
         "odbrana": {
           "documented_n": 4,
           "exact_misses": 4,
-          "other_documented_n": 9,
-          "other_exact_misses": 9
+          "other_documented_n": 10,
+          "other_exact_misses": 10
         },
         "odmor": {
-          "documented_n": 2,
-          "exact_misses": 2,
+          "documented_n": 3,
+          "exact_misses": 3,
           "other_documented_n": 11,
           "other_exact_misses": 11
         },
         "podaci": {
-          "documented_n": 9,
-          "exact_misses": 9,
+          "documented_n": 10,
+          "exact_misses": 10,
           "other_documented_n": 4,
           "other_exact_misses": 4
         },
         "povratak": {
           "documented_n": 10,
           "exact_misses": 10,
-          "other_documented_n": 3,
-          "other_exact_misses": 3
+          "other_documented_n": 4,
+          "other_exact_misses": 4
         },
         "povreda_izostanak": {
-          "documented_n": 10,
-          "exact_misses": 10,
+          "documented_n": 11,
+          "exact_misses": 11,
           "other_documented_n": 3,
           "other_exact_misses": 3
         },
         "prekidi": {
           "documented_n": 3,
           "exact_misses": 3,
-          "other_documented_n": 10,
-          "other_exact_misses": 10
+          "other_documented_n": 11,
+          "other_exact_misses": 11
         },
         "realizacija": {
           "documented_n": 4,
           "exact_misses": 4,
-          "other_documented_n": 9,
-          "other_exact_misses": 9
+          "other_documented_n": 10,
+          "other_exact_misses": 10
         },
         "remi": {
-          "documented_n": 4,
-          "exact_misses": 4,
+          "documented_n": 5,
+          "exact_misses": 5,
           "other_documented_n": 9,
           "other_exact_misses": 9
         },
         "sastav": {
-          "documented_n": 8,
-          "exact_misses": 8,
+          "documented_n": 9,
+          "exact_misses": 9,
           "other_documented_n": 5,
           "other_exact_misses": 5
         }
       },
       "post_match_miss_tags": {
         "forma": 1,
-        "golman": 3,
-        "kartoni": 3,
+        "golman": 4,
+        "kartoni": 4,
         "odbrana": 3,
         "povratak": 6,
         "povreda_izostanak": 4,
-        "prekidi": 2,
-        "realizacija": 8,
+        "prekidi": 3,
+        "realizacija": 9,
         "remi": 2,
-        "sastav": 5
+        "sastav": 6
       },
       "calibration_bins": [
         {
@@ -2538,17 +2891,17 @@
         {
           "min": 0.6,
           "max": 0.7,
-          "n": 1,
-          "mean_probability": 0.607109617265286,
-          "actual_hits": 0
+          "n": 2,
+          "mean_probability": 0.6091435712988882,
+          "actual_hits": 1
         }
       ],
       "mean_goal_residual": [
-        -0.29,
-        0.6207692307692307
+        -0.18285714285714283,
+        0.5921428571428571
       ],
-      "flow_n": 7,
-      "leading_category_scored_first": 5,
+      "flow_n": 8,
+      "leading_category_scored_first": 6,
       "half_time_lead_lost": 2,
       "red_while_leading": 1,
       "red_at_draw": 1,
@@ -2614,6 +2967,22 @@
             1
           ],
           "source_url": "https://www.tottenhamhotspur.com/news/1272376/spurs-vs-brighton-match-report"
+        },
+        {
+          "id": "si-a6af212f42fa44af",
+          "home": "Leeds United",
+          "away": "Everton",
+          "first_goal": "home",
+          "half_time": [
+            3,
+            0
+          ],
+          "red_cards": [],
+          "score": [
+            3,
+            1
+          ],
+          "source_url": "https://www.leedsunited.com/en/news/full-time-report-as-leeds-united-blow-everton-away-in-stellar-first-half"
         },
         {
           "id": "si-b4acd1de4943b1a4",
@@ -2719,7 +3088,7 @@
     "hypothesis_selection": {
       "status": "collecting",
       "minimum": 60,
-      "available": 20
+      "available": 21
     },
     "production_changed": false,
     "note": "Učenje u probnom režimu; produkcijski model se ne menja. Oznake konteksta nisu uzročne tvrdnje."
@@ -2878,6 +3247,20 @@
       "first_goal": "away",
       "red_cards": [],
       "source_url": "https://www.cpfc.co.uk/news/match-reports/report-palace-v-bournemouth/"
+    },
+    "si-a6af212f42fa44af": {
+      "kickoff": "2027-01-01T20:00:00+00:00",
+      "score": [
+        3,
+        1
+      ],
+      "half_time": [
+        3,
+        0
+      ],
+      "first_goal": "home",
+      "red_cards": [],
+      "source_url": "https://www.leedsunited.com/en/news/full-time-report-as-leeds-united-blow-everton-away-in-stellar-first-half"
     }
   }
 }

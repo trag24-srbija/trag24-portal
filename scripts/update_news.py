@@ -359,6 +359,10 @@ ROAD_SAFETY_STATES = {
         'Putevi Srbije: Smanjena vidljivost zbog magle u zoni tunela Manajle',
         'Putevi Srbije: Vidljivost normalizovana u zoni tunela Manajle',
     },
+    'trbusani-fog': {
+        'Putevi Srbije: Smanjena vidljivost zbog magle u zoni tunela Trbušani',
+        'Putevi Srbije: Vidljivost normalizovana u zoni tunela Trbušani',
+    },
     'laz-fog': {
         'Putevi Srbije: Smanjena vidljivost zbog magle u zoni tunela Laz',
         'Putevi Srbije: Vidljivost normalizovana u zoni tunela Laz',
@@ -575,6 +579,8 @@ def road_safety_card(title, lead, link, now):
             'i a br. 1, zona tunela manajle': ('u zoni tunela Manajle', r'\s*[-–—]\s*'),
             'i a br. 2, pakovrace – prilipac': ('na deonici Pakovraće–Prilipac', r'\s*[-–—]\s*'),
             'i m br. 3, majur – loznica': ('na deonici Majur–Loznica', r'\s*[-–—]\s*'),
+            'i a br. 2, zona tunela trbusani': ('u zoni tunela Trbušani', r'\s*[-–—]\s*'),
+            'i a br. 2, u zoni tunela trbusani': ('u zoni tunela Trbušani', r'\s*[-–—]\s*'),
             'i a br. 2, zona tunela laz': ('u zoni tunela Laz', r'\s*[-–—]\s*'),
             'i a br. 2, u zoni tunela laz': ('u zoni tunela Laz', r'\s*[-–—]\s*'),
         }
@@ -1224,6 +1230,7 @@ REPORT_SKIP = re.compile(
 LOCAL_REPORT_PATHS = {
     'Blic': r'/vesti/(?:drustvo|beograd)/[a-z0-9-]+/[a-z0-9]+',
     'N1': r'/vesti/[a-z0-9-]+/',
+    'Telegraf': r'/vesti/beograd/[0-9]+-[a-z0-9-]+',
 }
 
 
@@ -1497,7 +1504,7 @@ OVERNIGHT_TITLES = set(OVERNIGHT_TITLE_BY_COUNT.values()) | {'Beograd: Dve saobr
 
 
 def overnight_count_title(source, head, body):
-    if source not in {'B92', 'RTS – Hronika', 'Blic'} or not re.search(r'\bu beogradu\b', body):
+    if source not in {'B92', 'RTS – Hronika', 'Blic', 'Telegraf'} or not re.search(r'\bu beogradu\b', body):
         return ''
     # Explicit statements of absence of injuries/deaths do not imply harm.
     sanitized = MATERIAL_FIRE_NO_INJURY.sub('', head + ' ' + body)
@@ -1618,17 +1625,20 @@ def report_card(source, title, lead, link, date, now):
         return None
     head, body = _normalized(title), _normalized(lead).split('the post ')[0]
     material = material_fire_title(head, body)
-    if material:
+    if material and not (source == 'Telegraf' and re.fullmatch(LOCAL_REPORT_PATHS['Telegraf'], urlparse(url).path)):
         return {'id': hashlib.sha256(url.encode()).hexdigest()[:20],
                 'title': material, 'summary': '', 'category': 'Hronika',
                 'region': 'Srbija', 'source': source, 'source_url': url,
                 'published_at': date.isoformat(timespec='minutes'),
                 'verification_status': 'izvor_javna_bezbednost'}
     overnight = overnight_count_title(source, head, body)
-    if overnight and (source != 'Blic' or now - dt.timedelta(hours=24) <= date):
+    if overnight and (source not in {'Blic', 'Telegraf'} or now - dt.timedelta(hours=24) <= date):
         return {'id': hashlib.sha256(url.encode()).hexdigest()[:20], 'title': overnight,
                 'summary': '', 'category': 'Hronika', 'region': 'Srbija', 'source': source, 'source_url': url,
                 'published_at': date.isoformat(timespec='minutes'), 'verification_status': 'izvor_javna_bezbednost'}
+    if (source == 'Telegraf' and re.fullmatch(LOCAL_REPORT_PATHS['Telegraf'], urlparse(url).path)):
+        # Only the verified service-attributed aggregate is allowed here.
+        return None
     if REPORT_SKIP.search(head + ' ' + body):
         return None
     # Direct traffic reports on a matched domestic highway; no unverified
@@ -2159,6 +2169,9 @@ def keep_report(item, now):
     try:
         url = report_link(item['source'], item['source_url'])
         published = dt.datetime.fromisoformat(item['published_at'])
+        if (item['source'] == 'Telegraf' and url and re.fullmatch(LOCAL_REPORT_PATHS['Telegraf'], urlparse(url).path)
+                and item['title'] not in OVERNIGHT_TITLES):
+            return False
         return (url and url == item['source_url'] and item['id'] == hashlib.sha256(url.encode()).hexdigest()[:20]
                 and now - dt.timedelta(hours=48) <= published <= now
                 and item['category'] == 'Hronika' and item['region'] == 'Srbija' and not item.get('summary')

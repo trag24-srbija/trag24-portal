@@ -1,6 +1,41 @@
 {
   "matches": [
     {
+      "id": "si-778a64e0963487e5",
+      "fixture_id": 564803,
+      "home": "Real Betis",
+      "away": "Alavés",
+      "league": "La Liga",
+      "kickoff": "2027-01-04T20:00:00+00:00",
+      "title": "Betis – Alaves: Lo Celso se vratio treningu",
+      "published_at": "2027-01-02T12:01:04.095Z",
+      "statements": [
+        {
+          "coach": "Manuel Pellegrini",
+          "summary": "Pellegrini je na konferenciji 2.1. potvrdio da Lo Celso ponovo trenira punim intenzitetom, dok Antony i Ceballos ostaju van ekipe; Ruibal i Fidalgo neizvesni su za Alaves. Povratak treningu ne znači potvrđen start.",
+          "source_url": "https://as.com/futbol/primera/pellegrini-el-futuro-no-lo-decido-yo-f202701-n/",
+          "source_published_at": "2027-01-02T11:50:00Z",
+          "statement_date": "2027-01-02",
+          "evidence_id": "editorial-betis-pellegrini-20270102"
+        }
+      ],
+      "information": [],
+      "analysis": null,
+      "sources": {
+        "https://www.football-data.org/": "Football data provided by the Football-Data.org API",
+        "https://as.com/futbol/primera/pellegrini-el-futuro-no-lo-decido-yo-f202701-n/": "AS – Daniel Lagos, konferencija"
+      },
+      "region": "Svet",
+      "social_description": "Pellegrini je na konferenciji 2.1. potvrdio da Lo Celso ponovo trenira punim intenzitetom, dok Antony i Ceballos ostaju van ekipe; Ruibal i Fidalgo neizvesni su za Alaves. Povratak treningu ne znači potvrđen start.",
+      "updated_at": "2027-01-02T12:01:04.095Z",
+      "latest_update": {
+        "title": "Betis – Alaves: Lo Celso se vratio treningu",
+        "summary": "Pellegrini je na konferenciji 2.1. potvrdio da Lo Celso ponovo trenira punim intenzitetom, dok Antony i Ceballos ostaju van ekipe; Ruibal i Fidalgo neizvesni su za Alaves. Povratak treningu ne znači potvrđen start.",
+        "source_url": "https://as.com/futbol/primera/pellegrini-el-futuro-no-lo-decido-yo-f202701-n/",
+        "source_published_at": "2027-01-02T11:50:00Z"
+      }
+    },
+    {
       "id": "si-87b779135f3fae1d",
       "fixture_id": 560732,
       "home": "Arsenal",
@@ -2607,7 +2642,16 @@
       "kickoff": "2027-01-03T13:00:00+00:00",
       "title": "Viljareal – Sevilja: promene u sastavima i dve suspenzije",
       "published_at": "2026-12-30T13:01:54.791Z",
-      "statements": [],
+      "statements": [
+        {
+          "coach": "Luis García Plaza",
+          "summary": "Garcia Plaza je 2.1. potvrdio da će Miguel Sierra biti pozvan za Viljareal posle oporavka ramena, ali još nema puni ritam i minutaža će zavisiti od toka igre. Agoumé je suspendovan; trener namerava da izvede najbolju dostupnu ekipu pre kup utakmice.",
+          "source_url": "https://as.com/futbol/primera/garcia-plaza-mi-renovacion-si-el-sevilla-quiere-sentarse-ya-adelante-f202701-n/",
+          "source_published_at": "2027-01-02T11:37:00Z",
+          "statement_date": "2027-01-02",
+          "evidence_id": "editorial-sevilla-garcia-plaza-sierra-20270102"
+        }
+      ],
       "information": [
         {
           "kind": "injury",
@@ -2686,16 +2730,17 @@
         "https://as.com/futbol/primera/hamache-y-renato-grandes-novedades-en-el-regreso-del-villarreal-f202612-n/": "AS – potvrda povratka treningu",
         "https://as.com/futbol/primera/el-sevilla-recupera-a-una-de-las-revelaciones-de-laliga-f202612-n/": "AS – José A. Espina",
         "https://www.futbolfantasy.com/laliga/noticias/158910-el-sevilla-despide-el-ano-sin-carmona-alfon-ni-peque": "FútbolFantasy – Tomy Gavaldá",
-        "https://www.diariodesevilla.es/sevillafc/primer-entrenamiento-ano-buen-ambiente_0_2008857024.html": "Diario de Sevilla – izveštaj o treningu"
+        "https://www.diariodesevilla.es/sevillafc/primer-entrenamiento-ano-buen-ambiente_0_2008857024.html": "Diario de Sevilla – izveštaj o treningu",
+        "https://as.com/futbol/primera/garcia-plaza-mi-renovacion-si-el-sevilla-quiere-sentarse-ya-adelante-f202701-n/": "AS – José A. Espina, konferencija"
       },
       "region": "Svet",
       "social_description": "Pred duel Viljareala i Sevilje 3.1. potvrđene su promene u kadru domaćina i suspenzije Comesañe i Agouméa. Konačni sastavi još nisu poznati.",
-      "updated_at": "2027-01-01T20:59:39.233Z",
+      "updated_at": "2027-01-02T12:01:04.095Z",
       "latest_update": {
-        "title": "Viljareal – Sevilja: moguć povratak Sierre",
-        "summary": "Diario de Sevilla je 1.1. izvestio da Sierra ima odobrenje za povratak takmičenju nakon povrede ramena iz oktobra. Moguće je da bude u kadru za Viljareal; klub još nije potvrdio početni sastav niti njegovu minutažu.",
-        "source_url": "https://www.diariodesevilla.es/sevillafc/primer-entrenamiento-ano-buen-ambiente_0_2008857024.html",
-        "source_published_at": "2027-01-01T18:20:00Z"
+        "title": "Viljareal – Sevilja: Sierra potvrđeno u kadru",
+        "summary": "Garcia Plaza je 2.1. potvrdio da će Miguel Sierra biti pozvan za Viljareal posle oporavka ramena, ali još nema puni ritam i minutaža će zavisiti od toka igre. Agoumé je suspendovan; trener namerava da izvede najbolju dostupnu ekipu pre kup utakmice.",
+        "source_url": "https://as.com/futbol/primera/garcia-plaza-mi-renovacion-si-el-sevilla-quiere-sentarse-ya-adelante-f202701-n/",
+        "source_published_at": "2027-01-02T11:37:00Z"
       }
     },
     {
@@ -2929,7 +2974,7 @@
       "kickoff": "2027-01-02T12:30:00+00:00",
       "title": "Brajton – Mančester junajted: Boscagli je propustio prethodni meč zbog povrede",
       "published_at": "2026-12-29T23:29:46.573Z",
-      "updated_at": "2027-01-01T19:42:02+00:00",
+      "updated_at": "2027-01-02T12:01:04.095Z",
       "statements": [
         {
           "coach": "Mauricio Pochettino",
@@ -3087,6 +3132,15 @@
           "source_url": "https://www.brightonandhovealbion.com/media-article/hurzeler-we-have-the-belief-and-confidence-to-win-december-2026",
           "source_published_at": "2026-12-29T18:45:00Z",
           "evidence_id": "editorial-560730-ea79462c665b3cb6"
+        },
+        {
+          "kind": "lineup_confirmed",
+          "label": "Potvrđene početne postave",
+          "subject": "Boscagli, Martínez, Dalot, Shaw",
+          "summary": "Zvanična postava Brajtona 2.1. potvrđuje Boscaglija umesto Hadjama i povratak Martíneza u Junajtedu uz Dalota. Šo nije na spisku, Guardian navodi bolest; Andrey Santos je suspendovan. Kostoulas, Rashford i Mbeumo startuju.",
+          "source_url": "https://www.brightonandhovealbion.com/match-centre-lineups?gameId=2645378",
+          "source_published_date": "2027-01-02",
+          "evidence_id": "editorial-brighton-united-lineups-20270102"
         }
       ],
       "analysis": null,
@@ -3108,15 +3162,17 @@
         "https://www.premierleague.com/en/news/4811249/one-stat-that-shows-what-each-club-need-in-january-transfer-window": "Premier League / Opta Analyst",
         "https://www.brightonandhovealbion.com/media-article/albion-analytics-2026-wrapped": "Brighton & Hove Albion – klupska statistička analiza",
         "https://thepeoplesperson.com/2027/01/01/mauricio-pochettino-brighton-vs-man-united-press-conference-326680/?pclive=oldest": "The Peoples Person – direktni prenos konferencije",
-        "https://www.sportsmole.co.uk/football/man-utd/injury-news/news/poch-issues-cunha-fitness-update-ahead-of-brighton-showdown_612318.html": "Sports Mole"
+        "https://www.sportsmole.co.uk/football/man-utd/injury-news/news/poch-issues-cunha-fitness-update-ahead-of-brighton-showdown_612318.html": "Sports Mole",
+        "https://www.brightonandhovealbion.com/match-centre-lineups?gameId=2645378": "Brighton & Hove Albion – zvanične postave",
+        "https://www.theguardian.com/football/live/2027/jan/02/brighton-v-manchester-united-premier-league-live-score-updates": "The Guardian – potvrda razloga Šoovog izostanka"
       },
       "region": "Svet",
       "social_description": "Fabian Hürzeler je 29.12. pred prethodnim mečem s Totenhemom potvrdio manju povredu važnog defanzivca Oliviera Boscaglija; zamenio ga je Jaouen Hadjam. Nastup Boscaglija protiv Mančester junajteda 2. januara još nije potvrđen.",
       "latest_update": {
-        "title": "Manchester United bez Matheusa Cunhe protiv Brightona",
-        "summary": "Mauricio Pochettino potvrdio odsustvo Matheusa Cunhe zbog povrede.",
-        "source_url": "https://www.sportsmole.co.uk/football/man-utd/injury-news/news/poch-issues-cunha-fitness-update-ahead-of-brighton-showdown_612318.html",
-        "source_published_at": "2027-01-01T18:13:16+00:00"
+        "title": "Brajton – Junajted: Martínez i Boscagli u postavi",
+        "summary": "Zvanična postava Brajtona 2.1. potvrđuje Boscaglija umesto Hadjama i povratak Martíneza u Junajtedu uz Dalota. Šo nije na spisku, Guardian navodi bolest; Andrey Santos je suspendovan. Kostoulas, Rashford i Mbeumo startuju.",
+        "source_url": "https://www.brightonandhovealbion.com/match-centre-lineups?gameId=2645378",
+        "source_published_at": "2027-01-02"
       }
     },
     {
@@ -4466,6 +4522,15 @@
           "source_url": "https://www.fcbarcelona.com/en/news/4628750/fc-barcelonas-history-of-derby-dominance/amp",
           "source_published_at": "2026-12-28T10:10:00Z",
           "evidence_id": "editorial-si-01e3aa0a9b9d7c9a-derby-20261231"
+        },
+        {
+          "kind": "injury",
+          "label": "Zvanična najava dostupnosti",
+          "subject": "Yamal, Joan i Eric García, De Jong, Christensen, Bardghji, Abdelkarim, Martín",
+          "summary": "Barselona u klupskoj najavi 2.1. potvrđuje dostupnost Yamala, Joana i Erica Garcíje; Andreas Christensen, Frenkie de Jong, Hamza Abdelkarim i Roony Bardghji izostaju zbog povreda, Gerard Martín je suspendovan. Početna postava nije potvrđena.",
+          "source_url": "https://www.fcbarcelona.com/en/football/first-team/news/4628756/preview-rcd-espanyol-v-fc-barcelona",
+          "source_published_date": "2027-01-02",
+          "evidence_id": "editorial-barcelona-derby-availability-20270102"
         }
       ],
       "analysis": null,
@@ -4488,16 +4553,17 @@
         "https://www.sportsmole.co.uk/football/barcelona/injury-news/news/major-yamal-fitness-update-issued-ahead-of-barcas-clash-with-espanyol_612321.html": "Sports Mole",
         "https://www.futbolfantasy.com/laliga/noticias/159182-sarabia-confirma-la-vuelta-de-kike-garcia-y-habla-de-roberto-edu-exposito-hinojo-bryan-zarago": "FútbolFantasy – izjava Sarabije",
         "https://as.com/futbol/primera/alineacion-posible-del-espanyol-ante-el-barcelona-en-laliga-ea-sports-f202701-n/": "AS – nova predmeč procena",
-        "https://www.atlas-news.com/deportes/espanyol-ultima-detalles-cara-derbi_3_02262519.html": "Atlas News – ranija procena"
+        "https://www.atlas-news.com/deportes/espanyol-ultima-detalles-cara-derbi_3_02262519.html": "Atlas News – ranija procena",
+        "https://www.fcbarcelona.com/en/football/first-team/news/4628756/preview-rcd-espanyol-v-fc-barcelona": "FC Barcelona – zvanična najava"
       },
       "region": "Svet",
       "social_description": "Barselona je 29.12. potvrdila povratak Laminea Yamala treningu nakon gotovo mesec dana pauze zbog povrede zadnje lože. Joan García trenirao je sa zaštitnom maskom nakon preloma nosa. Nastupi u derbiju protiv Espanyola još nisu potvrđeni.",
-      "updated_at": "2027-01-01T20:19:43+00:00",
+      "updated_at": "2027-01-02T12:01:04.095Z",
       "latest_update": {
-        "title": "Espanyol vs Barça: Yamal se vraća, velika promena u postavi Barselone",
-        "summary": "Hansi Flick potvrdio da će Lamine Yamal igrati u derbiju protiv Espanyola.",
-        "source_url": "https://www.sportsmole.co.uk/football/barcelona/injury-news/news/major-yamal-fitness-update-issued-ahead-of-barcas-clash-with-espanyol_612321.html",
-        "source_published_at": "2027-01-01T18:45:00+00:00"
+        "title": "Espanjol – Barselona: klupska najava dostupnosti",
+        "summary": "Barselona u klupskoj najavi 2.1. potvrđuje dostupnost Yamala, Joana i Erica Garcíje; Andreas Christensen, Frenkie de Jong, Hamza Abdelkarim i Roony Bardghji izostaju zbog povreda, Gerard Martín je suspendovan. Početna postava nije potvrđena.",
+        "source_url": "https://www.fcbarcelona.com/en/football/first-team/news/4628756/preview-rcd-espanyol-v-fc-barcelona",
+        "source_published_at": "2027-01-02"
       }
     },
     {

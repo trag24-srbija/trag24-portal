@@ -5612,7 +5612,7 @@
         "generated_at": "2026-12-29T20:30:24.525955+00:00"
       },
       "pre_match_review": {
-        "checked_at": "2027-01-02T10:00:37.576Z",
+        "checked_at": "2027-01-02T12:01:34.217Z",
         "facts": [
           {
             "summary": "Barselona je 29.12. potvrdila povratak Yamala grupnom treningu posle gotovo mesec dana pauze; Joan García trenirao je sa zaštitnom maskom posle preloma nosa. Start nije potvrđen.",
@@ -5645,7 +5645,7 @@
             "published_at": "2026-12-28T10:10:00Z"
           }
         ],
-        "assessment": "Model koristi potvrđene ligaške rezultate do 2026-12-21. Barselona ima statističku prednost (0.96 : 2.5 očekivanih golova), ali lokalni derbi, duža pauza i nepotvrđen sastav povećavaju neizvesnost. Povratak Yamala i Garcíe je pozitivan signal, bez kalibrisanog brojčanog uticaja. Napredna statistika šuteva i potvrđeni sastavi još nisu dostupni. Izostanak De Jonga i Christensena sa treninga i Hinojova ocena dobrog odbrambenog niza domaćina predstavljaju protivargumente; sastavi i brojčani uticaj ostaju nepotvrđeni. Noviji izveštaj od 30.12. pokazuje da povratak Garcíe na trening ne znači spremnost za meč. Moguća promena golmana predstavlja dodatnu neizvesnost; ne menjamo procente bez dokazanog brojčanog uticaja. Drugi grupni trening Yamala 30.12. potvrđuje napredak oporavka, ali ne i konačnu spremnost. Međusobni dueli podržavaju Barselonu, ali sedam remija u 17 gostovanja upozorava da niz bez poraza ne znači sigurnu pobedu. Sastav i golman još nisu potvrđeni. Sarabia 1.1. potvrdio povratak; start i minutaža još nisu potvrđeni. Dodatna napadačka opcija domaćina posle duge pauze. Bez brojčane korekcije."
+        "assessment": "Model koristi potvrđene ligaške rezultate do 2026-12-21. Barselona ima statističku prednost (0.96 : 2.5 očekivanih golova), ali lokalni derbi, duža pauza i nepotvrđen sastav povećavaju neizvesnost. Povratak Yamala i Garcíe je pozitivan signal, bez kalibrisanog brojčanog uticaja. Napredna statistika šuteva i potvrđeni sastavi još nisu dostupni. Izostanak De Jonga i Christensena sa treninga i Hinojova ocena dobrog odbrambenog niza domaćina predstavljaju protivargumente; sastavi i brojčani uticaj ostaju nepotvrđeni. Noviji izveštaj od 30.12. pokazuje da povratak Garcíe na trening ne znači spremnost za meč. Moguća promena golmana predstavlja dodatnu neizvesnost; ne menjamo procente bez dokazanog brojčanog uticaja. Drugi grupni trening Yamala 30.12. potvrđuje napredak oporavka, ali ne i konačnu spremnost. Međusobni dueli podržavaju Barselonu, ali sedam remija u 17 gostovanja upozorava da niz bez poraza ne znači sigurnu pobedu. Sastav i golman još nisu potvrđeni. Sarabia 1.1. potvrdio povratak; start i minutaža još nisu potvrđeni. Dodatna napadačka opcija domaćina posle duge pauze. Bez brojčane korekcije. Klupska najava 2.1. potvrđuje dostupnost Yamala, Joana i Erica Garcíje, povređene Christensen, De Jong, Bardghji i Abdelkarim, te suspendovanog Gerard Martín. Konačna postava nije potvrđena i brojčana procena neizmenjena. Izvor: https://www.fcbarcelona.com/en/football/first-team/news/4628756/preview-rcd-espanyol-v-fc-barcelona."
       },
       "player_context": {
         "version": 1,
@@ -5821,9 +5821,49 @@
             "source_url": "https://www.futbolfantasy.com/laliga/noticias/159182-sarabia-confirma-la-vuelta-de-kike-garcia-y-habla-de-roberto-edu-exposito-hinojo-bryan-zarago",
             "source_published_at": "2027-01-01T15:42:00Z",
             "assessment": "Dodatna napadačka opcija domaćina posle duge pauze."
+          },
+          {
+            "player": "Roony Bardghji",
+            "team": "Barça",
+            "role": "Krilni napadač",
+            "availability": "Izostaje prema zvaničnoj najavi",
+            "metrics": [],
+            "source_url": "https://www.fcbarcelona.com/en/football/first-team/news/4628756/preview-rcd-espanyol-v-fc-barcelona",
+            "source_published_at": "2027-01-02",
+            "assessment": "Smanjena dubina napada."
+          },
+          {
+            "player": "Hamza Abdelkarim",
+            "team": "Barça",
+            "role": "Napadač",
+            "availability": "Izostaje prema zvaničnoj najavi",
+            "metrics": [],
+            "source_url": "https://www.fcbarcelona.com/en/football/first-team/news/4628756/preview-rcd-espanyol-v-fc-barcelona",
+            "source_published_at": "2027-01-02",
+            "assessment": "Smanjena dubina napada."
+          },
+          {
+            "player": "Frenkie de Jong",
+            "team": "Barça",
+            "role": "Vezni",
+            "availability": "Izostaje prema zvaničnoj najavi",
+            "metrics": [],
+            "source_url": "https://www.fcbarcelona.com/en/football/first-team/news/4628756/preview-rcd-espanyol-v-fc-barcelona",
+            "source_published_at": "2027-01-02",
+            "assessment": "Sužen izbor veznih igrača."
+          },
+          {
+            "player": "Andreas Christensen",
+            "team": "Barça",
+            "role": "Štoper",
+            "availability": "Izostaje prema zvaničnoj najavi",
+            "metrics": [],
+            "source_url": "https://www.fcbarcelona.com/en/football/first-team/news/4628756/preview-rcd-espanyol-v-fc-barcelona",
+            "source_published_at": "2027-01-02",
+            "assessment": "Sužen izbor odbrane."
           }
         ],
-        "checked_at": "2027-01-02T10:00:37.576Z"
+        "checked_at": "2027-01-02T12:01:34.217Z"
       }
     },
     "si-2ab91bb41c14b14d": {
@@ -7046,7 +7086,7 @@
         "generated_at": "2026-12-31T00:00:05.694015+00:00"
       },
       "pre_match_review": {
-        "checked_at": "2027-01-01T04:01:02.286Z",
+        "checked_at": "2027-01-02T12:01:34.217Z",
         "facts": [
           {
             "summary": "Santos je prema izveštaju Mattu Lawu dobio peti žuti karton protiv Sanderlenda 30.12. Zvanična lista lige pre meča navodi četiri; po pravilu pet kartona u prvih 19 kola znači zabranu narednog ligaškog nastupa.",
@@ -7079,7 +7119,7 @@
             "published_at": "2026-12-30"
           }
         ],
-        "assessment": "Brajton je 29.12. remizirao 1:1 sa Totenhemom uz Boscaglijevu povredu, a Junajted 30.12. savladao Sanderlend 2:0. Pochettino je potvrdio višenedeljni izostanak Mounta; izveštaji potvrđuju peti Santosov žuti karton i suspenziju prema pravilima lige. Hürzeler je ukazao na pad energije u drugom poluvremenu. Statistički presek je osvežen kroz 30.12; konačne postave i uporedive napredne statistike još nisu potvrđene. Bez nevalidirane brojčane korekcije. Novi obračun obuhvata svih sedam potvrđenih mečeva 30.12. Očekivani golovi 2,26 : 0,85. Poslednjih pet ligaških mečeva: domaćin daje 2,20 i prima 0,40; gost daje 2,00 i prima 1,20. Santosova suspenzija podržana je izveštajem sa utakmice i pravilima lige; manje opcija u veznom redu Junajteda uz Mountovu povredu. Dve uzastopne pobede Junajteda 2:0 i Rashfordova realizacija su protivargument velikoj prednosti Brajtona; sastavi nisu potvrđeni. Povratak Boscaglija bi pomogao odbrani, ali Junajted je dobio poslednje dva međusobna ligaška duela prema ligi, i ima dve uzastopne pobede. Prednost Brajtona ostaje statistička procena, ne garancija. Dunk i dalje izostaje, a za Mitomin povratak je prerano prema izveštaju sa Hürzelerove konferencije 30.12; Boscaglijev povratak je mešovit signal za sastav. Na zvaničnoj konferenciji 30.12. Hürzeler je upozorio na kvalitet Junajteda koji prevazilazi plasman, napredak u intenzitetu trčanja i potrebu da proceni svežinu Kostoulasa; to su protivargumenti ranijoj proceni, bez kalibrisane brojčane korekcije. Opta 31.12: U poslednjih osam ligaških mečeva Brajton je dao 11 golova iz 16,9 xG; Gómez i De Cuyper startovali su svih 18. Proveriti realizaciju i svežinu. Bez nevalidirane brojčane korekcije."
+        "assessment": "Brajton je 29.12. remizirao 1:1 sa Totenhemom uz Boscaglijevu povredu, a Junajted 30.12. savladao Sanderlend 2:0. Pochettino je potvrdio višenedeljni izostanak Mounta; izveštaji potvrđuju peti Santosov žuti karton i suspenziju prema pravilima lige. Hürzeler je ukazao na pad energije u drugom poluvremenu. Statistički presek je osvežen kroz 30.12; konačne postave i uporedive napredne statistike još nisu potvrđene. Bez nevalidirane brojčane korekcije. Novi obračun obuhvata svih sedam potvrđenih mečeva 30.12. Očekivani golovi 2,26 : 0,85. Poslednjih pet ligaških mečeva: domaćin daje 2,20 i prima 0,40; gost daje 2,00 i prima 1,20. Santosova suspenzija podržana je izveštajem sa utakmice i pravilima lige; manje opcija u veznom redu Junajteda uz Mountovu povredu. Dve uzastopne pobede Junajteda 2:0 i Rashfordova realizacija su protivargument velikoj prednosti Brajtona; sastavi nisu potvrđeni. Povratak Boscaglija bi pomogao odbrani, ali Junajted je dobio poslednje dva međusobna ligaška duela prema ligi, i ima dve uzastopne pobede. Prednost Brajtona ostaje statistička procena, ne garancija. Dunk i dalje izostaje, a za Mitomin povratak je prerano prema izveštaju sa Hürzelerove konferencije 30.12; Boscaglijev povratak je mešovit signal za sastav. Na zvaničnoj konferenciji 30.12. Hürzeler je upozorio na kvalitet Junajteda koji prevazilazi plasman, napredak u intenzitetu trčanja i potrebu da proceni svežinu Kostoulasa; to su protivargumenti ranijoj proceni, bez kalibrisane brojčane korekcije. Opta 31.12: U poslednjih osam ligaških mečeva Brajton je dao 11 golova iz 16,9 xG; Gómez i De Cuyper startovali su svih 18. Proveriti realizaciju i svežinu. Bez nevalidirane brojčane korekcije. Zvanični sastavi potvrđeni 2.1: Boscagli se vraća za Brajton, Martínez i Dalot za Junajted; Šo nije u sastavu. Kostoulas, Rashford i Mbeumo startuju. Promene ne pretvaramo proizvoljno u procente. Izvor: https://www.brightonandhovealbion.com/match-centre-lineups?gameId=2645378."
       },
       "player_context": {
         "version": 1,
@@ -7239,9 +7279,49 @@
             "source_url": "https://www.brightonandhovealbion.com/media-article/albion-analytics-2026-wrapped",
             "source_published_at": "2026-12-31T09:30:00+00:00",
             "assessment": "Jedanaest direktnih učešća u golovima u tekućoj sezoni; kvalitet kreacije i završnice, ne potvrda budućeg učinka."
+          },
+          {
+            "player": "Olivier Boscagli",
+            "team": "Brighton Hove",
+            "role": "Bek",
+            "availability": "Potvrđen starter",
+            "metrics": [],
+            "source_url": "https://www.brightonandhovealbion.com/match-centre-lineups?gameId=2645378",
+            "source_published_at": "2027-01-02",
+            "assessment": "Vratio se na levu stranu odbrane."
+          },
+          {
+            "player": "Lisandro Martínez",
+            "team": "Man United",
+            "role": "Štoper",
+            "availability": "Potvrđen starter",
+            "metrics": [],
+            "source_url": "https://www.brightonandhovealbion.com/match-centre-lineups?gameId=2645378",
+            "source_published_at": "2027-01-02",
+            "assessment": "Povratak u centralni deo odbrane."
+          },
+          {
+            "player": "Luke Shaw",
+            "team": "Man United",
+            "role": "Štoper/bek",
+            "availability": "Nije u kadru",
+            "metrics": [],
+            "source_url": "https://www.brightonandhovealbion.com/match-centre-lineups?gameId=2645378",
+            "source_published_at": "2027-01-02",
+            "assessment": "Guardian navodi bolest; kontinuitet odbrane prekinut."
+          },
+          {
+            "player": "Diogo Dalot",
+            "team": "Man United",
+            "role": "Bek",
+            "availability": "Potvrđen starter",
+            "metrics": [],
+            "source_url": "https://www.brightonandhovealbion.com/match-centre-lineups?gameId=2645378",
+            "source_published_at": "2027-01-02",
+            "assessment": "Promena u odbrani."
           }
         ],
-        "checked_at": "2027-01-01T12:30:00+00:00"
+        "checked_at": "2027-01-02T12:01:34.217Z"
       }
     },
     "si-a6af212f42fa44af": {
@@ -8759,7 +8839,7 @@
         "generated_at": "2026-12-30T13:02:06.616494+00:00"
       },
       "pre_match_review": {
-        "checked_at": "2027-01-01T22:31:47.748Z",
+        "checked_at": "2027-01-02T12:01:34.217Z",
         "facts": [
           {
             "summary": "RFEF je 23.12. izrekao Comesañi i Agouméu po utakmicu suspenzije zbog opomena, a izveštaji od 30.12. potvrđuju izostanke u ovom duelu.",
@@ -8792,11 +8872,11 @@
             "published_at": "2026-12-29T22:50:00Z"
           }
         ],
-        "assessment": "Zvanični ligaški podaci do 21.12; očekivani golovi 1,63 prema 1,43 ukazuju na blisku procenu. Obe ekipe imaju značajne promene u sredini zbog suspenzija. Povratnici Sevilje proširuju opcije, ali konačni sastav i moguć nastup novog krilnog igrača Viljareala nisu potvrđeni. Praznična pauza povećava neizvesnost forme; ne pripisujemo nekalibrisan brojčani uticaj sastavima ili transferima. Veiga ponovo trenira sa grupom, ali bez potvrđene dozvole za nastup; Buchanan, Diatta i Saliba još nisu u grupi po izveštaju. Potencijalni povratak štopera proširuje izbor u odbrani Viljareala, ne znači potvrđenu postavu. Model ostaje nepromenjen. Diario de Sevilla 1.1. izveštava da je Miguel Sierra dobio odobrenje za takmičenje posle povrede ramena; njegov start i minutaža protiv Viljareala nisu potvrđeni. Brojčani model ostaje nepromenjen."
+        "assessment": "Zvanični ligaški podaci do 21.12; očekivani golovi 1,63 prema 1,43 ukazuju na blisku procenu. Obe ekipe imaju značajne promene u sredini zbog suspenzija. Povratnici Sevilje proširuju opcije, ali konačni sastav i moguć nastup novog krilnog igrača Viljareala nisu potvrđeni. Praznična pauza povećava neizvesnost forme; ne pripisujemo nekalibrisan brojčani uticaj sastavima ili transferima. Veiga ponovo trenira sa grupom, ali bez potvrđene dozvole za nastup; Buchanan, Diatta i Saliba još nisu u grupi po izveštaju. Potencijalni povratak štopera proširuje izbor u odbrani Viljareala, ne znači potvrđenu postavu. Model ostaje nepromenjen. Diario de Sevilla 1.1. izveštava da je Miguel Sierra dobio odobrenje za takmičenje posle povrede ramena; njegov start i minutaža protiv Viljareala nisu potvrđeni. Brojčani model ostaje nepromenjen. Na konferenciji 2.1. Garcia Plaza potvrdio je povratak Sierre u kadar ali ne start/minutažu, izostanak Agouméa zbog suspenzije i nameru da izvede najbolju dostupnu ekipu. Bez numeričke korekcije. Izvor: https://as.com/futbol/primera/garcia-plaza-mi-renovacion-si-el-sevilla-quiere-sentarse-ya-adelante-f202701-n/."
       },
       "player_context": {
         "version": 1,
-        "checked_at": "2027-01-01T22:31:47.748Z",
+        "checked_at": "2027-01-02T12:01:34.217Z",
         "players": [
           {
             "player": "Ilyes Hamache",
@@ -8903,6 +8983,26 @@
             "source_url": "https://www.diariodesevilla.es/sevillafc/primer-entrenamiento-ano-buen-ambiente_0_2008857024.html",
             "source_published_at": "2027-01-01T18:20:00Z",
             "assessment": "Moguć povratak nakon dugog odsustva."
+          },
+          {
+            "player": "Miguel Sierra",
+            "team": "Sevilla FC",
+            "role": "Krilni napadač",
+            "availability": "Trener potvrdio poziv",
+            "metrics": [],
+            "source_url": "https://as.com/futbol/primera/garcia-plaza-mi-renovacion-si-el-sevilla-quiere-sentarse-ya-adelante-f202701-n/",
+            "source_published_at": "2027-01-02T11:37:00Z",
+            "assessment": "Posle oporavka, minutaža zavisi od toka meča."
+          },
+          {
+            "player": "Lucien Agoumé",
+            "team": "Sevilla FC",
+            "role": "Defanzivni vezni",
+            "availability": "Potvrđen izostanak zbog suspenzije",
+            "metrics": [],
+            "source_url": "https://as.com/futbol/primera/garcia-plaza-mi-renovacion-si-el-sevilla-quiere-sentarse-ya-adelante-f202701-n/",
+            "source_published_at": "2027-01-02T11:37:00Z",
+            "assessment": "Važan izostanak u sredini."
           }
         ]
       }

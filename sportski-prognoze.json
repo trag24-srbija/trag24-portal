@@ -13151,7 +13151,7 @@
         "generated_at": "2026-12-31T00:00:05.694015+00:00"
       },
       "pre_match_review": {
-        "checked_at": "2027-01-01T05:30:06.169Z",
+        "checked_at": "2027-01-02T06:30:32.333Z",
         "facts": [
           {
             "summary": "Forest je 30.12. nadoknadio zaostatak 0:2 protiv Njukasla, Delap i Gibbs-White strelci.",
@@ -13184,11 +13184,11 @@
             "published_at": "2026-12-31T13:56:00Z"
           }
         ],
-        "assessment": "Novi obračun obuhvata svih sedam potvrđenih mečeva 30.12. Očekivani golovi 1,59 : 0,97. Poslednjih pet ligaških mečeva: domaćin daje 1,20 i prima 1,40; gost daje 0,60 i prima 2,60. Sastavi i uporedivi napredni pokazatelji za novi meč još nisu potvrđeni; kadrovski kontekst je odvojen, bez proizvoljne brojčane korekcije. Povratnici proširuju opcije Foresta u sredini i napadu; start i minutaža za Fulam nisu potvrđeni. Nove informacije: Ndoye verovatno izostaje, Muñoz je neizvestan, a Milenković ima problem sa skočnim zglobom. To su rizici za napad i odbranu Foresta. Arbeloa je potvrdio da Sessegnon, King i Bobb ostaju van konkurencije; nijednom izostanku ne pripisujemo nevalidiranu brojčanu korekciju. Zvanična klupska najava objavljena na sajtu Premijer lige 31.12. navodi mogući povratak Diomandea i Muñoza posle izostanka protiv Njukasla; Ndoye ostaje van konkurencije. Fulam nema novih povreda posle Arsenala. Start povratnika nije potvrđen. Bez proizvoljne brojčane korekcije."
+        "assessment": "Novi obračun obuhvata svih sedam potvrđenih mečeva 30.12. Očekivani golovi 1,59 : 0,97. Poslednjih pet ligaških mečeva: domaćin daje 1,20 i prima 1,40; gost daje 0,60 i prima 2,60. Sastavi i uporedivi napredni pokazatelji za novi meč još nisu potvrđeni; kadrovski kontekst je odvojen, bez proizvoljne brojčane korekcije. Povratnici proširuju opcije Foresta u sredini i napadu; start i minutaža za Fulam nisu potvrđeni. Nove informacije: Ndoye verovatno izostaje, Muñoz je neizvestan, a Milenković ima problem sa skočnim zglobom. To su rizici za napad i odbranu Foresta. Arbeloa je potvrdio da Sessegnon, King i Bobb ostaju van konkurencije; nijednom izostanku ne pripisujemo nevalidiranu brojčanu korekciju. Zvanična klupska najava objavljena na sajtu Premijer lige 31.12. navodi mogući povratak Diomandea i Muñoza posle izostanka protiv Njukasla; Ndoye ostaje van konkurencije. Fulam nema novih povreda posle Arsenala. Start povratnika nije potvrđen. Bez proizvoljne brojčane korekcije. Klupska najava 1.1. potvrđuje Delapovu realizaciju, ali Forest nema nijedan pogodak glavom uprkos 224 centaršuta iz igre. Glasner je 31.12. najavio mogućnost rotacije zbog tri meča u šest dana. Postave još nisu potvrđene."
       },
       "player_context": {
         "version": 1,
-        "checked_at": "2027-01-01T05:30:06.169Z",
+        "checked_at": "2027-01-02T06:30:32.333Z",
         "players": [
           {
             "player": "James McAtee",
@@ -13330,6 +13330,27 @@
             "source_url": "https://www.premierleague.com/en/news/4815004/matchday-preview-nottingham-forest",
             "source_published_at": "2026-12-31",
             "assessment": "Potencijalno proširuje odbrambene opcije; sačekati potvrđenu postavu."
+          },
+          {
+            "player": "Liam Delap",
+            "team": "Nottingham",
+            "role": "Napadač",
+            "availability": "Start još nije potvrđen",
+            "metrics": [
+              {
+                "label": "Ligaški mečevi protiv Fulama sa postignutim golom",
+                "value": 3,
+                "denominator": 4
+              },
+              {
+                "label": "Poslednja domaća ligaška meča sa pogotkom",
+                "value": 3,
+                "denominator": 3
+              }
+            ],
+            "source_url": "https://www.nottinghamforest.co.uk/news/2027/january/01/forest-preview---reds-open-new-year-with-visit-from-fulham/",
+            "source_published_at": "2027-01-01",
+            "assessment": "Kontinuitet realizacije na domaćem terenu; Forest nema gol glavom iz 224 centaršuta iz igre. Proveriti način napada i konkretan odbrambeni par Fulama."
           }
         ]
       }
@@ -14260,7 +14281,7 @@
   "fixture_schedule": {
     "version": 1,
     "source": "Football data provided by the Football-Data.org API",
-    "generated_at": "2027-01-02T04:29:31.827267+00:00",
+    "generated_at": "2027-01-02T06:30:07.032162+00:00",
     "fixtures": [
       {
         "id": 558473,

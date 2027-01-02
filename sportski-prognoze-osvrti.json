@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "reviewed_at": "2026-12-31T20:00:31.923Z",
+  "reviewed_at": "2027-01-02T01:31:19.813Z",
   "matches": {
     "si-a89132b4fea6ea2c": {
       "kickoff": "2026-12-26T12:30:00+00:00",
@@ -451,6 +451,33 @@
           "url": "https://www.liverpoolfc.com/news/team-news-confirmed-liverpool-line-up-v-aston-villa"
         }
       ]
+    },
+    "si-a6af212f42fa44af": {
+      "kickoff": "2027-01-01T20:00:00+00:00",
+      "score": [
+        3,
+        1
+      ],
+      "summary": "Lids je pobedio 3:1 umesto objavljenih 1:0: glavni ishod je pogođen, tačan rezultat nije (domaćin +2, gost +1). Okafor, Longstaff i Calvert-Lewin doneli su 3:0 do odmora, pri trećem golu Pickford je odbio Bogleov šut do napadača; Everton je uveo Barryja i Grealisha na poluvremenu, a Alcaraz je smanjio u 80. minutu posle neotklonjene lopte iz prekida. Pre meča imali smo potvrđen napadački sastav Lidsa i rezerviste Evertona, ali i protivargument odbrane Evertona protiv Sitija; testirati da li individualna realizacija, domaća forma i promene nakon odmora mogu poboljšati procenu golova, bez zaključka o uzroku iz jednog meča.",
+      "factors": [
+        "Napadački sastav Lidsa potvrđen pre meča",
+        "Tri gola do poluvremena i odbijena lopta golmana",
+        "Evertonove zamene i pogodak posle prekida; bez isključenja"
+      ],
+      "sources": [
+        {
+          "name": "Leeds United – zvanični izveštaj",
+          "url": "https://www.leedsunited.com/en/news/full-time-report-as-leeds-united-blow-everton-away-in-stellar-first-half"
+        },
+        {
+          "name": "Leeds United – Farke posle utakmice",
+          "url": "https://www.leedsunited.com/en/news/farke-on-leeds-united-performance-and-calvert-lewins-fire-against-former-club-everton"
+        },
+        {
+          "name": "Leeds United – potvrđen početni sastav",
+          "url": "https://www.leedsunited.com/en/news/daniel-farke-makes-one-change-for-everton-clash"
+        }
+      ]
     }
   },
   "match_flow": {
@@ -595,6 +622,20 @@
       "first_goal": "away",
       "red_cards": [],
       "source_url": "https://www.cpfc.co.uk/news/match-reports/report-palace-v-bournemouth/"
+    },
+    "si-a6af212f42fa44af": {
+      "kickoff": "2027-01-01T20:00:00+00:00",
+      "score": [
+        3,
+        1
+      ],
+      "half_time": [
+        3,
+        0
+      ],
+      "first_goal": "home",
+      "red_cards": [],
+      "source_url": "https://www.leedsunited.com/en/news/full-time-report-as-leeds-united-blow-everton-away-in-stellar-first-half"
     }
   }
 }

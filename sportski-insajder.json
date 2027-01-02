@@ -1200,7 +1200,7 @@
       "kickoff": "2027-01-03T14:00:00+00:00",
       "title": "Le Man – Lion: Bidstrup ponovo trenira, više izostanaka u obe ekipe",
       "published_at": "2026-12-30T19:59:54.883Z",
-      "updated_at": "2027-01-01T14:33:00Z",
+      "updated_at": "2027-01-02T01:30:34.505Z",
       "statements": [],
       "information": [
         {
@@ -1247,6 +1247,15 @@
           "source_url": "https://ligue1.com/fr/articles/l1_article_5704-les-compositions-probables-l1-2026-2027",
           "source_published_at": "2026-12-31T14:00:00Z",
           "evidence_id": "editorial-si-48d163156b5d9c88-ligue1-status-20261231"
+        },
+        {
+          "kind": "injury",
+          "label": "Povratak na grupni trening",
+          "subject": "Alejandro Gomes Rodriguez",
+          "summary": "Le Progrès je 1.1. izvestio da se mladi napadač Gomes Rodriguez vratio grupnom treningu Liona nakon povrede zadnje lože na meču s Troaom, na kojem je postigao pogodak. Ranija procena lige navela ga je kao odsutnog; povratak u takmičarski sastav za Le Man još nije potvrđen.",
+          "source_url": "https://www.leprogres.fr/sport/2027/01/01/l-ol-avec-un-recours-de-plus-en-attaque-face-au-mans",
+          "source_published_at": "2027-01-01T20:18:00Z",
+          "evidence_id": "editorial-lemans-gomes-return-20270101"
         }
       ],
       "analysis": null,
@@ -1254,15 +1263,16 @@
         "https://www.football-data.org/": "Football data provided by the Football-Data.org API",
         "https://ligue1.com/en/articles/l1_article_5732-mpp-les-infos-de-la-journee-l1": "Ligue 1",
         "https://www.olympique-et-lyonnais.com/ol-encore-de-la-jeunesse-a-lentrainement-mardi%2C418047.html": "Olympique-et-Lyonnais",
-        "https://ligue1.com/fr/articles/l1_article_5704-les-compositions-probables-l1-2026-2027": "Ligue 1 – redakcijska najava"
+        "https://ligue1.com/fr/articles/l1_article_5704-les-compositions-probables-l1-2026-2027": "Ligue 1 – redakcijska najava",
+        "https://www.leprogres.fr/sport/2027/01/01/l-ol-avec-un-recours-de-plus-en-attaque-face-au-mans": "Le Progrès"
       },
       "region": "Svet",
       "social_description": "Zvanična ligaška najava od 27.12. navodi više izostanaka kod obe ekipe i povratke Duranvillea i Bidstrupa kod Liona. Lokalni izveštač je 30.12. potvrdio da je Bidstrup prethodnog dana trenirao sa ekipom. Početne postave nisu potvrđene.",
       "latest_update": {
-        "title": "Le Mans – Olympique Lyon: Clinton Mata, Rémy Descamps i Ernest Nuamah",
-        "summary": "Ažurirani pregled lige 1.1. kod Liona sada navodi Matu i Descampsa kao neizvesne, uz Nuamahu. Gomes Rodriguez je i dalje naveden među odsutnima. Zvanični sastav tek se očekuje.",
-        "source_url": "https://ligue1.com/fr/articles/l1_article_5704-les-compositions-probables-l1-2026-2027",
-        "source_published_at": "2027-01-01T10:15:00Z"
+        "title": "Povratak na grupni trening",
+        "summary": "Le Progrès je 1.1. izvestio da se mladi napadač Gomes Rodriguez vratio grupnom treningu Liona nakon povrede zadnje lože na meču s Troaom, na kojem je postigao pogodak. Ranija procena lige navela ga je kao odsutnog; povratak u takmičarski sastav za Le Man još nije potvrđen.",
+        "source_url": "https://www.leprogres.fr/sport/2027/01/01/l-ol-avec-un-recours-de-plus-en-attaque-face-au-mans",
+        "source_published_at": "2027-01-01T20:18:00Z"
       }
     },
     {
@@ -1411,7 +1421,7 @@
       "kickoff": "2027-01-03T16:15:00+00:00",
       "title": "Pariz FC – Avr: čvrsta odbrana domaćina i značaj početka utakmice",
       "published_at": "2026-12-30T19:01:45.055Z",
-      "updated_at": "2026-12-31T20:59:30.379Z",
+      "updated_at": "2027-01-02T01:30:34.505Z",
       "statements": [],
       "information": [
         {
@@ -1440,21 +1450,31 @@
           "source_url": "https://ligue1.com/fr/articles/l1_article_5704-les-compositions-probables-l1-2026-2027",
           "source_published_at": "2026-12-31T14:00:00Z",
           "evidence_id": "editorial-si-43d9a7aa095fd161-ligue1-status-20261231"
+        },
+        {
+          "kind": "lineup_expected",
+          "label": "Kadrovska procena Avra",
+          "subject": "Touba, Gallon, Pembélé, Zagadou, Mambimbi i Mpasi",
+          "summary": "Redakcija francuske lige je 1.1. u 15:30 navela šest odsutnih igrača Avra, uključujući dva golmana; Mosengo je neizvestan. Touba ima 13 ligaških startova, ali svih šest nisu dokazano redovni starteri niti su svi razlozi potvrđeni. Bodart je predviđen na golu, a konačna postava se tek očekuje; prag posebnog signala 6+ nije dokazan.",
+          "source_url": "https://ligue1.com/fr/articles/l1_article_5704-les-compositions-probables-l1-2026-2027",
+          "source_published_at": "2027-01-01T14:30:00Z",
+          "evidence_id": "editorial-paris-havre-squad-20270101-1530"
         }
       ],
       "analysis": null,
       "sources": {
         "https://www.football-data.org/": "Football data provided by the Football-Data.org API",
         "https://parisfc.fr/equipe-pro/paris-fc-le-havre-j15-les-5-stats-a-connaitre-avant-le-match/": "Paris FC",
-        "https://ligue1.com/fr/articles/l1_article_5704-les-compositions-probables-l1-2026-2027": "Ligue 1 – redakcijska procena"
+        "https://ligue1.com/fr/articles/l1_article_5704-les-compositions-probables-l1-2026-2027": "Ligue 1",
+        "https://fbref.com/en/squads/5c2737db/2026-2027/Le-Havre-Stats": "FBref – minutaža i startovi Avra"
       },
       "region": "Svet",
       "social_description": "Pariz FC je u predmeč statističkoj najavi 30.12. naveo 41 protivnički šut u okvir gola i pet primljenih golova pre poluvremena ove ligaške sezone, dok je Avr primio pet golova u prvih 15 minuta. To su dosadašnji pokazatelji, ne garantovani ishod.",
       "latest_update": {
-        "title": "Paris FC – Le Havre: novosti u proceni kadra",
-        "summary": "Redakcija lige očekuje povratak Pagisa kod Pariza i R. Fofane kod Avra; Chergui, Touba, Pembélé i Zagadou navedeni su kao odsutni. To nije zvanični sastav klubova.",
+        "title": "Kadrovska procena Avra",
+        "summary": "Redakcija francuske lige je 1.1. u 15:30 navela šest odsutnih igrača Avra, uključujući dva golmana; Mosengo je neizvestan. Touba ima 13 ligaških startova, ali svih šest nisu dokazano redovni starteri niti su svi razlozi potvrđeni. Bodart je predviđen na golu, a konačna postava se tek očekuje; prag posebnog signala 6+ nije dokazan.",
         "source_url": "https://ligue1.com/fr/articles/l1_article_5704-les-compositions-probables-l1-2026-2027",
-        "source_published_at": "2026-12-31T14:00:00Z"
+        "source_published_at": "2027-01-01T14:30:00Z"
       }
     },
     {

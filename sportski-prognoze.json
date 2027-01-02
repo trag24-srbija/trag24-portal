@@ -5936,7 +5936,7 @@
         "generated_at": "2026-12-29T21:30:41.738975+00:00"
       },
       "pre_match_review": {
-        "checked_at": "2026-12-31T16:00:43.877Z",
+        "checked_at": "2027-01-02T01:00:58.768Z",
         "facts": [
           {
             "summary": "Peppe Di Stefano (Sky Sport 24) 31.12. navodi da je Rabiot i dalje radio individualno; nastup protiv Monce se ne očekuje.",
@@ -5957,13 +5957,23 @@
             "summary": "Sky Sportov novinar Peppe Di Stefano je 29.12. izvestio da su Gabbia, Estupiñán, Chukwueze, Terracciano, Saelemaekers i Rabiot radili odvojeno od ekipe. Nastupi nisu potvrđeni.",
             "url": "https://www.milannews.it/news/milanello-rabiot-parte-presi-rischi-inutili-641021",
             "published_at": "2026-12-29"
+          },
+          {
+            "summary": "Vitiello (MilanNews) 1.1. navodi da Rabiot propušta duel, a Estupiñán se vraća u konkurenciju.",
+            "url": "https://www.milannews.it/news/monza-milan-adrien-rabiot-infortunio-assente-convocato-pervis-estupinan-ruben-amorim-641324",
+            "published_at": "2027-01-01T13:15:00Z"
+          },
+          {
+            "summary": "Monca objavila 23 pozvana; Colpani i Akinsanmiro u kadru, Lucchesi, Birindelli, Ciurria i Folorunsho nisu.",
+            "url": "https://www.acmonza.com/it/news/monza-milan-i-convocati-010127/",
+            "published_at": "2027-01-01"
           }
         ],
-        "assessment": "Milan je imao niz pobeda, ali dva uzastopna remija upozoravaju na neizvesnost. Nastup Rabiota nije zvanično potvrđen; sastav, xG i šutevi nisu potvrđeni. Rabiotovo odsustvo sa grupnog treninga je konkretan signal neizvesnosti, ne potvrđen izostanak ili kalibrisana promena očekivanih golova. Najnoviji izveštaj neizvesnost proširuje na još petoricu igrača Milana, posebno u odbrani i rotaciji. Bez potvrđenog sastava i kalibrisanih podataka brojčana procena ostaje ista. Izostanak veziste je sve izgledniji, ali konačni sastav se čeka; nema opravdane numeričke korekcije."
+        "assessment": "Milan je imao niz pobeda, ali dva uzastopna remija upozoravaju na neizvesnost. Nastup Rabiota nije zvanično potvrđen; sastav, xG i šutevi nisu potvrđeni. Rabiotovo odsustvo sa grupnog treninga je konkretan signal neizvesnosti, ne potvrđen izostanak ili kalibrisana promena očekivanih golova. Najnoviji izveštaj neizvesnost proširuje na još petoricu igrača Milana, posebno u odbrani i rotaciji. Bez potvrđenog sastava i kalibrisanih podataka brojčana procena ostaje ista. Izostanak veziste je sve izgledniji, ali konačni sastav se čeka; nema opravdane numeričke korekcije. Rabiotovo odsustvo je sada mnogo konkretnije prema izveštaču, a povratak Estupiñána širi opcije na levom boku; zvanična postava još nije potvrđena. Monca ima povratnike za napad i sredinu, ali je očekivani povratak Lucchesija izostao. Proveriti parove i početni sastav; prag šest potvrđenih redovnih startera zbog povreda/suspenzija nije utvrđen."
       },
       "player_context": {
         "version": 1,
-        "checked_at": "2026-12-31T21:30:37.874Z",
+        "checked_at": "2027-01-02T01:00:58.768Z",
         "players": [
           {
             "player": "Gustavo Varela",
@@ -6073,6 +6083,86 @@
             "source_url": "https://sport.sky.it/calcio/serie-a/2026/12/31/probabili-formazioni-serie-a-giornata-17-ultime-news",
             "source_published_at": "2026-12-31T12:45:00Z",
             "assessment": "Neizvesnost u ofanzivnoj podršci."
+          },
+          {
+            "player": "Adrien Rabiot",
+            "team": "Milan",
+            "role": "centralni vezni",
+            "availability": "Izveštač MilanNewsa navodi da neće nastupiti protiv Monce.",
+            "metrics": [],
+            "source_url": "https://www.milannews.it/news/monza-milan-adrien-rabiot-infortunio-assente-convocato-pervis-estupinan-ruben-amorim-641324",
+            "source_published_at": "2027-01-01T13:15:00Z",
+            "assessment": "Gubitak važnog nosioca realizacije i kreacije; ne menjamo numerički model bez validacije."
+          },
+          {
+            "player": "Pervis Estupiñán",
+            "team": "Milan",
+            "role": "levi bek",
+            "availability": "Prema izveštaču ponovo u konkurenciji.",
+            "metrics": [],
+            "source_url": "https://www.milannews.it/news/monza-milan-adrien-rabiot-infortunio-assente-convocato-pervis-estupinan-ruben-amorim-641324",
+            "source_published_at": "2027-01-01T13:15:00Z",
+            "assessment": "Može proširiti mogućnosti na levom boku; start i minutaža nisu potvrđeni."
+          },
+          {
+            "player": "Andrea Colpani",
+            "team": "Monza",
+            "role": "ofanzivni vezni",
+            "availability": "Na zvaničnom spisku Monce.",
+            "metrics": [],
+            "source_url": "https://www.acmonza.com/it/news/monza-milan-i-convocati-010127/",
+            "source_published_at": "2027-01-01",
+            "assessment": "Opcija za kreaciju napada."
+          },
+          {
+            "player": "Ebenezer Akinsanmiro",
+            "team": "Monza",
+            "role": "vezni",
+            "availability": "Na zvaničnom spisku Monce posle neizvesnosti.",
+            "metrics": [],
+            "source_url": "https://www.acmonza.com/it/news/monza-milan-i-convocati-010127/",
+            "source_published_at": "2027-01-01",
+            "assessment": "Opcija u veznom redu; start nije potvrđen."
+          },
+          {
+            "player": "Lorenzo Lucchesi",
+            "team": "Monza",
+            "role": "štoper",
+            "availability": "Nije na zvaničnom spisku.",
+            "metrics": [],
+            "source_url": "https://www.acmonza.com/it/news/monza-milan-i-convocati-010127/",
+            "source_published_at": "2027-01-01",
+            "assessment": "Raniji očekivani povratak nije ostvaren; manje opcija u odbrani."
+          },
+          {
+            "player": "Samuele Birindelli",
+            "team": "Monza",
+            "role": "bek",
+            "availability": "Nije na zvaničnom spisku.",
+            "metrics": [],
+            "source_url": "https://www.acmonza.com/it/news/monza-milan-i-convocati-010127/",
+            "source_published_at": "2027-01-01",
+            "assessment": "Izostanak dodatno ograničava odbrambene opcije."
+          },
+          {
+            "player": "Patrick Ciurria",
+            "team": "Monza",
+            "role": "vezni / bočni",
+            "availability": "Nije na zvaničnom spisku.",
+            "metrics": [],
+            "source_url": "https://www.acmonza.com/it/news/monza-milan-i-convocati-010127/",
+            "source_published_at": "2027-01-01",
+            "assessment": "Manje opcija za širinu i rotaciju."
+          },
+          {
+            "player": "Michael Folorunsho",
+            "team": "Monza",
+            "role": "vezni",
+            "availability": "Nije na zvaničnom spisku.",
+            "metrics": [],
+            "source_url": "https://www.acmonza.com/it/news/monza-milan-i-convocati-010127/",
+            "source_published_at": "2027-01-01",
+            "assessment": "Manje izbora u veznom redu."
           }
         ]
       }
@@ -8191,7 +8281,7 @@
         "generated_at": "2026-12-30T11:31:49+00:00"
       },
       "pre_match_review": {
-        "checked_at": "2026-12-31T06:30:15.752Z",
+        "checked_at": "2027-01-02T01:00:58.768Z",
         "facts": [
           {
             "summary": "Novinar Fabio Costantino 30.12. izveštava da je Carlos Augusto još trenirao odvojeno od ekipe i da će sa Federicom Dimarcom nastaviti individualni rad 31.12. Stručni štab se nada povratku Carlosa Augusta u grupu 1.1; njegova dostupnost protiv Sasuola još nije potvrđena. To povećava neizvesnost na levoj strani Intera.",
@@ -8217,13 +8307,18 @@
             "summary": "Zvanična najava Serije A od 30.12. navodi da je Domenico Berardi suspendovan za duel sa Interom 3.1. Inter je osvojio 22 od 24 moguća boda kod kuće i postigao 26 golova; Sasuolo je dobio poslednja dva ligaška meča i dao gol u poslednjih šest gostovanja Interu.",
             "url": "https://en.legaseriea.it/serie-a/news/inter-host-sassuolo-in-lunchtime-kick-off",
             "published_at": "2026-12-30"
+          },
+          {
+            "summary": "Carlos Augusto vratio se grupnom treningu 1.1, Dimarco i dalje odvojeno, prema Passione Inter i Fantacalcio.",
+            "url": "https://www.passioneinter.com/inter-news/carlos-augusto-gruppo-inter-allenamento-2027/",
+            "published_at": "2027-01-01T16:31:00Z"
           }
         ],
-        "assessment": "Ligaški pokazatelji daju prednost Interu: 3,0 gola po meču prema 1,38, ali Inter u poslednjih pet prima 2,4 gola po meču, a Sasuolo je dobio poslednja dva ligaška duela. Povreda Dimarca i poraz u Superkupu dodaju neizvesnost; potvrđeni sastavi i uporedivi napredni podaci nisu dostupni. Brojčana korekcija nije primenjena. Zvanična liga potvrđuje suspenziju Berardija, što smanjuje napadačke opcije Sasuola; domaći učinak Intera je snažan, ali gosti su u uzlaznoj formi. Brojčana prognoza ostaje nepromenjena. Noviji izveštaj sa treninga donosi dodatnu neizvesnost: Carlos Augusto nije još u grupi, pa treba proveriti dostupnost oba leva bočna igrača. Bez potvrđenog sastava i validiranog koeficijenta ne menjamo brojčanu procenu."
+        "assessment": "Ligaški pokazatelji daju prednost Interu: 3,0 gola po meču prema 1,38, ali Inter u poslednjih pet prima 2,4 gola po meču, a Sasuolo je dobio poslednja dva ligaška duela. Povreda Dimarca i poraz u Superkupu dodaju neizvesnost; potvrđeni sastavi i uporedivi napredni podaci nisu dostupni. Brojčana korekcija nije primenjena. Zvanična liga potvrđuje suspenziju Berardija, što smanjuje napadačke opcije Sasuola; domaći učinak Intera je snažan, ali gosti su u uzlaznoj formi. Brojčana prognoza ostaje nepromenjena. Noviji izveštaj sa treninga donosi dodatnu neizvesnost: Carlos Augusto nije još u grupi, pa treba proveriti dostupnost oba leva bočna igrača. Bez potvrđenog sastava i validiranog koeficijenta ne menjamo brojčanu procenu. Povratak Carlosa Augusta ublažava neizvesnost leve strane Intera, ali Dimarco još ne radi s grupom. Ne menjamo brojčanu procenu."
       },
       "player_context": {
         "version": 1,
-        "checked_at": "2026-12-31T06:30:15.752Z",
+        "checked_at": "2027-01-02T01:00:58.768Z",
         "players": [
           {
             "player": "Carlos Augusto",
@@ -8267,6 +8362,26 @@
             "source_url": "https://en.legaseriea.it/serie-a/news/inter-host-sassuolo-in-lunchtime-kick-off",
             "source_published_at": "2026-12-30",
             "assessment": "Potvrđena suspenzija; Sasuolo ima manje napadačkih opcija."
+          },
+          {
+            "player": "Carlos Augusto",
+            "team": "Inter",
+            "role": "levi bočni",
+            "availability": "Prema izveštajima ponovo u grupnom treningu.",
+            "metrics": [],
+            "source_url": "https://www.passioneinter.com/inter-news/carlos-augusto-gruppo-inter-allenamento-2027/",
+            "source_published_at": "2027-01-01T16:31:00Z",
+            "assessment": "Alternativa Dimarcu; start i minutaža tek treba da se potvrde."
+          },
+          {
+            "player": "Federico Dimarco",
+            "team": "Inter",
+            "role": "levi bočni",
+            "availability": "Prema novom izveštaju i dalje individualni trening.",
+            "metrics": [],
+            "source_url": "https://www.passioneinter.com/inter-news/carlos-augusto-gruppo-inter-allenamento-2027/",
+            "source_published_at": "2027-01-01T16:31:00Z",
+            "assessment": "Važna kreativna opcija još nije u grupi."
           }
         ]
       }

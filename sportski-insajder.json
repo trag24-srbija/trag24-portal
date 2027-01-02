@@ -1814,6 +1814,15 @@
           "source_url": "https://sport.sky.it/calcio/serie-a/2026/12/31/probabili-formazioni-serie-a-giornata-17-ultime-news",
           "source_published_at": "2026-12-31T12:45:00Z",
           "evidence_id": "editorial-si-fc314736b14e573e-squad-update-20261231-late"
+        },
+        {
+          "kind": "tactics",
+          "label": "Parma slabija u drugom poluvremenu, Napoli bez pobede četiri kola",
+          "subject": "Parma i Napoli",
+          "summary": "Zvanična analiza Serije A od 30.12. beleži da Parma dopušta 19 šuteva po meču i izgubila je najviše bodova posle poluvremena (-7). Napoli je bez pobede četiri kola, ima samo dve pobede na osam gostovanja, a prethodna tri međusobna ligaška duela završena su remijem.",
+          "source_url": "https://en.legaseriea.it/serie-a/news/napoli-look-to-return-to-winning-ways-at-parma",
+          "source_published_at": "2026-12-30T08:02:00Z",
+          "evidence_id": "editorial-parma-napoli-shot-draw-20261230"
         }
       ],
       "analysis": null,
@@ -1824,7 +1833,8 @@
         "https://sscnapoli.it/en/news/lorenzo-lucca-al-genoa": "SSC Napoli – zvanično saopštenje",
         "https://www.ansa.it/liguria/notizie/2026/12/30/genoa-ufficiale-lucca-spero-di-trascinare-i-tifosi_14934275-045a-446b-8d44-833d225c641e.html": "ANSA – izveštaj 30.12.",
         "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/31/calcio-il-napoli-ufficializza-lacquisto-di-andre_79afe1ea-f0bf-43f7-a6b1-5ad77acc9001.html": "ANSA / Napoli",
-        "https://sport.sky.it/calcio/serie-a/2026/12/31/probabili-formazioni-serie-a-giornata-17-ultime-news": "Sky Sport"
+        "https://sport.sky.it/calcio/serie-a/2026/12/31/probabili-formazioni-serie-a-giornata-17-ultime-news": "Sky Sport",
+        "https://en.legaseriea.it/serie-a/news/napoli-look-to-return-to-winning-ways-at-parma": "Lega Serie A"
       },
       "region": "Svet",
       "social_description": "Napoli je 30.12. potvrdio da je Di Lorenzo trenirao sa ekipom. Buongiorno nastavlja oporavak i trebalo bi da se priključi grupi sledeće nedelje. Di Lorenzov start za Parmu nije potvrđen. Edoardo Mammoli je 30.12. izvestio da je Britschgi ponovo trenirao sa ekipom Parme, dok su Diego Carlos i Almqvist radili odvojeno. Nastupi još nisu potvrđeni.",
@@ -2282,6 +2292,24 @@
           "source_url": "https://www.atalanta.it/news/qui-zingonia-notiziario-del-31-dicembre",
           "source_published_date": "2026-12-31",
           "evidence_id": "editorial-558469-hien-field-work-20261231"
+        },
+        {
+          "kind": "tactics",
+          "label": "Atalanta deset utakmica bez poraza; Udineze nezgodan rival",
+          "subject": "Udinese i Atalanta",
+          "summary": "Serija A ističe deset utakmica Atalante bez poraza u ligi i Evropi i 41,4% šuteva u okvir gola. Udineze je neporažen u prethodna tri međusobna ligaška duela (pobeda i dva remija), ali ima samo četiri domaća boda ove sezone.",
+          "source_url": "https://en.legaseriea.it/serie-a/news/udinese-look-to-climb-out-of-the-relegation-zone-against-atalanta",
+          "source_published_at": "2026-12-30T08:03:00Z",
+          "evidence_id": "editorial-udinese-atalanta-form-20261230"
+        },
+        {
+          "kind": "injury",
+          "label": "Carnesecchi i Hien još van grupnog treninga",
+          "subject": "Marco Carnesecchi i Isak Hien",
+          "summary": "Atalanta je 1.1. potvrdila nastavak individualnog rada Carnesecchija i Hiena na terenu i u teretani. Ostatak ekipe vežbao je prekide u napadu i odbrani; nastup dvojice protiv Udinezea nije potvrđen.",
+          "source_url": "https://en.atalanta.it/news/the-zingonia-report-january-1",
+          "source_published_date": "2027-01-01",
+          "evidence_id": "editorial-atalanta-training-20270101"
         }
       ],
       "analysis": null,
@@ -2292,7 +2320,9 @@
         "https://www.udinese.it/news/squadra/inler-a-genova-la-vera-udinese.-vedo-la-squadra-carica": "Udinese Calcio",
         "https://en.atalanta.it/news/the-zingonia-report-december-31": "Atalanta – zvanični trening",
         "https://www.atalanta.it/news/qui-zingonia-notiziario-del-31-dicembre": "Atalanta – zvanični izveštaj",
-        "https://www.trivenetogoal.it/2027/01/01/udinese-atalanta-zanetti-abbiamo-bisogno-disperato-di-punti-oggi-siamo-nella-condizione-migliore-da-quando-sono-qui/271850/": "Triveneto Goal – konferencija Zanettija"
+        "https://www.trivenetogoal.it/2027/01/01/udinese-atalanta-zanetti-abbiamo-bisogno-disperato-di-punti-oggi-siamo-nella-condizione-migliore-da-quando-sono-qui/271850/": "Triveneto Goal – konferencija Zanettija",
+        "https://en.legaseriea.it/serie-a/news/udinese-look-to-climb-out-of-the-relegation-zone-against-atalanta": "Lega Serie A",
+        "https://en.atalanta.it/news/the-zingonia-report-january-1": "Atalanta – zvanični trening"
       },
       "region": "Svet",
       "social_description": "Udineze – Atalanta: Carnesecchi i Hien rade odvojeno, Raspadori u grupi. Atalanta je 30.12. objavila da je Carnesecchi individualno radio na terenu, dok je Hien bio na terapijama i u teretani. Nastup nijednog nije potvrđen.",

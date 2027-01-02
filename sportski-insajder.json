@@ -2421,6 +2421,15 @@
           "source_url": "https://en.legaseriea.it/serie-a/news/inter-host-sassuolo-in-lunchtime-kick-off",
           "source_published_date": "2026-12-30",
           "evidence_id": "editorial-558476-serie-a-berardi-20261230"
+        },
+        {
+          "kind": "injury",
+          "label": "Carlos Augusto ponovo u grupi",
+          "subject": "Carlos Augusto i Federico Dimarco",
+          "summary": "Passione Inter (1.1. u 17:31) i Fantacalcio (18:37) izveštavaju da se Carlos Augusto vratio zajedničkom treningu, dok Dimarco i dalje radi odvojeno. Povratak proširuje opcije Intera na levom boku; zvanični spisak i start za Sasuolo nisu potvrđeni.",
+          "source_url": "https://www.passioneinter.com/inter-news/carlos-augusto-gruppo-inter-allenamento-2027/",
+          "source_published_at": "2027-01-01T16:31:00Z",
+          "evidence_id": "editorial-inter-augusto-group-20270101"
         }
       ],
       "analysis": null,
@@ -2429,16 +2438,18 @@
         "https://www.football-data.org/": "Football data provided by the Football-Data.org API",
         "https://en.legaseriea.it/serie-a/news/inter-host-sassuolo-in-lunchtime-kick-off": "Lega Serie A – zvanična najava",
         "https://www.fcinternews.it/esclusive/fcin-carlos-augusto-parte-domani-riposo-1026636": "FCInterNews – Fabio Costantino",
-        "https://www.fcinter1908.it/news/infortuni/dimarco-inter-carlos-augusto-situazione-allenamento-infortunio/": "FCInter1908 – Daniele Vitiello / Eva A. Provenzano"
+        "https://www.fcinter1908.it/news/infortuni/dimarco-inter-carlos-augusto-situazione-allenamento-infortunio/": "FCInter1908 – Daniele Vitiello / Eva A. Provenzano",
+        "https://www.passioneinter.com/inter-news/carlos-augusto-gruppo-inter-allenamento-2027/": "Passione Inter",
+        "https://www.fantacalcio.it/news/calcio-italia/01_01_2027/inter-riecco-carlos-augusto-ci-sara-contro-il-sassuolo-502708": "Fantacalcio"
       },
       "region": "Svet",
       "social_description": "Inter je u zvaničnom saopštenju prvobitno objavljenom 28.12. potvrdio da je pregled pokazao povredu primicača desne butine Federica Dimarca. Klub nije odredio rok oporavka; nastup protiv Sasuola 3.1. nije potvrđen.",
-      "updated_at": "2026-12-31T06:29:58.048Z",
+      "updated_at": "2027-01-02T00:59:48.753Z",
       "latest_update": {
-        "title": "Inter – Sasuolo: Carlos Augusto i Dimarco još rade odvojeno",
-        "summary": "Novinar Fabio Costantino 30.12. izveštava da je Carlos Augusto još trenirao odvojeno od ekipe i da će sa Federicom Dimarcom nastaviti individualni rad 31.12. Stručni štab se nada povratku Carlosa Augusta u grupu 1.1; njegova dostupnost protiv Sasuola još nije potvrđena. To povećava neizvesnost na levoj strani Intera.",
-        "source_url": "https://www.fcinternews.it/esclusive/fcin-carlos-augusto-parte-domani-riposo-1026636",
-        "source_published_at": "2026-12-30T13:45:00Z"
+        "title": "Carlos Augusto ponovo u grupi",
+        "summary": "Passione Inter (1.1. u 17:31) i Fantacalcio (18:37) izveštavaju da se Carlos Augusto vratio zajedničkom treningu, dok Dimarco i dalje radi odvojeno. Povratak proširuje opcije Intera na levom boku; zvanični spisak i start za Sasuolo nisu potvrđeni.",
+        "source_url": "https://www.passioneinter.com/inter-news/carlos-augusto-gruppo-inter-allenamento-2027/",
+        "source_published_at": "2027-01-01T16:31:00Z"
       }
     },
     {
@@ -3373,6 +3384,24 @@
           "source_url": "https://sport.sky.it/calcio/serie-a/2027/01/01/milan-portieri-monza-pittarella-bouyer-chi-sono",
           "source_published_at": "2027-01-01T14:33:00Z",
           "evidence_id": "editorial-20270101-milan-reserve-keepers"
+        },
+        {
+          "kind": "injury",
+          "label": "Rabiot izostaje, Estupiñán se vraća",
+          "subject": "Adrien Rabiot i Pervis Estupiñán",
+          "summary": "Antonio Vitiello (MilanNews, 1.1. u 14:15) izveštava da Rabiot nije uspeo da se oporavi za Moncu, dok je Estupiñán ponovo u konkurenciji za levi bok. Fantacalcio prenosi isti kadrovski status; početna postava nije potvrđena.",
+          "source_url": "https://www.milannews.it/news/monza-milan-adrien-rabiot-infortunio-assente-convocato-pervis-estupinan-ruben-amorim-641324",
+          "source_published_at": "2027-01-01T13:15:00Z",
+          "evidence_id": "editorial-milan-rabiot-estupinan-20270101"
+        },
+        {
+          "kind": "lineup_expected",
+          "label": "Klupski spisak Monce",
+          "subject": "Andrea Colpani, Ebenezer Akinsanmiro, Lorenzo Lucchesi, Patrick Ciurria i Michael Folorunsho",
+          "summary": "Monca je 1.1. objavila 23 pozvana igrača: Colpani i Akinsanmiro jesu u kadru, a Lucchesi, Ciurria i Folorunsho nisu. Fantacalcio navodi da Lucchesi i dalje ima upalu kolena. Ovo je spisak, ne potvrda početnih 11.",
+          "source_url": "https://www.acmonza.com/it/news/monza-milan-i-convocati-010127/",
+          "source_published_date": "2027-01-01",
+          "evidence_id": "editorial-monza-squad-20270101"
         }
       ],
       "analysis": null,
@@ -3385,7 +3414,11 @@
         "https://www.pianetamilan.it/news-milan/infortuni/monza-milan-le-ultime-da-milanello-su-rabiot-e-gli-infortunati-i-dettagli/": "Pianeta Milan / Sky Sport 24",
         "https://sport.sky.it/calcio/serie-a/2026/12/31/probabili-formazioni-serie-a-giornata-17-ultime-news": "Sky Sport",
         "https://sport.sky.it/calcio/serie-a/2027/01/01/milan-amorim-scudetto-monza": "Sky Sport – klupski intervju",
-        "https://sport.sky.it/calcio/serie-a/2027/01/01/milan-portieri-monza-pittarella-bouyer-chi-sono": "Sky Sport"
+        "https://sport.sky.it/calcio/serie-a/2027/01/01/milan-portieri-monza-pittarella-bouyer-chi-sono": "Sky Sport",
+        "https://www.milannews.it/news/monza-milan-adrien-rabiot-infortunio-assente-convocato-pervis-estupinan-ruben-amorim-641324": "MilanNews",
+        "https://www.fantacalcio.it/news/calcio-italia/01_01_2027/milan-rabiot-non-convocato-per-monza-502695": "Fantacalcio",
+        "https://www.acmonza.com/it/news/monza-milan-i-convocati-010127/": "AC Monza",
+        "https://www.fantacalcio.it/news/calcio-italia/01_01_2027/monza-i-convocati-per-il-milan-riecco-colpani-502713": "Fantacalcio"
       },
       "region": "Svet",
       "social_description": "Zvanični pregled lige od 27.12. navodi da Milan ima 35 bodova i jedan poraz u 16 kola; posle pet vezanih pobeda usledila su dva remija protiv Napolija i Koma. Početni sastav za Moncu još nije objavljen.",

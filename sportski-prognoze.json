@@ -14438,23 +14438,8 @@
   "fixture_schedule": {
     "version": 1,
     "source": "Football data provided by the Football-Data.org API",
-    "generated_at": "2027-01-02T10:29:40.229511+00:00",
+    "generated_at": "2027-01-02T11:31:25.951557+00:00",
     "fixtures": [
-      {
-        "id": 558473,
-        "league": "Serija A",
-        "kickoff": "2027-01-02T11:30:00+00:00",
-        "home": "Cagliari",
-        "away": "Genoa",
-        "home_keys": [
-          "cagliari",
-          "cagliari calcio"
-        ],
-        "away_keys": [
-          "genoa",
-          "genoa cfc"
-        ]
-      },
       {
         "id": 560730,
         "league": "Premijer liga",
@@ -15086,6 +15071,19 @@
         ],
         "away_keys": [
           "liverpool"
+        ]
+      },
+      {
+        "id": 558465,
+        "league": "Serija A",
+        "kickoff": "2027-01-06T11:30:00+00:00",
+        "home": "Juventus",
+        "away": "Torino",
+        "home_keys": [
+          "juventus"
+        ],
+        "away_keys": [
+          "torino"
         ]
       }
     ]

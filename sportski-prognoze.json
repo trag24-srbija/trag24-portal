@@ -4932,7 +4932,7 @@
         "generated_at": "2026-12-29T17:29:40.404006+00:00"
       },
       "pre_match_review": {
-        "checked_at": "2027-01-01T23:31:48.309Z",
+        "checked_at": "2027-01-02T10:00:37.576Z",
         "facts": [
           {
             "summary": "Izveštaj 31.12. navodi da Danjuma i dalje radi odvojeno, dok Otorbi trenira sa ekipom. Nastup Danjume ponovo je neizvestan uprkos izjavi trenera prethodnog dana.",
@@ -4965,7 +4965,7 @@
             "published_at": "2026-12-30"
           }
         ],
-        "assessment": "Presek podataka do 21.12. pokazuje da Levante u poslednjih pet daje 1,20 i prima 2,00 gola, a Valensija daje 1,40 i prima 1,00. Valensija ima bolju sezonsku odbranu i više bodova po meču; domaći teren i sezonski napadački učinak Levantea su protivargumenti. Oba tima dolaze posle duže pauze (13 i 14 dana od poslednjih ligaških mečeva do derbija). Povratak Reya i Toljana mogao bi proširiti izbor Levantea, dok izostanci i različite faze oporavka u oba tima povećavaju neizvesnost. Nema potvrđenih sastava, uporedivih naprednih statistika niti kalibrisanog brojčanog uticaja kadra; ne menjamo procente proizvoljno. Najnovija konferencija smanjuje neizvesnost oko Danjume i Otorbija; Akhomach je dodatna moguća opcija u napadu. Najveća kategorija ishoda je pobeda domaćina sa 39,1%, dok drugi ishodi zajedno imaju 60,9%. Nema izrazitog favorita. Povratak Reya i Toljana na grupni trening je napredak, ali ne znači da mogu igrati svih 90 minuta. Toljan je naročito važan zbog suspenzije Nacha Péreza. Castro upozorava na tranzicije Valensije i taktičku koncentraciju; nema kalibrisane korekcije. Noviji izveštaj sa treninga 31.12. vraća neizvesnost oko Danjume, dok je Otorbi radio sa ekipom. Provera na poslednjem treningu i zvaničnom sastavu ostaje važna; nema proizvoljne brojčane korekcije. Novi izveštaji 1.1: Danjuma ipak nije pozvan, Akhomach i Prpić čekaju registraciju, a Onda Cero navodi izostanak Diakhabyja zbog temperature. Manje napadačkih i odbrambenih opcija Valensije; proveriti obe zvanične postave."
+        "assessment": "Presek podataka do 21.12. pokazuje da Levante u poslednjih pet daje 1,20 i prima 2,00 gola, a Valensija daje 1,40 i prima 1,00. Valensija ima bolju sezonsku odbranu i više bodova po meču; domaći teren i sezonski napadački učinak Levantea su protivargumenti. Oba tima dolaze posle duže pauze (13 i 14 dana od poslednjih ligaških mečeva do derbija). Povratak Reya i Toljana mogao bi proširiti izbor Levantea, dok izostanci i različite faze oporavka u oba tima povećavaju neizvesnost. Nema potvrđenih sastava, uporedivih naprednih statistika niti kalibrisanog brojčanog uticaja kadra; ne menjamo procente proizvoljno. Najnovija konferencija smanjuje neizvesnost oko Danjume i Otorbija; Akhomach je dodatna moguća opcija u napadu. Najveća kategorija ishoda je pobeda domaćina sa 39,1%, dok drugi ishodi zajedno imaju 60,9%. Nema izrazitog favorita. Povratak Reya i Toljana na grupni trening je napredak, ali ne znači da mogu igrati svih 90 minuta. Toljan je naročito važan zbog suspenzije Nacha Péreza. Castro upozorava na tranzicije Valensije i taktičku koncentraciju; nema kalibrisane korekcije. Noviji izveštaj sa treninga 31.12. vraća neizvesnost oko Danjume, dok je Otorbi radio sa ekipom. Provera na poslednjem treningu i zvaničnom sastavu ostaje važna; nema proizvoljne brojčane korekcije. Novi izveštaji 1.1: Danjuma ipak nije pozvan, Akhomach i Prpić čekaju registraciju, a Onda Cero navodi izostanak Diakhabyja zbog temperature. Manje napadačkih i odbrambenih opcija Valensije; proveriti obe zvanične postave. AS 2.1. potvrđuje registraciju i poziv za derbi; start nije potvrđen. Dodatna opcija napada Valensije. Bez brojčane korekcije. AS 2.1. u 10:13 BEL navodi da registracija još nije završena. Odbrambena opcija Levantea još nije potvrđena. Bez brojčane korekcije."
       },
       "player_context": {
         "version": 1,
@@ -5135,9 +5135,29 @@
             "source_url": "https://www.ondacero.es/emisoras/comunidad-valenciana/valencia/diakhaby-baja-ultima-hora-valencia-derbi-levante_202701016b37ef0d187d0d4959c6c51e.html",
             "source_published_at": "2027-01-01T18:23:00Z",
             "assessment": "Manje raspoloživih opcija u centralnoj odbrani; konačni sastav još nije potvrđen."
+          },
+          {
+            "player": "Ilias Akhomach",
+            "team": "Valencia",
+            "role": "Krilo",
+            "availability": "AS 2.1. potvrđuje registraciju i poziv za derbi; start nije potvrđen.",
+            "metrics": [],
+            "source_url": "https://as.com/futbol/akhomach-jugara-el-derbi-f202701-n/",
+            "source_published_at": "2027-01-02T09:13:56Z",
+            "assessment": "Dodatna opcija napada Valensije."
+          },
+          {
+            "player": "Dominik Prpić",
+            "team": "Levante",
+            "role": "Štoper",
+            "availability": "AS 2.1. u 10:13 BEL navodi da registracija još nije završena.",
+            "metrics": [],
+            "source_url": "https://as.com/futbol/akhomach-jugara-el-derbi-f202701-n/",
+            "source_published_at": "2027-01-02T09:13:56Z",
+            "assessment": "Odbrambena opcija Levantea još nije potvrđena."
           }
         ],
-        "checked_at": "2027-01-01T23:31:48.309Z"
+        "checked_at": "2027-01-02T10:00:37.576Z"
       }
     },
     "si-32ec84365e49e41a": {
@@ -5592,7 +5612,7 @@
         "generated_at": "2026-12-29T20:30:24.525955+00:00"
       },
       "pre_match_review": {
-        "checked_at": "2026-12-31T07:07:23.641Z",
+        "checked_at": "2027-01-02T10:00:37.576Z",
         "facts": [
           {
             "summary": "Barselona je 29.12. potvrdila povratak Yamala grupnom treningu posle gotovo mesec dana pauze; Joan García trenirao je sa zaštitnom maskom posle preloma nosa. Start nije potvrđen.",
@@ -5625,7 +5645,7 @@
             "published_at": "2026-12-28T10:10:00Z"
           }
         ],
-        "assessment": "Model koristi potvrđene ligaške rezultate do 2026-12-21. Barselona ima statističku prednost (0.96 : 2.5 očekivanih golova), ali lokalni derbi, duža pauza i nepotvrđen sastav povećavaju neizvesnost. Povratak Yamala i Garcíe je pozitivan signal, bez kalibrisanog brojčanog uticaja. Napredna statistika šuteva i potvrđeni sastavi još nisu dostupni. Izostanak De Jonga i Christensena sa treninga i Hinojova ocena dobrog odbrambenog niza domaćina predstavljaju protivargumente; sastavi i brojčani uticaj ostaju nepotvrđeni. Noviji izveštaj od 30.12. pokazuje da povratak Garcíe na trening ne znači spremnost za meč. Moguća promena golmana predstavlja dodatnu neizvesnost; ne menjamo procente bez dokazanog brojčanog uticaja. Drugi grupni trening Yamala 30.12. potvrđuje napredak oporavka, ali ne i konačnu spremnost. Međusobni dueli podržavaju Barselonu, ali sedam remija u 17 gostovanja upozorava da niz bez poraza ne znači sigurnu pobedu. Sastav i golman još nisu potvrđeni."
+        "assessment": "Model koristi potvrđene ligaške rezultate do 2026-12-21. Barselona ima statističku prednost (0.96 : 2.5 očekivanih golova), ali lokalni derbi, duža pauza i nepotvrđen sastav povećavaju neizvesnost. Povratak Yamala i Garcíe je pozitivan signal, bez kalibrisanog brojčanog uticaja. Napredna statistika šuteva i potvrđeni sastavi još nisu dostupni. Izostanak De Jonga i Christensena sa treninga i Hinojova ocena dobrog odbrambenog niza domaćina predstavljaju protivargumente; sastavi i brojčani uticaj ostaju nepotvrđeni. Noviji izveštaj od 30.12. pokazuje da povratak Garcíe na trening ne znači spremnost za meč. Moguća promena golmana predstavlja dodatnu neizvesnost; ne menjamo procente bez dokazanog brojčanog uticaja. Drugi grupni trening Yamala 30.12. potvrđuje napredak oporavka, ali ne i konačnu spremnost. Međusobni dueli podržavaju Barselonu, ali sedam remija u 17 gostovanja upozorava da niz bez poraza ne znači sigurnu pobedu. Sastav i golman još nisu potvrđeni. Sarabia 1.1. potvrdio povratak; start i minutaža još nisu potvrđeni. Dodatna napadačka opcija domaćina posle duge pauze. Bez brojčane korekcije."
       },
       "player_context": {
         "version": 1,
@@ -5791,9 +5811,19 @@
             "source_url": "https://as.com/futbol/primera/flick-eric-esta-disponible-y-lamine-podra-jugar-no-se-si-de-inicio-f202701-n/",
             "source_published_at": "2027-01-01T13:24:00Z",
             "assessment": "Nema potvrde nastupa protiv Espanjola."
+          },
+          {
+            "player": "Kike García",
+            "team": "Espanyol",
+            "role": "Napadač",
+            "availability": "Sarabia 1.1. potvrdio povratak; start i minutaža još nisu potvrđeni.",
+            "metrics": [],
+            "source_url": "https://www.futbolfantasy.com/laliga/noticias/159182-sarabia-confirma-la-vuelta-de-kike-garcia-y-habla-de-roberto-edu-exposito-hinojo-bryan-zarago",
+            "source_published_at": "2027-01-01T15:42:00Z",
+            "assessment": "Dodatna napadačka opcija domaćina posle duge pauze."
           }
         ],
-        "checked_at": "2027-01-01T13:31:17Z"
+        "checked_at": "2027-01-02T10:00:37.576Z"
       }
     },
     "si-2ab91bb41c14b14d": {

@@ -13821,7 +13821,7 @@
         "generated_at": "2026-12-31T00:00:05.694015+00:00"
       },
       "pre_match_review": {
-        "checked_at": "2027-01-01T18:01:33.248Z",
+        "checked_at": "2027-01-02T06:00:21.723Z",
         "facts": [
           {
             "summary": "Premijer liga navodi tri uzastopne gostujuće pobede Njukasla i šest golova iz brzih kontranapada u sezoni, najviše u ligi. To predstavlja rizik za Čelsijevu odbranu, bez predviđanja ishoda.",
@@ -13854,11 +13854,11 @@
             "published_at": "2026-12-30"
           }
         ],
-        "assessment": "Novi obračun obuhvata svih sedam potvrđenih mečeva 30.12. Očekivani golovi 1,80 : 1,35. Poslednjih pet ligaških mečeva: domaćin daje 2,60 i prima 1,20; gost daje 2,00 i prima 1,20. Sastavi i uporedivi napredni pokazatelji za novi meč još nisu potvrđeni; kadrovski kontekst je odvojen, bez proizvoljne brojčane korekcije. Pedro je ponovo pogodio sa klupe i trener je potvrdio da nije osećao problem u kolenu; Welbeck čeka procenu. Nema potvrde starta protiv Njukasla. Dodatna potvrda: Dan Burn potvrđeno suspendovan za 19. i 20. kolo. Brojčani uticaj nije kalibrisan. Premijer liga navodi tri uzastopne gostujuće pobede Njukasla i šest golova iz brzih kontranapada u sezoni, najviše u ligi. To predstavlja rizik za Čelsijevu odbranu, bez predviđanja ishoda. Bez kalibrisane brojčane korekcije. Dodatak 1.1: Botman je kandidat za mesto Burna, Livramento još nije završio oporavak; kontinuitet štoperskog para i bokova proveriti nakon objave sastava. Bez nevalidirane brojčane korekcije."
+        "assessment": "Novi obračun obuhvata svih sedam potvrđenih mečeva 30.12. Očekivani golovi 1,80 : 1,35. Poslednjih pet ligaških mečeva: domaćin daje 2,60 i prima 1,20; gost daje 2,00 i prima 1,20. Sastavi i uporedivi napredni pokazatelji za novi meč još nisu potvrđeni; kadrovski kontekst je odvojen, bez proizvoljne brojčane korekcije. Pedro je ponovo pogodio sa klupe i trener je potvrdio da nije osećao problem u kolenu; Welbeck čeka procenu. Nema potvrde starta protiv Njukasla. Dodatna potvrda: Dan Burn potvrđeno suspendovan za 19. i 20. kolo. Brojčani uticaj nije kalibrisan. Premijer liga navodi tri uzastopne gostujuće pobede Njukasla i šest golova iz brzih kontranapada u sezoni, najviše u ligi. To predstavlja rizik za Čelsijevu odbranu, bez predviđanja ishoda. Bez kalibrisane brojčane korekcije. Dodatak 1.1: Botman je kandidat za mesto Burna, Livramento još nije završio oporavak; kontinuitet štoperskog para i bokova proveriti nakon objave sastava. Bez nevalidirane brojčane korekcije. Zvanična statistika Čelsija od 1.1. potvrđuje 13 golova iz prekida, 16 bodova Njukasla u osam gostovanja i Burnov visok učinak u duelima; detalji u profilima igrača. Nema potvrđenih novih postava ni validirane numeričke korekcije."
       },
       "player_context": {
         "version": 1,
-        "checked_at": "2026-12-31T10:01:33.544Z",
+        "checked_at": "2027-01-02T06:00:21.723Z",
         "players": [
           {
             "player": "Dan Burn",
@@ -13985,6 +13985,273 @@
             "assessment": "Najveća ligaška minutaža u ekipi do 29.12. i značajan ofanzivni doprinos.",
             "source_url": "https://www.chelseafc.com/en/news/article/alonso-highlights-rogers-energy-and-commitment",
             "source_published_at": "2026-12-29"
+          },
+          {
+            "player": "Morgan Rogers",
+            "team": "Chelsea",
+            "role": "Ofanzivni vezni",
+            "availability": "Postava nije potvrđena",
+            "metrics": [
+              {
+                "label": "Ligaški startovi",
+                "value": 18,
+                "denominator": 18
+              },
+              {
+                "label": "Ligaški minuti",
+                "value": 1603
+              },
+              {
+                "label": "Golovi",
+                "value": 7
+              },
+              {
+                "label": "Asistencije",
+                "value": 4
+              },
+              {
+                "label": "Dodiri u protivničkom kaznenom prostoru",
+                "value": 105
+              },
+              {
+                "label": "Dobijeni dueli",
+                "value": 112
+              }
+            ],
+            "source_url": "https://www.chelseafc.com/en/news/article/chelsea-vs-newcastle-key-statistics-and-facts",
+            "source_published_at": "2027-01-01T17:00:00Z",
+            "assessment": "Najveća minutaža Čelsija i značajna uloga u kreiranju i realizaciji."
+          },
+          {
+            "player": "João Pedro",
+            "team": "Chelsea",
+            "role": "Napadač",
+            "availability": "Ranije koleno bez simptoma; start nije potvrđen",
+            "metrics": [
+              {
+                "label": "Ligaški golovi",
+                "value": 9
+              },
+              {
+                "label": "Asistencije",
+                "value": 3
+              },
+              {
+                "label": "Dodiri u kaznenom prostoru",
+                "value": 44
+              }
+            ],
+            "source_url": "https://www.chelseafc.com/en/news/article/chelsea-vs-newcastle-key-statistics-and-facts",
+            "source_published_at": "2027-01-01T17:00:00Z",
+            "assessment": "Najbolji strelac Čelsija; proveriti minutažu nakon povrede."
+          },
+          {
+            "player": "Cole Palmer",
+            "team": "Chelsea",
+            "role": "Ofanzivni vezni",
+            "availability": "Postava nije potvrđena",
+            "metrics": [
+              {
+                "label": "Ligaški minuti",
+                "value": 1520
+              },
+              {
+                "label": "Golovi",
+                "value": 4
+              },
+              {
+                "label": "Asistencije",
+                "value": 4
+              },
+              {
+                "label": "Dodiri u kaznenom prostoru",
+                "value": 77
+              }
+            ],
+            "source_url": "https://www.chelseafc.com/en/news/article/chelsea-vs-newcastle-key-statistics-and-facts",
+            "source_published_at": "2027-01-01T17:00:00Z",
+            "assessment": "Kreator šansi, uporediti sa presingom i defanzivnim veznim Njukasla."
+          },
+          {
+            "player": "Pedro Neto",
+            "team": "Chelsea",
+            "role": "Krilo",
+            "availability": "Postava nije potvrđena",
+            "metrics": [
+              {
+                "label": "Ligaški minuti",
+                "value": 1388
+              },
+              {
+                "label": "Golovi",
+                "value": 3
+              },
+              {
+                "label": "Asistencije",
+                "value": 5
+              },
+              {
+                "label": "Žuti kartoni",
+                "value": 4
+              }
+            ],
+            "source_url": "https://www.chelseafc.com/en/news/article/chelsea-vs-newcastle-key-statistics-and-facts",
+            "source_published_at": "2027-01-01T17:00:00Z",
+            "assessment": "Najviše ligaških asistencija Čelsija, na pragu suspenzije."
+          },
+          {
+            "player": "Moises Caicedo",
+            "team": "Chelsea",
+            "role": "Defanzivni vezni",
+            "availability": "Postava nije potvrđena",
+            "metrics": [
+              {
+                "label": "Golovi",
+                "value": 3
+              },
+              {
+                "label": "Presretanja",
+                "value": 26
+              },
+              {
+                "label": "Žuti kartoni",
+                "value": 4
+              }
+            ],
+            "source_url": "https://www.chelseafc.com/en/news/article/chelsea-vs-newcastle-key-statistics-and-facts",
+            "source_published_at": "2027-01-01T17:00:00Z",
+            "assessment": "Dva pogotka iz uvežbanih prekida protiv Ipsviča; zaštita od kontri."
+          },
+          {
+            "player": "Harvey Barnes",
+            "team": "Newcastle",
+            "role": "Krilo",
+            "availability": "Svih 18 startova; nova postava nije potvrđena",
+            "metrics": [
+              {
+                "label": "Ligaški startovi",
+                "value": 18,
+                "denominator": 18
+              },
+              {
+                "label": "Ligaški minuti",
+                "value": 1586
+              },
+              {
+                "label": "Golovi",
+                "value": 10
+              },
+              {
+                "label": "Asistencije",
+                "value": 3
+              },
+              {
+                "label": "Dodiri u kaznenom prostoru",
+                "value": 102
+              }
+            ],
+            "source_url": "https://www.chelseafc.com/en/news/article/chelsea-vs-newcastle-key-statistics-and-facts",
+            "source_published_at": "2027-01-01T17:00:00Z",
+            "assessment": "Glavna pretnja Njukasla u tranziciji."
+          },
+          {
+            "player": "Lewis Hall",
+            "team": "Newcastle",
+            "role": "Levi bek",
+            "availability": "Svih 18 startova; nova postava nije potvrđena",
+            "metrics": [
+              {
+                "label": "Ligaški startovi",
+                "value": 18,
+                "denominator": 18
+              },
+              {
+                "label": "Ligaški minuti",
+                "value": 1617
+              },
+              {
+                "label": "Dobijeni dueli",
+                "value": 117
+              },
+              {
+                "label": "Presretanja",
+                "value": 28
+              },
+              {
+                "label": "Asistencije",
+                "value": 2
+              }
+            ],
+            "source_url": "https://www.chelseafc.com/en/news/article/chelsea-vs-newcastle-key-statistics-and-facts",
+            "source_published_at": "2027-01-01T17:00:00Z",
+            "assessment": "Visok učinak u duelima i presretanjima, važno naspram desnog boka Čelsija."
+          },
+          {
+            "player": "Lukas Hornicek",
+            "team": "Newcastle",
+            "role": "Golman",
+            "availability": "Svih 18 startova; nova postava nije potvrđena",
+            "metrics": [
+              {
+                "label": "Ligaški startovi",
+                "value": 18,
+                "denominator": 18
+              },
+              {
+                "label": "Ligaški minuti",
+                "value": 1620
+              },
+              {
+                "label": "Mečevi bez primljenog gola",
+                "value": 4,
+                "denominator": 18
+              }
+            ],
+            "source_url": "https://www.chelseafc.com/en/news/article/chelsea-vs-newcastle-key-statistics-and-facts",
+            "source_published_at": "2027-01-01T17:00:00Z",
+            "assessment": "Kontinuitet golmana, ali samo četiri čiste mreže."
+          },
+          {
+            "player": "Malick Thiaw",
+            "team": "Newcastle",
+            "role": "Štoper",
+            "availability": "Postava nije potvrđena",
+            "metrics": [
+              {
+                "label": "Ligaški minuti",
+                "value": 1418
+              },
+              {
+                "label": "Dobijeni dueli",
+                "value": 76
+              },
+              {
+                "label": "Presretanja",
+                "value": 18
+              }
+            ],
+            "source_url": "https://www.chelseafc.com/en/news/article/chelsea-vs-newcastle-key-statistics-and-facts",
+            "source_published_at": "2027-01-01T17:00:00Z",
+            "assessment": "Važan pri promeni štoperskog para zbog Burnove suspenzije."
+          },
+          {
+            "player": "Dan Burn",
+            "team": "Newcastle",
+            "role": "Štoper",
+            "availability": "Potvrđeno suspendovan",
+            "metrics": [
+              {
+                "label": "Dobijeni dueli",
+                "value": 95
+              },
+              {
+                "label": "Presretanja",
+                "value": 15
+              }
+            ],
+            "source_url": "https://www.chelseafc.com/en/news/article/chelsea-vs-newcastle-key-statistics-and-facts",
+            "source_published_at": "2027-01-01T17:00:00Z",
+            "assessment": "Izostanak igrača sa drugim najvećim brojem dobijenih duela u ekipi."
           }
         ]
       }

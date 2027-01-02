@@ -19,11 +19,33 @@
           "evidence_id": "927b975a77e9bf5c"
         }
       ],
-      "information": [],
+      "information": [
+        {
+          "kind": "suspension",
+          "label": "Dva potvrđena izostanka",
+          "subject": "Vitalii Mykolenko, Harrison Armstrong",
+          "summary": "Guardian je 1.1. u izveštaju sa utakmice protiv Lidsa potvrdio da su levi bek Mykolenko i vezista Armstrong dobili peti žuti karton i propuštaju Aston Vilu. Pravilo lige propisuje jedan meč suspenzije za pet kartona u prvih 19 kola. Zamene još nisu potvrđene.",
+          "source_url": "https://www.theguardian.com/football/live/2027/jan/01/leeds-united-v-everton-premier-league-live-score-updates",
+          "source_published_date": "2027-01-01",
+          "evidence_id": "editorial-560738-everton-double-ban-20270101"
+        },
+        {
+          "kind": "injury",
+          "label": "Dalja provera povrede",
+          "subject": "Jarrad Branthwaite",
+          "summary": "The Times je 1.1. u izveštaju posle Lidsa naveo povredu kolena štopera Branthwaitea; težina i eventualni izostanak protiv Aston Vile nisu potvrđeni.",
+          "source_url": "https://www.thetimes.com/sport/football/article/leeds-outclass-everton-and-should-be-aiming-for-champions-league-p0t2kg5bv",
+          "source_published_at": "2027-01-01T22:00:00Z",
+          "evidence_id": "editorial-560738-branthwaite-knee-20270101"
+        }
+      ],
       "analysis": null,
       "sources": {
         "https://www.football-data.org/": "Football data provided by the Football-Data.org API",
-        "https://www.sportsmole.co.uk/football/aston-villa/news/aston-villa-in-double-boost-ahead-of-trip-to-everton_612333.html": "Sports Mole"
+        "https://www.sportsmole.co.uk/football/aston-villa/news/aston-villa-in-double-boost-ahead-of-trip-to-everton_612333.html": "Sports Mole",
+        "https://www.theguardian.com/football/live/2027/jan/01/leeds-united-v-everton-premier-league-live-score-updates": "The Guardian – izveštaj sa utakmice",
+        "https://www.premierleague.com/en/news/4425344/which-players-are-suspended-or-close-to-a-ban-in-fantasy": "Premier League – pravilo suspenzije",
+        "https://www.thetimes.com/sport/football/article/leeds-outclass-everton-and-should-be-aiming-for-champions-league-p0t2kg5bv": "The Times – izveštaj 1.1."
       },
       "region": "Svet"
     },
@@ -562,6 +584,15 @@
           "source_url": "https://www.premierleague.com/en/news/4814534/las-10-preguntas-clave-de-los-partidos-de-la-fecha-19",
           "source_published_date": "2026-12-31",
           "evidence_id": "editorial-560728-pl-19-tactics-20261231"
+        },
+        {
+          "kind": "tactics",
+          "label": "Duel napada, odbrane i prekida",
+          "subject": "Chelsea i Newcastle",
+          "summary": "Čelsi je 1.1. objavio da ima 37 ligaških golova, uključujući 13 iz prekida, a Njukasl 16 bodova na osam gostovanja i pet gostujućih pobeda. Rogers ima 7 golova, 4 asistencije i 112 dobijenih duela; Barnes 10 golova i 3 asistencije, Hall 117 dobijenih duela i 28 presretanja, dok suspendovani Burn ima 95 dobijenih duela. Caicedo i Neto su na četiri žuta kartona; sastavi još nisu potvrđeni.",
+          "source_url": "https://www.chelseafc.com/en/news/article/chelsea-vs-newcastle-key-statistics-and-facts",
+          "source_published_at": "2027-01-01T17:00:00Z",
+          "evidence_id": "editorial-560728-chelsea-match-statistics-20270101"
         }
       ],
       "analysis": null,
@@ -575,7 +606,8 @@
         "https://www.chelseafc.com/en/news/article/xabi-alonso-updates-on-marco-palestra-reece-james-and-jorrel-hato": "Chelsea FC",
         "https://www.chelseafc.com/en/news/article/alonso-highlights-rogers-energy-and-commitment": "Chelsea FC",
         "https://www.premierleague.com/en/news/4814534/las-10-preguntas-clave-de-los-partidos-de-la-fecha-19": "Premier League – analiza 19. kola",
-        "https://www.newcastleunited.com/en/news/matthias-jaissles-team-news-update-opportunity-for-botman-at-chelsea": "Newcastle United – konferencija"
+        "https://www.newcastleunited.com/en/news/matthias-jaissles-team-news-update-opportunity-for-botman-at-chelsea": "Newcastle United – konferencija",
+        "https://www.chelseafc.com/en/news/article/chelsea-vs-newcastle-key-statistics-and-facts": "Chelsea FC – zvanične statistike"
       },
       "region": "Svet",
       "social_description": "Kapiten Njukasla Dan Burn isključen je u nadoknadi u remiju 2:2 sa Forestom 30.12; klub potvrđuje da je VAR promenio žuti u direktni crveni karton. Pre gostovanja Čelsiju 3.1. treba proveriti zvaničnu suspenziju i odbrambenu postavu.",

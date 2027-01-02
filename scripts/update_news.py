@@ -335,10 +335,18 @@ ROAD_SAFETY_STATES = {
         'Putevi Srbije: Smanjena vidljivost zbog magle u zoni tunela Bancarevo',
         'Putevi Srbije: Vidljivost normalizovana u zoni tunela Bancarevo',
     },
-    'sarlah-przojna-progon-fog': {
+    'sarlah-fog': {
         'Putevi Srbije: Smanjena vidljivost zbog magle u zoni tunela Sarlah',
+    },
+    'przojna-progon-fog': {
         'Putevi Srbije: Smanjena vidljivost zbog magle u zoni tunela Pržojna padina i Progon',
+        'Putevi Srbije: Vidljivost normalizovana u zoni tunela Pržojna padina i Progon',
+    },
+    'sarlah-przojna-progon-fog': {
         'Putevi Srbije: Vidljivost normalizovana kod tunela Sarlah, Pržojna padina i Progon',
+    },
+    'a2-sarlah-multi-fog-cleared': {
+        'Putevi Srbije: Vidljivost normalizovana kod tunela Munjino brdo, Laz, Trbušani i Sarlah',
     },
     'trupale-border-fog': {
         'Putevi Srbije: Vidljivost normalizovana na deonici Trupale–granica sa Bugarskom',
@@ -382,6 +390,12 @@ ROAD_SAFETY_STATES = {
     },
 }
 ROAD_SAFETY_KEYS = {title: key for key, titles in ROAD_SAFETY_STATES.items() for title in titles}
+# A dated joint bulletin supersedes only the named locations, not neighbouring
+# tunnels. Keep its source ID once even when it covers several location keys.
+ROAD_SAFETY_COVERAGE = {
+    'sarlah-przojna-progon-fog': {'sarlah-fog', 'przojna-progon-fog'},
+    'a2-sarlah-multi-fog-cleared': {'munjino-brdo-fog', 'laz-fog', 'trbusani-fog', 'sarlah-fog'},
+}
 
 
 # Road-service accident bulletins use a consistent, nationwide junction
@@ -515,6 +529,26 @@ def road_safety_card(title, lead, link, now):
     body = _normalized(lead)
     if re.search(r'\b(?:moguc\w*|navodno|nezvanic\w*|vezba\w*|simulacij\w*|malolet\w*|dete|povred\w*|pogin\w*|pucnj\w*|bomb\w*|eksploz\w*|nasil\w*)\b', body):
         return None
+    # Exact joint A2/A4 clearance (two separate, fully affirmative clauses).
+    # The second official format places the A4 pair in the first bullet,
+    # followed by unrelated roadworks. Never combine facts across bullets.
+    fog_body = re.sub(r'\s+', ' ', body).strip()
+    a2_group = r'i a br\. 2, u zoni tunela munjino brdo, laz i trbusani magla se podigla i vidljivost je normalna\.'
+    sarlah = r'i a br\. 4, u zoni tunela sarlah magla se podigla i vidljivost je normalna\.'
+    if re.fullmatch(r'•?\s*' + a2_group + r'\s*•?\s*' + sarlah, fog_body):
+        return dict(card, title='Putevi Srbije: Vidljivost normalizovana kod tunela Munjino brdo, Laz, Trbušani i Sarlah', verification_status='zvanicno_stanje_puta')
+    fog_bullets = [part.strip() for part in re.split(r'[•\n]', body) if part.strip()]
+    pair = r'i a br\. 4, (?:u )?zon[ai] tunela przojna padina i progon, nema vise magle i vidljivost je normalna\.'
+    if fog_bullets and re.fullmatch(pair, fog_bullets[0]):
+        # Later bullets cannot add an ambiguous location, fog or visibility
+        # claim. Routine roadworks/traffic listed separately are harmless.
+        if any(re.search(r'\b(?:przojna|progon|sarlah|magl\w*|vidljiv\w*)\b', x) for x in fog_bullets[1:]):
+            return None
+        return dict(card, title='Putevi Srbije: Vidljivost normalizovana u zoni tunela Pržojna padina i Progon', verification_status='zvanicno_stanje_puta')
+    # Fail closed on malformed variants of these two clearance formats.
+    if ('magla se podigla' in fog_body and any(x in fog_body for x in ('munjino brdo', 'trbusani', 'sarlah'))) or (
+            'nema vise magle' in fog_body and 'przojna padina i progon' in fog_body and 'sarlah' not in fog_body):
+        return None
     label = ''
     multi_fog = bool(re.match(r'\s*•?\s*nema vise magle i vidljivost je normalna, na sledecim drzavnim putevima:', body))
     if not multi_fog and re.search(r'\btunel\w* bancarev\w*\b', body) and re.search(r'\bmagl\w*\b', body):
@@ -525,8 +559,8 @@ def road_safety_card(title, lead, link, now):
     elif not multi_fog and re.search(r'\btunel\w*\b', body) and re.search(r'\bmagl\w*\b', body):
         # Sarlah and the two neighbouring named tunnels are reported as
         # individual warnings, then jointly cleared by the official operator.
-        if (all(re.search(r'\b' + x + r'\b', body) for x in ('sarlah', 'przojna padina', 'progon'))
-                and re.search(r'\bnema vise magle i vidljivost je normalna\b', body)):
+        if re.fullmatch(r'•?\s*i a br\. 4, (?:u )?zon[ai] tunela sarlah, przojna padina i progon, '
+                        r'nema vise magle i vidljivost je normalna\.', fog_body):
             label = 'Putevi Srbije: Vidljivost normalizovana kod tunela Sarlah, Pržojna padina i Progon'
         elif (re.search(r'\bzbog pojav\w* magle (?:smanjena vidljivost|vidljivost smanjena)\b', body)
                 and not re.search(r'\b(?:nije|nisu|nema vise)\b', body)):
@@ -627,8 +661,18 @@ def update_road_safety(items, card):
     key = road_safety_key(card)
     if key is None:
         return
-    if key not in items or items[key]['published_at'] < card['published_at']:
-        items[key] = card
+    if key in items and items[key]['published_at'] >= card['published_at']:
+        return
+    items[key] = card
+    # A combined bulletin appears once, with its original source URL and
+    # time. Drop an older current card only when all its explicit locations
+    # have newer reports. This is independent of RSS processing order.
+    for old_key, old_card in list(items.items()):
+        covered = ROAD_SAFETY_COVERAGE.get(old_key, {old_key})
+        newer = set().union(*(ROAD_SAFETY_COVERAGE.get(k, {k}) for k, x in items.items()
+                              if x['published_at'] > old_card['published_at']))
+        if covered <= newer:
+            del items[old_key]
 
 
 PUBLIC_NOTICE_SOURCE = 'GO Obrenovac'
